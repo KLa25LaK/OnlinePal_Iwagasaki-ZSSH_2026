@@ -1,0 +1,523 @@
+/**
+ * =====================================================================
+ *  SkyMail Exchange — Google Apps Script 後端 (Code.gs)
+ *  基隆市立中山高中 × 日本岩崎高校 非同步交流專用
+ *
+ *  使用方式：
+ *  1. 在你的 Google 雲端硬碟新增一份「Google 試算表」。
+ *  2. 點選上方選單「擴充功能 → Apps Script」。
+ *  3. 把這整份程式碼貼上去並儲存。
+ *  4. 點選「部署 → 新增部署作業 → 網頁應用程式」：
+ *     - 執行身分：我 (Me)
+ *     - 誰可以存取：所有人 (Anyone)
+ *  5. 複製「網頁應用程式網址」，貼到網站的 config.js 裡的 API_URL 即可！
+ * =====================================================================
+ */
+
+const MEDIA_FOLDER_NAME = 'SkyMail_Zhongshan_Iwasaki_Media';
+
+const SHEETS = {
+  SETTINGS: 'Settings',
+  USERS: 'Users',
+  INTROS: 'Intros',
+  ROUNDS: 'Rounds',
+  POSTS: 'Posts',
+  COMMENTS: 'Comments',
+  STAMPS: 'Stamps',
+  PASSPORTS: 'Passports'
+};
+
+function doGet() {
+  return jsonOut({ ok: true, service: 'SkyMail Exchange API (Zhongshan × Iwasaki)' });
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    const action = body.action || '';
+    ensureSetup();
+
+    if (action === 'publicRoster') {
+      return jsonOut({ ok: true, state: buildPublicState() });
+    }
+
+    if (action === 'login') {
+      const user = authenticate(body.uid, body.pin);
+      if (!user) return jsonOut({ error: 'PIN 碼錯誤 / Invalid PIN' });
+      return jsonOut({ ok: true, user: stripPin(user, false) });
+    }
+
+    const me = authenticate(body.uid, body.pin);
+    if (!me) return jsonOut({ error: '身分驗證失敗，請重新登入 / Unauthorized' });
+
+    if (action === 'bootstrap') {
+      return jsonOut({ ok: true, state: buildFullState(me.role === 'teacher') });
+    }
+
+    // 寫入動作全部加鎖，避免多人同時上傳互蓋
+    const lock = LockService.getScriptLock();
+    lock.waitLock(25000);
+    try {
+      switch (action) {
+        case 'saveIntro':
+          return jsonOut({ ok: true, intro: handleSaveIntro(me, body.item) });
+        case 'savePost':
+          return jsonOut({ ok: true, post: handleSavePost(me, body.item) });
+        case 'deletePost':
+          handleDeletePost(me, body.postId);
+          return jsonOut({ ok: true });
+        case 'addComment':
+          handleAddComment(me, body.comment);
+          return jsonOut({ ok: true });
+        case 'toggleStamp':
+          handleToggleStamp(me, body.targetId, body.stamp);
+          return jsonOut({ ok: true });
+        case 'stampPassport':
+          handleStampPassport(me, body.comment, body.passport);
+          return jsonOut({ ok: true });
+        case 'revealMatch':
+          handleRevealMatch(me, body.roundNo);
+          return jsonOut({ ok: true });
+        case 'startNextRound':
+          requireTeacher(me);
+          handleStartNextRound(body.round, body.scheduleMode);
+          return jsonOut({ ok: true });
+        case 'saveSettings':
+          requireTeacher(me);
+          saveSettingsObj(body.settings);
+          return jsonOut({ ok: true });
+        case 'saveRoster':
+          requireTeacher(me);
+          handleSaveRoster(body.users, body.settings);
+          return jsonOut({ ok: true });
+        default:
+          return jsonOut({ error: 'Unknown action: ' + action });
+      }
+    } finally {
+      lock.releaseLock();
+    }
+  } catch (err) {
+    return jsonOut({ error: String(err && err.message ? err.message : err) });
+  }
+}
+
+function jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function requireTeacher(me) {
+  if (!me || me.role !== 'teacher') {
+    throw new Error('只有老師可以執行此操作 / Teacher only');
+  }
+}
+
+/* ==================== 自動初始化試算表與雲端資料夾 ==================== */
+function ensureSetup() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss.getSheetByName(SHEETS.SETTINGS) && ss.getSheetByName(SHEETS.USERS)) return;
+  setupDatabase();
+}
+
+function setupDatabase() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  const ensureSheet = (name, headers) => {
+    let sh = ss.getSheetByName(name);
+    if (!sh) sh = ss.insertSheet(name);
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(headers);
+      sh.setFrozenRows(1);
+    }
+    return sh;
+  };
+
+  const shSet = ensureSheet(SHEETS.SETTINGS, ['key', 'value']);
+  if (shSet.getLastRow() <= 1) {
+    const defaultSettings = {
+      siteTitle: 'SkyMail Exchange',
+      schoolTW: { zh: '基隆市立中山高中', en: 'Keelung Zhongshan High School', ja: '基隆市立中山高校' },
+      schoolJP: { zh: '日本岩崎高校', en: 'Iwasaki High School', ja: '岩崎高校' },
+      dates: {
+        WARMUP_START: '2026-12-14',
+        PASSPORT_START: '2026-12-17',
+        RELAY_START: '2026-12-21',
+        MEETUP_JAN: '2027-01-22',
+        MEETUP_FEB: '2027-02-19',
+        MEETUP_FINAL: '2027-03-17'
+      },
+      scheduleMode: 'mon_thu',
+      paused: false,
+      currentRound: 0
+    };
+    shSet.appendRow(['settings_json', JSON.stringify(defaultSettings)]);
+  }
+
+  const shUsers = ensureSheet(SHEETS.USERS, ['id', 'name', 'team', 'role', 'avatar', 'pin', 'interests_json']);
+  if (shUsers.getLastRow() <= 1) {
+    const seedUsers = [
+      ['TW01', 'TW Student 1', 'TW', 'student', '🐱', '1111', '[]'],
+      ['TW02', 'TW Student 2', 'TW', 'student', '🏀', '1112', '[]'],
+      ['TW03', 'TW Student 3', 'TW', 'student', '🧋', '1113', '[]'],
+      ['TW04', 'TW Student 4', 'TW', 'student', '🎸', '1114', '[]'],
+      ['TW05', 'TW Student 5', 'TW', 'student', '🌸', '1115', '[]'],
+      ['TW06', 'TW Student 6', 'TW', 'student', '🍜', '1116', '[]'],
+      ['TW07', 'TW Student 7', 'TW', 'student', '☁️', '1117', '[]'],
+      ['TW08', 'TW Student 8', 'TW', 'student', '🐶', '1118', '[]'],
+      ['JP01', 'JP Student 1', 'JP', 'student', '🦊', '2221', '[]'],
+      ['JP02', 'JP Student 2', 'JP', 'student', '🎀', '2222', '[]'],
+      ['JP03', 'JP Student 3', 'JP', 'student', '⚽', '2223', '[]'],
+      ['JP04', 'JP Student 4', 'JP', 'student', '🐾', '2224', '[]'],
+      ['JP05', 'JP Student 5', 'JP', 'student', '📷', '2225', '[]'],
+      ['TEACHER_TW', '中山高中老師', 'TW', 'teacher', '👩‍🏫', '9999', '[]'],
+      ['TEACHER_JP', '岩崎高校の先生', 'JP', 'teacher', '👨‍🏫', '8888', '[]']
+    ];
+    seedUsers.forEach((r) => shUsers.appendRow(r));
+  }
+
+  ensureSheet(SHEETS.INTROS, ['id', 'userId', 'json', 'updatedAt']);
+  ensureSheet(SHEETS.ROUNDS, ['roundNo', 'json']);
+  ensureSheet(SHEETS.POSTS, ['id', 'kind', 'roundNo', 'userId', 'json', 'createdAt']);
+  ensureSheet(SHEETS.COMMENTS, ['id', 'targetId', 'userId', 'text', 'createdAt']);
+  ensureSheet(SHEETS.STAMPS, ['targetId', 'stamp', 'userId']);
+  ensureSheet(SHEETS.PASSPORTS, ['viewerId', 'targetUserId', 'stampedAt']);
+
+  // 預先建立媒體資料夾
+  getMediaFolder();
+}
+
+function getMediaFolder() {
+  const props = PropertiesService.getScriptProperties();
+  const savedId = props.getProperty('MEDIA_FOLDER_ID');
+  if (savedId) {
+    try { return DriveApp.getFolderById(savedId); } catch (_) {}
+  }
+  const iter = DriveApp.getFoldersByName(MEDIA_FOLDER_NAME);
+  const folder = iter.hasNext() ? iter.next() : DriveApp.createFolder(MEDIA_FOLDER_NAME);
+  folder.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  props.setProperty('MEDIA_FOLDER_ID', folder.getId());
+  return folder;
+}
+
+/* ==================== 照片上傳至 Google Drive ==================== */
+function processPhotos(photos, prefix) {
+  const folder = getMediaFolder();
+  return (photos || []).slice(0, 10).map((p, idx) => {
+    if (p.base64) {
+      const bytes = Utilities.base64Decode(p.base64);
+      const mime = p.mime || 'image/jpeg';
+      const blob = Utilities.newBlob(bytes, mime, `${prefix}_${Date.now()}_${idx + 1}.jpg`);
+      const file = folder.createFile(blob);
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      return {
+        fileId: file.getId(),
+        caption: String(p.caption || '').slice(0, 80)
+      };
+    }
+    return {
+      fileId: p.fileId || '',
+      url: p.fileId ? '' : (p.url || ''),
+      caption: String(p.caption || '').slice(0, 80)
+    };
+  });
+}
+
+/* ==================== 讀取資料工具 ==================== */
+function readSettings() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.SETTINGS);
+  const vals = sh.getDataRange().getValues();
+  for (let i = 1; i < vals.length; i++) {
+    if (vals[i][0] === 'settings_json') {
+      try { return JSON.parse(vals[i][1]); } catch (_) {}
+    }
+  }
+  return {};
+}
+
+function saveSettingsObj(obj) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.SETTINGS);
+  const vals = sh.getDataRange().getValues();
+  for (let i = 1; i < vals.length; i++) {
+    if (vals[i][0] === 'settings_json') {
+      sh.getRange(i + 1, 2).setValue(JSON.stringify(obj));
+      return;
+    }
+  }
+  sh.appendRow(['settings_json', JSON.stringify(obj)]);
+}
+
+function readUsers() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.USERS);
+  const vals = sh.getDataRange().getValues();
+  const out = [];
+  for (let i = 1; i < vals.length; i++) {
+    const r = vals[i];
+    if (!r[0]) continue;
+    let interests = [];
+    try { interests = JSON.parse(r[6] || '[]'); } catch (_) {}
+    out.push({
+      id: String(r[0]),
+      name: String(r[1]),
+      team: String(r[2]),
+      role: String(r[3]),
+      avatar: String(r[4] || '🐾'),
+      pin: String(r[5]),
+      interests
+    });
+  }
+  return out;
+}
+
+function stripPin(u, keepPin) {
+  return {
+    id: u.id,
+    name: u.name,
+    team: u.team,
+    role: u.role,
+    avatar: u.avatar,
+    pin: keepPin ? u.pin : '',
+    interests: u.interests || []
+  };
+}
+
+function authenticate(uid, pin) {
+  if (!uid || !pin) return null;
+  const users = readUsers();
+  return users.find((u) => u.id === String(uid) && String(u.pin) === String(pin)) || null;
+}
+
+function buildPublicState() {
+  return {
+    settings: readSettings(),
+    users: readUsers().map((u) => stripPin(u, false)),
+    intros: [],
+    rounds: [],
+    posts: [],
+    comments: [],
+    stamps: [],
+    passports: []
+  };
+}
+
+function buildFullState(isTeacher) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const readJsonCol = (sheetName, colIdx) => {
+    const sh = ss.getSheetByName(sheetName);
+    const vals = sh.getDataRange().getValues();
+    const arr = [];
+    for (let i = 1; i < vals.length; i++) {
+      if (!vals[i][colIdx]) continue;
+      try { arr.push(JSON.parse(vals[i][colIdx])); } catch (_) {}
+    }
+    return arr;
+  };
+
+  const shC = ss.getSheetByName(SHEETS.COMMENTS).getDataRange().getValues();
+  const comments = [];
+  for (let i = 1; i < shC.length; i++) {
+    if (!shC[i][0]) continue;
+    comments.push({
+      id: String(shC[i][0]),
+      targetId: String(shC[i][1]),
+      userId: String(shC[i][2]),
+      text: String(shC[i][3]),
+      createdAt: String(shC[i][4])
+    });
+  }
+
+  const shS = ss.getSheetByName(SHEETS.STAMPS).getDataRange().getValues();
+  const stamps = [];
+  for (let i = 1; i < shS.length; i++) {
+    if (!shS[i][0]) continue;
+    stamps.push({ targetId: String(shS[i][0]), stamp: String(shS[i][1]), userId: String(shS[i][2]) });
+  }
+
+  const shP = ss.getSheetByName(SHEETS.PASSPORTS).getDataRange().getValues();
+  const passports = [];
+  for (let i = 1; i < shP.length; i++) {
+    if (!shP[i][0]) continue;
+    passports.push({ viewerId: String(shP[i][0]), targetUserId: String(shP[i][1]), stampedAt: String(shP[i][2]) });
+  }
+
+  return {
+    settings: readSettings(),
+    users: readUsers().map((u) => stripPin(u, isTeacher)),
+    intros: readJsonCol(SHEETS.INTROS, 2),
+    rounds: readJsonCol(SHEETS.ROUNDS, 1),
+    posts: readJsonCol(SHEETS.POSTS, 4),
+    comments,
+    stamps,
+    passports
+  };
+}
+
+/* ==================== 業務寫入處理 ==================== */
+function handleSaveIntro(me, item) {
+  const uid = me.role === 'teacher' && item.userId ? item.userId : me.id;
+  const id = 'intro_' + uid;
+  const photos = processPhotos(item.photos, id);
+  const now = new Date().toISOString();
+
+  const record = {
+    id,
+    userId: uid,
+    style: item.style || 'airmail',
+    layout: item.layout || 'right',
+    effect: item.effect || 'cinema',
+    speed: Number(item.speed) || 2200,
+    bgm: item.bgm || 'musicbox',
+    comment: String(item.comment || '').trim(),
+    photos,
+    createdAt: now
+  };
+
+  // 更新興趣標籤
+  if (Array.isArray(item.interests)) {
+    const shU = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.USERS);
+    const vals = shU.getDataRange().getValues();
+    for (let i = 1; i < vals.length; i++) {
+      if (String(vals[i][0]) === uid) {
+        shU.getRange(i + 1, 7).setValue(JSON.stringify(item.interests.slice(0, 3)));
+        break;
+      }
+    }
+  }
+
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.INTROS);
+  const vals = sh.getDataRange().getValues();
+  for (let i = 1; i < vals.length; i++) {
+    if (String(vals[i][1]) === uid) {
+      sh.getRange(i + 1, 1, 1, 4).setValues([[id, uid, JSON.stringify(record), now]]);
+      return record;
+    }
+  }
+  sh.appendRow([id, uid, JSON.stringify(record), now]);
+  return record;
+}
+
+function handleSavePost(me, item) {
+  const id = item.id || `${item.kind || 'daily'}_${Date.now()}`;
+  const photos = processPhotos(item.photos, id);
+  const now = item.createdAt || new Date().toISOString();
+
+  const record = {
+    id,
+    kind: item.kind === 'relay' ? 'relay' : 'daily',
+    roundNo: item.kind === 'relay' ? Number(item.roundNo || 1) : null,
+    threadNo: item.kind === 'relay' ? Number(item.threadNo || 1) : null,
+    replyToPostId: item.replyToPostId || null,
+    replyToUserId: item.replyToUserId || null,
+    replyToQuestion: String(item.replyToQuestion || ''),
+    userId: me.id,
+    style: item.style || 'airmail',
+    layout: item.layout || 'right',
+    effect: item.effect || 'cinema',
+    speed: Number(item.speed) || 2200,
+    bgm: item.bgm || 'musicbox',
+    comment: String(item.comment || '').trim(),
+    question: item.kind === 'relay' ? String(item.question || '').trim() : '',
+    photos,
+    createdAt: now
+  };
+
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.POSTS);
+  const vals = sh.getDataRange().getValues();
+  for (let i = 1; i < vals.length; i++) {
+    if (String(vals[i][0]) === id) {
+      if (me.role !== 'teacher' && String(vals[i][3]) !== me.id) {
+        throw new Error('不能修改別人的貼文');
+      }
+      sh.getRange(i + 1, 1, 1, 6).setValues([[id, record.kind, record.roundNo || '', record.userId, JSON.stringify(record), now]]);
+      return record;
+    }
+  }
+  sh.appendRow([id, record.kind, record.roundNo || '', record.userId, JSON.stringify(record), now]);
+  return record;
+}
+
+function handleDeletePost(me, postId) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.POSTS);
+  const vals = sh.getDataRange().getValues();
+  for (let i = 1; i < vals.length; i++) {
+    if (String(vals[i][0]) === String(postId)) {
+      if (me.role !== 'teacher' && String(vals[i][3]) !== me.id) {
+        throw new Error('沒有刪除權限');
+      }
+      sh.deleteRow(i + 1);
+      return;
+    }
+  }
+}
+
+function handleAddComment(me, c) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.COMMENTS);
+  const id = c.id || ('c_' + Date.now());
+  sh.appendRow([id, String(c.targetId), me.id, String(c.text || '').trim().slice(0, 300), new Date().toISOString()]);
+}
+
+function handleToggleStamp(me, targetId, stamp) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.STAMPS);
+  const vals = sh.getDataRange().getValues();
+  for (let i = 1; i < vals.length; i++) {
+    if (String(vals[i][0]) === String(targetId) && String(vals[i][1]) === String(stamp) && String(vals[i][2]) === me.id) {
+      sh.deleteRow(i + 1);
+      return;
+    }
+  }
+  sh.appendRow([String(targetId), String(stamp), me.id]);
+}
+
+function handleStampPassport(me, comment, passport) {
+  if (comment && comment.text) handleAddComment(me, comment);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.PASSPORTS);
+  const vals = sh.getDataRange().getValues();
+  const targetUid = String(passport.targetUserId);
+  for (let i = 1; i < vals.length; i++) {
+    if (String(vals[i][0]) === me.id && String(vals[i][1]) === targetUid) return;
+  }
+  sh.appendRow([me.id, targetUid, new Date().toISOString()]);
+}
+
+function handleRevealMatch(me, roundNo) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.ROUNDS);
+  const vals = sh.getDataRange().getValues();
+  for (let i = 1; i < vals.length; i++) {
+    if (Number(vals[i][0]) === Number(roundNo)) {
+      const obj = JSON.parse(vals[i][1]);
+      (obj.assignments || []).forEach((a) => {
+        if (a.userId === me.id) a.revealed = true;
+      });
+      sh.getRange(i + 1, 2).setValue(JSON.stringify(obj));
+      return;
+    }
+  }
+}
+
+function handleStartNextRound(roundObj, scheduleMode) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.ROUNDS);
+  sh.appendRow([Number(roundObj.roundNo), JSON.stringify(roundObj)]);
+  const settings = readSettings();
+  settings.currentRound = Number(roundObj.roundNo);
+  if (scheduleMode) settings.scheduleMode = scheduleMode;
+  saveSettingsObj(settings);
+}
+
+function handleSaveRoster(users, settings) {
+  if (settings) saveSettingsObj(settings);
+  if (!Array.isArray(users)) return;
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.USERS);
+  const vals = sh.getDataRange().getValues();
+  const map = {};
+  users.forEach((u) => { map[u.id] = u; });
+
+  for (let i = 1; i < vals.length; i++) {
+    const id = String(vals[i][0]);
+    const u = map[id];
+    if (u) {
+      sh.getRange(i + 1, 2).setValue(String(u.name || vals[i][1]));
+      sh.getRange(i + 1, 5).setValue(String(u.avatar || vals[i][4]));
+      sh.getRange(i + 1, 6).setValue(String(u.pin || vals[i][5]));
+    }
+  }
+}
