@@ -290,7 +290,8 @@ body.is-sandbox .relay-status-box,
 body.is-sandbox .relay-mini-photo,
 body.is-sandbox .feat-mini,
 body.is-sandbox .lang-switch,
-body.is-sandbox .user-pill {
+body.is-sandbox .user-pill,
+body.is-sandbox .student-stat-card {
   border-color: var(--sb-border) !important;
 }
 body.is-sandbox .mag-tile,
@@ -1199,6 +1200,67 @@ body.is-cover #tab-cover.on {
   font-weight: 800;
   align-self: flex-start;
 }
+
+/* 學生專屬 Block 4：我的成就徽章＆進度（學生完全看不到老師後台！） */
+.tile-student-badges {
+  grid-column: 9 / span 4;
+  grid-row: 2;
+  background: linear-gradient(155deg, #F4F9F6 0%, #E7F2EC 100%);
+}
+.tile-student-badges .tile-kicker { color: var(--sage); }
+.tile-student-badges .tile-title { font-size: clamp(18px, 1.9vw, 23px); }
+.badge-mini-dots {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.bdot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--line-strong);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.bdot.earned {
+  border-style: solid;
+  border-color: var(--ink);
+  background: #FFE49E;
+  color: var(--ink);
+}
+.student-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.student-stat-card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: 14px 12px;
+  text-align: center;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.student-stat-card b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.student-stat-card span {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+@media (max-width: 767px) {
+  .student-stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
 .admin-mini-stat {
   display: flex;
   justify-content: space-between;
@@ -2097,58 +2159,71 @@ body.is-cover #tab-cover.on {
   .tile-countdown { grid-column: 1 / span 7; }
   .tile-diaries { grid-column: 8 / span 5; }
   .tile-relay { grid-column: 1 / span 7; }
-  .tile-admin, .tile-admin-split { grid-column: 8 / span 5; }
+  .tile-admin, .tile-admin-split, .tile-student-badges { grid-column: 8 / span 5; }
   .relay-cover-split { grid-template-columns: 1fr; }
   .relay-mini-pair { display: none; }
 }
 
-/* 手機版（< 768px）：封面每個區塊各佔滿一整個畫面，往下滑吸附到下一塊！ */
+/* 手機版（< 768px）：依內容自然貼合大小，不留大塊空白、上下流暢滑動！ */
 @media (max-width: 767px) {
   .desktop-nav { display: none; }
   .mobile-nav { display: flex; }
   .cover-masthead { display: none; }
 
+  body.is-cover {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
   body.is-cover .main-content {
-    padding: 8px 12px 66px;
+    flex: none;
+    overflow: visible;
+    padding: 12px 12px 86px;
+  }
+  body.is-cover #tab-cover.on {
+    display: block;
   }
   body.is-cover .mag-grid {
-    display: block;
-    overflow-y: auto;
-    scroll-snap-type: y mandatory;
-    -webkit-overflow-scrolling: touch;
-    height: 100%;
-    padding-bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: auto;
+    overflow: visible;
   }
   body.is-cover .mag-tile {
-    height: 100%;
-    min-height: 100%;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    margin-bottom: 14px;
-    padding: 22px 18px 16px;
-    justify-content: space-between;
+    height: auto;
+    min-height: 0;
+    margin-bottom: 0;
+    padding: 18px 16px;
+    gap: 12px;
+    justify-content: flex-start;
   }
   body.is-cover .tile-admin-split {
-    height: 100%;
-    min-height: 100%;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
     gap: 10px;
   }
   body.is-cover .tile-admin-split .mag-tile {
     height: auto;
     min-height: 0;
-    margin-bottom: 0;
+    padding: 14px 12px;
+    gap: 10px;
+    justify-content: space-between;
   }
-  body.is-cover .mag-tile:last-child { margin-bottom: 0; }
-  body.is-cover .mobile-swipe-cue { display: block; }
-  body.is-cover .tile-desc { -webkit-line-clamp: 4; font-size: 13.5px; }
+  body.is-cover .mobile-swipe-cue { display: none; }
+  body.is-cover .tile-title { font-size: 21px; }
+  body.is-cover .tile-admin-split .tile-title { font-size: 16px; }
+  body.is-cover .tile-desc { -webkit-line-clamp: 4; font-size: 13px; }
+  body.is-cover .tile-admin-split .tile-desc { font-size: 11.5px; -webkit-line-clamp: 3; }
   body.is-cover .featured-strip { flex: 0 0 auto; }
-  body.is-cover .feat-mini-img { aspect-ratio: 4 / 3; min-height: 78px; }
-  body.is-cover .relay-cover-split { grid-template-columns: 1fr; align-content: center; }
-  body.is-cover .relay-mini-pair { max-height: 145px; }
+  body.is-cover .feat-mini-img { aspect-ratio: 4 / 3; min-height: 76px; }
+  body.is-cover .film-preview-bar { max-height: none; min-height: 72px; }
+  body.is-cover .film-preview-bar .fp-cell { aspect-ratio: 4 / 3; height: auto; }
+  body.is-cover .relay-cover-split { grid-template-columns: 1fr; gap: 10px; }
+  body.is-cover .relay-mini-pair { max-height: none; height: auto; }
+  body.is-cover .relay-mini-photo { min-height: 82px; }
   body.is-cover .member-chips-mini { max-height: none; }
 
   .meetup-milestones { grid-template-columns: 1fr; }
@@ -2201,7 +2276,7 @@ body.is-cover #tab-cover.on {
           <span data-i18n="navDiaries">成員日記</span>
         </button>
         <button type="button" class="nav-tab" data-tab="relay">
-          <span data-i18n="navRelay">C&amp;Q 接龍</span>
+          <span data-i18n="navRelay">友伴信札</span>
         </button>
         <button type="button" class="nav-tab" data-tab="admin">
           <span data-i18n="navAdmin">後台</span>
@@ -2260,7 +2335,7 @@ body.is-cover #tab-cover.on {
     </button>
     <button type="button" class="mnav-tab" data-tab="relay">
       <span class="mnav-ico">✉</span>
-      <span class="mnav-lbl" data-i18n="navRelayShort">接龍</span>
+      <span class="mnav-lbl" data-i18n="navRelayShort">信札</span>
     </button>
     <button type="button" class="mnav-tab" data-tab="admin">
       <span class="mnav-ico">⚙</span>
@@ -2391,11 +2466,11 @@ window.I18N = {
     navCover: '封面',
     navHighlights: '精選與倒數',
     navDiaries: '照片日記',
-    navRelay: 'C&Q 接龍',
+    navRelay: '友伴信札',
     navAdmin: '後台',
     navHighlightsShort: '精選',
     navDiariesShort: '日記',
-    navRelayShort: '接龍',
+    navRelayShort: '信札',
     navAdminShort: '後台',
     backToCover: '← 返回雜誌封面',
     backToDiaries: '← 返回所有成員',
@@ -2408,9 +2483,9 @@ window.I18N = {
     coverBlock2Kicker: '02 · PHOTO DIARY · 照片日記',
     coverBlock2Title: '照片日記 · Photo Diary',
     coverBlock2Desc: '15 位成員的專屬照片日記：隨時記錄日常，第一個任務先用 10 張照片介紹自己，累積成 35mm 膠卷播放。',
-    coverBlock3Kicker: '03 · TAIWAN × JAPAN Q&A RELAY',
-    coverBlock3Title: '台日 C&Q 問答接龍',
-    coverBlock3Desc: '固定週一日本、週四台灣（週末休息），公平抽籤、以照片回應並拋出下一個問題。',
+    coverBlock3Kicker: '03 · DEAR PAL · 友伴信札',
+    coverBlock3Title: '友伴信札 · Dear Pal',
+    coverBlock3Desc: '固定週一日本、週四台灣（週末休息），分享彼此近況、以照片回應並問出下一個好奇的問題。',
     coverBlock4Kicker: '04 · EDITOR’S DESK',
     coverBlock4Title: '老師後台',
     coverBlock4Desc: '查看誰完成了什麼、開下一輪抽籤、管理 PIN 碼。',
@@ -2458,10 +2533,10 @@ window.I18N = {
     daysUnit: '天',
     ribbonWarmupTitle: '12/14 正式起跑：第一輪即將由日本岩ヶ崎高校出發！',
     ribbonWarmupSub: '固定週一日本、週四台灣（週末放假）· 隨時可到「照片日記」記錄日常',
-    ribbonRelayTitle: '第 {n} 輪接龍進行中：{side}',
+    ribbonRelayTitle: '第 {n} 輪友伴信札進行中：{side}',
     ribbonRelaySub: '固定週一日本、週四台灣（週末放假！）· 隨時可到「照片日記」分享日常',
     ribbonPausedTitle: '☕ 目前為休兵期間（寒假／段考）',
-    ribbonPausedSub: '接龍暫停中，歡迎在「照片日記」自由分享照片！',
+    ribbonPausedSub: '友伴信札暫停中，歡迎在「照片日記」自由分享照片！',
     sideJP: '日本岩ヶ崎高校輪值',
     sideTW: '台灣中山高中輪值',
 
@@ -2485,24 +2560,24 @@ window.I18N = {
     noIntroYet: '這位同學還沒上傳自介小電影，敬請期待！',
 
     // 接龍交流
-    relayTitle: '📮 週一＆週四 C&Q 接龍',
-    relaySub: '每輪 5 位同學拍照回應問題＋拋出新問題，系統自動公平輪替不重複配對！',
-    yourTurnBadge: '🎯 本輪輪到你接龍！',
+    relayTitle: '📮 週一＆週四 · 友伴信札',
+    relaySub: '每輪 5 位同學用照片分享近況、回應對方的提問並寄出下一個問題，系統自動配對未遇過的朋友！',
+    yourTurnBadge: '🎯 本輪輪到你寄出信札！',
     flipCardTitle: '點我抽籤翻牌！',
     flipCardSub: '看看這輪是哪位同學出題給你 🎁',
     matchedWith: '🎁 你抽到的對象是：{name}',
     questionToAnswer: '對方問你的問題：',
     replyNowBtn: '📸 開始製作明信片／影片回應',
-    alreadyPostedTurn: '✅ 你這輪已經完成接龍囉！太棒了！',
+    alreadyPostedTurn: '✅ 你這輪已經寄出友伴信札囉！太棒了！',
     editMyReply: '✏️ 修改我這輪的貼文',
     restTurnTitle: '☕ 這輪換其他同學上場，你可以輕鬆逛逛！',
     restTurnSub: '想去「照片日記」分享今天看到的有趣事物也很歡迎喔！',
     otherSideTurnTitle: '✈️ 本輪由 {side} 發文中！',
     otherSideTurnSub: '趁現在多幫大家蓋可愛印章、留言互動吧！',
     viewByRound: '📅 依輪次看',
-    viewByChain: '🧵 依接龍脈絡看',
+    viewByChain: '🧵 依通信脈絡看',
     roundLabel: '第 {n} 輪',
-    chainTitle: '接龍線 #{n}',
+    chainTitle: '信札故事線 #{n}',
     answeringPrefix: '↩ 回覆 {name}：',
     nextQPrefix: '❓ 下一個問題：',
 
@@ -2518,7 +2593,7 @@ window.I18N = {
 
     // 創作器 Studio
     studioIntroTitle: '🎬 我的 10 張照片自介小電影',
-    studioRelayTitle: '📮 製作本輪接龍明信片',
+    studioRelayTitle: '📮 寫下本輪友伴信札',
     studioDailyTitle: '📸 隨手拍分享',
     step1Photos: '上傳照片或 5 秒內短影片（最多 10 個）',
     uploadBtnText: '選擇照片或 5 秒內影片（最多 10 個）',
@@ -2586,7 +2661,7 @@ window.I18N = {
     mileFeb: '2 月線上同步見面',
     mileFinal: '3/17 台灣相見歡！',
     connMapTitle: '🕸️ 5 × 10 台日交流連線圖',
-    connMapSub: '每完成一次接龍配對或互相打招呼，兩位同學之間就會點亮一條彩線！',
+    connMapSub: '每完成一次友伴信札配對或互相打招呼，兩位同學之間就會點亮一條彩線！',
     topicBoxTitle: '⭐ 精選見面會話題（{n} 則）',
     spinTopicBtn: '🎲 大螢幕隨機抽話題卡！',
     spinnerTitle: '🎲 見面會隨機話題卡',
@@ -2614,7 +2689,7 @@ window.I18N = {
     colStudent: '學生',
     colIntro: '10張自介',
     colPassport: '互看護照',
-    colRelay: 'C&Q 接龍',
+    colRelay: '友伴信札',
     colDaily: '隨手拍',
     colInteract: '留言／印章',
     statusDone: '✅ 已完成',
@@ -2660,7 +2735,7 @@ window.I18N = {
       meetup: { ico: '★', label: '推上精選時刻' }
     },
     talkBoxTitle: '🎙️ 線上見面會想聊的主題箱（{n} 個話題）',
-    talkBoxSub: '在任何照片日記、自介或 C&Q 貼文按下特別貼紙「🎙️ 線上見面想聊這個！」，就會自動收集到這裡並依人氣排序！',
+    talkBoxSub: '在任何照片日記、自介或友伴信札按下特別貼紙「🎙️ 線上見面想聊這個！」，就會自動收集到這裡並依人氣排序！',
     talkBoxEmpty: '還沒收集到見面會話題！看到想在 1 月／2 月線上見面聊的主題，快按下卡片上的「🎙️ 線上見面想聊這個！」特別貼紙吧！',
     talkVotesLabel: '🎙️ {n} 人想聊：{who}',
     talkToastOn: '🎙️ 已收進「線上見面會想聊的主題箱」！',
@@ -2669,12 +2744,12 @@ window.I18N = {
     lessStamps: '收合',
     badgesTitle: '成就徽章 · MILESTONE BADGES',
     spotlightUnlocked: '★ 已解鎖「精選時刻」推薦權！',
-    spotlightLockedHint: '完成任一進階任務（5篇日記／3輪接龍／10次互動）就能解鎖「推上精選時刻」資格！目前：日記 {d}/5、接龍 {r}/3、互動 {i}/10',
+    spotlightLockedHint: '完成任一進階任務（5篇日記／3輪友伴信札／10次互動）就能解鎖「推上精選時刻」資格！目前：日記 {d}/5、信札 {r}/3、互動 {i}/10',
     badgeDefs: {
       self: { code: '01', name: '懂自己的人', desc: '完成 10 張自我介紹' },
       passport: { code: '02', name: '破冰旅人', desc: '認識護照全集滿' },
       diary5: { code: '03', name: '拾光收藏家', desc: '累積 5 篇日常日記' },
-      relay3: { code: '04', name: '跨海接棒手', desc: '完成 3 輪 C&Q 接龍' },
+      relay3: { code: '04', name: '跨海筆友', desc: '完成 3 輪友伴信札' },
       social10: { code: '05', name: '溫暖互動王', desc: '留言或貼紙互動達 10 次' },
       featured: { code: '06', name: '精選時刻之星', desc: '作品登上封面精選時刻' }
     },
@@ -2688,7 +2763,7 @@ window.I18N = {
     briefingMyTasks: '📌 我的待辦任務',
     briefingTaskIntroTodo: 'MISSION 01 · 10 張照片自我介紹（目前 {n}/10 張，完成即解鎖日常日記）',
     briefingTaskIntroDone: '✅ MISSION 01 · 10 張照片自我介紹已完成，日常日記已解鎖！',
-    briefingTaskRelayTodo: '🎯 本輪 C&Q 接龍（Round {r}）輪到你發文囉！',
+    briefingTaskRelayTodo: '🎯 本輪友伴信札（Round {r}）輪到你寄信囉！',
     briefingUnviewedTitle: '👀 還沒看的作品（{n}）',
     briefingUncommentedTitle: '💬 還沒留言的作品（{n}）',
     briefingAllViewed: '✨ 太棒了！目前同學的作品你都看過囉！',
@@ -2699,11 +2774,11 @@ window.I18N = {
     briefingBadgesProgress: '我的成就徽章：{c} / 6',
     briefingKindIntro: '自我介紹',
     briefingKindDaily: '照片日記',
-    briefingKindRelay: 'C&Q 接龍',
+    briefingKindRelay: '友伴信札',
     barUnviewed: '還沒看 {n}',
     barUncommented: '還沒留言 {n}',
     barIntroLock: '待辦自介 {n}/10',
-    barRelayTurn: '輪到你接龍',
+    barRelayTurn: '輪到你寄信札',
     barAllCaughtUp: '✨ 全部都看過也留過言了！',
     barViewList: '查看清單',
     barTeacherSummary: '自介 {c}/{t}',
@@ -2714,7 +2789,7 @@ window.I18N = {
     statCurrentRound: '目前輪次',
     statTotalPosts: '累積貼文',
     swipeCue1: '01 / 04 · 往下滑看照片日記 ↓',
-    swipeCue2: '02 / 04 · 往下滑看 C&Q 接龍 ↓',
+    swipeCue2: '02 / 04 · 往下滑看友伴信札 ↓',
     swipeCue3: '03 / 04 · 往下滑看老師後台 ↓',
     swipeCue4: '04 / 04 · 點擊進入後台 ↗',
     diaryClaimSelfHint: '點我輸入名字與自介 →',
@@ -2737,7 +2812,7 @@ window.I18N = {
     nextRoundPreviewJP: '下一輪預告：Round {n} · 日本岩ヶ崎 5 人（優先配對未遇過的台灣同學）',
     nextRoundPreviewTW: '下一輪預告：Round {n} · 台灣 {g} 組（{members}）優先配對未遇過的日本同學',
     roundSubmissionsTitle: 'Round {n} 交件狀況',
-    noRoundStartedYet: '尚未開啟接龍輪次',
+    noRoundStartedYet: '尚未開啟友伴信札輪次',
     matrixTwToJp: '台灣中山（{tw}人）看日本岩ヶ崎（{jp}人）',
     matrixJpToTw: '日本岩ヶ崎（{jp}人）看台灣中山（{tw}人）',
     randomizeSchoolPinsBtn: '🎲 重抽本校學生 4 位數亂數 PIN',
@@ -2751,15 +2826,15 @@ window.I18N = {
     colId: '編號 ID',
     colGroup: '組別',
     colName: '名字',
-    colRelayActive: '接龍狀態（人員斷掉可暫停）',
+    colRelayActive: '配對狀態（人員斷掉可暫停）',
     colPinHidden: 'PIN 碼（已隱藏）',
     groupTeacherSelf: '老師（本人）',
     groupJP: '日本岩ヶ崎',
     groupTW: '台灣 {g} 組',
     teamTagTWGroup: '台灣 · {g}組',
     teamTagJP: '日本 · 岩ヶ崎',
-    relayNotStartedHint: '第 1 輪接龍尚未開啟——等老師按下「開啟下一輪」完成隨機配對後，輪到的同學就會在這裡看到自己的任務卡！現在先到「照片日記」完成你的 10 張照片自我介紹吧。',
-    relayEmptyWaiting: '12/14 起跑後，等老師開啟第 1 輪接龍，大家的跨海問答貼文就會陸續出現在這裡！',
+    relayNotStartedHint: '第 1 輪友伴信札尚未開啟——等老師按下「開啟下一輪」完成隨機配對後，輪到的同學就會在這裡看到自己的信札任務卡！現在先到「照片日記」完成你的 10 張照片自我介紹吧。',
+    relayEmptyWaiting: '12/14 起跑後，等老師開啟第 1 輪友伴信札，大家的跨海近況與提問就會陸續出現在這裡！',
     relayCardSlot1Top: 'MON · JP',
     relayCardSlot1Sub: '12/14 Round 1 起跑',
     relayCardSlot2Top: 'THU · TW',
@@ -2768,6 +2843,17 @@ window.I18N = {
     sandboxTileTitle: '老師測試區',
     sandboxBrandTag: '🧪 測試區',
     sandboxTopMeta: '🧪 老師測試區 · 不影響正式 15 位學生資料',
+    navBadges: '我的徽章',
+    navBadgesShort: '徽章',
+    studentBlock4Kicker: '04 · MY BADGES & PROGRESS',
+    studentBlock4Title: '我的成就徽章＆進度',
+    studentBlock4Desc: '查看 6 枚成就徽章、認識護照進度、以及解鎖封面精選權的條件。',
+    studentProgressPageSub: '每一次分享照片日記、寄出友伴信札與幫同學留言互動，都會自動幫你累積成就徽章！',
+    statBadgesEarned: '已獲徽章',
+    statPassportShort: '認識護照',
+    statInteractShort: '留言貼紙',
+    studentQuickLinksTitle: '🚀 快速前往完成任務',
+    studentJumpBriefing: '📋 查看未看／未留言清單',
     sandboxTileDesc: 'Ms Chen × Mr. Morishita 專屬練習室，不影響正式學生資料。',
     sandboxBarTitle: '🧪 老師測試區（不影響正式 15 位學生）',
     sandboxAsStudent: '體驗學生身分',
@@ -2803,7 +2889,7 @@ window.I18N = {
     toastCopiedMissing: '已複製未交名單！',
     toastCopiedReport: '已複製完成度報告！',
     toastPausedOn: '已開啟休兵模式',
-    toastPausedOff: '已恢復接龍排程',
+    toastPausedOff: '已恢復友伴信札排程',
     toastRoundStarted: 'Round {n} ({side}) 已開啟並完成配對！',
     toastFeaturedOn: '★ 已將這則作品推上封面「精選時刻」！',
     // 興趣標籤
@@ -2828,11 +2914,11 @@ window.I18N = {
     navCover: 'Cover',
     navHighlights: 'Highlights',
     navDiaries: 'Photo Diary',
-    navRelay: 'Q&A Relay',
+    navRelay: 'Dear Pal',
     navAdmin: 'Admin',
     navHighlightsShort: 'Topics',
     navDiariesShort: 'Diary',
-    navRelayShort: 'Relay',
+    navRelayShort: 'Dear Pal',
     navAdminShort: 'Admin',
     backToCover: '← Back to Cover',
     backToDiaries: '← All Members',
@@ -2845,9 +2931,9 @@ window.I18N = {
     coverBlock2Kicker: '02 · PHOTO DIARY',
     coverBlock2Title: 'Photo Diary',
     coverBlock2Desc: '15 personal photo diaries — post anytime, start with your 10-photo self-intro, and replay as a 35mm film strip.',
-    coverBlock3Kicker: '03 · TAIWAN × JAPAN Q&A RELAY',
-    coverBlock3Title: 'Taiwan × Japan Q&A Relay',
-    coverBlock3Desc: 'Mon (Japan) & Thu (Taiwan), weekends free — random draw photo replies & next questions.',
+    coverBlock3Kicker: '03 · DEAR PAL',
+    coverBlock3Title: 'Dear Pal',
+    coverBlock3Desc: 'Mon (Japan) & Thu (Taiwan), weekends free — share your life, answer a friend’s question, and ask a new one.',
     coverBlock4Kicker: '04 · EDITOR’S DESK',
     coverBlock4Title: 'Teacher Desk',
     coverBlock4Desc: 'See who completed what, start rounds, and manage PINs.',
@@ -2898,7 +2984,7 @@ window.I18N = {
     ribbonRelayTitle: 'Round {n} Active: {side}',
     ribbonRelaySub: 'Mon = Japan, Thu = Taiwan (Weekends OFF!) · Photo Diary is open anytime!',
     ribbonPausedTitle: '☕ Holiday Break Mode',
-    ribbonPausedSub: 'Relay is paused for break. Feel free to share in Photo Diary!',
+    ribbonPausedSub: 'Dear Pal is paused for break. Feel free to share in Photo Diary!',
     sideJP: '🇯🇵 Iwagasaki High Turn',
     sideTW: '🇹🇼 Zhongshan High Turn',
 
@@ -2920,8 +3006,8 @@ window.I18N = {
     viewAllPostsBy: '📂 Posts by {name} ({n})',
     noIntroYet: 'This classmate hasn’t uploaded their intro movie yet!',
 
-    relayTitle: '📮 Mon & Thu Q&A Relay',
-    relaySub: '5 classmates reply with photos + ask a new question each round. Fair & random matching!',
+    relayTitle: '📮 Mon & Thu · Dear Pal',
+    relaySub: '5 classmates share a photo, answer a friend’s question, and ask a new one each round — matched with new friends first!',
     yourTurnBadge: '🎯 It’s YOUR Turn This Round!',
     flipCardTitle: 'Tap to Flip Your Lucky Card!',
     flipCardSub: 'See who asked a question for you 🎁',
@@ -2951,7 +3037,7 @@ window.I18N = {
     noPostsYet: 'No posts yet — be the first to share!',
 
     studioIntroTitle: '🎬 My 10-Photo Intro Movie',
-    studioRelayTitle: '📮 Create Relay Postcard',
+    studioRelayTitle: '📮 Write My Dear Pal Card',
     studioDailyTitle: '📸 Share a Daily Snap',
     step1Photos: 'Upload Photos or ≤5s Videos (up to 10)',
     uploadBtnText: 'Choose Photos or ≤5s Short Videos (max 10)',
@@ -3044,7 +3130,7 @@ window.I18N = {
     colStudent: 'Student',
     colIntro: '10-Photo Intro',
     colPassport: 'Passport',
-    colRelay: 'Q&A Relay',
+    colRelay: 'Dear Pal',
     colDaily: 'Daily Snap',
     colInteract: 'Comments/Stamps',
     statusDone: '✅ Done',
@@ -3096,12 +3182,12 @@ window.I18N = {
     lessStamps: 'Less',
     badgesTitle: 'MILESTONE BADGES',
     spotlightUnlocked: '★ Cover Spotlight Unlocked!',
-    spotlightLockedHint: 'Complete any advanced goal (5 diaries / 3 relays / 10 interactions) to unlock Cover Spotlight! Now: Diaries {d}/5, Relays {r}/3, Interactions {i}/10',
+    spotlightLockedHint: 'Complete any advanced goal (5 diaries / 3 Dear Pal cards / 10 interactions) to unlock Cover Spotlight! Now: Diaries {d}/5, Dear Pal {r}/3, Interactions {i}/10',
     badgeDefs: {
       self: { code: '01', name: 'Self Portrait', desc: 'Completed 10-photo intro' },
       passport: { code: '02', name: 'Icebreaker', desc: 'Full Friend Passport' },
       diary5: { code: '03', name: 'Film Collector', desc: '5 daily diary entries' },
-      relay3: { code: '04', name: 'Relay Runner', desc: '3 Q&A relay rounds' },
+      relay3: { code: '04', name: 'Pen Pal', desc: '3 Dear Pal rounds' },
       social10: { code: '05', name: 'Warm Heart', desc: '10 comments or reactions' },
       featured: { code: '06', name: 'Cover Star', desc: 'Featured in Highlights' }
     },
@@ -3115,7 +3201,7 @@ window.I18N = {
     briefingMyTasks: '📌 My Tasks',
     briefingTaskIntroTodo: 'MISSION 01 · 10-Photo Self-Intro ({n}/10 uploaded — finish to unlock Photo Diary)',
     briefingTaskIntroDone: '✅ MISSION 01 · 10-Photo Self-Intro complete! Photo Diary unlocked.',
-    briefingTaskRelayTodo: '🎯 It’s your turn in Q&A Relay (Round {r})!',
+    briefingTaskRelayTodo: '🎯 It’s your turn in Dear Pal (Round {r})!',
     briefingUnviewedTitle: '👀 Not Yet Viewed ({n})',
     briefingUncommentedTitle: '💬 Not Yet Commented ({n})',
     briefingAllViewed: '✨ Awesome! You’ve viewed all classmates’ posts so far.',
@@ -3126,11 +3212,11 @@ window.I18N = {
     briefingBadgesProgress: 'My Badges: {c} / 6',
     briefingKindIntro: 'Self-Intro',
     briefingKindDaily: 'Photo Diary',
-    briefingKindRelay: 'Q&A Relay',
+    briefingKindRelay: 'Dear Pal',
     barUnviewed: 'Unviewed {n}',
     barUncommented: 'Uncommented {n}',
     barIntroLock: 'Intro {n}/10',
-    barRelayTurn: 'Your Relay Turn',
+    barRelayTurn: 'Your Dear Pal Turn',
     barAllCaughtUp: '✨ All viewed & commented!',
     barViewList: 'View Checklist',
     barTeacherSummary: 'Intros {c}/{t}',
@@ -3141,7 +3227,7 @@ window.I18N = {
     statCurrentRound: 'Round',
     statTotalPosts: 'Posts',
     swipeCue1: '01 / 04 · Swipe down for Photo Diary ↓',
-    swipeCue2: '02 / 04 · Swipe down for Q&A Relay ↓',
+    swipeCue2: '02 / 04 · Swipe down for Dear Pal ↓',
     swipeCue3: '03 / 04 · Swipe down for Teacher Desk ↓',
     swipeCue4: '04 / 04 · Tap to open Teacher Desk ↗',
     diaryClaimSelfHint: 'Tap to add your name & intro →',
@@ -3178,7 +3264,7 @@ window.I18N = {
     colId: 'ID',
     colGroup: 'Group',
     colName: 'Name',
-    colRelayActive: 'Relay Status',
+    colRelayActive: 'Dear Pal Status',
     colPinHidden: 'PIN (Hidden)',
     groupTeacherSelf: 'Teacher (You)',
     groupJP: 'Iwagasaki (JP)',
@@ -3186,7 +3272,7 @@ window.I18N = {
     teamTagTWGroup: 'Taiwan · Group {g}',
     teamTagJP: 'Japan · Iwagasaki',
     relayNotStartedHint: 'Round 1 has not started yet. Once a teacher starts Round 1 and matches partners, your mission card will appear right here! Meanwhile, head to Photo Diary to finish your 10-photo self-intro.',
-    relayEmptyWaiting: 'Kicks off Dec 14! Once Round 1 opens, Q&A Relay postcards from Japan and Taiwan will appear here.',
+    relayEmptyWaiting: 'Kicks off Dec 14! Once Round 1 opens, Dear Pal cards from Japan and Taiwan will appear here.',
     relayCardSlot1Top: 'MON · JP',
     relayCardSlot1Sub: 'Dec 14 · Round 1',
     relayCardSlot2Top: 'THU · TW',
@@ -3195,6 +3281,17 @@ window.I18N = {
     sandboxTileTitle: 'Teacher Sandbox',
     sandboxBrandTag: '🧪 SANDBOX',
     sandboxTopMeta: '🧪 TEACHER SANDBOX · Real student data is completely safe',
+    navBadges: 'My Badges',
+    navBadgesShort: 'Badges',
+    studentBlock4Kicker: '04 · MY BADGES & PROGRESS',
+    studentBlock4Title: 'My Badges & Progress',
+    studentBlock4Desc: 'Track your 6 milestone badges, Friend Passport, and Cover Spotlight unlock.',
+    studentProgressPageSub: 'Every Photo Diary post, Dear Pal card, and comment for classmates earns your milestone badges!',
+    statBadgesEarned: 'Badges',
+    statPassportShort: 'Passport',
+    statInteractShort: 'Reactions',
+    studentQuickLinksTitle: '🚀 Quick Actions',
+    studentJumpBriefing: '📋 Open Unread / Uncommented List',
     sandboxTileDesc: 'Private test room for Ms Chen & Mr. Morishita. Student data stays untouched.',
     sandboxBarTitle: '🧪 TEACHER SANDBOX (Isolated — real student data is safe)',
     sandboxAsStudent: 'Try as Student',
@@ -3230,7 +3327,7 @@ window.I18N = {
     toastCopiedMissing: 'Copied pending list!',
     toastCopiedReport: 'Copied progress report!',
     toastPausedOn: 'Break mode ON',
-    toastPausedOff: 'Relay schedule resumed',
+    toastPausedOff: 'Dear Pal schedule resumed',
     toastRoundStarted: 'Round {n} ({side}) started and matched!',
     toastFeaturedOn: '★ Featured in Cover Highlights!',
     interests: {
@@ -3254,11 +3351,11 @@ window.I18N = {
     navCover: '表紙',
     navHighlights: '特集・カウントダウン',
     navDiaries: 'フォト日記',
-    navRelay: 'Q&Aリレー',
+    navRelay: 'ともだち便り',
     navAdmin: '先生用',
     navHighlightsShort: '話題',
     navDiariesShort: '日記',
-    navRelayShort: 'リレー',
+    navRelayShort: '便り',
     navAdminShort: '先生',
     backToCover: '← 表紙にもどる',
     backToDiaries: '← メンバー一覧へ',
@@ -3271,9 +3368,9 @@ window.I18N = {
     coverBlock2Kicker: '02 · PHOTO DIARY',
     coverBlock2Title: 'フォト日記 · Photo Diary',
     coverBlock2Desc: '15人それぞれのフォト日記。いつでも日常の写真を残せて、35mmフィルムのように再生できます。',
-    coverBlock3Kicker: '03 · TAIWAN × JAPAN Q&A RELAY',
-    coverBlock3Title: '台日 Q&A リレー',
-    coverBlock3Desc: '月曜(日本)・木曜(台湾)の固定リズム（土日休み）。ランダム抽選で写真と質問をつなごう。',
+    coverBlock3Kicker: '03 · DEAR PAL · ともだち便り',
+    coverBlock3Title: 'ともだち便り · Dear Pal',
+    coverBlock3Desc: '月曜(日本)・木曜(台湾)の固定リズム（土日休み）。近況をシェアして、質問に答えて距離を近づけよう。',
     coverBlock4Kicker: '04 · EDITOR’S DESK',
     coverBlock4Title: '先生用ダッシュボード',
     coverBlock4Desc: '全員の達成状況、次の回の抽選、PIN管理はこちら。',
@@ -3321,10 +3418,10 @@ window.I18N = {
     daysUnit: '日',
     ribbonWarmupTitle: '12/14 スタート：第1回は岩ヶ崎高校から！',
     ribbonWarmupSub: '月曜(日本)・木曜(台湾) 固定（土日休み）·「フォト日記」はいつでも投稿OK',
-    ribbonRelayTitle: '第 {n} 回リレー進行中：{side}',
+    ribbonRelayTitle: '第 {n} 回 ともだち便り進行中：{side}',
     ribbonRelaySub: '月曜＝日本、木曜＝台湾（土日おやすみ！）·「フォト日記」はいつでもOK',
     ribbonPausedTitle: '☕ おやすみ期間中（冬休み・テスト期間）',
-    ribbonPausedSub: 'リレーはお休み中です。「フォト日記」には自由に投稿できます！',
+    ribbonPausedSub: 'ともだち便りはお休み中です。「フォト日記」には自由に投稿できます！',
     sideJP: '岩ヶ崎高校の番',
     sideTW: '中山高校の番',
 
@@ -3346,15 +3443,15 @@ window.I18N = {
     viewAllPostsBy: '📂 {name}さんの投稿（{n}）',
     noIntroYet: 'まだ自己紹介ムービーが投稿されていません。おたのしみに！',
 
-    relayTitle: '📮 月曜・木曜 Q&Aリレー',
-    relaySub: '毎回5人が写真で質問に答えて、次の質問を出します。ランダムでいろんな人とつながるよ！',
+    relayTitle: '📮 月曜・木曜 · ともだち便り',
+    relaySub: '毎回5人が写真で近況をシェアして質問に答え、次の質問を送ります。ランダムでいろんな人とつながるよ！',
     yourTurnBadge: '🎯 今回はあなたの番！',
     flipCardTitle: 'カードをめくってくじ引き！',
     flipCardSub: 'だれからの質問かな？タップして見よう 🎁',
     matchedWith: '🎁 今回のペア：{name}',
     questionToAnswer: '相手からの質問：',
     replyNowBtn: '📸 はがき／写真ムービーで返信する',
-    alreadyPostedTurn: '✅ 今回のリレー完了！ありがとう！',
+    alreadyPostedTurn: '✅ 今回のともだち便り完了！ありがとう！',
     editMyReply: '✏️ 自分の投稿を編集',
     restTurnTitle: '☕ 今回はおやすみの回です！',
     restTurnSub: '「フォト日記」で日常をシェアしたり、みんなにコメントしてみよう！',
@@ -3377,7 +3474,7 @@ window.I18N = {
     noPostsYet: 'まだ投稿がありません。さいしょの1枚をシェアしてみよう！',
 
     studioIntroTitle: '🎬 写真10枚の自己紹介ムービー',
-    studioRelayTitle: '📮 リレーはがきを作る',
+    studioRelayTitle: '📮 ともだち便りを書く',
     studioDailyTitle: '📸 まいにち写真をシェア',
     step1Photos: '写真または5秒以内の動画（最大10個）',
     uploadBtnText: '写真・5秒以内の動画をえらぶ（最大10個）',
@@ -3443,7 +3540,7 @@ window.I18N = {
     mileFeb: '2月 オンライン交流会',
     mileFinal: '3/17 台湾で会おう！',
     connMapTitle: '🕸️ 5 × 10 つながりマップ',
-    connMapSub: 'リレーやあいさつをするたびに、2人のあいだにカラフルな線がつながります！',
+    connMapSub: 'ともだち便りやあいさつをするたびに、2人のあいだにカラフルな線がつながります！',
     topicBoxTitle: '⭐ 交流会で話したいトピック（{n}件）',
     spinTopicBtn: '🎲 大画面ランダムトピックくじ！',
     spinnerTitle: '🎲 交流会トピックくじ',
@@ -3470,7 +3567,7 @@ window.I18N = {
     colStudent: '生徒',
     colIntro: '写真自己紹介',
     colPassport: 'パスポート',
-    colRelay: 'Q&Aリレー',
+    colRelay: 'ともだち便り',
     colDaily: 'まいにち写真',
     colInteract: 'コメント/スタンプ',
     statusDone: '✅ 完了',
@@ -3522,12 +3619,12 @@ window.I18N = {
     lessStamps: 'とじる',
     badgesTitle: 'バッジ・達成記録',
     spotlightUnlocked: '★「特集」への掲載資格をゲット！',
-    spotlightLockedHint: '日記5件・リレー3回・交流10回のいずれかを達成すると「表紙の特集」へ投稿を載せられます！（現在：日記{d}/5・リレー{r}/3・交流{i}/10）',
+    spotlightLockedHint: '日記5件・ともだち便り3回・交流10回のいずれかを達成すると「表紙の特集」へ投稿を載せられます！（現在：日記{d}/5・便り{r}/3・交流{i}/10）',
     badgeDefs: {
       self: { code: '01', name: '自分を知る人', desc: '写真10枚の自己紹介を完了' },
       passport: { code: '02', name: 'パスポート制覇', desc: '全員の自己紹介にあいさつ' },
       diary5: { code: '03', name: 'フィルム収集家', desc: '日常日記を5件投稿' },
-      relay3: { code: '04', name: 'リレー走者', desc: 'Q&Aリレーを3回完了' },
+      relay3: { code: '04', name: 'ペンパル名人', desc: 'ともだち便りを3回完了' },
       social10: { code: '05', name: 'リアクション王', desc: 'コメント・スタンプ10回' },
       featured: { code: '06', name: '表紙スター', desc: '特集モーメントに掲載' }
     },
@@ -3541,7 +3638,7 @@ window.I18N = {
     briefingMyTasks: '📌 自分のミッション',
     briefingTaskIntroTodo: 'MISSION 01 · 写真10枚の自己紹介（現在 {n}/10枚・完了で日記機能が解放）',
     briefingTaskIntroDone: '✅ MISSION 01 · 写真10枚の自己紹介クリア！日常日記が解放されました！',
-    briefingTaskRelayTodo: '🎯 今回の Q&A リレー（第 {r} 回）はあなたの番です！',
+    briefingTaskRelayTodo: '🎯 今回のともだち便り（第 {r} 回）はあなたの番です！',
     briefingUnviewedTitle: '👀 まだ見ていない投稿（{n}）',
     briefingUncommentedTitle: '💬 まだコメントしていない投稿（{n}）',
     briefingAllViewed: '✨ すごい！みんなの投稿はすべてチェック済みです！',
@@ -3552,11 +3649,11 @@ window.I18N = {
     briefingBadgesProgress: '獲得バッジ：{c} / 6',
     briefingKindIntro: '自己紹介',
     briefingKindDaily: 'フォト日記',
-    briefingKindRelay: 'Q&Aリレー',
+    briefingKindRelay: 'ともだち便り',
     barUnviewed: '未閲覧 {n}',
     barUncommented: '未コメント {n}',
     barIntroLock: '自己紹介 {n}/10',
-    barRelayTurn: 'リレーの番',
+    barRelayTurn: 'ともだち便りの番',
     barAllCaughtUp: '✨ すべて閲覧＆コメント済み！',
     barViewList: '一覧を見る',
     barTeacherSummary: '自己紹介 {c}/{t}',
@@ -3567,7 +3664,7 @@ window.I18N = {
     statCurrentRound: '現在の回',
     statTotalPosts: '累計投稿',
     swipeCue1: '01 / 04 · 下へスワイプでフォト日記 ↓',
-    swipeCue2: '02 / 04 · 下へスワイプで Q&Aリレー ↓',
+    swipeCue2: '02 / 04 · 下へスワイプでともだち便り ↓',
     swipeCue3: '03 / 04 · 下へスワイプで先生用ページ ↓',
     swipeCue4: '04 / 04 · タップして先生用ページへ ↗',
     diaryClaimSelfHint: 'タップして名前と自己紹介を登録 →',
@@ -3590,7 +3687,7 @@ window.I18N = {
     nextRoundPreviewJP: '次回予告：第 {n} 回 · 岩ヶ崎高校 5名（未ペアの台湾生を優先）',
     nextRoundPreviewTW: '次回予告：第 {n} 回 · 台湾 {g}組（{members}）未ペアの日本生を優先',
     roundSubmissionsTitle: '第 {n} 回 提出状況',
-    noRoundStartedYet: 'まだリレー回が開始されていません',
+    noRoundStartedYet: 'まだともだち便りの回が開始されていません',
     matrixTwToJp: '台湾中山（{tw}名）→ 日本岩ヶ崎（{jp}名）',
     matrixJpToTw: '日本岩ヶ崎（{jp}名）→ 台湾中山（{tw}名）',
     randomizeSchoolPinsBtn: '🎲 自校生徒の4桁ランダムPINを再生成',
@@ -3604,15 +3701,15 @@ window.I18N = {
     colId: 'ID',
     colGroup: 'グループ',
     colName: '名前',
-    colRelayActive: 'リレー参加状況',
+    colRelayActive: 'ペア参加状況',
     colPinHidden: 'PIN（非表示）',
     groupTeacherSelf: '先生（ご本人）',
     groupJP: '日本・岩ヶ崎',
     groupTW: '台湾 {g}組',
     teamTagTWGroup: '台湾 · {g}組',
     teamTagJP: '日本 · 岩ヶ崎',
-    relayNotStartedHint: '第1回リレーはまだ開始前です。先生が「次の回を開始」を押してペアが決まると、ここにミッションカードが表示されます！それまでは「フォト日記」で写真10枚の自己紹介を完成させよう。',
-    relayEmptyWaiting: '12/14 スタート！先生が第1回リレーを開始すると、みんなのQ&Aはがきがここに並びます。',
+    relayNotStartedHint: '第1回ともだち便りはまだ開始前です。先生が「次の回を開始」を押してペアが決まると、ここにカードが表示されます！それまでは「フォト日記」で写真10枚の自己紹介を完成させよう。',
+    relayEmptyWaiting: '12/14 スタート！先生が第1回を開始すると、みんなのともだち便りがここに並びます。',
     relayCardSlot1Top: 'MON · JP',
     relayCardSlot1Sub: '12/14 第1回スタート',
     relayCardSlot2Top: 'THU · TW',
@@ -3621,13 +3718,24 @@ window.I18N = {
     sandboxTileTitle: '先生テスト体験区',
     sandboxBrandTag: '🧪 テスト区',
     sandboxTopMeta: '🧪 先生テスト区 · 本番の生徒データには影響しません',
+    navBadges: 'マイバッジ',
+    navBadgesShort: 'バッジ',
+    studentBlock4Kicker: '04 · MY BADGES & PROGRESS',
+    studentBlock4Title: 'マイバッジ＆進捗',
+    studentBlock4Desc: '6つの実績バッジ、ともだちパスポート、表紙特集の解放条件をチェック！',
+    studentProgressPageSub: 'フォト日記の投稿、ともだち便り、みんなへのコメントやスタンプでバッジがどんどん集まります！',
+    statBadgesEarned: '獲得バッジ',
+    statPassportShort: 'パスポート',
+    statInteractShort: '交流数',
+    studentQuickLinksTitle: '🚀 ミッションへすぐ移動',
+    studentJumpBriefing: '📋 未閲覧・未コメント一覧を見る',
     sandboxTileDesc: 'Ms Chen と Mr. Morishita 専用の練習室。生徒データには影響しません。',
     sandboxBarTitle: '🧪 先生テスト体験区（本番の生徒データには影響しません）',
     sandboxAsStudent: '生徒として体験',
     sandboxAsTeacher: '先生として管理',
     sandboxResetBtn: 'テスト初期化',
     sandboxExitBtn: '← 本番サイトへ戻る',
-    sandboxResetConfirm: 'テスト体験区の投稿・自己紹介・リレーをすべてリセットしますか？（本番の生徒データは安全です）',
+    sandboxResetConfirm: 'テスト体験区の投稿・自己紹介・ともだち便りをすべてリセットしますか？（本番の生徒データは安全です）',
     sandboxResetDone: 'テスト体験区をリセットしました！',
     sandboxEnteredToast: '🧪 先生テスト体験区に入りました（生徒体験モード：写真1枚で日記解放！）',
     sandboxExitedToast: '本番サイトに戻りました！',
@@ -3656,7 +3764,7 @@ window.I18N = {
     toastCopiedMissing: '未提出リストをコピーしました！',
     toastCopiedReport: '進捗レポートをコピーしました！',
     toastPausedOn: 'お休みモードをONにしました',
-    toastPausedOff: 'リレースケジュールを再開しました',
+    toastPausedOff: 'ともだち便りのスケジュールを再開しました',
     toastRoundStarted: '第 {n} 回 ({side}) を開始しペアを決定しました！',
     toastFeaturedOn: '★ 表紙の特集モーメントに追加しました！',
     interests: {
@@ -5867,6 +5975,15 @@ window.createDemoState = function () {
       const key = el.dataset.i18n;
       if (key) el.textContent = t(key);
     });
+    // 學生登入時（含測試區「體驗學生身分」），導覽列完全不出現「後台」，改顯示「🏅 我的徽章」！
+    const isStudentView = !!(me && me.role === 'student');
+    const deskAdminLbl = document.querySelector('.desktop-nav .nav-tab[data-tab="admin"] span');
+    if (deskAdminLbl) deskAdminLbl.textContent = isStudentView ? t('navBadges') : t('navAdmin');
+    const mobAdminIco = document.querySelector('.mobile-nav .mnav-tab[data-tab="admin"] .mnav-ico');
+    const mobAdminLbl = document.querySelector('.mobile-nav .mnav-tab[data-tab="admin"] .mnav-lbl');
+    if (mobAdminIco) mobAdminIco.textContent = isStudentView ? '🏅' : '⚙';
+    if (mobAdminLbl) mobAdminLbl.textContent = isStudentView ? t('navBadgesShort') : t('navAdminShort');
+
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.classList.toggle('on', btn.dataset.lang === lang);
     });
@@ -6092,8 +6209,34 @@ window.createDemoState = function () {
           <div class="mobile-swipe-cue">${esc(t('swipeCue3'))}</div>
         </div>
 
-        <!-- Block 4: 老師後台（老師登入時一分為二：左後台 ＋ 右雙人測試區；學生登入完全看不到測試區！） -->
-        ${(me && me.role === 'teacher' && !sandboxMode) ? `
+        <!-- Block 4: 學生登入顯示「🏅 我的成就徽章＆進度」（完全看不到老師後台！）；老師登入一分為二顯示後台＋測試區 -->
+        ${(me && me.role === 'student') ? (() => {
+          const myBd = computeUserBadges(me.id);
+          const mySt = computeStudentStats(me);
+          const myIntroN = getIntroPhotoCount(me);
+          const bKeys = ['self', 'passport', 'diary5', 'relay3', 'social10', 'featured'];
+          return `
+            <div class="mag-tile tile-student-badges" data-action="go-tab" data-tab="admin" role="button" tabindex="0">
+              <div>
+                <div class="tile-kicker">
+                  <span>${esc(t('studentBlock4Kicker'))}</span>
+                  <span class="tile-arrow">↗</span>
+                </div>
+                <h2 class="tile-title">${esc(t('studentBlock4Title'))}</h2>
+                <p class="tile-desc">${esc(t('studentBlock4Desc'))}</p>
+              </div>
+              <div class="badge-mini-dots">
+                ${bKeys.map((k, idx) => `<span class="bdot ${myBd.badges[k] ? 'earned' : ''}">${myBd.badges[k] ? '★' : (idx + 1)}</span>`).join('')}
+              </div>
+              <div class="admin-mini-stat">
+                <div><b>${myBd.count}/6</b><span>${esc(t('statBadgesEarned'))}</span></div>
+                <div><b>${mySt.passportDone}/${mySt.passportTotal}</b><span>${esc(t('statPassportShort'))}</span></div>
+                <div><b>${myIntroN}/${sandboxMode ? 1 : 10}</b><span>${esc(t('statIntrosDone'))}</span></div>
+              </div>
+              <div class="mobile-swipe-cue">${esc(t('swipeCue4'))}</div>
+            </div>
+          `;
+        })() : (me && me.role === 'teacher' && !sandboxMode) ? `
           <div class="tile-admin-split">
             <div class="mag-tile tile-admin" data-action="go-tab" data-tab="admin" role="button" tabindex="0">
               <div>
@@ -6874,10 +7017,90 @@ window.createDemoState = function () {
     };
   }
 
+  function renderStudentProgressView(el) {
+    const bd = computeUserBadges(me.id);
+    const st = computeStudentStats(me);
+    const introN = getIntroPhotoCount(me);
+    const introTarget = sandboxMode ? 1 : 10;
+    const oppositeList = getStudents(me.team === 'TW' ? 'JP' : 'TW');
+    const stampedIds = new Set((state.passports || []).filter((p) => p.viewerId === me.id).map((p) => p.targetUserId));
+    const pct = oppositeList.length ? Math.round((st.passportDone / oppositeList.length) * 100) : 0;
+
+    el.innerHTML = `
+      <div class="page-top-bar">
+        <div>
+          <button type="button" class="back-link" data-action="go-tab" data-tab="cover">${esc(t('backToCover'))}</button>
+          <h2>🏅 ${esc(t('studentBlock4Title'))}</h2>
+          <p class="section-sub">${esc(t('studentProgressPageSub'))}</p>
+        </div>
+        <button type="button" class="btn btn-dark btn-sm" data-action="open-briefing">${esc(t('studentJumpBriefing'))}</button>
+      </div>
+
+      <div class="student-stats-grid">
+        <div class="student-stat-card">
+          <b>${bd.count} / 6</b>
+          <span>${esc(t('statBadgesEarned'))}</span>
+        </div>
+        <div class="student-stat-card">
+          <b>${introN} / ${introTarget}</b>
+          <span>${esc(t('colIntro'))}</span>
+        </div>
+        <div class="student-stat-card">
+          <b>${st.dailyCount}</b>
+          <span>${esc(t('colDailyDiary'))}</span>
+        </div>
+        <div class="student-stat-card">
+          <b>${bd.interactions}</b>
+          <span>${esc(t('statInteractShort'))}</span>
+        </div>
+      </div>
+
+      ${renderBadgesBar(me.id)}
+
+      <div class="passport-box" style="margin-bottom:20px">
+        <div class="passport-top">
+          <div>
+            <strong>${esc(t('passportTitle'))}</strong>
+            <p class="section-sub">${esc(st.passportDone >= oppositeList.length ? t('passportComplete') : (me.team === 'TW' ? t('passportDescTW') : t('passportDescJP')))}</p>
+          </div>
+          <span class="pill ${st.passportDone >= oppositeList.length ? 'pill-mint' : 'pill-butter'}">${esc(t('passportProgress', { done: st.passportDone, total: oppositeList.length }))}</span>
+        </div>
+        <div class="passport-bar-wrap"><div class="passport-bar-fill" style="width:${pct}%"></div></div>
+        <div class="passport-stamps">
+          ${oppositeList.map((u) => {
+            const ok = stampedIds.has(u.id);
+            return `
+              <button type="button" class="p-stamp ${ok ? 'done' : ''}" data-action="open-member" data-uid="${esc(u.id)}">
+                <span>${ok ? '✓' : '○'}</span>
+                <span>${esc(displayName(u))}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-family:var(--font-serif)">${esc(t('studentQuickLinksTitle'))}</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-dark btn-sm" data-action="open-studio" data-mode="intro">${esc(t('makeMyIntro'))}</button>
+          <button type="button" class="btn btn-accent btn-sm" data-action="go-tab" data-tab="diaries">${esc(t('navDiaries'))} →</button>
+          <button type="button" class="btn btn-soft btn-sm" data-action="go-tab" data-tab="relay">${esc(t('navRelay'))} →</button>
+          <button type="button" class="btn btn-soft btn-sm" data-action="open-briefing">${esc(t('studentJumpBriefing'))}</button>
+        </div>
+      </div>
+    `;
+  }
+
   function renderAdminTab() {
     const el = $('tab-admin');
 
-    // 若目前不是老師身分，顯示極簡鎖頭入口（老師 PIN 完全隱藏！）
+    // 學生登入時（包含老師在測試區切換「體驗學生身分」），完全看不到老師後台，顯示專屬「我的成就徽章＆進度」！
+    if (me && me.role === 'student') {
+      renderStudentProgressView(el);
+      return;
+    }
+
+    // 若尚未登入，顯示極簡鎖頭入口（老師 PIN 完全隱藏！）
     if (!me || me.role !== 'teacher') {
       el.innerHTML = `
         <div class="page-top-bar">
