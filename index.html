@@ -11048,7 +11048,13 @@ window.createDemoState = function () {
       for(const key of ['template','shape','mode','opacity','transition','font','size','align','direction','color','panel','textWidth','textX','textY','zoom','photoX','photoY'])$('modalBody').querySelectorAll('[data-design-key="'+key+'"]').forEach(input=>input.value=values[key]);
     };
     editingStage?._showAt?.(Math.min(studioDraft.design.editPhoto||0,Math.max(0,studioDraft.photos.length-1)));
-    editingStage?._setPlaying?.(studioDraft.photos.length>1||studioDraft.photos.some(p=>window.Studio.isVideoItem(p)));
+    // 平常編輯時停在目前選取的那張照片；只有切到「選動畫」或剛改轉場時才播放全部照片的轉場
+    const previewAll=studioDraft.activeTool==='anim';
+    editingStage?._setPlaying?.(previewAll&&(studioDraft.photos.length>1||studioDraft.photos.some(p=>window.Studio.isVideoItem(p))));
+    if(editingStage&&!previewAll){
+      // 編輯模式下點大圖不會開始輪播（拖曳取景時也不會亂跳）；要看轉場可按 ▶ 或改「照片轉場」
+      editingStage.onclick=(e)=>{editingStage._ignoreClick=false;};
+    }
     bindDesignDrag(box);
     if (triggerTransitionDemo && editingStage && studioDraft.photos.length > 1) {
       // Replay the selected photo's incoming transition immediately, then continue the movie.
