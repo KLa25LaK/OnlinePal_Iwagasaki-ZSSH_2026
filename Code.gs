@@ -177,8 +177,8 @@ function setupDatabase() {
       ['JP03', 'Miku 実久', 'JP', 'student', '03', '7930', '[]', true],
       ['JP04', 'Kotoha 琴羽', 'JP', 'student', '04', '2030', '[]', true],
       ['JP05', 'Eika 瑛香', 'JP', 'student', '05', '2557', '[]', true],
-      ['TEACHER_TW', 'Ms. Chen', 'TW', 'teacher', 'TW', '9001', '[]', true],
-      ['TEACHER_JP', 'Mr. MORISHITA', 'JP', 'teacher', 'JP', '9002', '[]', true]
+      ['TEACHER_TW', 'Ms Chen', 'TW', 'teacher', 'TW', '9001', '[]', true],
+      ['TEACHER_JP', 'Mr. Morishita', 'JP', 'teacher', 'JP', '9002', '[]', true]
     ];
     seedUsers.forEach((r) => shUsers.appendRow(r));
   }
