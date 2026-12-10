@@ -318,7 +318,17 @@ function getMediaFolder() {
 }
 
 /* ==================== 照片與 5 秒內影片上傳／直讀（支援正式版下載影片！） ==================== */
+function validateMediaItems(photos, intro) {
+  if(!Array.isArray(photos)||!photos.length||photos.length>10)throw new Error('照片＋影片合計必須為 1–10 個 / 1–10 media items required');
+  if(intro&&photos.length!==10)throw new Error('自我介紹需要十個照片或短影片片段 / Introduction requires 10 photo or video moments');
+  photos.forEach(p=>{
+    const video=p.mediaType==='video'||String(p.mime||'').startsWith('video/');
+    if(video&&((p.base64&&p.duration==null)||(p.duration!=null&&(!isFinite(Number(p.duration))||Number(p.duration)<=0||Number(p.duration)>5))))throw new Error('每支影片必須在 5 秒以內 / Videos must be 5 seconds or shorter');
+  });
+}
+
 function processPhotos(photos, prefix) {
+  validateMediaItems(photos,false);
   const folder = getMediaFolder();
   return (photos || []).slice(0, 10).map((p, idx) => {
     const isVid = p.mediaType === 'video' || String(p.mime || '').startsWith('video/');
@@ -331,17 +341,19 @@ function processPhotos(photos, prefix) {
       file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
       return {
         fileId: file.getId(),
+        duration: isVid ? Number(p.duration)||null : null,
         mediaType: isVid ? 'video' : 'photo',
         mime,
-        caption: String(p.caption || '').slice(0, 80)
+        caption: String(p.caption || '').slice(0, 4000)
       };
     }
     return {
       fileId: p.fileId || '',
+      duration: isVid ? Number(p.duration)||null : null,
       mediaType: isVid ? 'video' : 'photo',
       mime: p.mime || (isVid ? 'video/mp4' : 'image/jpeg'),
       url: p.fileId ? '' : (p.url || ''),
-      caption: String(p.caption || '').slice(0, 80)
+      caption: String(p.caption || '').slice(0, 4000)
     };
   });
 }
@@ -511,6 +523,7 @@ function handleSaveIntro(me, item) {
   const uid = me.role === 'teacher' && item.userId ? String(item.userId) : me.id;
   assertCanManageTargetUser(me, uid);
   const id = 'intro_' + uid;
+  validateMediaItems(item.photos,true);
   const photos = processPhotos(item.photos, id);
   const now = new Date().toISOString();
 
@@ -554,7 +567,19 @@ function handleSaveIntro(me, item) {
   return record;
 }
 
+function requirePublishedIntroForDiary(me, kind) {
+  if(me.role !== 'student' || kind === 'relay') return;
+  const sheet=SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.INTROS);
+  const rows=sheet?sheet.getDataRange().getValues():[];
+  const complete=rows.slice(1).some(row=>{
+    if(String(row[1])!==String(me.id))return false;
+    try{const intro=JSON.parse(row[2]);validateMediaItems(intro.photos,true);return true;}catch(_){return false;}
+  });
+  if(!complete)throw new Error('請先完成十個照片或 5 秒內影片片段並發布自我介紹，才能解鎖日記 / Publish your 10-moment introduction before posting a diary');
+}
+
 function handleSavePost(me, item) {
+  requirePublishedIntroForDiary(me,item.kind);
   const id = item.id || `${item.kind || 'daily'}_${Date.now()}`;
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.POSTS);
   const vals = sh.getDataRange().getValues();

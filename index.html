@@ -1448,7 +1448,153 @@ body.is-cover #tab-cover.on {
 }
 .p-stamp.done { border-style: solid; border-color: var(--sage); background: var(--sage-soft); color: var(--sage); }
 
-/* 成員極簡橫向縮圖滑動條（縮圖＋人名，一滑即切換同學！） */
+/* 成員 6×1 格子列（最左校名／A・B組 ＋ 右側 5 格：電腦整排免滑、手機右側可左右滑動！） */
+.roster-row-6x1 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 5fr);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 3px 0 var(--ink);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+body.is-sandbox .roster-row-6x1 {
+  border-color: var(--sb-border);
+  box-shadow: 0 3px 0 var(--sb-border);
+}
+.roster-school-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 14px 10px;
+  gap: 5px;
+  border-right: 1.5px solid rgba(30, 27, 24, 0.14);
+  min-width: 0;
+}
+.roster-school-cell.is-jp {
+  background: linear-gradient(160deg, #FFF1F2, #FFE4E8);
+}
+.roster-school-cell.is-tw-a {
+  background: linear-gradient(160deg, #EFF6FF, #DBEAFE);
+}
+.roster-school-cell.is-tw-b {
+  background: linear-gradient(160deg, #ECFDF5, #D1FAE5);
+}
+.roster-school-flag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.roster-school-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.roster-group-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+}
+.roster-school-cell.is-tw-a .roster-group-pill {
+  background: #1D4ED8;
+  border-color: #1D4ED8;
+  color: #fff;
+}
+.roster-school-cell.is-tw-b .roster-group-pill {
+  background: #047857;
+  border-color: #047857;
+  color: #fff;
+}
+.roster-people-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  min-width: 0;
+  background: var(--surface);
+}
+.roster-person-cell {
+  border: 0;
+  border-right: 1px solid rgba(30, 27, 24, 0.08);
+  background: transparent;
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  cursor: pointer;
+  min-width: 0;
+  transition: background 0.16s, transform 0.16s;
+}
+.roster-person-cell:last-child { border-right: 0; }
+.roster-person-cell:hover { background: rgba(255, 228, 158, 0.28); }
+.roster-person-cell:hover .member-avatar-ring { transform: translateY(-2px); }
+.roster-person-cell .member-avatar-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 19px;
+  transition: transform 0.16s, border-color 0.16s;
+}
+.roster-person-cell .member-avatar-img {
+  border-radius: 14px;
+  font-size: 15px;
+}
+.roster-person-cell .member-avatar-name {
+  font-size: 12px;
+  max-width: 100%;
+}
+@media (max-width: 740px) {
+  .roster-row-6x1 {
+    grid-template-columns: 106px minmax(0, 1fr);
+    border-radius: 18px;
+  }
+  .roster-school-cell {
+    padding: 10px 6px;
+    gap: 4px;
+  }
+  .roster-school-name { font-size: 11.5px; }
+  .roster-group-pill { font-size: 10.5px; padding: 1.5px 8px; }
+  .roster-people-track {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(30, 27, 24, 0.25) transparent;
+  }
+  .roster-people-track::-webkit-scrollbar { height: 5px; }
+  .roster-people-track::-webkit-scrollbar-thumb {
+    background: rgba(30, 27, 24, 0.25);
+    border-radius: 999px;
+  }
+  .roster-person-cell {
+    flex: 0 0 90px;
+    scroll-snap-align: start;
+    padding: 10px 4px 12px;
+  }
+  .roster-person-cell .member-avatar-ring {
+    width: 52px;
+    height: 52px;
+    border-radius: 17px;
+  }
+  .roster-person-cell .member-avatar-name { font-size: 11px; }
+}
+
 .roster-grid {
   display: flex;
   flex-wrap: nowrap;
@@ -1484,7 +1630,8 @@ body.is-cover #tab-cover.on {
   box-shadow: 0 2.5px 0 var(--ink);
   transition: border-color 0.16s;
 }
-.member-avatar-tile.has-unseen .member-avatar-ring {
+.member-avatar-tile.has-unseen .member-avatar-ring,
+.roster-person-cell.has-unseen .member-avatar-ring {
   border-color: var(--accent);
   box-shadow: 0 2.5px 0 var(--accent);
 }
@@ -1493,7 +1640,8 @@ body.is-cover #tab-cover.on {
   background: #FFE49E;
   transform: scale(1.04);
 }
-.member-avatar-tile.unclaimed .member-avatar-ring {
+.member-avatar-tile.unclaimed .member-avatar-ring,
+.roster-person-cell.unclaimed .member-avatar-ring {
   border-style: dashed;
   opacity: 0.72;
   box-shadow: none;
@@ -4051,6 +4199,133 @@ body.is-cover #tab-cover.on {
 }
 
 </style>
+
+<style>
+.op-design{--ink:#243c32;--paper:#f8f5e9;position:relative;background:var(--paper)!important;color:var(--ink);border:1px solid #d8d2bf!important;padding:22px!important;border-radius:3px!important;overflow:hidden;isolation:isolate}
+.op-design .op-canvas{position:relative;display:grid;grid-template-columns:46% 1fr;gap:26px;min-height:330px;align-items:center}
+.op-design .media-col{min-width:0;position:relative;z-index:1}
+.op-design .media-stage{position:relative!important;width:100%!important;height:330px!important;aspect-ratio:auto!important;overflow:hidden;background:#d3d1c6}
+.op-design .slide-layer{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover;opacity:0;transform:none;animation:none!important;transition:opacity .95s ease,transform 1.2s ease,clip-path 1.1s ease!important;z-index:0}
+.op-design .slide-layer.prev{opacity:1;z-index:1}.op-design .slide-layer.active{opacity:1;z-index:2}
+.op-design .op-copy{position:relative;z-index:4;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:0!important;font-family:var(--op-font)!important;font-size:var(--op-size)!important;text-align:var(--op-align)!important;color:var(--ink)!important;animation:none!important}
+.op-design .op-message.pc-comment{font:inherit!important;line-height:inherit!important;color:inherit!important;text-align:inherit!important;margin:0!important;white-space:pre-wrap;animation:none!important;max-height:none!important;overflow:visible!important}.op-design .op-meta{font:10px sans-serif;letter-spacing:2px;opacity:.65;margin-bottom:16px}.op-design .op-message{margin:0}.op-design .op-question{font-size:.85em;border-top:1px solid currentColor;padding-top:12px;margin-top:18px}
+.op-design .op-footer{position:relative;z-index:5;display:flex;justify-content:space-between;gap:10px;font:11px sans-serif;letter-spacing:1px;margin-top:16px;opacity:.75}
+.op-design:before{content:'';position:absolute;inset:9px;border:1px solid currentColor;opacity:.25;pointer-events:none;z-index:6}
+.op-design.tpl-hello{--paper:#ffe4ec;--ink:#a43e62;background:repeating-linear-gradient(0deg,#ffffff55 0 12px,transparent 12px 24px),repeating-linear-gradient(90deg,#ffffff55 0 12px,#ffe4ec 12px 24px)!important}
+.op-design.tpl-hello .op-canvas,.op-design.tpl-tea .op-canvas{grid-template-columns:1fr;gap:18px}.op-design.tpl-hello .media-stage{height:245px!important;border-radius:42% 28% 35% 24% / 15% 20% 17% 22%}.op-design.tpl-hello .op-copy{background:#fff9;padding:20px;border-radius:24px}.op-design.tpl-hello .op-meta:before{content:'♡ HELLO! ♡ ';font-size:20px}
+.op-design.tpl-cafe{--paper:#d8b995;--ink:#493526;background:radial-gradient(#8a634c25 .7px,transparent .8px) 0 0/5px 5px,#dec4a3!important}.op-design.tpl-cafe .media-col{order:2}.op-design.tpl-cafe .op-copy{background:#fff5dd;padding:24px;box-shadow:2px 5px 10px #48301b25;clip-path:polygon(1% 0,98% 2%,100% 96%,4% 100%,0 60%);transform:rotate(-2deg)}
+.op-design.tpl-sea{--paper:#eff7f7;--ink:#12466d}.op-design.tpl-sea .op-canvas{grid-template-columns:55% 1fr;gap:0}.op-design.tpl-sea .media-stage{mask-image:linear-gradient(90deg,#000 75%,transparent)}.op-design.tpl-sea .op-meta:before{content:'≋ ≋ ';font-size:24px}
+.op-design.tpl-city{--paper:#f8f7f3;--ink:#171717;border:8px solid #171717!important}.op-design.tpl-city .media-col{order:2}.op-design.tpl-city .slide-layer{filter:grayscale(1)}.op-design.tpl-city .op-meta{letter-spacing:5px;font-size:16px}
+.op-design.tpl-tea{--paper:#e9edda;--ink:#46522e;background:repeating-radial-gradient(circle at 0 0,transparent 0 9px,#8c9a6d22 10px 11px),#e9edda!important}.op-design.tpl-tea .media-stage{height:220px!important}.op-design.tpl-tea .op-message{column-count:2;column-gap:24px;column-rule:1px solid #75835c55}
+.op-design.tpl-dusk{--paper:#e9dff2;--ink:#65417e;background:radial-gradient(ellipse at bottom left,#c3a2da,transparent 65%),#f2e9f9!important}.op-design.tpl-dusk .media-stage{mask-image:radial-gradient(ellipse,#000 48%,transparent 73%)}
+.op-design.tpl-sport{--paper:#faffed;--ink:#163df5;border:7px solid #233dff!important;background:linear-gradient(120deg,#d7ff00 0 5%,transparent 5% 94%,#253aff 94%),#faffed!important}.op-design.tpl-sport .media-col{order:2}.op-design.tpl-sport .media-stage{clip-path:polygon(9% 0,100% 0,91% 100%,0 100%)}.op-design.tpl-sport .op-meta{font-size:25px;font-weight:900;font-style:italic;letter-spacing:-1px}
+.op-design.tpl-street{--paper:#fff1de;--ink:#9d402a;border-block:14px double #b65e3c!important}.op-design.tpl-street:before{border:3px dashed #ba6b45}.op-design.tpl-street .media-col{order:2}
+.op-design.tpl-ballet{--paper:#fcf0ed;--ink:#9b5065}.op-design.tpl-ballet .media-stage{height:370px!important}.op-design.tpl-ballet .op-meta{font-family:Georgia,serif;font-style:italic;font-size:22px;letter-spacing:0}
+.op-design.shape-round .media-stage{border-radius:28px}.op-design.shape-circle .media-stage{border-radius:50%;aspect-ratio:1!important;height:auto!important}.op-design.shape-arch .media-stage{border-radius:50% 50% 3px 3px}.op-design.shape-torn .media-stage{clip-path:polygon(2% 1%,25% 3%,45% 0,70% 2%,98% 0,100% 30%,97% 60%,100% 98%,75% 96%,50% 100%,25% 97%,0 100%,2% 65%,0 35%)}
+.op-design.mode-backdrop .op-canvas{display:grid;grid-template-columns:1fr;min-height:380px}.op-design.mode-backdrop .media-col{position:absolute!important;inset:0;order:0}.op-design.mode-backdrop .media-stage{height:100%!important;width:100%!important;aspect-ratio:auto!important;mask-image:none;border-radius:0;clip-path:none}.op-design.mode-backdrop .slide-layer{opacity:0}.op-design.mode-backdrop .slide-layer.active,.op-design.mode-backdrop .slide-layer.prev{opacity:var(--op-opacity)}.op-design.mode-backdrop .op-copy{align-self:center;justify-self:center;width:min(84%,650px);background:color-mix(in srgb,var(--paper) 82%,transparent);padding:22px;border-radius:8px;box-shadow:0 3px 25px #0001}.op-design.direction-vertical .op-message{writing-mode:vertical-rl;max-height:340px;overflow:auto;margin-inline:auto}
+.op-design.transition-slide .slide-layer{transform:translateX(100%)}.op-design.transition-slide .slide-layer.active,.op-design.transition-slide .slide-layer.prev{transform:translateX(0)}.op-design.transition-zoom .slide-layer{transform:scale(1.16)}.op-design.transition-zoom .slide-layer.active{transform:scale(1)}.op-design.transition-wipe .slide-layer{clip-path:inset(0 100% 0 0)}.op-design.transition-wipe .slide-layer.active,.op-design.transition-wipe .slide-layer.prev{clip-path:inset(0)}
+.op-design .gif-corner-pills,.op-design .gif-dots{z-index:8}.op-design.mode-backdrop .gif-corner-pills{top:8px;bottom:auto}.op-design .fit-contain{object-fit:contain!important}
+.op-controls{padding:14px;background:#f7f4ef;border:1px solid #e1dbd0;border-radius:12px;margin-bottom:18px}.op-controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.op-controls label{display:grid;gap:5px;font-size:12px}.op-controls select,.op-controls input{width:100%;min-width:0}.op-templates{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}.op-template{border:1px solid #d5cfc3;border-radius:8px;background:#fff;padding:6px;cursor:pointer}.op-template[aria-pressed=true]{outline:3px solid #42795d}.op-template .op-design{pointer-events:none;height:105px;padding:8px!important}.op-template .op-canvas{min-height:75px;gap:6px}.op-template .media-stage{height:75px!important}.op-template .op-copy{font-size:9px!important;padding:4px!important}.op-template .op-meta,.op-template .op-footer{display:none}.op-template small{display:block;padding:6px}
+@media(max-width:600px){.op-design{padding:15px!important}.op-design .op-canvas{gap:14px;grid-template-columns:42% 1fr;min-height:280px}.op-design .media-stage{height:280px!important}.op-design .op-copy{font-size:min(var(--op-size),16px)!important}.op-design.mode-backdrop .op-copy{padding:16px;width:90%}.op-design.tpl-tea .op-message{column-count:1}}
+@media(prefers-reduced-motion:reduce){.op-design .slide-layer{transition:opacity .1s!important;transform:none!important}}
+</style>
+<script>
+window.PalDesign = {
+ templates:{quiet:'Quiet Days · 典雅書頁',hello:'Hello! · 可愛手帳',cafe:'Café Break · 咖啡剪貼',sea:'By the Sea · 海岸微風',city:'City Lines · 黑白建築',tea:'Tea Time · 和風茶帖',dusk:'After Dusk · 暮色花園',sport:'Off We Go · 活力海報',street:'Old Streets · 台灣花磚',ballet:'A Soft Pause · 柔光舞步'},
+ defaults:{template:'quiet',font:'serif',size:28,align:'center',direction:'horizontal',shape:'original',mode:'backdrop',opacity:100,transition:'fade',textX:50,textY:55,textWidth:72,panel:20,color:'#ffffff',grouped:false,groups:[],assignments:[],framing:[],photoStyles:[],editPhoto:0},
+ fonts:{serif:'Georgia, "Zen Maru Gothic", serif',rounded:'"Nunito", "M PLUS Rounded 1c", sans-serif',sans:'Arial, "M PLUS Rounded 1c", sans-serif',mono:'"Courier New", monospace',hand:'"Zen Maru Gothic", cursive'},
+ read(raw){const base=JSON.parse(JSON.stringify(this.defaults));try{return {...base,...JSON.parse(decodeURIComponent(String(raw||'').split('|design=')[1]||''))}}catch(_){return base}},
+ pack(d){return '|design='+encodeURIComponent(JSON.stringify(d))},
+ clamp(x,min,max,fallback){x=Number(x);return Number.isFinite(x)?Math.max(min,Math.min(max,x)):fallback},
+ shapes:{original:'依模板',full:'滿版',half_left:'左側半版',half_right:'右側半版',half_top:'上方大圖',wave:'雙邊波浪',wave_left:'左圖波浪',wave_right:'右圖波浪',heart:'愛心',arch:'拱形',circle:'橢圓',scallop:'花邊',torn:'撕紙',blob:'有機形',diagonal:'斜切',ticket:'票券',round:'圓角'},
+ templateShapes:{quiet:'half_left',hello:'scallop',cafe:'torn',sea:'wave_left',city:'diagonal',tea:'arch',dusk:'blob',sport:'wave_right',street:'ticket',ballet:'heart'},
+ masks:{heart:'M50 98 C39 86 3 61 3 31 C3 5 35 -4 50 21 C65 -4 97 5 97 31 C97 61 61 86 50 98 Z',wave:'M0 12 Q12 0 25 12 T50 12 T75 12 T100 12 L100 88 Q88 100 75 88 T50 88 T25 88 T0 88 Z',wave_left:'M0 0 H72 C97 13 60 25 82 38 C103 51 62 65 82 78 C96 90 80 96 78 100 H0 Z',wave_right:'M100 0 H28 C3 13 40 25 18 38 C-3 51 38 65 18 78 C4 90 20 96 22 100 H100 Z',scallop:'M10 4 Q18 -2 26 4 Q34 10 42 4 Q50 -2 58 4 Q66 10 74 4 Q82 -2 90 4 Q99 5 96 16 Q90 25 97 34 Q103 43 97 52 Q90 61 97 70 Q102 81 95 91 Q90 101 80 96 Q70 90 60 97 Q50 103 40 97 Q30 90 20 97 Q8 101 4 91 Q-2 81 4 72 Q10 62 3 52 Q-3 42 3 32 Q10 22 4 13 Q0 5 10 4 Z',blob:'M9 16 C28 -6 45 8 64 2 C89 -5 103 20 94 42 C87 61 105 79 84 93 C64 108 50 91 29 98 C5 105 -5 78 4 58 C12 42 -4 29 9 16 Z'},
+ photoStyle(d,index){const raw={template:d.template,shape:d.shape,mode:d.mode,opacity:d.opacity,transition:d.transition,...d.photoStyles?.[index]};const template=Object.hasOwn(this.templates,raw.template)?raw.template:'quiet';const requested=Object.hasOwn(this.shapes,raw.shape)?raw.shape:'original';const shape=requested==='original'?this.templateShapes[template]:requested;return {...raw,template,shape,index}},
+ maskStyle(shape){if(!this.masks[shape])return '';const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="black" d="'+this.masks[shape]+'"/></svg>';return 'mask-image:url("data:image/svg+xml,'+encodeURIComponent(svg)+'")'},
+ applyPhoto(card,style){const templates=Object.keys(this.templates);templates.forEach(key=>card.classList.remove('tpl-'+key));card.classList.add('tpl-'+style.template);const transition=style.transition==='mixed'?['fade','slide','zoom','wipe'][(style.index||0)%4]:style.transition;['fade','slide','zoom','wipe','mixed'].forEach(key=>card.classList.remove('transition-'+key));card.classList.add('transition-'+(['fade','slide','zoom','wipe'].includes(transition)?transition:'fade'));const title=card.querySelector('.op-editorial');if(title)title.textContent=this.templates[style.template].split(' · ')[0];card.style.setProperty('--op-photo-opacity',this.clamp(style.opacity,15,100,100)/100)},
+ videoCache:new Map(),
+ resolveVideo(video){const id=video.dataset.driveVideo;if(!id||!window.AppUI?.fetchDriveMedia)return;let pending=this.videoCache.get(id);if(!pending){pending=window.AppUI.fetchDriveMedia([id]).then(map=>map[id]||'');this.videoCache.set(id,pending);}pending.then(src=>{if(src&&document.body.contains(video)){video.src=src;if(video.closest('.slide-layer')?.classList.contains('active'))video.play()?.catch(()=>{});}}).catch(()=>this.videoCache.delete(id));},
+ textFor(item,d,index){if(d.grouped){const group=(d.groups||[]).find(g=>g.id===(d.assignments||[])[index]);return {text:group?.text||'',style:{...d,...group?.style},id:group?.id||''}}return {text:String(item.comment||'').trim()?item.comment:(item.photos?.[index]?.caption||''),style:d,id:String(item.comment||'').trim()?'shared':String(index)}},
+ applyText(card,payload){const copy=card.querySelector('.op-copy');if(!copy)return;const d=payload.style||this.defaults;const message=copy.querySelector('.op-message');if(message&&message.textContent!==payload.text)message.textContent=payload.text;copy.dataset.textGroup=payload.id;copy.style.setProperty('--op-font',this.fonts[d.font]||this.fonts.serif);copy.style.setProperty('--op-size',this.clamp(d.size,12,120,28)+'px');copy.style.setProperty('--op-size-number',this.clamp(d.size,12,120,28));copy.style.setProperty('--op-align',['left','center','right'].includes(d.align)?d.align:'center');copy.style.setProperty('--op-text-color',/^#[a-f\d]{6}$/i.test(d.color)?d.color:'#ffffff');copy.style.setProperty('--op-panel',this.clamp(d.panel,0,95,20)/100);copy.style.left=this.clamp(d.textX,5,95,50)+'%';copy.style.top=this.clamp(d.textY,5,95,55)+'%';copy.style.width=this.clamp(d.textWidth,20,95,72)+'%';copy.classList.toggle('vertical-text',d.direction==='vertical')},
+ render(item,opts,photoSrc,esc){const d=this.read(item.effect);const safe=(key,values,fallback)=>values.includes(d[key])?d[key]:fallback;const template=safe('template',Object.keys(this.templates),'quiet');const shape=safe('shape',['original','round','circle','arch','torn','wave'],'original');const tr=safe('transition',['fade','slide','zoom','wipe','mixed'],'fade');const mode=safe('mode',['split','backdrop'],'backdrop');const author=opts.getUser?.(item.userId)||{name:item.userId};const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';const photos=(item.photos||[]).slice(0,10);const firstStyle=this.photoStyle(d,0);const initial=this.textFor(item,d,0);const td=initial.style;const sz=this.clamp(td.size,12,120,28);const media=photos.map((p,i)=>{const frame=d.framing?.[i]||{};const payload=this.textFor(item,d,i);const photoDesign=this.photoStyle(d,i);const attrs=`style="object-position:${this.clamp(frame.x,0,100,50)}% ${this.clamp(frame.y,0,100,50)}%;transform:translate(${(50-this.clamp(frame.x,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%,${(50-this.clamp(frame.y,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%) scale(${this.clamp(frame.zoom,1,3,1)})"`;let element;if(p.mediaType==='video'||String(p.mime||'').startsWith('video/')){element=p.fileId&&!p.url?`<video data-drive-video="${esc(p.fileId)}" muted autoplay loop playsinline ${attrs}></video>`:`<video src="${esc(photoSrc(p))}" muted autoplay loop playsinline ${attrs}></video>`}else element=`<img src="${esc(photoSrc(p))}" alt="Photo ${i+1}" draggable="false" ${attrs}>`;return `<div class="slide-layer ${i===0?'active':''}" data-design-text="${esc(JSON.stringify(payload))}" data-photo-design="${esc(JSON.stringify(photoDesign))}"><div class="op-photo-window window-${photoDesign.shape}" style="${esc(this.maskStyle(photoDesign.shape))}">${element}</div></div>`}).join('');return `<article class="postcard op-design op-v2 op-v3 tpl-${firstStyle.template} mode-${mode} transition-${tr}" data-post-id="${esc(item.id||'preview')}" style="--op-photo-opacity:${this.clamp(firstStyle.opacity,15,100,100)/100}"><div class="op-canvas"><div class="media-col"><div class="media-stage" data-movie="1" data-speed="${this.clamp(item.speed,1300,15000,3500)}" data-design-transition="${tr}">${media}${!photos.length?'<div class="op-empty">＋ 加入你的照片</div>':''}<div class="gif-corner-pills">${photos.length>1||photos.some(p=>p.mediaType==='video'||String(p.mime||'').startsWith('video/'))?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}</div><div class="gif-dots">${photos.length>1?photos.map((_,i)=>`<span class="gif-dot ${i===0?'on':''}"></span>`).join(''):''}</div></div></div><div class="op-copy ${td.direction==='vertical'?'vertical-text':''}" data-text-group="${esc(initial.id)}" style="--op-font:${esc(this.fonts[td.font]||this.fonts.serif)};--op-size:${sz}px;--op-size-number:${sz};--op-align:${['left','center','right'].includes(td.align)?td.align:'center'};--op-text-color:${/^#[a-f\d]{6}$/i.test(td.color)?td.color:'#ffffff'};--op-panel:${this.clamp(td.panel,0,95,20)/100};left:${this.clamp(td.textX,5,95,50)}%;top:${this.clamp(td.textY,5,95,55)}%;width:${this.clamp(td.textWidth,20,95,72)}%"><p class="op-message">${esc(initial.text)}</p>${item.question?`<div class="op-question">${esc(item.question)}</div>`:''}</div><div class="op-signature"><span>${esc(author.name||'Your name')}</span><span>${esc(school)}</span></div><div class="op-editorial" aria-hidden="true">${esc(this.templates[firstStyle.template].split(' · ')[0])}</div></div></article>`}
+};
+</script>
+
+<style>
+/* Image-first postcards; scoped against legacy photo sizing and fit rules. */
+.op-design.op-v2{padding:0!important;border:0!important;border-radius:8px!important;background:#f4ebdc!important;container-type:inline-size;box-shadow:0 8px 28px #26342b15;isolation:isolate}
+.op-v2 .op-canvas{display:block!important;position:relative!important;min-height:0!important;aspect-ratio:3/2;overflow:hidden;background:var(--paper,#f4ebdc)}
+.op-v2 .media-col{position:absolute!important;inset:0!important;order:0!important;width:auto!important;z-index:1!important}
+.op-design.op-v2 .media-stage{width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;border-radius:0!important;clip-path:none;mask-image:none!important;background:transparent!important;overflow:hidden}
+.op-v2 .slide-layer{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;transform:none;overflow:hidden;background:var(--paper,#f4ebdc);animation:none!important;transition:opacity .9s ease,transform 1s ease,clip-path 1s ease!important}
+.op-v2 .slide-layer.prev{opacity:0!important;z-index:1!important}.op-v2 .slide-layer.active{opacity:var(--op-photo-opacity)!important;z-index:2!important}
+.op-v2 .slide-layer>img,.op-v2 .slide-layer>video,.op-v2 .slide-layer>iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;max-width:none!important;border-radius:0!important;transform-origin:center;pointer-events:none}
+.op-v2 .op-copy{position:absolute!important;z-index:5!important;transform:translate(-50%,-50%)!important;padding:12px!important;background:rgb(14 22 22 / var(--op-panel))!important;border-radius:3px!important;color:var(--op-text-color)!important;font-family:var(--op-font)!important;font-size:var(--op-size)!important;font-size:clamp(12px,calc(var(--op-size-number) * .1cqi),var(--op-size))!important;text-align:var(--op-align)!important;line-height:1.35!important;box-sizing:border-box;max-height:88%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:none!important;text-shadow:0 1px 12px #0005}
+.op-v2 .op-message{font:inherit!important;color:inherit!important;line-height:inherit!important;text-align:inherit!important;margin:0!important;white-space:pre-wrap;animation:none!important;column-count:1!important;max-height:none!important;overflow:visible!important}
+.op-v2 .op-copy.vertical-text .op-message{writing-mode:vertical-rl;margin-inline:auto!important;max-height:65cqi!important;overflow:auto!important}
+.op-v2 .op-signature{position:absolute;z-index:6;left:5%;right:5%;top:6%;display:flex;justify-content:space-between;gap:14px;color:white;font:500 12px Arial,sans-serif;letter-spacing:1px;text-shadow:0 1px 6px #0009;pointer-events:none}
+.op-v2 .op-editorial{position:absolute;bottom:5%;left:5%;z-index:4;font:italic 24px Georgia,serif;color:white;text-shadow:0 1px 8px #0008;pointer-events:none}
+.op-v2:before{inset:12px;z-index:4;border:1px solid #fff9;opacity:.8;pointer-events:none}
+.op-v2 .op-empty{height:100%;display:grid;place-items:center;color:#53665a;background:linear-gradient(140deg,#c4d8c9,#f8e9cb);font-size:22px}
+.op-v2.tpl-quiet .media-col{left:31%!important}.op-v2.tpl-quiet .op-editorial{color:#284333;left:4%;bottom:10%;writing-mode:vertical-rl;text-shadow:none;font-size:36px}.op-v2.tpl-quiet .op-signature{color:#284333;text-shadow:0 1px 4px #fff9}.op-v2.tpl-quiet .op-canvas{background:#f6f0e4}
+.op-v2.tpl-hello .media-col{inset:4% 3% 4% 3%!important}.op-v2.tpl-hello .media-stage{border-radius:18% 8% 18% 6% / 12% 18% 8% 15%!important}.op-v2.tpl-hello .op-canvas{background:repeating-linear-gradient(0deg,#fff7 0 12px,transparent 12px 24px),repeating-linear-gradient(90deg,#fff7 0 12px,#ffc9db 12px 24px)}.op-v2.tpl-hello .op-editorial{font:bold italic 42px Georgia,serif;transform:rotate(-7deg);bottom:4%;color:#fff2b1;-webkit-text-stroke:1px #ca6479}
+.op-v2.tpl-cafe .media-col{inset:0 0 0 19%!important;clip-path:polygon(4% 0,100% 0,100% 100%,0 100%,2% 75%,0 50%,3% 25%)}.op-v2.tpl-cafe .op-canvas{background:radial-gradient(#8a634c44 .7px,transparent .8px) 0 0/5px 5px,#d7b68e}.op-v2.tpl-cafe .op-editorial{bottom:8%;left:3%;background:#f8ecd9;color:#5b3b25;padding:10px 22px;transform:rotate(-4deg);text-shadow:none}
+.op-v2.tpl-sea .media-col{inset:0!important}.op-v2.tpl-sea .media-stage{mask-image:linear-gradient(90deg,#000 52%,#0006 78%,transparent)!important}.op-v2.tpl-sea .op-canvas{background:#eff8f6}.op-v2.tpl-sea .op-editorial{left:auto;right:5%;color:#20567b;text-shadow:none;font-size:30px}.op-v2.tpl-sea:after{content:'≋ ≋ ≋';position:absolute;bottom:2%;right:3%;z-index:4;color:#227b9a;font-size:36px;opacity:.65}
+.op-v2.tpl-city{border:9px solid #121212!important;border-radius:0!important}.op-v2.tpl-city .media-col{inset:0!important}.op-v2.tpl-city .slide-layer>img{filter:grayscale(1)}.op-v2.tpl-city .op-editorial{font:500 28px Arial,sans-serif;letter-spacing:8px;text-transform:uppercase}
+.op-v2.tpl-tea .media-col{inset:3% 3% 3% 3%!important;clip-path:polygon(0 0,100% 0,100% 88%,83% 100%,0 100%)}.op-v2.tpl-tea .op-canvas{background:repeating-radial-gradient(circle at 0 0,#e8edd3 0 9px,#b4c291 10px 11px)}.op-v2.tpl-tea .op-editorial{writing-mode:vertical-rl;left:auto;right:5%;bottom:12%;background:#eff1d7da;color:#32482c;padding:16px 8px;text-shadow:none}
+.op-v2.tpl-dusk .media-col{inset:0!important}.op-v2.tpl-dusk .media-stage{mask-image:linear-gradient(#000 55%,#0008 80%,transparent)!important}.op-v2.tpl-dusk .op-canvas{background:#bba0d5}.op-v2.tpl-dusk .op-editorial{bottom:5%;left:8%;font-size:32px;letter-spacing:7px}
+.op-v2.tpl-sport{border:0!important}.op-v2.tpl-sport .media-col{inset:0 0 0 8%!important;clip-path:polygon(6% 0,100% 0,100% 93%,85% 100%,0 100%)}.op-v2.tpl-sport .op-canvas{background:linear-gradient(145deg,#2448ff 0 32%,#d7ff00 32%)}.op-v2.tpl-sport .op-editorial{writing-mode:vertical-rl;left:2%;bottom:8%;transform:rotate(180deg);font:bold italic 34px Arial,sans-serif}
+.op-v2.tpl-street{border-block:10px double #b65e3c!important}.op-v2.tpl-street .media-col{inset:0 3%!important}.op-v2.tpl-street .op-canvas{background:repeating-conic-gradient(#af5236 0 25%,#f8e2bc 0 50%) 0/18px 18px}.op-v2.tpl-street .op-editorial{background:#fff0dada;color:#923f2a;padding:6px 14px;text-shadow:none}
+.op-v2.tpl-ballet .media-col{inset:0 0 0 10%!important}.op-v2.tpl-ballet .media-stage{mask-image:linear-gradient(90deg,transparent,#000 18%)!important}.op-v2.tpl-ballet .op-canvas{background:#f9e7e3}.op-v2.tpl-ballet .op-editorial{left:4%;bottom:6%;font-size:32px;color:#8f3652;background:#fff8;padding:5px 12px;text-shadow:none}
+.op-v2.shape-round .media-stage{border-radius:28px!important}.op-v2.shape-circle .media-col{inset:2% 16%!important}.op-v2.shape-circle .media-stage{border-radius:50%!important;aspect-ratio:auto!important}.op-v2.shape-arch .media-stage{border-radius:48% 48% 0 0!important}.op-v2.shape-torn .media-stage{clip-path:polygon(0 2%,20% 0,40% 3%,60% 0,80% 2%,100% 0,98% 30%,100% 60%,98% 100%,75% 98%,50% 100%,25% 97%,0 100%,2% 60%)}.op-v2.shape-wave .media-stage{border-radius:20% 5% 18% 5% / 10% 20% 10% 20%!important}
+.op-v2.mode-split .media-col{left:0!important;right:0!important;width:75%!important}.op-v2.mode-split .op-copy{background:rgb(14 22 22 / var(--op-panel))!important}
+.op-v2.transition-slide .slide-layer{transform:translateX(100%)}.op-v2.transition-slide .slide-layer.active{transform:translateX(0)}.op-v2.transition-zoom .slide-layer{transform:scale(1.13)}.op-v2.transition-zoom .slide-layer.active{transform:scale(1)}.op-v2.transition-wipe .slide-layer{clip-path:inset(0 100% 0 0)}.op-v2.transition-wipe .slide-layer.active{clip-path:inset(0)}
+.modal-card:has(.studio-shell){width:min(1440px,96vw)}
+/* Keep preview and controls together; never require scrolling back to the image. */
+.studio-stage-row{display:grid!important;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto minmax(0,1fr);align-items:start!important;gap:10px!important}
+.studio-live-stage{grid-column:1;grid-row:1/span 2;position:sticky;top:10px;padding:6px!important;align-self:start}
+.studio-tool-rail{grid-column:2;grid-row:1;width:auto!important;flex-direction:row!important;gap:6px!important;justify-content:stretch!important}
+.studio-tool-rail .studio-rail-btn{flex:1;min-width:0;width:auto!important;min-height:44px!important;padding:8px!important;display:flex;flex-direction:row;gap:5px;font-size:13px!important;border-width:1px!important;border-radius:9px!important}
+.studio-tool-rail .sr-ico{font-size:17px!important}
+.studio-active-panel{grid-column:2;grid-row:2;max-height:65vh;overflow-y:auto;overscroll-behavior:contain;padding:12px!important;min-width:0;border-width:1px!important;border-radius:10px!important}
+.studio-live-stage #studioPreviewBox .op-v2 .media-stage{max-height:none!important}
+.studio-active-panel .op-controls{padding:0;background:none;border:0;margin:0}.studio-active-panel .op-controls-grid{grid-template-columns:1fr;gap:10px}
+.studio-active-panel .field-lbl{margin-top:10px!important}.studio-active-panel select,.studio-active-panel textarea,.studio-active-panel input{font-size:14px!important}
+.op-quickbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0}.op-quickbar label{font-size:12px;display:flex;gap:5px;align-items:center}.op-quickbar select{max-width:180px;padding:6px;font-size:13px}
+.op-photo-strip{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.op-photo-select{flex:none;width:60px;height:48px;padding:2px;border:2px solid #d2d7cc;border-radius:6px;position:relative;background:white}.op-photo-select.on{border-color:#367453}.op-photo-select img{width:100%;height:100%;object-fit:cover;border-radius:3px}.op-photo-select span{position:absolute;bottom:0;right:2px;background:#fff;color:#22342a;font-size:10px;padding:0 3px}
+.op-editor-note{font-size:12px;color:var(--muted);margin:5px 0}.op-group-photos{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.op-group-photos label{display:flex;gap:4px;align-items:center;font-size:12px}.op-group-photos input{width:auto!important}.op-group-row{padding:10px 0;border-bottom:1px solid #d4d8cd}.op-group-row textarea{min-height:65px}.op-group-actions{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+#studioPreviewBox .op-copy{cursor:grab;touch-action:none;outline:1px dashed #fff7}#studioPreviewBox .op-copy:active{cursor:grabbing}#studioPreviewBox .media-col{touch-action:none;cursor:move}
+@media(max-width:900px){.studio-stage-row{grid-template-columns:minmax(0,1fr) 280px}.studio-active-panel{max-height:58vh}}
+@media(max-width:680px){.studio-stage-row{display:flex!important;flex-direction:column!important}.studio-live-stage{position:sticky;top:0;z-index:12;width:100%;box-sizing:border-box;background:var(--surface);border-radius:10px!important}.studio-tool-rail{width:100%!important}.studio-active-panel{width:100%;box-sizing:border-box;max-height:42vh}.op-quickbar{gap:5px}.op-quickbar select{max-width:135px}.op-v2 .op-signature{font-size:9px}.op-v2 .op-editorial{font-size:20px!important}}
+@media(prefers-reduced-motion:reduce){.op-v2 .slide-layer{transition:opacity .1s!important;transform:none!important}}
+
+</style>
+<style>
+/* Each slide owns its image window; card-level styles no longer force all photos into one shape. */
+.op-design.op-v2.op-v3 .media-col{inset:0!important;width:100%!important;clip-path:none!important}
+.op-design.op-v2.op-v3 .media-stage{border-radius:0!important;clip-path:none!important;mask-image:none!important;width:100%!important;height:100%!important;aspect-ratio:auto!important}
+.op-design.op-v2.op-v3 .slide-layer{background:transparent!important}
+.op-v3 .op-photo-window{position:absolute;inset:0;overflow:hidden;mask-size:100% 100%;mask-position:center;mask-repeat:no-repeat;background:#d8d9cb}
+.op-v3 .op-photo-window>img,.op-v3 .op-photo-window>video,.op-v3 .op-photo-window>iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;max-width:none!important;border-radius:0!important;transform-origin:center;pointer-events:none}
+.op-v3 .window-full{inset:0}.op-v3 .window-round{inset:3%;border-radius:7%}
+.op-v3 .window-half_left{inset:0 34% 0 0}.op-v3 .window-half_right{inset:0 0 0 34%}.op-v3 .window-half_top{inset:0 0 27% 0}
+.op-v3 .window-arch{inset:3% 9% 0;border-radius:48% 48% 0 0}
+.op-v3 .window-circle{inset:3% 16%;border-radius:50%}
+.op-v3 .window-heart{inset:2% 7% 0}
+.op-v3 .window-wave{inset:2% 0}.op-v3 .window-wave_left{inset:0 8% 0 0}.op-v3 .window-wave_right{inset:0 0 0 8%}
+.op-v3 .window-scallop{inset:3%}.op-v3 .window-blob{inset:2% 3%}
+.op-v3 .window-torn{inset:3% 3%;clip-path:polygon(1% 2%,9% 0,17% 2%,26% 0,35% 3%,44% 0,53% 2%,62% 0,72% 2%,81% 0,90% 2%,99% 0,98% 14%,100% 28%,98% 43%,100% 58%,98% 73%,100% 88%,98% 100%,88% 98%,77% 100%,66% 97%,55% 100%,44% 98%,33% 100%,22% 97%,11% 100%,0 98%,2% 84%,0 68%,2% 53%,0 38%,2% 22%)}
+.op-v3 .window-diagonal{inset:0;clip-path:polygon(0 0,100% 0,77% 100%,0 100%)}
+.op-v3 .window-ticket{inset:4% 2%;clip-path:polygon(0 0,42% 0,43% 4%,45% 6%,48% 7%,51% 6%,53% 4%,54% 0,100% 0,100% 100%,54% 100%,53% 96%,51% 94%,48% 93%,45% 94%,43% 96%,42% 100%,0 100%)}
+.op-v3 .op-editorial{pointer-events:none}.op-v3 .op-signature{pointer-events:none}
+.op-shape-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}
+.op-shape-choice{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--surface);color:var(--ink);border:1px solid #c6cebf;border-radius:7px;padding:7px 3px;font-size:11px;cursor:pointer;min-width:0}
+.op-shape-choice.on{outline:2px solid #397552;outline-offset:1px}.op-shape-swatch{display:block;position:relative;width:58px;height:38px;background:#eee5d3;overflow:hidden}.op-shape-swatch .op-photo-window{background:linear-gradient(140deg,#5b9b91,#97baa1 45%,#f1c782)}
+.op-photo-select small{position:absolute;top:0;left:0;background:#18382dd9;color:white;font-size:8px;padding:2px;max-width:52px;white-space:nowrap;overflow:hidden}
+.op-photo-scope{margin:0 0 10px;font-size:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+</style>
+<style>.op-design .media-stage.is-transition-priming .slide-layer{transition:none!important}</style>
 </head>
 <body>
   <!-- 本機預覽條（填入 Google Apps Script 網址後自動完全隱藏） -->
@@ -4274,7 +4549,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/10 21:50'
+  BUILD_TIME: '2026/12/10 22:42 · Photo Shapes 3'
 };
 
 </script>
@@ -4334,7 +4609,8 @@ window.I18N = {
       static: '靜態純淨'
     },
     introPhotoCapPh: '寫一句關於這張照片與自己的話（簡短即可）',
-    introPhotoProgress: '第一個任務進度：已放入 {n} / 10 張照片',
+    introPhotoProgress: '自己的拼圖：已收集 {n} / 10 個片段',
+    introReflection: '你有多了解自己？從喜歡的事物、日常習慣，到讓你心動的小小瞬間，挑選十個照片或 5 秒內的影片片段，拼出屬於你的樣子。\n\n不必刻意精彩，平凡的日常也藏著獨一無二的你。讓新朋友認識你，也在挑選之間，重新認識自己。\n\n集齊十個片段並發布自我介紹，就能解鎖照片日記，開始分享往後的生活。',
     writeDiaryToday: '＋ 寫今天的日記',
     diaryEntriesCount: '{n} 篇日記 · {p} 張照片',
     diaryEmptyMine: '你的日記本還是空的！每天看到有趣的事都能拍一張傳上來，累積成你的專屬膠卷。',
@@ -4417,7 +4693,7 @@ window.I18N = {
     noPostsYet: '這裡還沒有貼文，快來當第一個分享的人吧！',
 
     // 創作器 Studio
-    studioIntroTitle: '🎬 我的 10 張照片自介小電影',
+    studioIntroTitle: '🎬 十個片段，拼成我的樣子',
     studioRelayTitle: '📮 寫下本輪友伴信札',
     studioDailyTitle: '📸 隨手拍分享',
     step1Photos: '上傳照片／5 秒短片 ＋ 寫下英文內容（限 100 英文字）',
@@ -4620,8 +4896,8 @@ window.I18N = {
       featured: { code: '06', name: '精選時刻之星', desc: '作品登上封面精選時刻' }
     },
     diaryLockedBtn: '🔒 寫今天的日記（先完成 10 張自介）',
-    diaryLockedToast: '請先完成「MISSION 01 · 10 張照片自我介紹」（目前 {n}/10 張），就能解鎖日常日記功能！',
-    diaryLockedNote: '🔒 尚未解鎖日常日記：先完成上方「10 張照片自我介紹」（目前 {n}/10 張），即可自由上傳每日 moments！',
+    diaryLockedToast: '請先完成「MISSION 01 · 十個片段認識自己」（目前 {n}/10 個），就能解鎖日常日記功能！',
+    diaryLockedNote: '🔒 尚未解鎖日常日記：先完成上方「10 張照片自我介紹」（目前 {n}/10 個），即可自由上傳每日 moments！',
     badgesCompactView: '查看可集哪些章 ↗',
     passportCompactView: '查看集章名單 ▾',
     diaryEmptyUnified: '請先完成第一個任務「用 {target} 張照片介紹自己」（目前 {n}/{target} 張，每張寫一句話），完成後即可解鎖日常日記，隨時記錄生活、累積成專屬 35mm 膠卷！',
@@ -4650,8 +4926,8 @@ window.I18N = {
     briefingSub: '以下是你目前還沒看、還沒留言的作品與待辦任務（關掉後上方提醒列會一直保留喔）',
     briefingTeacherSub: '老師快速總覽：學生自介進度、最新未看與未留言的作品。',
     briefingMyTasks: '📌 我的待辦任務',
-    briefingTaskIntroTodo: 'MISSION 01 · 10 張照片自我介紹（目前 {n}/10 張，完成即解鎖日常日記）',
-    briefingTaskIntroDone: '✅ MISSION 01 · 10 張照片自我介紹已完成，日常日記已解鎖！',
+    briefingTaskIntroTodo: 'MISSION 01 · 十個片段認識自己（目前 {n}/10 個，完成即解鎖日常日記）',
+    briefingTaskIntroDone: '✅ MISSION 01 · 十個片段認識自己已完成，日常日記已解鎖！',
     briefingTaskRelayTodo: '🎯 本輪友伴信札（Round {r}）輪到你寄信囉！',
     briefingUnviewedTitle: '👀 還沒看的作品（{n}）',
     briefingUncommentedTitle: '💬 還沒留言的作品（{n}）',
@@ -4720,6 +4996,7 @@ window.I18N = {
     groupTeacherSelf: '老師（本人）',
     groupJP: '日本岩ヶ崎',
     groupTW: '台灣 {g} 組',
+    rosterGroupTag: '{g}組',
     teamTagTWGroup: '台灣 · {g}組',
     teamTagJP: '日本 · 岩ヶ崎',
     relayNotStartedHint: '第 1 輪友伴信札尚未開啟——等老師按下「開啟下一輪」完成隨機配對後，輪到的同學就會在這裡看到自己的信札任務卡！現在先到「照片日記」完成你的 10 張照片自我介紹吧。',
@@ -4879,7 +5156,8 @@ window.I18N = {
       static: 'Clean Static'
     },
     introPhotoCapPh: 'One short sentence about yourself for this photo',
-    introPhotoProgress: 'Mission 01 Progress: {n} / 10 photos added',
+    introPhotoProgress: 'Pieces of me: {n} / 10 moments collected',
+    introReflection: 'How well do you know yourself? Choose ten photos or video clips of up to five seconds—from your favourite things and daily habits to little moments that move you—to create a portrait of yourself.\n\nThere is no need to be extraordinary. Your everyday life holds what makes you unique. Let new friends get to know you, and discover yourself along the way.\n\nComplete all ten moments and publish your introduction to unlock Photo Diary and start sharing your everyday life.',
     writeDiaryToday: '+ Add Today’s Diary',
     diaryEntriesCount: '{n} entries · {p} photos',
     diaryEmptyMine: 'Your diary is ready! Share a photo & thought any day to build your own film reel.',
@@ -4958,7 +5236,7 @@ window.I18N = {
     filterMovie: '🎬 Photo-Movies',
     noPostsYet: 'No posts yet — be the first to share!',
 
-    studioIntroTitle: '🎬 My 10-Photo Intro Movie',
+    studioIntroTitle: '🎬 Ten moments, a portrait of me',
     studioRelayTitle: '📮 Write My Dear Pal Card',
     studioDailyTitle: '📸 Share a Daily Snap',
     step1Photos: 'Upload Photos / ≤5s Videos & Write in English (max 100 words)',
@@ -5155,7 +5433,7 @@ window.I18N = {
       featured: { code: '06', name: 'Cover Star', desc: 'Featured in Highlights' }
     },
     diaryLockedBtn: '🔒 Add Diary (Finish 10-Photo Intro First)',
-    diaryLockedToast: 'Complete MISSION 01 (10-photo self-intro, currently {n}/10) first to unlock daily diary posting!',
+    diaryLockedToast: 'Complete MISSION 01 (10-photo/video self-intro, currently {n}/10) first to unlock daily diary posting!',
     diaryLockedNote: '🔒 Daily Diary Locked: Finish your 10-photo self-intro above ({n}/10 so far) to unlock posting daily moments anytime!',
     badgesCompactView: 'View Badges ↗',
     passportCompactView: 'View Stamp List ▾',
@@ -5255,6 +5533,7 @@ window.I18N = {
     groupTeacherSelf: 'Teacher (You)',
     groupJP: 'Iwagasaki (JP)',
     groupTW: 'Taiwan Group {g}',
+    rosterGroupTag: 'Group {g}',
     teamTagTWGroup: 'Taiwan · Group {g}',
     teamTagJP: 'Japan · Iwagasaki',
     relayNotStartedHint: 'Round 1 has not started yet. Once a teacher starts Round 1 and matches partners, your mission card will appear right here! Meanwhile, head to Photo Diary to finish your 10-photo self-intro.',
@@ -5413,7 +5692,8 @@ window.I18N = {
       static: 'シンプル静止'
     },
     introPhotoCapPh: 'この写真と自分についての短いひとこと',
-    introPhotoProgress: 'ミッション01 進捗：{n} / 10 枚',
+    introPhotoProgress: 'わたしのかけら：{n} / 10 個',
+    introReflection: '自分のことを、どれくらい知っていますか。好きなもの、毎日の習慣、心が動く小さな瞬間から、写真や5秒以内の動画を十個選び、あなたらしい姿を描いてみましょう。\n\n特別な場面でなくても大丈夫。何気ない日常にも、あなたらしさが隠れています。新しい友だちに自分を伝えながら、自分自身にも出会い直してみませんか。\n\n十個の場面をそろえて自己紹介を公開すると、写真日記が使えるようになります。',
     writeDiaryToday: '＋ 今日の日記を書く',
     diaryEntriesCount: '日記 {n}件 · 写真 {p}枚',
     diaryEmptyMine: 'まだ日記がありません。毎日のちょっとした写真を投稿してフィルムを作ろう！',
@@ -5445,7 +5725,7 @@ window.I18N = {
     sideTW: '中山高校の番',
 
     introTitle: '👋 自己紹介ウォール（写真10枚ムービー）',
-    introSub: '名前をタップすると、写真10枚の自己紹介ムービーが見られます！あいさつを送ろう！',
+    introSub: '名前をタップすると、写真・動画10個の自己紹介ムービーが見られます！あいさつを送ろう！',
     makeMyIntro: '🎬 自分の自己紹介を作る・編集',
     passportTitle: '🛂 ともだちパスポート',
     passportDescTW: '日本の5人の自己紹介を見てあいさつするとバッジがもらえるよ！',
@@ -5492,7 +5772,7 @@ window.I18N = {
     filterMovie: '🎬 写真ムービー',
     noPostsYet: 'まだ投稿がありません。さいしょの1枚をシェアしてみよう！',
 
-    studioIntroTitle: '🎬 写真10枚の自己紹介ムービー',
+    studioIntroTitle: '🎬 十の場面で、わたしを描く',
     studioRelayTitle: '📮 ともだち便りを書く',
     studioDailyTitle: '📸 まいにち写真をシェア',
     step1Photos: '写真・5秒以内の動画 ＆ 英語メッセージ（100語以内）',
@@ -5681,16 +5961,16 @@ window.I18N = {
     spotlightUnlocked: '★「特集」への掲載資格をゲット！',
     spotlightLockedHint: '日記5件・ともだち便り3回・交流10回のいずれかを達成すると「表紙の特集」へ投稿を載せられます！（現在：日記{d}/5・便り{r}/3・交流{i}/10）',
     badgeDefs: {
-      self: { code: '01', name: '自分を知る人', desc: '写真10枚の自己紹介を完了' },
+      self: { code: '01', name: '自分を知る人', desc: '写真・動画10個の自己紹介を完了' },
       passport: { code: '02', name: 'パスポート制覇', desc: '全員の自己紹介にあいさつ' },
       diary5: { code: '03', name: 'フィルム収集家', desc: '日常日記を5件投稿' },
       relay3: { code: '04', name: 'ペンパル名人', desc: 'ともだち便りを3回完了' },
       social10: { code: '05', name: 'リアクション王', desc: 'コメント・スタンプ10回' },
       featured: { code: '06', name: '表紙スター', desc: '特集モーメントに掲載' }
     },
-    diaryLockedBtn: '🔒 日記を書く（先に写真10枚の自己紹介を完了）',
-    diaryLockedToast: '先に「MISSION 01・写真10枚の自己紹介」（現在 {n}/10枚）を完了すると、日常日記が使えるようになります！',
-    diaryLockedNote: '🔒 日常日記はロック中：上の「写真10枚の自己紹介」（現在 {n}/10枚）を完了すると解放されます！',
+    diaryLockedBtn: '🔒 日記を書く（先に写真・動画10個の自己紹介を完了）',
+    diaryLockedToast: '先に「MISSION 01・写真・動画10個の自己紹介」（現在 {n}/10枚）を完了すると、日常日記が使えるようになります！',
+    diaryLockedNote: '🔒 日常日記はロック中：上の「写真・動画10個の自己紹介」（現在 {n}/10枚）を完了すると解放されます！',
     badgesCompactView: 'バッジ一覧を見る ↗',
     passportCompactView: 'スタンプ一覧 ▾',
     diaryEmptyUnified: 'まずは最初のミッション「写真{target}枚で自己紹介」（現在 {n}/{target}枚・各1フレーズ）から始めよう！完了すると日常日記が解放され、35mmフィルムに記録できます！',
@@ -5719,8 +5999,8 @@ window.I18N = {
     briefingSub: 'まだ見ていない投稿・まだコメントしていない投稿の確認リストです（閉じても上のバーにずっと表示されます）',
     briefingTeacherSub: '先生用クイック確認：自己紹介の進捗と、未確認・未コメントの生徒投稿。',
     briefingMyTasks: '📌 自分のミッション',
-    briefingTaskIntroTodo: 'MISSION 01 · 写真10枚の自己紹介（現在 {n}/10枚・完了で日記機能が解放）',
-    briefingTaskIntroDone: '✅ MISSION 01 · 写真10枚の自己紹介クリア！日常日記が解放されました！',
+    briefingTaskIntroTodo: 'MISSION 01 · 写真・動画10個の自己紹介（現在 {n}/10枚・完了で日記機能が解放）',
+    briefingTaskIntroDone: '✅ MISSION 01 · 写真・動画10個の自己紹介クリア！日常日記が解放されました！',
     briefingTaskRelayTodo: '🎯 今回のともだち便り（第 {r} 回）はあなたの番です！',
     briefingUnviewedTitle: '👀 まだ見ていない投稿（{n}）',
     briefingUncommentedTitle: '💬 まだコメントしていない投稿（{n}）',
@@ -5789,9 +6069,10 @@ window.I18N = {
     groupTeacherSelf: '先生（ご本人）',
     groupJP: '日本・岩ヶ崎',
     groupTW: '台湾 {g}組',
+    rosterGroupTag: '{g}組',
     teamTagTWGroup: '台湾 · {g}組',
     teamTagJP: '日本 · 岩ヶ崎',
-    relayNotStartedHint: '第1回ともだち便りはまだ開始前です。先生が「次の回を開始」を押してペアが決まると、ここにカードが表示されます！それまでは「フォト日記」で写真10枚の自己紹介を完成させよう。',
+    relayNotStartedHint: '第1回ともだち便りはまだ開始前です。先生が「次の回を開始」を押してペアが決まると、ここにカードが表示されます！それまでは「フォト日記」で写真・動画10個の自己紹介を完成させよう。',
     relayEmptyWaiting: '12/14 スタート！先生が第1回を開始すると、みんなのともだち便りがここに並びます。',
     relayCardSlot1Top: 'MON · JP',
     relayCardSlot1Sub: '12/14 第1回スタート',
@@ -6484,7 +6765,7 @@ window.createDemoState = function () {
       vid.playsInline = true;
       vid.onloadedmetadata = () => {
         const dur = vid.duration;
-        if (!isNaN(dur) && dur > 5.3) {
+        if (!Number.isFinite(dur) || dur <= 0 || dur > 5) {
           URL.revokeObjectURL(objUrl);
           reject({ code: 'TOO_LONG', duration: dur.toFixed(1) });
           return;
@@ -6499,7 +6780,7 @@ window.createDemoState = function () {
             url: dataUrl,
             base64: dataUrl.split(',')[1] || '',
             mime: file.type || 'video/mp4',
-            duration: isNaN(dur) ? 5 : Number(dur.toFixed(1))
+            duration: dur
           });
         };
         reader.onerror = () => {
@@ -7020,6 +7301,8 @@ window.createDemoState = function () {
       stage.dataset.mounted = '1';
 
       const slides = Array.from(stage.querySelectorAll('.slide-layer'));
+      stage.querySelectorAll('video[data-drive-video]').forEach(video=>window.PalDesign.resolveVideo(video));
+      const hasVideo=slides.some(slide=>slide.tagName==='VIDEO'||!!slide.querySelector('video'));
       const dots = Array.from(stage.querySelectorAll('.gif-dot, .mc-dot'));
       const capEl = stage.querySelector('.slide-caption span');
       const capWrap = stage.querySelector('.slide-caption');
@@ -7037,12 +7320,13 @@ window.createDemoState = function () {
       const circleBtns = circleStrip ? Array.from(circleStrip.querySelectorAll('.circle-thumb')) : [];
 
       let idx = 0;
-      let playing = slides.length > 1;
+      let playing = slides.length > 1 || hasVideo;
       let timer = null;
       let forceFitMode = 'auto'; // 'auto' | 'contain' | 'cover'
 
       const getSlideRatio = (el) => {
         if (!el) return 0;
+        if(el.classList.contains('slide-layer')&&el.querySelector('img,video'))el=el.querySelector('img,video');
         if (el.tagName === 'IMG' && el.naturalWidth && el.naturalHeight) return el.naturalWidth / el.naturalHeight;
         if (el.tagName === 'VIDEO' && el.videoWidth && el.videoHeight) return el.videoWidth / el.videoHeight;
         return 0;
@@ -7104,6 +7388,11 @@ window.createDemoState = function () {
       });
 
       const show = (nextIdx) => {
+        if(!slides.length)return;
+        if (stage.dataset.designTransition === 'mixed') {
+          const card=stage.closest('.op-design');
+          if(card){ card.classList.remove('transition-fade','transition-slide','transition-zoom','transition-wipe'); card.classList.add('transition-'+['fade','slide','zoom','wipe'][nextIdx%4]); }
+        }
         const prevIdx = idx;
         idx = (nextIdx + slides.length) % slides.length;
         slides.forEach((s, i) => {
@@ -7113,6 +7402,8 @@ window.createDemoState = function () {
         });
         dots.forEach((d, i) => d.classList.toggle('on', i === idx));
         circleBtns.forEach((c, i) => c.classList.toggle('on', i === idx));
+        if(slides[idx]?.dataset.photoDesign){try{window.PalDesign.applyPhoto(postcardEl,JSON.parse(slides[idx].dataset.photoDesign));}catch(e){console.error(e)}}
+        if(slides[idx]?.dataset.designText){try{window.PalDesign.applyText(postcardEl,JSON.parse(slides[idx].dataset.designText));}catch(e){console.error(e)}}
         const caption = slides[idx]?.dataset.caption || '';
         if (syncedCommentEl) {
           syncedCommentEl.textContent = caption;
@@ -7120,34 +7411,53 @@ window.createDemoState = function () {
           capEl.textContent = caption;
           capWrap.hidden = !caption;
         }
+        slides.forEach((slide,i)=>{
+          const video=slide.tagName==='VIDEO'?slide:slide.querySelector('video');
+          if(video){if(i===idx){video.currentTime=0;video.play()?.catch(()=>{});}else video.pause();}
+        });
         applySmartFit(slides[idx]);
+        stage._onShow?.(idx);
       };
 
       const startTimer = () => {
-        if (timer) clearInterval(timer);
+        if (timer) { clearInterval(timer); activeTimers.delete(timer); }
         if (slides.length <= 1) return;
-        timer = setInterval(() => {
+        const current=slides[idx];
+        const clip=current?.tagName==='VIDEO'?current:current?.querySelector('video');
+        const delay=clip?Math.max(speed,Math.min(5,Number(clip.duration)||5)*1000):speed;
+        timer = setTimeout(() => {
           if (!document.body.contains(stage)) {
             clearInterval(timer);
             activeTimers.delete(timer);
             return;
           }
           show(idx + 1);
-        }, speed);
+          startTimer();
+        }, delay);
         activeTimers.add(timer);
       };
 
       const togglePlayState = () => {
-        if (slides.length <= 1) return;
+        if (slides.length <= 1 && !hasVideo) return;
         playing = !playing;
         if (playBtn) {
           playBtn.textContent = playing ? '⏸' : '▶';
           playBtn.classList.toggle('is-paused', !playing);
         }
+        const activeVideo=slides[idx]?.tagName==='VIDEO'?slides[idx]:slides[idx]?.querySelector('video');
+        if(activeVideo){if(playing)activeVideo.play()?.catch(()=>{});else activeVideo.pause();}
         if (playing) startTimer();
         else if (timer) { clearInterval(timer); activeTimers.delete(timer); timer = null; }
       };
 
+      stage._showAt = (n) => show(n);
+      stage._setPlaying = (value) => {
+        playing=!!value&&(slides.length>1||hasVideo);
+        const video=slides[idx]?.tagName==='VIDEO'?slides[idx]:slides[idx]?.querySelector('video');
+        if(video){if(playing)video.play()?.catch(()=>{});else video.pause();}
+        if(playBtn)playBtn.textContent=playing?'⏸':'▶';
+        if(playing)startTimer();else if(timer){clearInterval(timer);activeTimers.delete(timer);timer=null;}
+      };
       stage._stepNext = () => {
         if (slides.length > 1) {
           show(idx + 1);
@@ -7155,11 +7465,13 @@ window.createDemoState = function () {
         }
       };
 
+      show(0);
       if (slides.length > 1 && playing) startTimer();
 
       // 兩張以上：點照片本身就能像 GIF 一樣暫停／繼續播放！
       if (slides.length > 1) {
         stage.onclick = (e) => {
+          if(stage._ignoreClick){stage._ignoreClick=false;return;}
           if (e.target.closest('button') || e.target.closest('.gif-dot')) return;
           togglePlayState();
         };
@@ -7424,7 +7736,7 @@ window.createDemoState = function () {
             ? `<div class="pc-marquee-wrap"><p class="pc-comment pc-marquee-inner">${esc(rawComment)}</p></div>`
             : `<p class="pc-comment">${esc(rawComment)}</p>`;
 
-    const cardHtml = `
+    const cardHtml = window.PalDesign ? window.PalDesign.render(item, opts, photoSrc, esc) : `
       <article class="postcard pc-style-${esc(style)} pc-layout-${esc(layout)}" data-post-id="${esc(itemId)}">
         <div class="pc-inner">
           <div class="pc-body-grid">
@@ -7797,12 +8109,13 @@ window.createDemoState = function () {
     return (state.intros || []).some((i) => i.userId === u.id && Array.isArray(i.photos) && i.photos.length > 0);
   }
 
-  // 完成 10 張照片自我介紹後，才解鎖「照片日記」日常上傳功能（測試區只需 1 張即可快速體驗！）
+  // 只有已發布的十個照片／短影片自我介紹片段可以解鎖日記；草稿不計入，正式與測試區規則一致。
   function hasCompletedIntro(u) {
     if (!u) return false;
     if (u.role === 'teacher') return true;
-    const minNeeded = sandboxMode ? 1 : 10;
-    return isClaimed(u) && getIntroPhotoCount(u) >= minNeeded;
+    const minNeeded = 10;
+    const intro=(state.intros||[]).find(i=>i.userId===u.id);
+    return isClaimed(u) && getIntroPhotoCount(u) === minNeeded && intro?.photos?.length===10;
   }
 
   // ===== 未看／未留言追蹤（本機記錄已看 ＋ 雲端同步留言／印章）=====
@@ -9331,15 +9644,20 @@ window.createDemoState = function () {
       `;
     }
 
-    const renderGroup = (title, list, teamCode) => {
+    const renderGroupRow = (schoolName, list, teamCode, groupLetter) => {
       const myStamped = new Set((state.passports || []).filter((p) => p.viewerId === me?.id).map((p) => p.targetUserId));
+      const cellTint = teamCode === 'JP' ? 'is-jp' : (groupLetter === 'B' ? 'is-tw-b' : 'is-tw-a');
+      const flagLabel = teamCode === 'JP' ? '🇯🇵 JAPAN' : '🇹🇼 TAIWAN';
+      const groupBadge = groupLetter ? `<span class="roster-group-pill">${esc(t('rosterGroupTag', { g: groupLetter }))}</span>` : '';
 
       return `
-        <div style="margin-bottom:22px">
-          <div class="section-head" style="margin-bottom:8px">
-            <h3 style="font-size:18px">${esc(title)} <span class="pill ${teamCode === 'JP' ? 'pill-jp' : 'pill-tw'}">${list.length}</span></h3>
+        <div class="roster-row-6x1">
+          <div class="roster-school-cell ${cellTint}">
+            <span class="roster-school-flag">${flagLabel}</span>
+            <span class="roster-school-name">${esc(schoolName)}</span>
+            ${groupBadge}
           </div>
-          <div class="roster-grid">
+          <div class="roster-people-track">
             ${list.map((u) => {
               const claimed = isClaimed(u);
               const intro = (state.intros || []).find((i) => i.userId === u.id);
@@ -9353,7 +9671,7 @@ window.createDemoState = function () {
               const shortInit = nameText.slice(0, 2);
 
               return `
-                <button type="button" class="member-avatar-tile ${claimed ? '' : 'unclaimed'} ${unseenCount > 0 ? 'has-unseen' : ''}" data-action="open-member" data-uid="${esc(u.id)}">
+                <button type="button" class="roster-person-cell ${claimed ? '' : 'unclaimed'} ${unseenCount > 0 ? 'has-unseen' : ''}" data-action="open-member" data-uid="${esc(u.id)}">
                   <span class="member-avatar-ring">
                     <span class="member-avatar-img">
                       ${coverImg ? `<img src="${esc(coverImg)}" alt="">` : esc(shortInit)}
@@ -9372,6 +9690,11 @@ window.createDemoState = function () {
 
     const twSchool = state.settings.schoolTW?.[lang] || '基隆市立中山高中';
     const jpSchool = state.settings.schoolJP?.[lang] || '日本岩ヶ崎高校';
+    const twGroupA = twList.filter((u) => getTwGroup(u) === 'A');
+    const twGroupB = twList.filter((u) => getTwGroup(u) === 'B');
+    const twRowsHtml = (!sandboxMode && twGroupA.length && twGroupB.length)
+      ? `${renderGroupRow(twSchool, twGroupA, 'TW', 'A')}${renderGroupRow(twSchool, twGroupB, 'TW', 'B')}`
+      : renderGroupRow(twSchool, twList, 'TW', '');
 
     el.innerHTML = `
       <div class="page-top-bar" style="margin-bottom:16px">
@@ -9391,8 +9714,8 @@ window.createDemoState = function () {
       </div>
 
       ${passportHtml}
-      ${renderGroup(`JAPAN · ${jpSchool}`, jpList, 'JP')}
-      ${renderGroup(`TAIWAN · ${twSchool}`, twList, 'TW')}
+      ${renderGroupRow(jpSchool, jpList, 'JP', '')}
+      ${twRowsHtml}
     `;
   }
 
@@ -10147,6 +10470,7 @@ window.createDemoState = function () {
             ...data,
             photos: (data.photos || []).map((p) => ({
               mediaType: p.mediaType || 'photo',
+              duration: p.duration,
               fileId: p.fileId || '',
               url: (p.url && p.url.length < 400) ? p.url : '',
               mime: p.mime || 'image/jpeg',
@@ -10192,6 +10516,7 @@ window.createDemoState = function () {
           if ((lsData.savedAt || 0) > (idbData.savedAt || 0)) {
             return {
               ...idbData,
+              design: lsData.design ?? idbData.design,
               displayName: lsData.displayName ?? idbData.displayName,
               comment: lsData.comment ?? idbData.comment,
               question: lsData.question ?? idbData.question,
@@ -10236,6 +10561,7 @@ window.createDemoState = function () {
   function saveCurrentStudioDraft(immediate = false) {
     if (!studioDraft || !studioDraft.draftKey) return;
     const snap = {
+      design: { ...studioDraft.design },
       displayName: studioDraft.displayName,
       style: studioDraft.style,
       layout: studioDraft.layout,
@@ -10275,8 +10601,8 @@ window.createDemoState = function () {
     }
     const ownerUser = getUser(ownerUid) || me;
 
-    // 日常日記必須先完成「MISSION 01 · 10 張照片自我介紹」才能解鎖！
-    if (mode === 'daily' && !editId && me.role === 'student' && !hasCompletedIntro(me)) {
+    // 日常日記必須先完成「MISSION 01 · 十個片段認識自己」才能解鎖！
+    if (mode === 'daily' && me.role === 'student' && !hasCompletedIntro(me)) {
       toast(t('diaryLockedToast', { n: getIntroPhotoCount(me) }), 4400);
       openStudioModal('intro');
       return;
@@ -10352,10 +10678,11 @@ window.createDemoState = function () {
       ...replyInfo,
       userId: ownerUid,
       displayName: savedDraft?.displayName ?? (ownerUser.name || ''),
+      design: savedDraft?.design ? window.PalDesign.read('cinema|static'+window.PalDesign.pack(savedDraft.design)) : window.PalDesign.read(existing?.effect),
       style: savedDraft?.style || existing?.style || 'cloud',
       layout: savedDraft?.layout || existing?.layout || 'right',
       effect: savedDraft?.effect || parsedFx.fx,
-      textAnim: savedDraft?.textAnim || existing?.textAnim || parsedFx.textAnim || 'typewriter',
+      textAnim: 'static',
       speed: Number(savedDraft?.speed || existing?.speed) || 2200,
       bgm: savedDraft?.bgm || existing?.bgm || 'off',
       textMode: savedDraft?.textMode || initTextMode,
@@ -10370,8 +10697,66 @@ window.createDemoState = function () {
     renderStudioModal();
   }
 
+  function ensureDesignGroups(d) {
+    const design=d.design;
+    if (!Array.isArray(design.groups)) design.groups=[];
+    if (!Array.isArray(design.assignments)) design.assignments=[];
+    if (!Array.isArray(design.framing)) design.framing=[];
+    if (!design.groups.length) {
+      if(d.textMode==='per_photo') {
+        design.groups=d.photos.map((p,i)=>({id:'photo_'+i,text:p.caption||'',style:{}}));
+        design.assignments=d.photos.map((_,i)=>'photo_'+i);
+      }
+      if(!design.groups.length){design.groups=[{id:'shared',text:d.comment||'',style:{}}];design.assignments=d.photos.map(()=> 'shared');}
+    }
+    d.photos.forEach((_,i)=>{if(!design.groups.some(g=>g.id===design.assignments[i]))design.assignments[i]=design.groups[0].id});
+  }
+  function currentDesignGroup() {
+    if(!studioDraft.design.grouped)return null;
+    ensureDesignGroups(studioDraft);
+    return studioDraft.design.groups.find(g=>g.id===studioDraft.design.assignments[studioDraft.design.editPhoto||0])||studioDraft.design.groups[0];
+  }
+  function changeDesign(key,value) {
+    const design=studioDraft.design;
+    if(['template','shape','mode','opacity','transition'].includes(key)){if(!Array.isArray(design.photoStyles))design.photoStyles=[];design.photoStyles[design.editPhoto||0]={...(design.photoStyles[design.editPhoto||0]||{}),[key]:value};if(key==='template')design.photoStyles[design.editPhoto||0].shape='original';saveCurrentStudioDraft();renderStudioPreview(key==='transition');return;}
+    const textKeys=['font','size','color','panel','align','direction','textX','textY','textWidth'];
+    const group=currentDesignGroup();
+    if(group&&textKeys.includes(key)){group.style=group.style||{};group.style[key]=value;}else design[key]=value;
+    saveCurrentStudioDraft();renderStudioPreview();
+  }
+  function bindDesignDrag(box) {
+    const card=box.querySelector('.op-v2'),canvas=card?.querySelector('.op-canvas');
+    if(!canvas)return;
+    const copy=card.querySelector('.op-copy');
+    const bind=(el,isText)=>{
+      el.onpointerdown=e=>{
+        if(e.button!==0||e.target.closest('button,.gif-dots')||(!isText&&e.target.closest('.op-copy')))return;
+        e.preventDefault();e.stopPropagation();
+        card.querySelector('.media-stage')?._setPlaying?.(false);
+        const rect=(isText?canvas:(card.querySelector('.slide-layer.active .op-photo-window')||card.querySelector('.media-stage'))).getBoundingClientRect();
+        const group=currentDesignGroup(),design=studioDraft.design;
+        if(!Array.isArray(design.framing))design.framing=[];
+        const target=isText?(group?(group.style||(group.style={})):design):(design.framing[design.editPhoto||0]||(design.framing[design.editPhoto||0]={x:50,y:50,zoom:1}));
+        const effective=isText?{...design,...target}:target;
+        const startX=e.clientX,startY=e.clientY,x=Number(effective[isText?'textX':'x'])||50,y=Number(effective[isText?'textY':'y'])||50;
+        el.setPointerCapture(e.pointerId);
+        const move=ev=>{
+          const nx=window.PalDesign.clamp(x+(ev.clientX-startX)/rect.width*100*(isText?1:-1),isText?8:0,isText?92:100,50);
+          const ny=window.PalDesign.clamp(y+(ev.clientY-startY)/rect.height*100*(isText?1:-1),isText?8:0,isText?92:100,50);
+          if(!isText&&Math.abs(ev.clientX-startX)+Math.abs(ev.clientY-startY)>4)card.querySelector('.media-stage')._ignoreClick=true;
+          target[isText?'textX':'x']=nx;target[isText?'textY':'y']=ny;
+          if(isText){copy.style.left=nx+'%';copy.style.top=ny+'%'}else {const img=card.querySelector('.slide-layer.active .op-photo-window>img,.slide-layer.active .op-photo-window>video');if(img){img.style.objectPosition=nx+'% '+ny+'%';const z=Number(target.zoom)||1;img.style.transform='translate('+((50-nx)*(z-1))+'%,'+((50-ny)*(z-1))+'%) scale('+z+')'}}
+        };
+        const end=()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',end);el.removeEventListener('pointercancel',end);saveCurrentStudioDraft(true);card.querySelector('.media-stage')?._setPlaying?.(studioDraft.photos.length>1||studioDraft.photos.some(p=>window.Studio.isVideoItem(p)));const keys=isText?['textX','textY']:['photoX','photoY'];keys.forEach((key,i)=>$('modalBody').querySelectorAll('[data-design-key="'+key+'"]').forEach(input=>input.value=target[isText?key:(i?'y':'x')]));};
+        el.addEventListener('pointermove',move);el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+      };
+    };
+    bind(copy,true);bind(card.querySelector('.media-col'),false);
+  }
+
   function countStudioTotalWords(d) {
     if (!d) return 0;
+    if (d.design?.grouped) { ensureDesignGroups(d); const used=new Set(d.design.assignments.slice(0,d.photos.length)); return d.design.groups.filter(g=>used.has(g.id)).reduce((n,g)=>n+countWords(g.text||''),0); }
     if (d.textMode === 'per_photo' && d.photos.length >= 2) {
       return d.photos.reduce((sum, p) => sum + countWords(p.caption || ''), 0);
     }
@@ -10396,38 +10781,19 @@ window.createDemoState = function () {
       ? window.Studio.photoSrc(d.photos[0])
       : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23CBE5F6'/%3E%3Cstop offset='100%25' stop-color='%23F7DFD0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='120' fill='url(%23g)'/%3E%3Ccircle cx='120' cy='32' r='16' fill='%23FFF5C2'/%3E%3Cpath d='M0 92 Q45 64 90 86 T160 76 L160 120 L0 120 Z' fill='%2378A284' fill-opacity='0.7'/%3E%3C/svg%3E";
 
-    const stylePanelHtml = `
-      <label class="field-lbl" style="margin-top:0">${esc(t('cardStyleLabel'))}</label>
-      <div class="style-picker-grid">
-        ${Object.keys(stylesDict).map((k) => `
-          <button type="button" class="tpl-card ${d.style === k ? 'on' : ''}" data-studio-set="style" data-val="${k}">
-            <span class="tpl-mini-pc postcard pc-style-${k}">
-              <span class="tpl-mini-inner">
-                <span class="tpl-mini-photo"><img src="${esc(samplePhoto)}" alt=""></span>
-                <span class="tpl-mini-lines"><i></i><i></i><i></i><i></i></span>
-              </span>
-            </span>
-            <span class="tpl-name">${esc(stylesDict[k])}</span>
-          </button>
-        `).join('')}
-      </div>
-
-      <label class="field-lbl">${esc(t('textPosLabel'))}</label>
-      <div class="h-scroll-bar">
-        <button type="button" class="opt-btn ${d.layout === 'right' ? 'on' : ''}" data-studio-set="layout" data-val="right"><span class="ico">◧</span>${esc(t('posRight'))}</button>
-        <button type="button" class="opt-btn ${d.layout === 'left' ? 'on' : ''}" data-studio-set="layout" data-val="left"><span class="ico">◨</span>${esc(t('posLeft'))}</button>
-        <button type="button" class="opt-btn ${d.layout === 'diag_r' ? 'on' : ''}" data-studio-set="layout" data-val="diag_r"><span class="ico">⟋</span>${esc(t('posDiagR'))}</button>
-        <button type="button" class="opt-btn ${d.layout === 'diag_l' ? 'on' : ''}" data-studio-set="layout" data-val="diag_l"><span class="ico">⟍</span>${esc(t('posDiagL'))}</button>
-        <button type="button" class="opt-btn ${d.layout === 'wave_r' ? 'on' : ''}" data-studio-set="layout" data-val="wave_r"><span class="ico">〰</span>${esc(t('posWaveR'))}</button>
-        <button type="button" class="opt-btn ${d.layout === 'wave_l' ? 'on' : ''}" data-studio-set="layout" data-val="wave_l"><span class="ico">∿</span>${esc(t('posWaveL'))}</button>
-        <button type="button" class="opt-btn ${d.layout === 'bottom' ? 'on' : ''}" data-studio-set="layout" data-val="bottom"><span class="ico">⬓</span>${esc(t('posBottom'))}</button>
-        <button type="button" class="opt-btn ${d.layout === 'overlay' ? 'on' : ''}" data-studio-set="layout" data-val="overlay"><span class="ico">🪟</span>${esc(t('posOverlay'))}</button>
-        <button type="button" class="opt-btn ${d.layout === 'photo_bottom' ? 'on' : ''}" data-studio-set="layout" data-val="photo_bottom"><span class="ico">🎞️</span>${esc(t('posPhotoBottom'))}</button>
-        <button type="button" class="opt-btn ${d.layout === 'photo_top' ? 'on' : ''}" data-studio-set="layout" data-val="photo_top"><span class="ico">📰</span>${esc(t('posPhotoTop'))}</button>
-        <button type="button" class="opt-btn ${d.layout === 'photo_side' ? 'on' : ''}" data-studio-set="layout" data-val="photo_side"><span class="ico">◪</span>${esc(t('posPhotoSide'))}</button>
-        <button type="button" class="opt-btn ${d.layout === 'photo_center' ? 'on' : ''}" data-studio-set="layout" data-val="photo_center"><span class="ico">✦</span>${esc(t('posPhotoCenter'))}</button>
-      </div>
-    `;
+    const design = d.design;
+    if(design.grouped)ensureDesignGroups(d);
+    const group=design.grouped?(design.groups.find(g=>g.id===design.assignments[design.editPhoto||0])||design.groups[0]):null;
+    const textStyle={...design,...group?.style};
+    const photoDesign=window.PalDesign.photoStyle(design,design.editPhoto||0);
+    const rawPhotoShape=design.photoStyles?.[design.editPhoto||0]?.shape||design.shape||'original';
+    const frame=design.framing?.[design.editPhoto||0]||{x:50,y:50,zoom:1};
+    const pick = (key, label, options) => `<label>${label}<select class="select" data-design-key="${key}">${Object.entries(options).map(([value,name])=>`<option value="${value}" ${String((['font','align','direction'].includes(key)?textStyle:['template','mode','opacity','transition'].includes(key)?photoDesign:key==='shape'?{shape:rawPhotoShape}:design)[key])===value?'selected':''}>${name}</option>`).join('')}</select></label>`;
+    const range=(key,label,min,max,value,step=1)=>`<label>${label}<input data-design-key="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+    const shapePicker=`<div class="op-shape-picker">${Object.entries(window.PalDesign.shapes).filter(([key])=>key!=='original').map(([key,name])=>`<button type="button" class="op-shape-choice ${photoDesign.shape===key?'on':''}" data-photo-shape="${key}"><span class="op-shape-swatch op-v3"><span class="op-photo-window window-${key}" style="${esc(window.PalDesign.maskStyle(key))}"></span></span>${name}</button>`).join('')}</div>`;
+    const designPanel=`<div class="op-controls"><div class="op-photo-scope"><strong id="photoScopeLabel">正在設計照片 ${(design.editPhoto||0)+1}</strong><button type="button" class="btn-chip" data-apply-photo-all>將此張設計套用全部</button></div><div class="op-controls-grid">${pick('template','模板',window.PalDesign.templates)}${pick('shape','目前照片造型',window.PalDesign.shapes)}${shapePicker}${pick('font','字型',{serif:'典雅襯線',rounded:'圓潤手帳',sans:'簡約',mono:'打字機',hand:'手寫感'})}${range('size','文字大小 · 12–120',12,120,textStyle.size)}<label>文字顏色<input data-design-key="color" type="color" value="${/^#[a-f\d]{6}$/i.test(textStyle.color)?textStyle.color:'#ffffff'}"></label>${pick('align','對齊',{left:'靠左',center:'置中',right:'靠右'})}${pick('direction','方向',{horizontal:'橫排',vertical:'直排'})}${range('panel','文字底色深度',0,95,textStyle.panel??20)}${range('textWidth','文字區寬度',20,95,textStyle.textWidth??72)}${range('textX','文字左右位置',8,92,textStyle.textX??50)}${range('textY','文字上下位置',8,92,textStyle.textY??55)}${range('zoom','目前照片放大',1,3,frame.zoom??1,.05)}${range('photoX','目前照片左右取景',0,100,frame.x??50)}${range('photoY','目前照片上下取景',0,100,frame.y??50)}${range('opacity','此照片濃度',15,100,photoDesign.opacity)}${pick('transition','照片轉場',{fade:'淡入淡出',slide:'滑動',zoom:'推近',wipe:'揭幕',mixed:'混合'})}</div></div>`;
+    const stylePanelHtml=designPanel;
+    const groupPanel=design.grouped?`<div class="op-group-actions"><button type="button" class="btn-chip" data-add-text-group>＋ 新增文字組</button></div>${design.groups.map((g,i)=>`<div class="op-group-row"><div class="op-group-actions"><strong>文字組 ${i+1}</strong><button type="button" class="btn-chip" data-edit-text-group="${esc(g.id)}">調整此組字型／位置</button>${design.groups.length>1?`<button type="button" class="btn-chip" data-delete-text-group="${esc(g.id)}">移除此組</button>`:''}</div><div class="op-group-photos">${d.photos.map((p,idx)=>`<label><input type="checkbox" data-assign-photo="${idx}" data-group="${esc(g.id)}" ${design.assignments[idx]===g.id?'checked':''}>照片 ${idx+1}</label>`).join('')}</div><textarea class="textarea" data-group-text="${esc(g.id)}" placeholder="三個字，或一段故事都可以">${esc(g.text||'')}</textarea></div>`).join('')}`:'';
 
     const textPanelHtml = `
       ${d.mode === 'intro' ? `
@@ -10437,10 +10803,11 @@ window.createDemoState = function () {
         </div>
       ` : ''}
 
-      ${d.photos.length >= 2 ? `
+      ${design.grouped?`<button type="button" class="btn-chip" data-exit-grouped>返回共用／逐張文字</button>${groupPanel}`:`      ${d.photos.length >= 2 ? `
         <div class="studio-text-mode-tabs" role="group" style="margin-top:0">
-          <button type="button" class="text-mode-btn ${!isPerPhoto ? 'on' : ''}" data-studio-textmode="shared">${esc(t('textModeShared'))}</button>
-          <button type="button" class="text-mode-btn ${isPerPhoto ? 'on' : ''}" data-studio-textmode="per_photo">${esc(t('textModePerPhoto'))}</button>
+          <button type="button" class="text-mode-btn ${!isPerPhoto && !design.grouped ? 'on' : ''}" data-studio-textmode="shared">${esc(t('textModeShared'))}</button>
+          <button type="button" class="text-mode-btn ${isPerPhoto && !design.grouped ? 'on' : ''}" data-studio-textmode="per_photo">${esc(t('textModePerPhoto'))}</button>
+          <button type="button" class="text-mode-btn" data-studio-grouped>自訂照片分組</button>
         </div>
       ` : ''}
 
@@ -10448,18 +10815,10 @@ window.createDemoState = function () {
         <div id="studioTray" class="photo-tray mode-shared"></div>
         <textarea id="studioComment" class="textarea studio-main-textarea" style="margin-top:8px" placeholder="${esc(t(d.mode === 'intro' ? 'commentPhIntro' : d.mode === 'relay' ? 'commentPhRelay' : 'commentPhDaily'))}">${esc(d.comment)}</textarea>
       `}
+`}
       <div id="studioWordCount" style="font-size:12px;font-weight:800;margin-top:5px;color:var(--muted)">${esc(t('wordCountLabel', { n: totalWords }))}</div>
 
-      <label class="field-lbl">${esc(t('textAnimLabel'))}</label>
-      <div class="h-scroll-bar">
-        ${Object.keys(taDict).map((k) => `
-          <button type="button" class="opt-btn ${d.textAnim === k ? 'on' : ''}" data-studio-set="textAnim" data-val="${k}">
-            <span class="ico">${taIcons[k]}</span>
-            <span>${esc(taDict[k])}</span>
-          </button>
-        `).join('')}
-      </div>
-
+      <p class="section-sub">文字固定呈現，不隨照片轉場移動。Text stays steady while photos change.</p>
       ${d.mode === 'intro' ? `
         <label class="field-lbl">${esc(t('interestsLabel'))} <span id="studioIntCount" style="color:var(--accent)">(${d.interests.length}/5)</span></label>
         <div id="studioPickedInterests" class="picked-tags-row">
@@ -10482,15 +10841,8 @@ window.createDemoState = function () {
     `;
 
     const animPanelHtml = `
-      <label class="field-lbl" style="margin-top:0">${esc(t('fxLabel'))}</label>
-      <div class="h-scroll-bar">
-        ${Object.keys(fxDict).map((k) => `
-          <button type="button" class="opt-btn ${d.effect === k ? 'on' : ''}" data-studio-set="effect" data-val="${k}">
-            <span class="ico">${fxIcons[k]}</span>
-            <span>${esc(fxDict[k])}</span>
-          </button>
-        `).join('')}
-      </div>
+      ${pick('transition','照片轉場 · Transition',{fade:'淡入淡出 Fade',slide:'滑動 Slide',zoom:'推近 Zoom',wipe:'揭幕 Wipe',mixed:'混合 Mixed'})}
+      <p class="section-sub">共用文字保持固定。選擇「選排版 → 中央固定文字」將照片作為背景。</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
         <div>
           <label class="field-lbl" style="margin-top:0">${esc(t('speedLabel'))}</label>
@@ -10520,7 +10872,7 @@ window.createDemoState = function () {
             <span id="draftSaveBadge" class="draft-saved-pill" ${d.restoredFromDraft ? '' : 'hidden'}>${esc(t('draftSavedStatus'))}</span>
           </div>
           <label class="studio-upload-pill">
-            <span>${esc(t('addPhotosShort'))} (${d.photos.length}/10)</span>
+            <span>${d.mode==='intro'?'📷 收集自己的片段':esc(t('addPhotosShort'))} (${d.photos.length}/10)</span>
             <input id="studioFileInput" type="file" accept="image/*,video/*" multiple hidden>
           </label>
         </div>
@@ -10539,10 +10891,14 @@ window.createDemoState = function () {
           </div>
         ` : ''}
 
+        ${d.mode==='intro'?`<div class="target-prompt-box" style="margin:0;padding:14px 18px;font-weight:400;line-height:1.8;white-space:pre-line">${esc(t('introReflection'))}</div>`:''}
         <!-- 主舞台：左側大明信片即時顯示 ＋ 右側三顆直向工具鍵（選排版／選字／選動畫！） -->
         <div class="studio-stage-row">
           <div class="studio-live-stage">
             <div id="studioPreviewBox"></div>
+            <div class="op-photo-strip">${d.photos.map((p,i)=>`<button type="button" class="op-photo-select ${i===(design.editPhoto||0)?'on':''}" data-design-photo="${i}" aria-label="編輯照片 ${i+1}">${window.Studio.isVideoItem(p)?'<span>▶</span>':`<img src="${esc(window.Studio.photoSrc(p))}" alt="">`}<span>${i+1}</span><small>${esc(window.PalDesign.shapes[window.PalDesign.photoStyle(design,i).shape])}</small></button>`).join('')}</div>
+            <div class="op-quickbar">${pick('template','此張模板',window.PalDesign.templates)}${pick('shape','此張造型',window.PalDesign.shapes)}${pick('font','字型',{serif:'典雅襯線',rounded:'圓潤手帳',sans:'簡約',mono:'打字機',hand:'手寫感'})}<label>字級<input type="number" min="12" max="120" value="${textStyle.size}" data-design-key="size" style="width:65px"></label><button type="button" class="btn-chip" data-center-text>文字置中</button></div>
+            <p class="op-editor-note">${d.mode==='intro'?'解鎖第一步：一次完成 10 個照片或 5 秒內影片片段並發布自我介紹，開啟照片日記。':'照片或 5 秒內影片，可混合，合計最多 10 個。'} 拖文字調位置；拖照片調取景。先點縮圖，每張可選不同模板與造型；「套用全部」才會統一。按 ▶ 預覽轉場。</p>
             ${!d.photos.length ? `
               <label class="upload-drop" style="padding:10px">
                 <strong style="font-size:13px">${esc(t('uploadBtnText'))}</strong>
@@ -10566,16 +10922,17 @@ window.createDemoState = function () {
               <span>${esc(t('toolAnim'))}</span>
             </button>
           </aside>
-        </div>
-
         <!-- 對應右側選中工具的精簡操作面板（點任何按鈕上方大明信片立刻變！） -->
         <div class="studio-active-panel">
           ${activeTool === 'style' ? stylePanelHtml : activeTool === 'text' ? textPanelHtml : animPanelHtml}
         </div>
 
+
+        </div>
+
         <div class="studio-bottom-bar">
           <button type="button" class="btn btn-dark" style="flex:1" id="studioPublishBtn" data-studio-publish="1">${esc(t('publishBtn'))}</button>
-          ${d.photos.length >= 1 ? `<button type="button" class="btn btn-soft btn-sm" id="studioExportBtn" data-studio-export="1">${esc(t('downloadVideoBtn'))}</button>` : ''}
+          
         </div>
       </div>
     `;
@@ -10636,11 +10993,11 @@ window.createDemoState = function () {
       userId: studioDraft.userId,
       style: studioDraft.style,
       layout: studioDraft.layout,
-      effect: `${studioDraft.effect}|${studioDraft.textAnim}`,
+      effect: `${studioDraft.effect}|static${window.PalDesign.pack(studioDraft.design)}`,
       textAnim: studioDraft.textAnim,
       speed: studioDraft.speed,
       bgm: studioDraft.bgm,
-      comment: isPerPhoto ? (hasAnyCaption ? '' : 'Write one English sentence for each photo…') : (studioDraft.comment || 'Your English message will appear here…'),
+      comment: studioDraft.design.grouped ? '' : isPerPhoto ? (hasAnyCaption ? '' : 'Write one English sentence for each photo…') : (studioDraft.comment || 'Your English message will appear here…'),
       question: studioDraft.mode === 'relay' ? (studioDraft.question || 'Your next question…') : '',
       photos: previewPhotos,
       createdAt: new Date().toISOString()
@@ -10649,16 +11006,92 @@ window.createDemoState = function () {
       t, getUser: previewUser, me, preview: true
     });
     window.Studio.mountMoviePlayers(box);
-    if (triggerTransitionDemo) {
-      const stage = box.querySelector('.media-stage');
-      if (stage && typeof stage._stepNext === 'function') {
-        setTimeout(() => stage._stepNext(), 140);
-      }
+    const editingStage=box.querySelector('.media-stage');
+    if(editingStage)editingStage._onShow=(index)=>{
+      if(!studioDraft)return;
+      studioDraft.design.editPhoto=index;
+      $('modalBody').querySelectorAll('[data-design-photo]').forEach(btn=>btn.classList.toggle('on',Number(btn.dataset.designPhoto)===index));
+      const style={...studioDraft.design,...currentDesignGroup()?.style},framing=studioDraft.design.framing[index]||{x:50,y:50,zoom:1};
+      const pd=window.PalDesign.photoStyle(studioDraft.design,index);
+      const values={...style,...pd,shape:studioDraft.design.photoStyles?.[index]?.shape||studioDraft.design.shape||'original',zoom:framing.zoom,photoX:framing.x,photoY:framing.y};
+      const scopeLabel=$('photoScopeLabel');if(scopeLabel)scopeLabel.textContent='正在設計照片 '+(index+1);
+      $('modalBody').querySelectorAll('[data-photo-shape]').forEach(btn=>btn.classList.toggle('on',btn.dataset.photoShape===pd.shape));
+      for(const key of ['template','shape','mode','opacity','transition','font','size','align','direction','color','panel','textWidth','textX','textY','zoom','photoX','photoY'])$('modalBody').querySelectorAll('[data-design-key="'+key+'"]').forEach(input=>input.value=values[key]);
+    };
+    editingStage?._showAt?.(Math.min(studioDraft.design.editPhoto||0,Math.max(0,studioDraft.photos.length-1)));
+    editingStage?._setPlaying?.(studioDraft.photos.length>1||studioDraft.photos.some(p=>window.Studio.isVideoItem(p)));
+    bindDesignDrag(box);
+    if (triggerTransitionDemo && editingStage && studioDraft.photos.length > 1) {
+      // Replay the selected photo's incoming transition immediately, then continue the movie.
+      const selected=Math.min(studioDraft.design.editPhoto||0,studioDraft.photos.length-1);
+      editingStage.classList.add('is-transition-priming');
+      editingStage._showAt?.((selected+studioDraft.photos.length-1)%studioDraft.photos.length);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        if(!document.body.contains(editingStage))return;
+        editingStage.classList.remove('is-transition-priming');
+        editingStage._showAt?.(selected);
+        editingStage._setPlaying?.(true);
+      }));
     }
   }
 
   function bindStudioEvents() {
     const body = $('modalBody');
+    body.querySelectorAll('[data-design-key]').forEach(input => input.oninput = () => {
+      const key=input.dataset.designKey;
+      const value=['range','number'].includes(input.type)?Number(input.value):input.value;
+      if(['zoom','photoX','photoY'].includes(key)){
+        const design=studioDraft.design,index=design.editPhoto||0;
+        if(!Array.isArray(design.framing))design.framing=[];
+        const frame=design.framing[index]||(design.framing[index]={x:50,y:50,zoom:1});
+        frame[key==='photoX'?'x':key==='photoY'?'y':key]=value;
+        saveCurrentStudioDraft();renderStudioPreview();
+      }else changeDesign(key,value);
+      body.querySelectorAll('[data-design-key="'+key+'"]').forEach(other=>{if(other!==input)other.value=input.value});
+    });
+    body.querySelectorAll('[data-design-photo]').forEach(btn=>btn.onclick=()=>{
+      studioDraft.design.editPhoto=Number(btn.dataset.designPhoto);saveCurrentStudioDraft();renderStudioModal();
+    });
+    body.querySelectorAll('[data-center-text]').forEach(btn=>btn.onclick=()=>{changeDesign('textX',50);changeDesign('textY',50)});
+    body.querySelectorAll('[data-studio-grouped]').forEach(btn=>btn.onclick=()=>{
+      ensureDesignGroups(studioDraft);studioDraft.design.grouped=true;saveCurrentStudioDraft();renderStudioModal();
+    });
+    body.querySelectorAll('[data-exit-grouped]').forEach(btn=>btn.onclick=()=>{
+      studioDraft.design.grouped=false;saveCurrentStudioDraft();renderStudioModal();
+    });
+    body.querySelectorAll('[data-add-text-group]').forEach(btn=>btn.onclick=()=>{
+      studioDraft.design.groups.push({id:'group_'+Date.now(),text:'',style:{size:48}});saveCurrentStudioDraft();renderStudioModal();
+    });
+    body.querySelectorAll('[data-group-text]').forEach(input=>input.oninput=()=>{
+      const design=studioDraft.design,group=design.groups.find(g=>g.id===input.dataset.groupText);if(!group)return;group.text=input.value;
+      const index=design.assignments.indexOf(group.id);if(index>=0)design.editPhoto=index;
+      const words=countStudioTotalWords(studioDraft),counter=$('studioWordCount');if(counter)counter.textContent=t('wordCountLabel',{n:words});
+      body.querySelectorAll('[data-studio-publish]').forEach(btn=>btn.disabled=words>100);
+      saveCurrentStudioDraft();renderStudioPreview();
+    });
+    body.querySelectorAll('[data-assign-photo]').forEach(input=>input.onchange=()=>{
+      const design=studioDraft.design,index=Number(input.dataset.assignPhoto);
+      if(input.checked)design.assignments[index]=input.dataset.group;
+      else{const alternative=design.groups.find(g=>g.id!==input.dataset.group);if(alternative)design.assignments[index]=alternative.id;else input.checked=true;}
+      design.editPhoto=index;saveCurrentStudioDraft();renderStudioModal();
+    });
+    body.querySelectorAll('[data-edit-text-group]').forEach(btn=>btn.onclick=()=>{
+      const index=studioDraft.design.assignments.indexOf(btn.dataset.editTextGroup);
+      if(index<0){toast('請先勾選這組要使用的照片');return;}
+      studioDraft.design.editPhoto=index;studioDraft.activeTool='style';saveCurrentStudioDraft();renderStudioModal();
+    });
+    body.querySelectorAll('[data-delete-text-group]').forEach(btn=>btn.onclick=()=>{
+      const design=studioDraft.design;design.groups=design.groups.filter(g=>g.id!==btn.dataset.deleteTextGroup);
+      design.assignments=design.assignments.map(id=>id===btn.dataset.deleteTextGroup?design.groups[0].id:id);
+      saveCurrentStudioDraft();renderStudioModal();
+    });
+    body.querySelectorAll('[data-photo-shape]').forEach(btn=>btn.onclick=()=>changeDesign('shape',btn.dataset.photoShape));
+    body.querySelectorAll('[data-apply-photo-all]').forEach(btn=>btn.onclick=()=>{
+      const design=studioDraft.design,index=design.editPhoto||0;
+      const style={template:design.template,shape:design.shape,mode:design.mode,opacity:design.opacity,transition:design.transition,...design.photoStyles?.[index]};
+      design.photoStyles=studioDraft.photos.map(()=>({...style}));
+      saveCurrentStudioDraft();renderStudioModal();
+    });
     const nameInput = $('studioDisplayName');
     if (nameInput) nameInput.oninput = () => { studioDraft.displayName = nameInput.value; saveCurrentStudioDraft(); renderStudioPreview(); };
 
@@ -10694,7 +11127,8 @@ window.createDemoState = function () {
       const files = Array.from(fileList || []);
       if (!files.length) return;
       const remain = 10 - studioDraft.photos.length;
-      const picked = files.slice(0, remain);
+      const eligible=files;
+      const picked = eligible.slice(0, Math.max(0,remain));
       if (files.length > remain) toast(t('toastMax10'));
       setLoading(true, '處理照片／檢查 5 秒影片中…');
       try {
@@ -10732,6 +11166,7 @@ window.createDemoState = function () {
 
     body.querySelectorAll('[data-studio-textmode]').forEach((btn) => {
       btn.onclick = () => {
+        studioDraft.design.grouped=false;
         const nextMode = btn.dataset.studioTextmode;
         if (studioDraft.textMode === nextMode) return;
         // 切換「共寫一段」與「每張各寫一句」時，貼心保留已寫的英文內容不遺失！
@@ -10840,16 +11275,16 @@ window.createDemoState = function () {
       };
       tray.onclick = (e) => {
         const del = e.target.closest('[data-tray-del]');
-        if (del) { studioDraft.photos.splice(Number(del.dataset.trayDel), 1); saveCurrentStudioDraft(true); renderStudioModal(); return; }
+        if (del) { studioDraft.design.assignments?.splice(Number(del.dataset.trayDel),1); studioDraft.design.framing?.splice(Number(del.dataset.trayDel),1); studioDraft.design.photoStyles?.splice(Number(del.dataset.trayDel),1); studioDraft.design.editPhoto=0; studioDraft.photos.splice(Number(del.dataset.trayDel), 1); saveCurrentStudioDraft(true); renderStudioModal(); return; }
         const mv = e.target.closest('[data-tray-move]');
         if (mv) {
           const i = Number(mv.dataset.trayMove), dir = Number(mv.dataset.dir);
+          for(const arr of [studioDraft.design.assignments,studioDraft.design.framing,studioDraft.design.photoStyles])if(arr){const temp=arr[i];arr[i]=arr[i+dir];arr[i+dir]=temp;}
           const tmp = studioDraft.photos[i];
           studioDraft.photos[i] = studioDraft.photos[i + dir];
           studioDraft.photos[i + dir] = tmp;
           saveCurrentStudioDraft(true);
-          renderStudioTray();
-          renderStudioPreview();
+          renderStudioModal();
         }
       };
     }
@@ -10864,12 +11299,17 @@ window.createDemoState = function () {
 
   async function publishStudioDraft() {
     const d = studioDraft;
+    if(d.mode==='daily'&&me.role==='student'&&!hasCompletedIntro(me)){toast(t('diaryLockedToast',{n:getIntroPhotoCount(me)}),4200);return;}
     if (d.mode === 'intro' && !d.displayName.trim()) { toast(t('toastNeedName')); return; }
     if (!d.photos.length) { toast(t('toastNeedPhoto')); return; }
+    if(d.photos.length>10){toast('每篇照片＋影片合計最多 10 個');return;}
+    if(d.mode==='intro'&&d.photos.length!==10){toast('請集齊 10 個照片或 5 秒內影片片段並發布自我介紹，才能解鎖照片日記。',4200);return;}
+    if(d.photos.some(p=>window.Studio.isVideoItem(p)&&p.duration!=null&&(!Number.isFinite(Number(p.duration))||Number(p.duration)<=0||Number(p.duration)>5))){toast('每支影片必須在 5 秒以內');return;}
+
 
     const isPerPhoto = d.textMode === 'per_photo' && d.photos.length >= 2;
     const totalWords = countStudioTotalWords(d);
-    const hasAnyText = isPerPhoto
+    const hasAnyText = d.design.grouped ? d.design.groups.some(g=>d.design.assignments.slice(0,d.photos.length).includes(g.id)&&String(g.text||'').trim()) : isPerPhoto
       ? d.photos.some((p) => (p.caption || '').trim().length > 0)
       : d.comment.trim().length > 0;
     if (!hasAnyText) { toast(t('toastNeedComment')); return; }
@@ -10896,11 +11336,11 @@ window.createDemoState = function () {
       displayName: d.mode === 'intro' ? d.displayName.trim() : '',
       style: d.style,
       layout: d.layout,
-      effect: `${d.effect}|${d.textAnim}`,
+      effect: `${d.effect}|static${window.PalDesign.pack(d.design)}`,
       textAnim: d.textAnim,
       speed: d.speed,
       bgm: d.bgm,
-      comment: isPerPhoto ? '' : d.comment.trim(),
+      comment: d.design.grouped ? d.design.groups.filter(g=>d.design.assignments.slice(0,d.photos.length).includes(g.id)).map(g=>g.text||'').join('\n\n') : isPerPhoto ? '' : d.comment.trim(),
       question: d.mode === 'relay' ? d.question.trim() : '',
       interests: d.interests,
       photos: cleanPhotos,
@@ -10918,6 +11358,7 @@ window.createDemoState = function () {
       itemPayload.photos = itemPayload.photos.map((p) => ({
         mediaType: p.mediaType || 'photo',
         mime: p.mime || 'image/jpeg',
+        duration: p.duration,
         url: p.url,
         caption: p.caption || ''
       }));
