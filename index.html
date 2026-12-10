@@ -1919,7 +1919,249 @@ body.is-cover #tab-cover.on {
   box-shadow: 0 5px 14px rgba(22, 22, 24, 0.12);
 }
 
-/* 1~6: 原本 6 種風格（100% 向下相容舊資料） */
+/* 1~12: 精選設計師明信片（完美還原日系雜誌、海港柔霧、台灣花磚、牛皮撕紙、街頭撞色、和風茶席！） */
+/* 植萃優雅框 (After School Light) */
+.pc-style-polaroid {
+  --pc-paper: #FAF8F2;
+  --pc-accent: #8F9A7E;
+  --pc-line: rgba(143, 154, 126, 0.22);
+  background: #FAF8F2;
+  border: 2px solid #D3D0C4;
+  box-shadow: inset 0 0 0 6px #FAF8F2, inset 0 0 0 7.5px #B5BE9F, 0 3px 10px rgba(22,22,24,0.08);
+  padding: 10px;
+}
+.pc-style-polaroid::after {
+  content: '🌿';
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 18px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* 粉紅萌寵 (Hello! / A Happy Walk) */
+.pc-style-grid_pink {
+  --pc-paper: #FFF7FA;
+  --pc-accent: #F28FB3;
+  --pc-line: rgba(242, 143, 179, 0.24);
+  background: #FFF7FA;
+  border: 6px solid #FBC8DC;
+  box-shadow: inset 0 0 0 2px #FFF, 0 3px 10px rgba(242,143,179,0.18);
+  background-image:
+    radial-gradient(circle at 96% 8%, #FFE57F 0 26px, transparent 27px),
+    radial-gradient(circle at 4% 94%, #FFE57F 0 22px, transparent 23px);
+}
+.pc-style-grid_pink::after {
+  content: '🐾';
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font-size: 16px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* 牛皮撕紙手帳 (Slow Morning / Café Break) */
+.pc-style-espresso {
+  --pc-paper: #F4EFE4;
+  --pc-accent: #9C7856;
+  --pc-line: rgba(156, 120, 86, 0.22);
+  background-color: #DFCBB0;
+  background-image:
+    radial-gradient(rgba(115, 74, 48, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+  border: 2px solid #B79976;
+  padding: 10px;
+}
+.pc-style-espresso .pc-text-col {
+  background-color: #F7F2E7;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(74, 48, 28, 0.14);
+  position: relative;
+  border: 1.5px dashed rgba(156, 120, 86, 0.45);
+}
+.pc-style-espresso .pc-text-col::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 58px;
+  height: 14px;
+  background: rgba(235, 212, 166, 0.85);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+
+/* 海港柔霧漸層 (By the Sea / By the Harbor — 照片邊緣如水彩般自然融進信紙！) */
+.pc-style-keelung {
+  --pc-paper: #FBF9F4;
+  --pc-accent: #31648F;
+  --pc-line: rgba(49, 100, 143, 0.2);
+  background: linear-gradient(160deg, #FDFBF7 0%, #F2F7FB 100%);
+  border: 2px solid #BED5E5;
+  box-shadow: 0 4px 14px rgba(49, 100, 143, 0.1);
+}
+.pc-style-keelung.pc-layout-right .media-col,
+.pc-style-keelung.pc-layout-left .media-col { padding: 0; }
+.pc-style-keelung.pc-layout-right .media-stage,
+.pc-style-keelung.pc-layout-left .media-stage { border: 0; border-radius: 0; }
+.pc-style-keelung.pc-layout-right .media-stage {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 66%, transparent 100%);
+}
+.pc-style-keelung.pc-layout-left .media-stage {
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(270deg, #000 0%, #000 66%, transparent 100%);
+}
+.pc-style-keelung.pc-layout-bottom .media-stage {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+}
+
+/* 黑白建築誌 (City Lines) */
+.pc-style-zine {
+  --pc-paper: #FFFFFF;
+  --pc-accent: #141416;
+  --pc-line: rgba(20, 20, 22, 0.16);
+  background: #141416;
+  padding: 9px;
+  border: 2px solid #141416;
+}
+.pc-style-zine .pc-inner {
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid #141416;
+}
+
+/* 和風茶席 (Tea Time — 日本青海波暗紋＋竹葉茶韻) */
+.pc-style-matcha {
+  --pc-paper: #F7F6EE;
+  --pc-accent: #5C774B;
+  --pc-line: rgba(92, 119, 75, 0.22);
+  background-color: #EFEEDE;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M0 20 A20 20 0 0 1 40 20 M-20 20 A20 20 0 0 1 20 20 M20 20 A20 20 0 0 1 60 20' fill='none' stroke='%23889E74' stroke-opacity='0.22' stroke-width='1.2'/%3E%3C/svg%3E");
+  border: 2.5px solid #889E74;
+  padding: 10px;
+}
+.pc-style-matcha .pc-inner {
+  background: rgba(250, 249, 242, 0.94);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(136, 158, 116, 0.45);
+}
+
+/* 薰衣草柔霧 (After Dusk / In the Meadow — 柔紫微光漸層！) */
+.pc-style-lavender {
+  --pc-paper: #EFE9FA;
+  --pc-accent: #6E58AD;
+  --pc-line: rgba(110, 88, 173, 0.22);
+  background: linear-gradient(150deg, #EFE9FA 0%, #E5DAF7 55%, #F6F0FF 100%);
+  border: 2px solid #C8B7EA;
+}
+.pc-style-lavender.pc-layout-right .media-stage {
+  border: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 68%, transparent 100%);
+}
+.pc-style-lavender.pc-layout-left .media-stage {
+  border: 0;
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(270deg, #000 0%, #000 68%, transparent 100%);
+}
+.pc-style-lavender.pc-layout-bottom .media-stage {
+  border: 0;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 62%, transparent 100%);
+}
+
+/* 街頭撞色 (Off We Go / Skate Day — 寶藍＋萊姆黃＋珊瑚紅幾何撞色！) */
+.pc-style-mint {
+  --pc-paper: #FFFFFF;
+  --pc-accent: #1E4BD8;
+  --pc-line: rgba(30, 75, 216, 0.2);
+  background: #FFFFFF;
+  border: 2.5px solid #1E4BD8;
+  background-image:
+    linear-gradient(135deg, #D4F03B 0 28px, transparent 28.5px),
+    linear-gradient(315deg, #FF6B5B 0 32px, transparent 32.5px),
+    linear-gradient(45deg, #1E4BD8 0 26px, transparent 26.5px);
+}
+
+/* 台灣花磚老街 (Old Street in Taiwan — 正宗復古磚紅幾何花磚邊框！) */
+.pc-style-sunset {
+  --pc-paper: #FCF7EE;
+  --pc-accent: #A54B2E;
+  --pc-line: rgba(165, 75, 46, 0.22);
+  padding: 13px;
+  border: 2px solid #A54B2E;
+  background-color: #B45737;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23EEDCC2'/%3E%3Crect x='1' y='1' width='24' height='24' fill='none' stroke='%23B45737' stroke-width='1.4'/%3E%3Cpath d='M13 4 L16 10 L22 13 L16 16 L13 22 L10 16 L4 13 L10 10 Z' fill='%23B45737' fill-opacity='0.88'/%3E%3Ccircle cx='13' cy='13' r='2.6' fill='%23EEDCC2'/%3E%3C/svg%3E");
+  background-size: 26px 26px;
+}
+.pc-style-sunset .pc-inner {
+  background: #FCF7EE;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid #C88F65;
+}
+
+/* 柔粉極簡 (A Soft Pause / Ballet Practice) */
+.pc-style-sakura {
+  --pc-paper: #FAF0ED;
+  --pc-accent: #B47272;
+  --pc-line: rgba(180, 114, 114, 0.22);
+  background: linear-gradient(145deg, #FBF2F0 0%, #F5E6E3 100%);
+  border: 2px solid #E2C4BE;
+  box-shadow: inset 0 0 0 6px #FAF0ED, inset 0 0 0 7px rgba(180,114,114,0.3);
+  padding: 8px;
+}
+.pc-style-sakura::after {
+  content: '🌸';
+  position: absolute;
+  right: 11px;
+  bottom: 8px;
+  font-size: 16px;
+  opacity: 0.58;
+  pointer-events: none;
+}
+
+/* 紙膠帶拼貼 (Little Things — 抹茶霧綠底＋白框拍立得＋格子紙膠帶！) */
+.pc-style-washi {
+  --pc-paper: #DCE4D5;
+  --pc-accent: #4E6B4E;
+  --pc-line: rgba(78, 107, 78, 0.22);
+  background-color: #DCE4D5;
+  border: 2px solid #9CB092;
+  padding: 10px;
+}
+.pc-style-washi .media-stage {
+  border: 6px solid #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(34, 48, 34, 0.16);
+  transform: rotate(-1.2deg);
+  border-radius: 4px !important;
+}
+.pc-style-washi .media-col { position: relative; }
+.pc-style-washi .media-col::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 56px;
+  height: 14px;
+  z-index: 8;
+  background-image: repeating-linear-gradient(90deg, rgba(236,169,176,0.85) 0 6px, rgba(255,255,255,0.85) 6px 12px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  pointer-events: none;
+}
+
+/* 航空明信片 */
 .pc-style-airmail {
   --pc-paper: #FFFFFF;
   --pc-accent: #2C5E73;
@@ -1930,19 +2172,24 @@ body.is-cover #tab-cover.on {
 }
 .pc-style-airmail .pc-inner { background: #fff; border-radius: 10px; overflow: hidden; }
 
-.pc-style-polaroid {
-  --pc-paper: #FFFDF8;
-  --pc-accent: #3B3A37;
-  --pc-line: rgba(59, 58, 55, 0.18);
-  padding: 10px 10px 16px;
-  border: 2.5px solid #2B2A28;
+/* 13~24: 經典信箋、復古底片、車票郵票、星空金箔（共 24 種！） */
+.pc-style-cloud {
+  --pc-paper: #F7FAFF;
+  --pc-accent: #3164C4;
+  --pc-line: rgba(49, 100, 196, 0.28);
+  border: 2.5px solid #3164C4;
 }
-.pc-style-zine {
-  --pc-paper: #FFFFFF;
-  --pc-accent: #161618;
-  --pc-line: rgba(22, 22, 24, 0.18);
-  border: 3px solid #161618;
-  box-shadow: 3px 3px 0 #161618;
+.pc-style-crimson {
+  --pc-paper: #FFF7F7;
+  --pc-accent: #C93B3B;
+  --pc-line: rgba(201, 59, 59, 0.28);
+  border: 2.5px solid #C93B3B;
+}
+.pc-style-butter {
+  --pc-paper: #FFFDF2;
+  --pc-accent: #E2A31B;
+  --pc-line: rgba(226, 163, 27, 0.34);
+  border: 2.5px solid #E2A31B;
 }
 .pc-style-film {
   --pc-paper: #17171B;
@@ -1958,83 +2205,6 @@ body.is-cover #tab-cover.on {
     radial-gradient(rgba(255,255,255,0.5) 2.2px, transparent 2.8px);
   background-size: 18px 100%;
   background-position: 0 5px, 0 calc(100% - 5px);
-}
-.pc-style-washi {
-  --pc-paper: #FBF9F2;
-  --pc-accent: #4E7A66;
-  --pc-line: rgba(78, 122, 102, 0.22);
-  background-color: #FBF9F2;
-  background-image:
-    linear-gradient(rgba(78,122,102,0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(78,122,102,0.08) 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-.pc-style-cloud {
-  --pc-paper: #F7FAFF;
-  --pc-accent: #3164C4;
-  --pc-line: rgba(49, 100, 196, 0.28);
-  border: 2.5px solid #3164C4;
-}
-
-/* 7~24: 全新 18 種設計師明信片造型（共 24 種！） */
-.pc-style-crimson {
-  --pc-paper: #FFF7F7;
-  --pc-accent: #C93B3B;
-  --pc-line: rgba(201, 59, 59, 0.28);
-  border: 2.5px solid #C93B3B;
-}
-.pc-style-butter {
-  --pc-paper: #FFFDF2;
-  --pc-accent: #E2A31B;
-  --pc-line: rgba(226, 163, 27, 0.34);
-  border: 2.5px solid #E2A31B;
-}
-.pc-style-sakura {
-  --pc-paper: #FFF5F8;
-  --pc-accent: #E06E96;
-  --pc-line: rgba(224, 110, 150, 0.26);
-  background: linear-gradient(135deg, #FFF5F8 0%, #FFEAF2 100%);
-  border: 2.5px solid #E06E96;
-}
-.pc-style-matcha {
-  --pc-paper: #F4F9F2;
-  --pc-accent: #4F7F48;
-  --pc-line: rgba(79, 127, 72, 0.25);
-  border: 2.5px solid #4F7F48;
-}
-.pc-style-keelung {
-  --pc-paper: #F1F8FC;
-  --pc-accent: #1F6F94;
-  --pc-line: rgba(31, 111, 148, 0.26);
-  background: linear-gradient(180deg, #F1F8FC 0%, #E4F2FA 100%);
-  border: 2.5px solid #1F6F94;
-}
-.pc-style-sunset {
-  --pc-paper: #FFF7EF;
-  --pc-accent: #DE6C38;
-  --pc-line: rgba(222, 108, 56, 0.26);
-  background: linear-gradient(135deg, #FFF7EF 0%, #FFEBD8 100%);
-  border: 2.5px solid #DE6C38;
-}
-.pc-style-lavender {
-  --pc-paper: #F8F5FF;
-  --pc-accent: #7A5CC7;
-  --pc-line: rgba(122, 92, 199, 0.25);
-  border: 2.5px solid #7A5CC7;
-}
-.pc-style-espresso {
-  --pc-paper: #FBF5EE;
-  --pc-accent: #734A30;
-  --pc-line: rgba(115, 74, 48, 0.25);
-  border: 2.5px solid #734A30;
-}
-.pc-style-mint {
-  --pc-paper: #F0FCF8;
-  --pc-accent: #2B9B7E;
-  --pc-line: rgba(43, 155, 126, 0.24);
-  background-image: radial-gradient(rgba(43,155,126,0.14) 1.5px, transparent 1.5px);
-  background-size: 16px 16px;
-  border: 2.5px solid #2B9B7E;
 }
 .pc-style-ticket {
   --pc-paper: #FCF6E8;
@@ -2052,17 +2222,6 @@ body.is-cover #tab-cover.on {
   background: #FFF9FA;
 }
 .pc-style-stamp .pc-inner { border: 1.5px solid rgba(179,67,94,0.35); border-radius: 10px; overflow: hidden; }
-.pc-style-grid_pink {
-  --pc-paper: #FFF7FA;
-  --pc-accent: #D95F8C;
-  --pc-line: rgba(217, 95, 140, 0.24);
-  background-color: #FFF7FA;
-  background-image:
-    linear-gradient(rgba(217,95,140,0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(217,95,140,0.1) 1px, transparent 1px);
-  background-size: 18px 18px;
-  border: 2.5px solid #D95F8C;
-}
 .pc-style-notebook {
   --pc-paper: #FFFEFA;
   --pc-accent: #3F6396;
@@ -2427,13 +2586,18 @@ body.is-cover #tab-cover.on {
 .pc-layout-photo_center .pc-question { margin-top: 6px; background: rgba(255,228,158,0.24); border-left: 0; border-radius: 99px; padding: 5px 14px; color: #FFF5D6; }
 .pc-layout-photo_center .slide-caption { bottom: auto; top: 10px; }
 
-/* 明信片內部信箋橫線 ＋ 直接印在明信片上的名字與日期（免頂部厚重標題列！） */
+/* 明信片內部信箋（雜誌款維持純淨留白，信箋款呈現優雅橫線！） */
 .pc-text-col {
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-width: 0;
-  padding: 14px 16px;
+  padding: 15px 17px;
+}
+.pc-style-cloud .pc-text-col,
+.pc-style-crimson .pc-text-col,
+.pc-style-butter .pc-text-col,
+.pc-style-notebook .pc-text-col {
   background-image: repeating-linear-gradient(
     180deg,
     transparent 0 27px,
@@ -2580,42 +2744,149 @@ body.is-cover #tab-cover.on {
 .circle-thumb.on { border-color: var(--pc-accent); transform: scale(1.06); }
 .circle-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Studio 24 種風格色票選擇器 */
+/* Studio 24 款「視覺迷你明信片」單列橫向滑動條（精簡不佔整頁，手指一滑挑全部 24 款！） */
 .style-picker-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  max-height: 230px;
-  overflow-y: auto;
-  padding: 4px 2px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
 }
-.style-opt-btn {
-  border: 1.5px solid var(--ink);
-  border-radius: 11px;
-  background: #fff;
-  padding: 6px 5px;
-  font-size: 11px;
-  font-weight: 700;
-  text-align: center;
+.tpl-card {
+  flex: 0 0 116px;
+  scroll-snap-align: start;
+  border: 2px solid var(--line-strong);
+  border-radius: 13px;
+  background: var(--bg);
+  padding: 5px;
   display: flex;
   flex-direction: column;
+  gap: 5px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+}
+
+/* 單列橫向滑動工具條（興趣標籤、版面切法、文字特效、GIF 轉場皆精簡收納成一行！） */
+.h-scroll-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 3px 2px 9px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.h-scroll-bar > .btn-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+.h-scroll-bar > .opt-btn {
+  flex: 0 0 auto;
+  min-width: 82px;
+  padding: 7px 10px;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+.picked-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.picked-tag-pill {
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--ink);
-  transition: transform 0.12s, background 0.12s;
-}
-.style-opt-btn:hover { transform: translateY(-1px); }
-.style-opt-btn.on {
+  padding: 2px 9px;
+  border-radius: 99px;
   background: var(--ink);
-  color: #fff;
+  color: #FFE49E;
+  font-size: 11px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
 }
-.style-swatch {
-  width: 28px;
-  height: 18px;
-  border-radius: 6px;
-  border: 2px solid var(--sw-accent, #161618);
-  background: var(--sw-bg, #fff);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
+.tpl-card:hover { transform: translateY(-2px); border-color: var(--ink); }
+.tpl-card.on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #FFE49E;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.tpl-mini-pc {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px !important;
+  overflow: hidden;
+  pointer-events: none;
+  display: flex !important;
+  align-items: stretch;
+  box-shadow: none !important;
+}
+.tpl-mini-pc.pc-style-airmail,
+.pc-style-sunset.tpl-mini-pc,
+.pc-style-zine.tpl-mini-pc,
+.pc-style-matcha.tpl-mini-pc,
+.pc-style-espresso.tpl-mini-pc,
+.pc-style-polaroid.tpl-mini-pc,
+.pc-style-sakura.tpl-mini-pc,
+.pc-style-washi.tpl-mini-pc,
+.pc-style-stamp.tpl-mini-pc,
+.pc-style-film.tpl-mini-pc {
+  padding: 4px !important;
+}
+.tpl-mini-pc::after { display: none; }
+.tpl-mini-inner {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--pc-paper, #fff);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.tpl-mini-photo {
+  border-radius: 4px;
+  overflow: hidden;
+  background: #D9E2EC;
+}
+.tpl-mini-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tpl-mini-lines {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 2px 3px;
+}
+.tpl-mini-lines i {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--pc-accent, #161618);
+  opacity: 0.45;
+}
+.tpl-mini-lines i:first-child { width: 70%; height: 4px; opacity: 0.85; }
+.tpl-mini-lines i:last-child { width: 55%; }
+.tpl-name {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 600px) {
+  .tpl-card { flex: 0 0 108px; }
 }
 
 /* 點 💬 彈出的專屬留言視窗 */
@@ -2993,21 +3264,74 @@ body.is-cover #tab-cover.on {
 .chain-thumb { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--surface-alt); margin-bottom: 8px; }
 .chain-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ===== 創作器 Studio ===== */
-.studio-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 20px; align-items: start; }
-.studio-step { background: var(--surface); border: 2px solid var(--ink); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
-.studio-step-title { display: flex; align-items: center; gap: 9px; font-family: var(--font-serif); font-weight: 700; font-size: 18px; margin: 0 0 12px; }
-.step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 11.5px; font-family: var(--font-sans); font-weight: 700; }
-.upload-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 2px dashed var(--ink); border-radius: 14px; background: var(--bg); padding: 18px 12px; text-align: center; cursor: pointer; }
+/* ===== 創作器 Studio（手機版即時預覽釘選在最上方，點任何風格／特效秒看效果！） ===== */
+.studio-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
+.studio-step { background: var(--surface); border: 2px solid var(--ink); border-radius: 18px; padding: 15px; margin-bottom: 12px; }
+.studio-step-title { display: flex; align-items: center; gap: 9px; font-family: var(--font-serif); font-weight: 700; font-size: 17px; margin: 0 0 10px; }
+.step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 11.5px; font-family: var(--font-sans); font-weight: 700; flex-shrink: 0; }
+.upload-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 2px dashed var(--ink); border-radius: 14px; background: var(--bg); padding: 14px 12px; text-align: center; cursor: pointer; }
 .upload-drop:hover { background: var(--surface-alt); }
-.photo-tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-top: 10px; }
-.tray-item { background: var(--bg); border: 1.5px solid var(--ink); border-radius: 12px; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+
+.studio-text-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 12px 0 8px;
+}
+.text-mode-btn {
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 7px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+.text-mode-btn.on {
+  background: var(--ink);
+  color: #FFE49E;
+}
+
+.photo-tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 10px; }
+.photo-tray.mode-per-photo {
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+.tray-item { background: var(--bg); border: 1.5px solid var(--ink); border-radius: 12px; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+.photo-tray.mode-per-photo .tray-item {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+  align-items: stretch;
+  padding: 8px;
+}
 .tray-img-wrap { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #ddd; }
+.photo-tray.mode-per-photo .tray-img-wrap { aspect-ratio: 1 / 1; height: 100%; min-height: 84px; }
 .tray-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
 .tray-idx { position: absolute; top: 4px; left: 4px; background: var(--ink); color: #fff; width: 20px; height: 20px; border-radius: 50%; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
 .tray-acts { position: absolute; top: 4px; right: 4px; display: flex; gap: 2px; }
 .tray-acts button { border: 0; background: rgba(22,22,24,0.78); color: #fff; width: 20px; height: 20px; border-radius: 50%; font-size: 10px; display: grid; place-items: center; }
-.tray-cap { width: 100%; border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 6px; font-size: 11px; background: #fff; }
+.tray-cap-area {
+  width: 100%;
+  min-height: 76px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: #fff;
+  resize: vertical;
+  outline: 0;
+}
+.tray-cap-area:focus { box-shadow: 0 0 0 3px rgba(22,22,24,0.1); }
+.studio-main-textarea {
+  min-height: 124px;
+  font-size: 15px;
+  line-height: 1.62;
+  padding: 12px 14px;
+}
 .option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
 .option-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 .opt-btn { border: 1.5px solid var(--ink); border-radius: 12px; background: #fff; padding: 8px 6px; font-size: 12px; font-weight: 600; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; }
@@ -3017,7 +3341,96 @@ body.is-cover #tab-cover.on {
 .input:focus, .textarea:focus, .select:focus { box-shadow: 0 0 0 3px rgba(22,22,24,0.12); }
 .textarea { min-height: 90px; resize: vertical; }
 .field-lbl { display: block; font-size: 12.5px; font-weight: 700; margin: 10px 0 5px; color: var(--ink-soft); }
-.preview-sticky { position: sticky; top: 12px; }
+.preview-sticky { position: sticky; top: 40px; z-index: 15; }
+#studioPreviewBox .pc-photo-portrait .media-stage {
+  height: auto;
+  max-height: 240px;
+}
+.preview-toggle-btn {
+  display: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+}
+
+/* 極簡 GIF 風格自動輪播（拿掉笨重黑色影片進度條！點照片就能暫停／繼續！） */
+.media-stage.is-gif-clickable { cursor: pointer; }
+.gif-dots {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 8px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: rgba(16, 16, 22, 0.34);
+  backdrop-filter: blur(4px);
+}
+.pc-layout-overlay .gif-dots,
+.pc-layout-photo_bottom .gif-dots {
+  bottom: auto;
+  top: 8px;
+}
+.gif-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+.gif-dot.on {
+  width: 16px;
+  border-radius: 99px;
+  background: #FFFFFF;
+}
+.gif-corner-pills {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pc-layout-diag_l .gif-corner-pills,
+.pc-layout-wave_r .gif-corner-pills {
+  right: auto;
+  left: 8px;
+}
+.gif-mini-btn {
+  border: 0;
+  background: rgba(18, 18, 24, 0.52);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  height: 24px;
+  min-width: 24px;
+  padding: 0 7px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  opacity: 0.72;
+  transition: opacity 0.16s, background 0.16s, transform 0.14s;
+}
+.gif-mini-btn:hover,
+.gif-mini-btn.is-paused {
+  opacity: 1;
+  background: rgba(18, 18, 24, 0.82);
+}
+.gif-mini-btn.is-paused {
+  color: #FFE49E;
+}
 
 /* ===== 精選與見面會 / 老師後台 ===== */
 .meetup-milestones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
@@ -3038,7 +3451,7 @@ body.is-cover #tab-cover.on {
 /* ===== 彈窗與登入 ===== */
 .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(16,16,18,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .modal-card { position: relative; width: min(920px, 100%); max-height: 92vh; overflow-y: auto; background: var(--bg); border: 2.5px solid var(--ink); border-radius: 24px; padding: 26px; box-shadow: 0 24px 64px rgba(0,0,0,0.34); }
-.modal-close { position: sticky; top: 0; float: right; z-index: 10; border: 2px solid var(--ink); background: var(--surface); width: 34px; height: 34px; border-radius: 50%; font-size: 14px; font-weight: 700; }
+.modal-close { position: sticky; top: 0; float: right; z-index: 30; border: 2px solid var(--ink); background: var(--surface); width: 34px; height: 34px; border-radius: 50%; font-size: 14px; font-weight: 700; }
 
 .login-card { width: min(540px, 100%); text-align: center; }
 .login-eyebrow { font-size: 10.5px; letter-spacing: 0.18em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
@@ -3067,18 +3480,52 @@ body.is-cover #tab-cover.on {
 .loading-spin { width: 26px; height: 26px; margin: 0 auto 10px; border: 2px solid var(--line); border-top-color: var(--ink); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* 響應式微調：小螢幕維持明信片俐落與右側鍵不擠壓 */
+/* 響應式微調：手機版即時預覽永遠釘選在最上方，點任何風格或特效當場直接看！ */
 @media (max-width: 960px) {
-  .studio-grid { grid-template-columns: 1fr; }
-  .preview-sticky { position: static; }
+  .studio-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .preview-sticky {
+    order: -1;
+    position: sticky;
+    top: -16px;
+    z-index: 18;
+    background: var(--bg);
+    padding: 6px 0 10px;
+    margin: -6px 0 2px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .preview-sticky .card {
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .preview-sticky #studioPreviewBox {
+    max-height: 36vh;
+    overflow-y: auto;
+  }
+  .preview-sticky.is-collapsed #studioPreviewBox {
+    display: none;
+  }
+  .preview-toggle-btn { display: inline-flex; }
   .style-picker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .pc-layout-right .pc-body-grid,
   .pc-layout-left .pc-body-grid,
   .pc-layout-wave_r .pc-body-grid,
-  .pc-layout-wave_l .pc-body-grid {
+  .pc-layout-wave_l .pc-body-grid,
+  .postcard.pc-photo-portrait.pc-layout-right .pc-body-grid,
+  .postcard.pc-photo-portrait.pc-layout-left .pc-body-grid,
+  .postcard.pc-photo-portrait.pc-layout-wave_r .pc-body-grid,
+  .postcard.pc-photo-portrait.pc-layout-wave_l .pc-body-grid {
     grid-template-columns: 1fr;
+  }
+  .postcard.pc-photo-portrait.pc-layout-right .media-stage,
+  .postcard.pc-photo-portrait.pc-layout-left .media-stage {
+    aspect-ratio: 4 / 3;
+    max-height: 220px;
   }
   .pc-layout-left .pc-text-col,
   .pc-layout-wave_l .pc-text-col { order: 0; }
@@ -3557,7 +4004,7 @@ window.I18N = {
     studioIntroTitle: '🎬 我的 10 張照片自介小電影',
     studioRelayTitle: '📮 寫下本輪友伴信札',
     studioDailyTitle: '📸 隨手拍分享',
-    step1Photos: '上傳照片或 5 秒內短影片（最多 10 個）',
+    step1Photos: '上傳照片／5 秒短片 ＋ 寫下英文內容（限 100 英文字）',
     uploadBtnText: '選擇照片或 5 秒內影片（最多 10 個）',
     uploadSubText: '只收照片與 5 秒以內短影片，自動壓縮秒傳',
     videoTooLong: '影片長度為 {sec} 秒，超過 5 秒上限！請剪短至 5 秒內再上傳。',
@@ -3598,7 +4045,12 @@ window.I18N = {
     commentsModalTitle: '💬 留言與互動',
     noCommentsYet: '目前還沒有留言，快來搶頭香跟對方打招呼吧！',
     reactionsSummary: '大家按的表情貼',
-    step3Movie: '照片變影片特效（2 張以上啟用）',
+    step3Movie: '多張照片輪播特效（像 GIF 自動播放，點圖可暫停）',
+    textModeShared: '📝 共寫一段英文（適合 1～4 張圖配一段話）',
+    textModePerPhoto: '🖼️ 每張圖各寫一句話（適合自介／連拍）',
+    gifTapPauseHint: '點圖片可暫停／繼續',
+    previewToggleHide: '收合預覽 ▲',
+    previewToggleShow: '展開即時預覽 ▼',
     fxLabel: '轉場動畫風格（6 種）',
     speedLabel: '播放速度',
     speedSlow: '悠閒 3.5秒',
@@ -3610,7 +4062,7 @@ window.I18N = {
     bgmLofi: '☕ 暖暖 Lo-Fi',
     bgmAcoustic: '🎸 輕快木吉他',
     step4Words: '寫下你的英文內容',
-    interestsLabel: '勾選 1～3 個你的興趣標籤',
+    interestsLabel: '勾選 1～5 個你的興趣標籤（左右滑動選擇 →）',
     commentLabel: '💬 Comment（用英文寫下想法與心情）',
     commentPhIntro: 'Hi everyone! Here are my favorite moments and things I love...',
     commentPhRelay: 'Write your English answer & feelings about your photo(s)...',
@@ -3675,26 +4127,26 @@ window.I18N = {
     statusDone: '✅ 已完成',
     statusTodo: '⏳ 未交',
 
-    // 24 種可愛明信片造型
+    // 24 種可愛設計師明信片造型
     styles: {
+      polaroid: '植萃優雅框',
+      grid_pink: '粉紅萌寵',
+      espresso: '牛皮撕紙手帳',
+      keelung: '海港柔霧',
+      zine: '黑白建築誌',
+      matcha: '和風茶席',
+      lavender: '薰衣草柔霧',
+      mint: '街頭撞色',
+      sunset: '台灣花磚老街',
+      sakura: '柔粉極簡',
+      washi: '紙膠帶拼貼',
       airmail: '航空明信片',
-      polaroid: '復古拍立得',
-      zine: '日系可愛誌',
-      film: '底片膠捲',
-      washi: '和紙手帳',
-      cloud: '天空藍框',
+      cloud: '天空藍信箋',
       crimson: '紅磚信箋',
       butter: '奶油暖陽',
-      sakura: '櫻花粉箋',
-      matcha: '宇治抹茶',
-      keelung: '基隆海風',
-      sunset: '橘子夕陽',
-      lavender: '薰衣草霧',
-      espresso: '咖啡館',
-      mint: '薄荷蘇打',
+      film: '底片膠捲',
       ticket: '車票存根',
       stamp: '郵票齒孔',
-      grid_pink: '粉紅方格',
       notebook: '校園筆記',
       midnight: '星空夜色',
       sage_stripe: '野餐條紋',
@@ -3899,7 +4351,7 @@ window.I18N = {
     toastNeedComment: '請用英文寫一段內容！',
     toastNeedQuestion: '請寫下要問下一位同學的問題！',
     toastMax10: '最多上傳 10 個照片或 5 秒內影片（Max 10）',
-    toastMax3Interests: '最多選 3 個興趣標籤（Max 3）',
+    toastMax3Interests: '最多選 5 個興趣標籤（Max 5）',
     toastPinRandomizedOne: '已為 {uid} 產生新亂數 PIN（請記得按下方儲存！）',
     toastPinRandomizedAll: '已為本校學生重新產生不連續 4 位數亂數 PIN！請按下方「儲存」生效。',
     toastCopiedPins: '已複製本校學生帳密發放表（不含老師密碼）！',
@@ -3909,18 +4361,32 @@ window.I18N = {
     toastPausedOff: '已恢復友伴信札排程',
     toastRoundStarted: 'Round {n} ({side}) 已開啟並完成配對！',
     toastFeaturedOn: '★ 已將這則作品推上封面「精選時刻」！',
-    // 興趣標籤
+    // 24 種多元興趣標籤
     interests: {
-      music: '🎵 音樂',
-      food: '🍜 美食',
-      pets: '🐱 寵物',
-      anime: '🎨 動漫',
-      sports: '🏀 運動',
-      photo: '📷 攝影',
-      games: '🎮 遊戲',
-      travel: '✈️ 旅行',
+      art: '🎨 藝術繪畫',
+      anime: '✨ 動漫漫畫',
+      tech: '💻 科技程式',
+      music: '🎵 音樂樂器',
+      food: '🍜 美食探索',
       cafe: '🧋 甜點飲料',
-      books: '📚 閱讀電影'
+      photo: '📷 攝影底片',
+      sports: '🏀 球類運動',
+      games: '🎮 電玩遊戲',
+      travel: '✈️ 旅行探險',
+      pets: '🐱 寵物毛孩',
+      books: '📚 閱讀寫作',
+      drama: '🎬 電影影集',
+      kpop: '🎤 追星偶像',
+      dance: '💃 舞蹈表演',
+      fashion: '👗 穿搭時尚',
+      cooking: '🍳 料理烘焙',
+      craft: '✂️ 手作手帳',
+      nature: '🌿 戶外自然',
+      science: '🔭 科學天文',
+      language: '🗣️ 語言文化',
+      fitness: '🏃 健身跑步',
+      history: '🏯 歷史古蹟',
+      boardgame: '🎲 桌遊推理'
     }
   },
 
@@ -4056,7 +4522,7 @@ window.I18N = {
     studioIntroTitle: '🎬 My 10-Photo Intro Movie',
     studioRelayTitle: '📮 Write My Dear Pal Card',
     studioDailyTitle: '📸 Share a Daily Snap',
-    step1Photos: 'Upload Photos or ≤5s Videos (up to 10)',
+    step1Photos: 'Upload Photos / ≤5s Videos & Write in English (max 100 words)',
     uploadBtnText: 'Choose Photos or ≤5s Short Videos (max 10)',
     uploadSubText: 'Photos & videos up to 5 seconds only · auto-compressed',
     videoTooLong: 'Video is {sec}s — max 5 seconds allowed! Please trim it to 5s or less.',
@@ -4097,7 +4563,12 @@ window.I18N = {
     commentsModalTitle: '💬 Comments & Reactions',
     noCommentsYet: 'No comments yet — be the first to say hi!',
     reactionsSummary: 'Reactions from friends',
-    step3Movie: 'Photo-to-Video Effects (for 2+ photos)',
+    step3Movie: 'Auto-Play Transition (GIF-style loop · tap photo to pause)',
+    textModeShared: '📝 One Story for All Photos',
+    textModePerPhoto: '🖼️ Caption Each Photo',
+    gifTapPauseHint: 'Tap photo to pause / play',
+    previewToggleHide: 'Hide Preview ▲',
+    previewToggleShow: 'Show Live Preview ▼',
     fxLabel: 'Transition Effect (6 styles)',
     speedLabel: 'Playback Speed',
     speedSlow: 'Chill 3.5s',
@@ -4109,7 +4580,7 @@ window.I18N = {
     bgmLofi: '☕ Cozy Lo-Fi',
     bgmAcoustic: '🎸 Soft Guitar',
     step4Words: 'Write Your Message in English',
-    interestsLabel: 'Pick 1–3 Interest Tags',
+    interestsLabel: 'Pick 1–5 Interest Tags (swipe left/right →)',
     commentLabel: '💬 Comment (your thoughts & feelings in English)',
     commentPhIntro: 'Hi everyone! Here are my favorite moments and things I love...',
     commentPhRelay: 'Write your English answer & feelings about your photo(s)...',
@@ -4172,24 +4643,24 @@ window.I18N = {
     statusTodo: '⏳ Pending',
 
     styles: {
+      polaroid: 'Botanical Frame',
+      grid_pink: 'Happy Pink',
+      espresso: 'Kraft Torn Paper',
+      keelung: 'Harbor Soft Fade',
+      zine: 'City Noir',
+      matcha: 'Japanese Tea',
+      lavender: 'Dusk Mist',
+      mint: 'Skate Pop',
+      sunset: 'Taiwan Tile',
+      sakura: 'Soft Blush',
+      washi: 'Washi Tape',
       airmail: 'Air Mail',
-      polaroid: 'Polaroid',
-      zine: 'Kawaii Zine',
-      film: 'Film Strip',
-      washi: 'Washi Diary',
-      cloud: 'Sky Blue',
-      crimson: 'Crimson Ink',
+      cloud: 'Sky Lined',
+      crimson: 'Crimson Lined',
       butter: 'Sunny Butter',
-      sakura: 'Sakura Pink',
-      matcha: 'Uji Matcha',
-      keelung: 'Keelung Sea',
-      sunset: 'Sunset Glow',
-      lavender: 'Lavender Mist',
-      espresso: 'Cafe Latte',
-      mint: 'Mint Soda',
+      film: 'Film Strip',
       ticket: 'Train Ticket',
       stamp: 'Postage Stamp',
-      grid_pink: 'Pink Grid',
       notebook: 'Campus Note',
       midnight: 'Midnight Sky',
       sage_stripe: 'Sage Stripe',
@@ -4392,7 +4863,7 @@ window.I18N = {
     toastNeedComment: 'Please write a short message in English!',
     toastNeedQuestion: 'Please write a question for the next classmate!',
     toastMax10: 'Up to 10 photos or ≤5s videos max!',
-    toastMax3Interests: 'Up to 3 interest tags max!',
+    toastMax3Interests: 'Up to 5 interest tags max!',
     toastPinRandomizedOne: 'New random PIN generated for {uid} (click Save below!)',
     toastPinRandomizedAll: 'New random 4-digit PINs generated for your students! Click Save below.',
     toastCopiedPins: 'Copied your students’ login list (teacher PINs excluded)!',
@@ -4403,16 +4874,30 @@ window.I18N = {
     toastRoundStarted: 'Round {n} ({side}) started and matched!',
     toastFeaturedOn: '★ Featured in Cover Highlights!',
     interests: {
+      art: '🎨 Art & Drawing',
+      anime: '✨ Anime & Manga',
+      tech: '💻 Tech & Coding',
       music: '🎵 Music',
       food: '🍜 Food',
-      pets: '🐱 Pets',
-      anime: '🎨 Anime',
+      cafe: '🧋 Sweets & Tea',
+      photo: '📷 Photography',
       sports: '🏀 Sports',
-      photo: '📷 Photo',
-      games: '🎮 Games',
+      games: '🎮 Gaming',
       travel: '✈️ Travel',
-      cafe: '🧋 Sweets/Tea',
-      books: '📚 Books/Film'
+      pets: '🐱 Pets',
+      books: '📚 Reading',
+      drama: '🎬 Movies & TV',
+      kpop: '🎤 Idols & Pop',
+      dance: '💃 Dance',
+      fashion: '👗 Fashion',
+      cooking: '🍳 Cooking',
+      craft: '✂️ Crafts & DIY',
+      nature: '🌿 Nature',
+      science: '🔭 Science',
+      language: '🗣️ Languages',
+      fitness: '🏃 Fitness',
+      history: '🏯 History',
+      boardgame: '🎲 Board Games'
     }
   },
 
@@ -4548,7 +5033,7 @@ window.I18N = {
     studioIntroTitle: '🎬 写真10枚の自己紹介ムービー',
     studioRelayTitle: '📮 ともだち便りを書く',
     studioDailyTitle: '📸 まいにち写真をシェア',
-    step1Photos: '写真または5秒以内の動画（最大10個）',
+    step1Photos: '写真・5秒以内の動画 ＆ 英語メッセージ（100語以内）',
     uploadBtnText: '写真・5秒以内の動画をえらぶ（最大10個）',
     uploadSubText: '写真と5秒以内の動画のみ対応・自動圧縮でサクサク',
     videoTooLong: '動画が {sec} 秒あります（上限5秒）。5秒以内にしてから選んでください。',
@@ -4589,7 +5074,12 @@ window.I18N = {
     commentsModalTitle: '💬 コメント＆リアクション',
     noCommentsYet: 'まだコメントがありません。最初のひとことを送ってみよう！',
     reactionsSummary: 'みんなのリアクション',
-    step3Movie: '写真ムービーの演出（2枚以上のとき）',
+    step3Movie: '自動スライド演出（GIF風に再生・タップで一時停止）',
+    textModeShared: '📝 全写真にひとつの英文を書く',
+    textModePerPhoto: '🖼️ 写真ごとにひとこと書く',
+    gifTapPauseHint: '写真タップで一時停止／再生',
+    previewToggleHide: 'プレビューを隠す ▲',
+    previewToggleShow: 'プレビューを表示 ▼',
     fxLabel: '切り替えエフェクト（6種類）',
     speedLabel: '再生スピード',
     speedSlow: 'ゆっくり 3.5秒',
@@ -4601,7 +5091,7 @@ window.I18N = {
     bgmLofi: '☕ ほっこりLo-Fi',
     bgmAcoustic: '🎸 アコースティック',
     step4Words: '英語でメッセージを書こう',
-    interestsLabel: 'すきなことを 1〜3 個えらんでね',
+    interestsLabel: 'すきなことを 1〜5 個えらんでね（横にスライド →）',
     commentLabel: '💬 Comment（写真への思いや気持ちを英語で）',
     commentPhIntro: 'Hi everyone! Here are my favorite moments and things I love...',
     commentPhRelay: 'Write your English answer & feelings about your photo(s)...',
@@ -4664,24 +5154,24 @@ window.I18N = {
     statusTodo: '⏳ 未提出',
 
     styles: {
+      polaroid: 'ボタニカル枠',
+      grid_pink: 'ハッピーピンク',
+      espresso: 'クラフトちぎり紙',
+      keelung: '海辺フェード',
+      zine: 'モノクロ建築',
+      matcha: '和モダン茶席',
+      lavender: '夕暮れラベンダー',
+      mint: 'ポップストリート',
+      sunset: '台湾レトロタイル',
+      sakura: 'ソフトブラッシュ',
+      washi: 'マステコラージュ',
       airmail: 'エアメール',
-      polaroid: 'ポラロイド',
-      zine: 'かわいい雑誌',
-      film: 'フィルム風',
-      washi: '和紙ノート',
-      cloud: 'スカイブルー',
+      cloud: 'スカイ便箋',
       crimson: 'くれない便箋',
       butter: 'バターイエロー',
-      sakura: 'さくらピンク',
-      matcha: '宇治抹茶',
-      keelung: '基隆ブルー',
-      sunset: '夕焼けオレンジ',
-      lavender: 'ラベンダー',
-      espresso: 'カフェラテ',
-      mint: 'ミントソーダ',
+      film: 'フィルム風',
       ticket: 'きっぷ風',
       stamp: '切手フレーム',
-      grid_pink: 'ピンク方眼',
       notebook: 'スクールノート',
       midnight: '星空ナイト',
       sage_stripe: 'ピクニック縞',
@@ -4884,7 +5374,7 @@ window.I18N = {
     toastNeedComment: '英語でメッセージを書いてください！',
     toastNeedQuestion: '次の人への質問を書いてください！',
     toastMax10: '写真・5秒以内動画は最大10個までです！',
-    toastMax3Interests: '興味タグは最大3つまで選べます！',
+    toastMax3Interests: '興味タグは最大5つまで選べます！',
     toastPinRandomizedOne: '{uid} のランダムPINを生成しました（下の保存を押してください）',
     toastPinRandomizedAll: '自校生徒の4桁ランダムPINを再生成しました！下の「保存」を押してください。',
     toastCopiedPins: '自校生徒のログイン一覧をコピーしました（先生PINは除外）！',
@@ -4895,16 +5385,30 @@ window.I18N = {
     toastRoundStarted: '第 {n} 回 ({side}) を開始しペアを決定しました！',
     toastFeaturedOn: '★ 表紙の特集モーメントに追加しました！',
     interests: {
+      art: '🎨 アート・絵',
+      anime: '✨ アニメ・漫画',
+      tech: '💻 テック・IT',
       music: '🎵 音楽',
       food: '🍜 グルメ',
-      pets: '🐱 ペット',
-      anime: '🎨 アニメ',
+      cafe: '🧋 カフェ・甘い物',
+      photo: '📷 写真・カメラ',
       sports: '🏀 スポーツ',
-      photo: '📷 写真',
       games: '🎮 ゲーム',
       travel: '✈️ 旅行',
-      cafe: '🧋 カフェ',
-      books: '📚 本・映画'
+      pets: '🐱 ペット',
+      books: '📚 読書',
+      drama: '🎬 映画・ドラマ',
+      kpop: '🎤 推し活・アイドル',
+      dance: '💃 ダンス',
+      fashion: '👗 ファッション',
+      cooking: '🍳 料理・お菓子',
+      craft: '✂️ ハンドメイド',
+      nature: '🌿 自然・アウトドア',
+      science: '🔭 科学・宇宙',
+      language: '🗣️ 語学・異文化',
+      fitness: '🏃 運動・筋トレ',
+      history: '🏯 歴史・文化',
+      boardgame: '🎲 ボードゲーム'
     }
   }
 };
@@ -5124,8 +5628,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'JP01',
-      style: 'butter',
-      layout: 'wave_r',
+      style: 'espresso',
+      layout: 'left',
       effect: 'cinema',
       speed: 2200,
       bgm: 'musicbox',
@@ -5146,8 +5650,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'JP02',
-      style: 'sakura',
-      layout: 'wave_l',
+      style: 'matcha',
+      layout: 'wave_r',
       effect: 'dreamy',
       speed: 2200,
       bgm: 'lofi',
@@ -5167,8 +5671,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'JP03',
-      style: 'matcha',
-      layout: 'diag_l',
+      style: 'mint',
+      layout: 'diag_r',
       effect: 'snap',
       speed: 1800,
       bgm: 'acoustic',
@@ -5189,8 +5693,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'JP04',
-      style: 'sakura',
-      layout: 'wave_l',
+      style: 'grid_pink',
+      layout: 'bottom',
       effect: 'dreamy',
       speed: 2500,
       bgm: 'musicbox',
@@ -5210,8 +5714,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'JP05',
-      style: 'midnight',
-      layout: 'diag_l',
+      style: 'lavender',
+      layout: 'photo_bottom',
       effect: 'film',
       speed: 2200,
       bgm: 'lofi',
@@ -5233,8 +5737,8 @@ window.createDemoState = function () {
       replyToUserId: 'JP03',
       replyToQuestion: 'What do you and your friends usually do right after school?',
       userId: 'TW02',
-      style: 'crimson',
-      layout: 'diag_r',
+      style: 'keelung',
+      layout: 'right',
       effect: 'wipe',
       speed: 2000,
       bgm: 'acoustic',
@@ -5255,7 +5759,7 @@ window.createDemoState = function () {
       replyToUserId: 'JP02',
       replyToQuestion: 'What is your favorite bakery bread or dessert in Taiwan?',
       userId: 'TW03',
-      style: 'cloud',
+      style: 'sunset',
       layout: 'right',
       effect: 'sticker',
       speed: 2200,
@@ -6031,7 +6535,7 @@ window.createDemoState = function () {
       stage.dataset.mounted = '1';
 
       const slides = Array.from(stage.querySelectorAll('.slide-layer'));
-      const dots = Array.from(stage.querySelectorAll('.mc-dot'));
+      const dots = Array.from(stage.querySelectorAll('.gif-dot, .mc-dot'));
       const capEl = stage.querySelector('.slide-caption span');
       const capWrap = stage.querySelector('.slide-caption');
       const playBtn = stage.querySelector('[data-mc="play"]');
@@ -6040,6 +6544,7 @@ window.createDemoState = function () {
       const dlBtn = stage.querySelector('[data-mc="dl"]');
       const blurBg = stage.querySelector('.stage-blur-bg');
       const postcardEl = stage.closest('.postcard');
+      const syncedCommentEl = postcardEl?.querySelector('.pc-comment[data-sync-from-slide="1"]');
       const speed = Number(stage.dataset.speed) || 2200;
       const bgmMode = stage.dataset.bgm || 'off';
       const playerId = stage.dataset.pid || ('mv_' + Math.random().toString(36).slice(2));
@@ -6124,7 +6629,9 @@ window.createDemoState = function () {
         dots.forEach((d, i) => d.classList.toggle('on', i === idx));
         circleBtns.forEach((c, i) => c.classList.toggle('on', i === idx));
         const caption = slides[idx]?.dataset.caption || '';
-        if (capEl && capWrap) {
+        if (syncedCommentEl) {
+          syncedCommentEl.textContent = caption;
+        } else if (capEl && capWrap) {
           capEl.textContent = caption;
           capWrap.hidden = !caption;
         }
@@ -6145,15 +6652,38 @@ window.createDemoState = function () {
         activeTimers.add(timer);
       };
 
+      const togglePlayState = () => {
+        if (slides.length <= 1) return;
+        playing = !playing;
+        if (playBtn) {
+          playBtn.textContent = playing ? '⏸' : '▶';
+          playBtn.classList.toggle('is-paused', !playing);
+        }
+        if (playing) startTimer();
+        else if (timer) { clearInterval(timer); activeTimers.delete(timer); timer = null; }
+      };
+
+      stage._stepNext = () => {
+        if (slides.length > 1) {
+          show(idx + 1);
+          if (playing) startTimer();
+        }
+      };
+
       if (slides.length > 1 && playing) startTimer();
+
+      // 兩張以上：點照片本身就能像 GIF 一樣暫停／繼續播放！
+      if (slides.length > 1) {
+        stage.onclick = (e) => {
+          if (e.target.closest('button') || e.target.closest('.gif-dot')) return;
+          togglePlayState();
+        };
+      }
 
       if (playBtn) {
         playBtn.onclick = (e) => {
           e.stopPropagation();
-          playing = !playing;
-          playBtn.textContent = playing ? '⏸' : '▶';
-          if (playing) startTimer();
-          else if (timer) { clearInterval(timer); activeTimers.delete(timer); timer = null; }
+          togglePlayState();
         };
       }
 
@@ -6334,6 +6864,9 @@ window.createDemoState = function () {
         }).join('')
       : `<div style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:36px;background:#26262B">📷</div>`;
 
+    const hasMainComment = Boolean(String(item.comment || '').trim());
+    const hasPerPhotoCaptions = photos.some((p) => Boolean(String(p.caption || '').trim()));
+    const useCaptionAsMain = !hasMainComment && hasPerPhotoCaptions;
     const firstCap = (photos[0] && photos[0].caption) || '';
 
     // 斜切與波浪切割線 SVG（精準呈現手繪草圖中的斜線切法＆有機波浪切法！）
@@ -6351,42 +6884,34 @@ window.createDemoState = function () {
       `;
     }
 
-    const showCircles = isMovie && !['overlay', 'photo_bottom', 'photo_top', 'photo_side', 'photo_center', 'diag_r', 'diag_l', 'wave_r', 'wave_l'].includes(layout);
+    // 多張照片採極簡 GIF 自動輪播（無笨重黑色影片進度條！點擊照片即可暫停／繼續！）
     const mediaHtml = `
       <div class="media-col">
-        <div class="media-stage fx-${esc(effect)}"
+        <div class="media-stage fx-${esc(effect)} ${isMovie ? 'is-gif-clickable' : ''}"
              data-movie="1"
              data-speed="${speed}"
              data-bgm="${esc(bgm)}"
              data-target-id="${esc(itemId)}"
-             data-pid="${esc(itemId + '_' + (isPreview ? 'pv' : 'card'))}">
+             data-pid="${esc(itemId + '_' + (isPreview ? 'pv' : 'card'))}"
+             title="${isMovie ? esc(t('gifTapPauseHint')) : ''}">
           <div class="stage-blur-bg" aria-hidden="true"></div>
           ${slidesHtml}
-          ${isMovie ? `<div class="movie-badge">${esc(t('movieBadge').replace('{n}', photos.length))}</div>` : ''}
-          <div class="slide-caption" ${firstCap ? '' : 'hidden'}><span>${esc(firstCap)}</span></div>
+          ${(!useCaptionAsMain && firstCap) ? `<div class="slide-caption"><span>${esc(firstCap)}</span></div>` : `<div class="slide-caption" hidden><span></span></div>`}
           ${bubblesOn && bubbleData.length ? `<div class="danmaku-layer" data-enabled="1" data-bubbles='${esc(JSON.stringify(bubbleData))}'></div>` : ''}
-          ${(isMovie || (!isPreview && photos.length >= 1)) ? `
-            <div class="movie-controls">
-              ${isMovie ? `<button type="button" class="mc-btn" data-mc="play" title="Play/Pause">⏸</button>` : ''}
-              <div class="mc-dots">
-                ${photos.map((_, i) => `<span class="mc-dot ${i === 0 ? 'on' : ''}"></span>`).join('')}
-              </div>
-              <button type="button" class="mc-btn" data-mc="fit" title="完整顯示 / 填滿">⛶</button>
-              ${isMovie && bgm !== 'off' ? `<button type="button" class="mc-btn" data-mc="bgm" title="BGM">🔇</button>` : ''}
-              ${!isPreview ? `<button type="button" class="mc-btn" data-mc="dl" title="${esc(t('downloadVideoBtn'))}">⬇️</button>` : ''}
+          ${photos.length ? `
+            <div class="gif-corner-pills">
+              ${isMovie ? `<button type="button" class="gif-mini-btn" data-mc="play" title="${esc(t('gifTapPauseHint'))}">⏸</button>` : ''}
+              ${isMovie && bgm !== 'off' ? `<button type="button" class="gif-mini-btn" data-mc="bgm" title="BGM">🔇</button>` : ''}
+              <button type="button" class="gif-mini-btn" data-mc="fit" title="完整顯示 / 填滿">⛶</button>
+            </div>
+          ` : ''}
+          ${isMovie ? `
+            <div class="gif-dots">
+              ${photos.map((_, i) => `<span class="gif-dot ${i === 0 ? 'on' : ''}"></span>`).join('')}
             </div>
           ` : ''}
         </div>
         ${cutDecorHtml}
-        ${showCircles ? `
-          <div class="circle-strip" data-circle-for="${esc(itemId + '_' + (isPreview ? 'pv' : 'card'))}">
-            ${photos.slice(0, 5).map((p, i) => `
-              <button type="button" class="circle-thumb ${i === 0 ? 'on' : ''}" data-jump-idx="${i}" title="${esc(p.caption || ('Photo ' + (i + 1)))}">
-                <img src="${esc(photoSrc(p))}" alt="" loading="lazy">
-              </button>
-            `).join('')}
-          </div>
-        ` : ''}
       </div>
     `;
 
@@ -6399,14 +6924,17 @@ window.createDemoState = function () {
         ? 'Diary'
         : 'Intro';
 
-    const rawComment = item.comment || '';
-    const commentBlockHtml = textAnim === 'typewriter'
-      ? `<p class="pc-comment ta-typewriter" data-tw-text="${esc(rawComment)}">${esc(rawComment)}</p>`
-      : textAnim === 'slide'
-        ? `<p class="pc-comment ta-slide">${esc(rawComment)}</p>`
-        : textAnim === 'marquee'
-          ? `<div class="pc-marquee-wrap"><p class="pc-comment pc-marquee-inner">${esc(rawComment)}</p></div>`
-          : `<p class="pc-comment">${esc(rawComment)}</p>`;
+    const rawComment = useCaptionAsMain ? firstCap : (item.comment || '');
+    const syncAttr = useCaptionAsMain ? 'data-sync-from-slide="1"' : '';
+    const commentBlockHtml = useCaptionAsMain
+      ? `<p class="pc-comment ${textAnim === 'slide' ? 'ta-slide' : ''}" ${syncAttr}>${esc(rawComment)}</p>`
+      : textAnim === 'typewriter'
+        ? `<p class="pc-comment ta-typewriter" data-tw-text="${esc(rawComment)}">${esc(rawComment)}</p>`
+        : textAnim === 'slide'
+          ? `<p class="pc-comment ta-slide">${esc(rawComment)}</p>`
+          : textAnim === 'marquee'
+            ? `<div class="pc-marquee-wrap"><p class="pc-comment pc-marquee-inner">${esc(rawComment)}</p></div>`
+            : `<p class="pc-comment">${esc(rawComment)}</p>`;
 
     const cardHtml = `
       <article class="postcard pc-style-${esc(style)} pc-layout-${esc(layout)}" data-post-id="${esc(itemId)}">
@@ -9098,6 +9626,11 @@ window.createDemoState = function () {
     }
 
     const parsedFx = window.Studio.parseEffect(existing?.effect);
+    const existingPhotos = (existing?.photos || []).map((p) => ({ ...p }));
+    const existingHasCaptions = existingPhotos.some((p) => (p.caption || '').trim());
+    const initTextMode = existing
+      ? ((!String(existing.comment || '').trim() && existingHasCaptions) ? 'per_photo' : 'shared')
+      : (mode === 'intro' ? 'per_photo' : 'shared');
 
     studioDraft = {
       mode,
@@ -9105,19 +9638,29 @@ window.createDemoState = function () {
       ...replyInfo,
       userId: ownerUid,
       displayName: ownerUser.name || '',
-      style: existing?.style || 'polaroid',
+      style: existing?.style || 'cloud',
       layout: existing?.layout || 'right',
       effect: parsedFx.fx,
       textAnim: existing?.textAnim || parsedFx.textAnim || 'typewriter',
       speed: Number(existing?.speed) || 2200,
-      bgm: existing?.bgm || 'lofi',
+      bgm: existing?.bgm || 'off',
+      textMode: initTextMode,
+      previewCollapsed: false,
       comment: existing?.comment || '',
       question: existing?.question || '',
       interests: [...(ownerUser.interests || [])],
-      photos: (existing?.photos || []).map((p) => ({ ...p }))
+      photos: existingPhotos
     };
 
     renderStudioModal();
+  }
+
+  function countStudioTotalWords(d) {
+    if (!d) return 0;
+    if (d.textMode === 'per_photo' && d.photos.length >= 2) {
+      return d.photos.reduce((sum, p) => sum + countWords(p.caption || ''), 0);
+    }
+    return countWords(d.comment || '');
   }
 
   function renderStudioModal() {
@@ -9130,11 +9673,13 @@ window.createDemoState = function () {
     const intDict = window.I18N[lang].interests;
     const fxIcons = { cinema: '🎬', snap: '📸', film: '🎞', sticker: '✦', dreamy: '◌', wipe: '◧' };
     const taIcons = { typewriter: '⌨', slide: '↑', marquee: '↕', static: '—' };
+    const isPerPhoto = d.textMode === 'per_photo' && d.photos.length >= 2;
+    const totalWords = countStudioTotalWords(d);
 
     const html = `
-      <h2 style="margin:0 0 16px;font-family:var(--font-serif);font-size:28px">${esc(t(titleKey))}</h2>
+      <h2 style="margin:0 0 12px;font-family:var(--font-serif);font-size:24px;padding-right:36px">${esc(t(titleKey))}</h2>
       ${d.mode === 'relay' && d.replyToQuestion ? `
-        <div class="target-prompt-box" style="margin-top:0">
+        <div class="target-prompt-box" style="margin-top:0;margin-bottom:12px">
           <small style="font-weight:700;color:var(--muted)">${esc(t('questionToAnswer'))}</small>
           <div class="q-big">“${esc(d.replyToQuestion)}”</div>
         </div>
@@ -9143,7 +9688,7 @@ window.createDemoState = function () {
       <div class="studio-grid">
         <div>
           ${d.mode === 'intro' ? `
-            <!-- 第一個任務：你夠了解自己嗎？親手 key 上名字＋10張照片各配一句話 -->
+            <!-- 第一個任務：你夠了解自己嗎？親手 key 上名字＋興趣標籤 -->
             <div class="studio-step" style="border-left:4px solid var(--accent)">
               <div style="font-size:11px;letter-spacing:0.14em;color:var(--accent);font-weight:700;margin-bottom:4px">${esc(t('diaryMissionBadge'))}</div>
               <p class="section-sub" style="margin:0 0 10px">${esc(t('diaryMissionBody'))} <b>${esc(t('diaryMissionHook'))}</b></p>
@@ -9153,6 +9698,7 @@ window.createDemoState = function () {
             </div>
           ` : ''}
 
+          <!-- 步驟 1：上傳照片／短片 ＋ 正下方寬大英文編輯區（限 100 英文字）＋ 興趣標籤／下一題 -->
           <div class="studio-step">
             <h4 class="studio-step-title"><span class="step-num">1</span> ${esc(t('step1Photos'))}</h4>
             <label class="upload-drop">
@@ -9160,26 +9706,66 @@ window.createDemoState = function () {
               <span style="font-size:12px;color:var(--muted)">${esc(t('uploadSubText'))} (${d.photos.length}/10)</span>
               <input id="studioFileInput" type="file" accept="image/*,video/*" multiple hidden>
             </label>
-            <div id="studioTray" class="photo-tray"></div>
+
+            ${d.photos.length >= 2 ? `
+              <div class="studio-text-mode-tabs" role="group">
+                <button type="button" class="text-mode-btn ${!isPerPhoto ? 'on' : ''}" data-studio-textmode="shared">${esc(t('textModeShared'))}</button>
+                <button type="button" class="text-mode-btn ${isPerPhoto ? 'on' : ''}" data-studio-textmode="per_photo">${esc(t('textModePerPhoto'))}</button>
+              </div>
+            ` : ''}
+
+            <div id="studioTray" class="photo-tray ${isPerPhoto ? 'mode-per-photo' : 'mode-shared'}"></div>
+
+            ${!isPerPhoto ? `
+              <label class="field-lbl" for="studioComment" style="margin-top:12px">${esc(t('commentLabel'))}</label>
+              <textarea id="studioComment" class="textarea studio-main-textarea" placeholder="${esc(t(d.mode === 'intro' ? 'commentPhIntro' : d.mode === 'relay' ? 'commentPhRelay' : 'commentPhDaily'))}">${esc(d.comment)}</textarea>
+            ` : ''}
+            <div id="studioWordCount" style="font-size:12.5px;font-weight:800;margin-top:6px;color:var(--muted)">${esc(t('wordCountLabel', { n: totalWords }))}</div>
+
+            ${d.mode === 'intro' ? `
+              <label class="field-lbl" style="margin-top:14px">${esc(t('interestsLabel'))} <span id="studioIntCount" style="color:var(--accent)">(${d.interests.length}/5)</span></label>
+              <div id="studioPickedInterests" class="picked-tags-row">
+                ${d.interests.map((k) => `<button type="button" class="picked-tag-pill" data-studio-interest="${k}">${esc(intDict[k] || k)} ✕</button>`).join('')}
+              </div>
+              <div class="h-scroll-bar" role="listbox">
+                ${Object.keys(intDict).map((k) => `
+                  <button type="button" class="btn-chip ${d.interests.includes(k) ? 'on' : ''}" data-studio-interest="${k}">${esc(intDict[k])}</button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${d.mode === 'relay' ? `
+              <label class="field-lbl" for="studioQuestion" style="margin-top:14px">${esc(t('questionLabel'))}</label>
+              <input id="studioQuestion" class="input" value="${esc(d.question)}" placeholder="${esc(t('questionPh'))}">
+              <button type="button" class="btn-chip" style="margin-top:7px" id="inspireQBtn">${esc(t('inspireBtn'))}</button>
+            ` : ''}
           </div>
 
+          <!-- 步驟 2：挑選明信片風格 & 文字位置（24 款真實迷你明信片範本牆，點下去上方即時預覽立刻變！） -->
           <div class="studio-step">
             <h4 class="studio-step-title"><span class="step-num">2</span> ${esc(t('step2Style'))}</h4>
             <label class="field-lbl" style="margin-top:0">${esc(t('cardStyleLabel'))}</label>
             <div class="style-picker-grid">
-              ${Object.keys(stylesDict).map((k) => {
-                const sw = styleMeta[k] || { bg: '#fff', accent: '#161618' };
-                return `
-                  <button type="button" class="style-opt-btn ${d.style === k ? 'on' : ''}" data-studio-set="style" data-val="${k}">
-                    <span class="style-swatch" style="--sw-bg:${sw.bg};--sw-accent:${sw.accent}"></span>
-                    <span>${esc(stylesDict[k])}</span>
+              ${(() => {
+                const samplePhoto = (d.photos[0] && !window.Studio.isVideoItem(d.photos[0]))
+                  ? window.Studio.photoSrc(d.photos[0])
+                  : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23CBE5F6'/%3E%3Cstop offset='100%25' stop-color='%23F7DFD0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='120' fill='url(%23g)'/%3E%3Ccircle cx='120' cy='32' r='16' fill='%23FFF5C2'/%3E%3Cpath d='M0 92 Q45 64 90 86 T160 76 L160 120 L0 120 Z' fill='%2378A284' fill-opacity='0.7'/%3E%3C/svg%3E";
+                return Object.keys(stylesDict).map((k) => `
+                  <button type="button" class="tpl-card ${d.style === k ? 'on' : ''}" data-studio-set="style" data-val="${k}">
+                    <span class="tpl-mini-pc postcard pc-style-${k}">
+                      <span class="tpl-mini-inner">
+                        <span class="tpl-mini-photo"><img src="${esc(samplePhoto)}" alt=""></span>
+                        <span class="tpl-mini-lines"><i></i><i></i><i></i><i></i></span>
+                      </span>
+                    </span>
+                    <span class="tpl-name">${esc(stylesDict[k])}</span>
                   </button>
-                `;
-              }).join('')}
+                `).join('');
+              })()}
             </div>
 
             <label class="field-lbl">${esc(t('textPosLabel'))}</label>
-            <div class="option-grid cols-4">
+            <div class="h-scroll-bar">
               <button type="button" class="opt-btn ${d.layout === 'right' ? 'on' : ''}" data-studio-set="layout" data-val="right"><span class="ico">◧</span>${esc(t('posRight'))}</button>
               <button type="button" class="opt-btn ${d.layout === 'left' ? 'on' : ''}" data-studio-set="layout" data-val="left"><span class="ico">◨</span>${esc(t('posLeft'))}</button>
               <button type="button" class="opt-btn ${d.layout === 'diag_r' ? 'on' : ''}" data-studio-set="layout" data-val="diag_r"><span class="ico">⟋</span>${esc(t('posDiagR'))}</button>
@@ -9195,7 +9781,7 @@ window.createDemoState = function () {
             </div>
 
             <label class="field-lbl">${esc(t('textAnimLabel'))}</label>
-            <div class="option-grid cols-4">
+            <div class="h-scroll-bar">
               ${Object.keys(taDict).map((k) => `
                 <button type="button" class="opt-btn ${d.textAnim === k ? 'on' : ''}" data-studio-set="textAnim" data-val="${k}">
                   <span class="ico">${taIcons[k]}</span>
@@ -9205,10 +9791,11 @@ window.createDemoState = function () {
             </div>
           </div>
 
+          <!-- 步驟 3：多張照片輪播特效（點下去立即播放轉場示範！） -->
           <div class="studio-step">
             <h4 class="studio-step-title"><span class="step-num">3</span> ${esc(t('step3Movie'))}</h4>
             <label class="field-lbl" style="margin-top:0">${esc(t('fxLabel'))}</label>
-            <div class="option-grid">
+            <div class="h-scroll-bar">
               ${Object.keys(fxDict).map((k) => `
                 <button type="button" class="opt-btn ${d.effect === k ? 'on' : ''}" data-studio-set="effect" data-val="${k}">
                   <span class="ico">${fxIcons[k]}</span>
@@ -9228,47 +9815,33 @@ window.createDemoState = function () {
               <div>
                 <label class="field-lbl" style="margin-top:0">${esc(t('bgmLabel'))}</label>
                 <select id="studioBgm" class="select">
+                  <option value="off" ${d.bgm === 'off' ? 'selected' : ''}>${esc(t('bgmOff'))}</option>
                   <option value="musicbox" ${d.bgm === 'musicbox' ? 'selected' : ''}>${esc(t('bgmMusicbox'))}</option>
                   <option value="lofi" ${d.bgm === 'lofi' ? 'selected' : ''}>${esc(t('bgmLofi'))}</option>
                   <option value="acoustic" ${d.bgm === 'acoustic' ? 'selected' : ''}>${esc(t('bgmAcoustic'))}</option>
-                  <option value="off" ${d.bgm === 'off' ? 'selected' : ''}>${esc(t('bgmOff'))}</option>
                 </select>
               </div>
             </div>
-          </div>
-
-          <div class="studio-step">
-            <h4 class="studio-step-title"><span class="step-num">4</span> ${esc(t('step4Words'))}</h4>
-            ${d.mode === 'intro' ? `
-              <label class="field-lbl" style="margin-top:0">${esc(t('interestsLabel'))}</label>
-              <div class="view-tabs" style="margin-bottom:10px">
-                ${Object.keys(intDict).map((k) => `
-                  <button type="button" class="btn-chip ${d.interests.includes(k) ? 'on' : ''}" data-studio-interest="${k}">${esc(intDict[k])}</button>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            <label class="field-lbl" for="studioComment">${esc(t('commentLabel'))}</label>
-            <textarea id="studioComment" class="textarea" placeholder="${esc(t(d.mode === 'intro' ? 'commentPhIntro' : d.mode === 'relay' ? 'commentPhRelay' : 'commentPhDaily'))}">${esc(d.comment)}</textarea>
-            <div id="studioWordCount" style="font-size:12px;font-weight:700;margin-top:5px;color:var(--muted)">${esc(t('wordCountLabel', { n: countWords(d.comment) }))}</div>
-
-            ${d.mode === 'relay' ? `
-              <label class="field-lbl" for="studioQuestion">${esc(t('questionLabel'))}</label>
-              <input id="studioQuestion" class="input" value="${esc(d.question)}" placeholder="${esc(t('questionPh'))}">
-              <button type="button" class="btn-chip" style="margin-top:7px" id="inspireQBtn">${esc(t('inspireBtn'))}</button>
-            ` : ''}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+              <button type="button" class="btn btn-dark" style="flex:1" data-studio-publish="1">${esc(t('publishBtn'))}</button>
+              ${d.photos.length >= 1 ? `<button type="button" class="btn btn-soft btn-sm" data-studio-export="1">${esc(t('downloadVideoBtn'))}</button>` : ''}
+            </div>
           </div>
         </div>
 
-        <div class="preview-sticky">
+        <!-- 即時預覽區：手機版自動釘選在最上方，點任何風格、切法、特效當場秒看！ -->
+        <div class="preview-sticky ${d.previewCollapsed ? 'is-collapsed' : ''}" id="studioPreviewSticky">
           <div class="card">
-            <div class="section-head" style="margin-bottom:10px">
-              <strong style="font-size:13px;letter-spacing:0.06em">${esc(t('previewTitle'))}</strong>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+              <strong style="font-size:12.5px;letter-spacing:0.04em">${esc(t('previewTitle'))}</strong>
+              <button type="button" class="preview-toggle-btn" id="studioPreviewToggleBtn">
+                ${esc(d.previewCollapsed ? t('previewToggleShow') : t('previewToggleHide'))}
+              </button>
             </div>
             <div id="studioPreviewBox"></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-              <button type="button" class="btn btn-dark" style="flex:1" id="studioPublishBtn">${esc(t('publishBtn'))}</button>
-              ${d.photos.length >= 1 ? `<button type="button" class="btn btn-soft btn-sm" id="studioExportBtn">${esc(t('downloadVideoBtn'))}</button>` : ''}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <button type="button" class="btn btn-dark btn-sm" style="flex:1" id="studioPublishBtn" data-studio-publish="1">${esc(t('publishBtn'))}</button>
+              ${d.photos.length >= 1 ? `<button type="button" class="btn btn-soft btn-sm" id="studioExportBtn" data-studio-export="1">${esc(t('downloadVideoBtn'))}</button>` : ''}
             </div>
           </div>
         </div>
@@ -9284,6 +9857,8 @@ window.createDemoState = function () {
   function renderStudioTray() {
     const tray = $('studioTray');
     if (!tray || !studioDraft) return;
+    const isPerPhoto = studioDraft.textMode === 'per_photo' && studioDraft.photos.length >= 2;
+    tray.className = `photo-tray ${isPerPhoto ? 'mode-per-photo' : 'mode-shared'}`;
     tray.innerHTML = studioDraft.photos.map((p, i) => `
       <div class="tray-item">
         <div class="tray-img-wrap">
@@ -9296,12 +9871,14 @@ window.createDemoState = function () {
             <button type="button" data-tray-del="${i}">✕</button>
           </div>
         </div>
-        <input class="tray-cap" data-tray-cap="${i}" maxlength="80" value="${esc(p.caption || '')}" placeholder="${esc(t(studioDraft.mode === 'intro' ? 'introPhotoCapPh' : 'photoCaptionPh'))}">
+        ${isPerPhoto ? `
+          <textarea class="tray-cap-area" rows="3" data-tray-cap="${i}" placeholder="${esc(t(studioDraft.mode === 'intro' ? 'introPhotoCapPh' : 'photoCaptionPh'))}">${esc(p.caption || '')}</textarea>
+        ` : ''}
       </div>
     `).join('');
   }
 
-  function renderStudioPreview() {
+  function renderStudioPreview(triggerTransitionDemo = false) {
     const box = $('studioPreviewBox');
     if (!box || !studioDraft) return;
     const previewUser = (uid) => {
@@ -9311,6 +9888,12 @@ window.createDemoState = function () {
       }
       return u ? { ...u, name: displayName(u) } : { id: uid, name: uid, team: 'TW', avatar: '●' };
     };
+    const isPerPhoto = studioDraft.textMode === 'per_photo' && studioDraft.photos.length >= 2;
+    const previewPhotos = studioDraft.photos.map((p) => ({
+      ...p,
+      caption: isPerPhoto ? (p.caption || '') : ''
+    }));
+    const hasAnyCaption = isPerPhoto && previewPhotos.some((p) => p.caption.trim());
     const previewItem = {
       id: 'studio_preview',
       kind: studioDraft.mode === 'intro' ? null : studioDraft.mode,
@@ -9325,21 +9908,37 @@ window.createDemoState = function () {
       textAnim: studioDraft.textAnim,
       speed: studioDraft.speed,
       bgm: studioDraft.bgm,
-      comment: studioDraft.comment || 'Your English message will appear here…',
+      comment: isPerPhoto ? (hasAnyCaption ? '' : 'Write one English sentence for each photo…') : (studioDraft.comment || 'Your English message will appear here…'),
       question: studioDraft.mode === 'relay' ? (studioDraft.question || 'Your next question…') : '',
-      photos: studioDraft.photos,
+      photos: previewPhotos,
       createdAt: new Date().toISOString()
     };
     box.innerHTML = window.Studio.renderPostcardHTML(previewItem, {
       t, getUser: previewUser, me, preview: true
     });
     window.Studio.mountMoviePlayers(box);
+    if (triggerTransitionDemo) {
+      const stage = box.querySelector('.media-stage');
+      if (stage && typeof stage._stepNext === 'function') {
+        setTimeout(() => stage._stepNext(), 140);
+      }
+    }
   }
 
   function bindStudioEvents() {
     const body = $('modalBody');
     const nameInput = $('studioDisplayName');
     if (nameInput) nameInput.oninput = () => { studioDraft.displayName = nameInput.value; renderStudioPreview(); };
+
+    const togglePvBtn = $('studioPreviewToggleBtn');
+    if (togglePvBtn) {
+      togglePvBtn.onclick = () => {
+        studioDraft.previewCollapsed = !studioDraft.previewCollapsed;
+        const wrap = $('studioPreviewSticky');
+        if (wrap) wrap.classList.toggle('is-collapsed', studioDraft.previewCollapsed);
+        togglePvBtn.textContent = studioDraft.previewCollapsed ? t('previewToggleShow') : t('previewToggleHide');
+      };
+    }
 
     const fileInput = $('studioFileInput');
     if (fileInput) {
@@ -9378,40 +9977,84 @@ window.createDemoState = function () {
       };
     }
 
+    body.querySelectorAll('[data-studio-textmode]').forEach((btn) => {
+      btn.onclick = () => {
+        const nextMode = btn.dataset.studioTextmode;
+        if (studioDraft.textMode === nextMode) return;
+        // 切換「共寫一段」與「每張各寫一句」時，貼心保留已寫的英文內容不遺失！
+        if (nextMode === 'shared' && !studioDraft.comment.trim()) {
+          const joined = studioDraft.photos.map((p) => (p.caption || '').trim()).filter(Boolean).join(' ');
+          if (joined) studioDraft.comment = joined;
+        } else if (nextMode === 'per_photo' && studioDraft.comment.trim() && studioDraft.photos[0] && !studioDraft.photos[0].caption?.trim()) {
+          studioDraft.photos[0].caption = studioDraft.comment.trim();
+        }
+        studioDraft.textMode = nextMode;
+        renderStudioModal();
+      };
+    });
+
     body.querySelectorAll('[data-studio-set]').forEach((btn) => {
       btn.onclick = () => {
-        studioDraft[btn.dataset.studioSet] = btn.dataset.val;
-        body.querySelectorAll(`[data-studio-set="${btn.dataset.studioSet}"]`).forEach((b) => b.classList.toggle('on', b === btn));
-        renderStudioPreview();
+        const prop = btn.dataset.studioSet;
+        studioDraft[prop] = btn.dataset.val;
+        body.querySelectorAll(`[data-studio-set="${prop}"]`).forEach((b) => b.classList.toggle('on', b === btn));
+        // 若使用者剛選了風格／文字位置／轉場特效且預覽原本收合，自動展開讓她立刻看到變化！
+        if (studioDraft.previewCollapsed) {
+          studioDraft.previewCollapsed = false;
+          const wrap = $('studioPreviewSticky');
+          if (wrap) wrap.classList.remove('is-collapsed');
+          if (togglePvBtn) togglePvBtn.textContent = t('previewToggleHide');
+        }
+        renderStudioPreview(prop === 'effect');
       };
     });
 
-    body.querySelectorAll('[data-studio-interest]').forEach((btn) => {
-      btn.onclick = () => {
-        const k = btn.dataset.studioInterest;
+    const syncInterestsUI = () => {
+      const intDict = window.I18N[lang]?.interests || window.I18N.zh.interests;
+      const cntEl = $('studioIntCount');
+      if (cntEl) cntEl.textContent = `(${studioDraft.interests.length}/5)`;
+      const pickedEl = $('studioPickedInterests');
+      if (pickedEl) {
+        pickedEl.innerHTML = studioDraft.interests
+          .map((k) => `<button type="button" class="picked-tag-pill" data-studio-interest="${k}">${esc(intDict[k] || k)} ✕</button>`)
+          .join('');
+      }
+      body.querySelectorAll('.h-scroll-bar [data-studio-interest]').forEach((b) => {
+        b.classList.toggle('on', studioDraft.interests.includes(b.dataset.studioInterest));
+      });
+    };
+
+    const studioGrid = body.querySelector('.studio-grid');
+    if (studioGrid) {
+      studioGrid.addEventListener('click', (ev) => {
+        const intBtn = ev.target.closest('[data-studio-interest]');
+        if (!intBtn || !studioDraft) return;
+        const k = intBtn.dataset.studioInterest;
         if (studioDraft.interests.includes(k)) studioDraft.interests = studioDraft.interests.filter((x) => x !== k);
-        else if (studioDraft.interests.length < 3) studioDraft.interests.push(k);
+        else if (studioDraft.interests.length < 5) studioDraft.interests.push(k);
         else { toast(t('toastMax3Interests')); return; }
-        btn.classList.toggle('on', studioDraft.interests.includes(k));
-      };
-    });
+        syncInterestsUI();
+      });
+    }
 
     const spd = $('studioSpeed');
-    if (spd) spd.onchange = () => { studioDraft.speed = Number(spd.value); renderStudioPreview(); };
+    if (spd) spd.onchange = () => { studioDraft.speed = Number(spd.value); renderStudioPreview(true); };
     const bgm = $('studioBgm');
     if (bgm) bgm.onchange = () => { studioDraft.bgm = bgm.value; renderStudioPreview(); };
-    const cmt = $('studioComment');
+
     const syncWordCount = () => {
-      const wc = countWords(studioDraft.comment);
+      const wc = countStudioTotalWords(studioDraft);
       const over = wc > 100;
       const wcEl = $('studioWordCount');
-      const pubBtn = $('studioPublishBtn');
+      const pubBtns = body.querySelectorAll('[data-studio-publish]');
       if (wcEl) {
         wcEl.textContent = over ? `${t('wordCountLabel', { n: wc })} · ${t('wordLimitOver')}` : t('wordCountLabel', { n: wc });
         wcEl.style.color = over ? 'var(--accent)' : 'var(--muted)';
       }
-      if (pubBtn) pubBtn.disabled = over;
+      pubBtns.forEach((b) => { b.disabled = over; });
     };
+
+    const cmt = $('studioComment');
     if (cmt) cmt.oninput = () => { studioDraft.comment = cmt.value; syncWordCount(); renderStudioPreview(); };
     syncWordCount();
     const qIn = $('studioQuestion');
@@ -9431,7 +10074,11 @@ window.createDemoState = function () {
     if (tray) {
       tray.oninput = (e) => {
         const idx = e.target.dataset.trayCap;
-        if (idx !== undefined) { studioDraft.photos[Number(idx)].caption = e.target.value; renderStudioPreview(); }
+        if (idx !== undefined) {
+          studioDraft.photos[Number(idx)].caption = e.target.value;
+          syncWordCount();
+          renderStudioPreview();
+        }
       };
       tray.onclick = (e) => {
         const del = e.target.closest('[data-tray-del]');
@@ -9448,22 +10095,35 @@ window.createDemoState = function () {
       };
     }
 
-    const expBtn = $('studioExportBtn');
-    if (expBtn) expBtn.onclick = () => window.Studio.exportPhotoMovie(studioDraft, `${displayName(me)}_${studioDraft.mode}`);
-    const pubBtn = $('studioPublishBtn');
-    if (pubBtn) pubBtn.onclick = publishStudioDraft;
+    body.querySelectorAll('[data-studio-export]').forEach((btn) => {
+      btn.onclick = () => window.Studio.exportPhotoMovie(studioDraft, `${displayName(me)}_${studioDraft.mode}`);
+    });
+    body.querySelectorAll('[data-studio-publish]').forEach((btn) => {
+      btn.onclick = publishStudioDraft;
+    });
   }
 
   async function publishStudioDraft() {
     const d = studioDraft;
     if (d.mode === 'intro' && !d.displayName.trim()) { toast(t('toastNeedName')); return; }
     if (!d.photos.length) { toast(t('toastNeedPhoto')); return; }
-    if (!d.comment.trim()) { toast(t('toastNeedComment')); return; }
-    if (countWords(d.comment) > 100) { toast(t('wordLimitOver'), 3600); return; }
+
+    const isPerPhoto = d.textMode === 'per_photo' && d.photos.length >= 2;
+    const totalWords = countStudioTotalWords(d);
+    const hasAnyText = isPerPhoto
+      ? d.photos.some((p) => (p.caption || '').trim().length > 0)
+      : d.comment.trim().length > 0;
+    if (!hasAnyText) { toast(t('toastNeedComment')); return; }
+    if (totalWords > 100) { toast(t('wordLimitOver'), 3600); return; }
     if (d.mode === 'relay' && !d.question.trim()) { toast(t('toastNeedQuestion')); return; }
 
     const targetOwnerId = d.userId || me.id;
     if (!canManageUser(targetOwnerId)) { toast(t('toastOnlyOwnSchoolEdit')); return; }
+
+    const cleanPhotos = d.photos.map((p) => ({
+      ...p,
+      caption: isPerPhoto ? String(p.caption || '').trim() : ''
+    }));
 
     const itemPayload = {
       id: d.editId || `${d.mode}_${Date.now()}`,
@@ -9481,10 +10141,10 @@ window.createDemoState = function () {
       textAnim: d.textAnim,
       speed: d.speed,
       bgm: d.bgm,
-      comment: d.comment.trim(),
+      comment: isPerPhoto ? '' : d.comment.trim(),
       question: d.mode === 'relay' ? d.question.trim() : '',
       interests: d.interests,
-      photos: d.photos,
+      photos: cleanPhotos,
       createdAt: new Date().toISOString()
     };
 
@@ -9704,7 +10364,7 @@ window.createDemoState = function () {
           ${thumb ? `<div class="cm-post-thumb"><img src="${esc(thumb)}" alt=""></div>` : ''}
           <div style="min-width:0;flex:1">
             <div style="font-weight:800;font-size:13.5px">${flag} ${esc(author.name)}</div>
-            <div style="font-size:12.5px;color:var(--ink-soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.comment || '')}</div>
+            <div style="font-size:12.5px;color:var(--ink-soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.comment || item.photos?.find((p) => p.caption)?.caption || '')}</div>
           </div>
         </div>
 
