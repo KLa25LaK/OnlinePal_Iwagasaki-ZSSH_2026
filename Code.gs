@@ -51,7 +51,7 @@ function doPost(e) {
     if (!me) return jsonOut({ error: '身分驗證失敗，請重新登入 / Unauthorized' });
 
     if (action === 'bootstrap') {
-      return jsonOut({ ok: true, state: buildFullState(me.role === 'teacher') });
+      return jsonOut({ ok: true, state: buildFullState(me) });
     }
 
     if (action === 'getPhotoData') {
@@ -92,7 +92,7 @@ function doPost(e) {
           return jsonOut({ ok: true });
         case 'saveRoster':
           requireTeacher(me);
-          handleSaveRoster(body.users, body.settings);
+          handleSaveRoster(me, body.users, body.settings);
           return jsonOut({ ok: true });
         default:
           return jsonOut({ error: 'Unknown action: ' + action });
@@ -160,23 +160,25 @@ function setupDatabase() {
 
   const shUsers = ensureSheet(SHEETS.USERS, ['id', 'name', 'team', 'role', 'avatar', 'pin', 'interests_json', 'active']);
   if (shUsers.getLastRow() <= 1) {
-    // 學生名字預設全部留白！等學生第一次放上自我介紹 key 上名字後才出現
+    // 15 位正式參與學生（台灣中山 A組 TW01~TW05、B組 TW06~TW10 + 日本岩ヶ崎 JP01~JP05）＋ 2 位老師
     const seedUsers = [
-      ['TW01', '', 'TW', 'student', '01', '1111', '[]', true],
-      ['TW02', '', 'TW', 'student', '02', '1112', '[]', true],
-      ['TW03', '', 'TW', 'student', '03', '1113', '[]', true],
-      ['TW04', '', 'TW', 'student', '04', '1114', '[]', true],
-      ['TW05', '', 'TW', 'student', '05', '1115', '[]', true],
-      ['TW06', '', 'TW', 'student', '06', '1116', '[]', true],
-      ['TW07', '', 'TW', 'student', '07', '1117', '[]', true],
-      ['TW08', '', 'TW', 'student', '08', '1118', '[]', true],
-      ['JP01', '', 'JP', 'student', '01', '2221', '[]', true],
-      ['JP02', '', 'JP', 'student', '02', '2222', '[]', true],
-      ['JP03', '', 'JP', 'student', '03', '2223', '[]', true],
-      ['JP04', '', 'JP', 'student', '04', '2224', '[]', true],
-      ['JP05', '', 'JP', 'student', '05', '2225', '[]', true],
-      ['TEACHER_TW', '中山高中老師', 'TW', 'teacher', 'TW', '9999', '[]', true],
-      ['TEACHER_JP', '岩ヶ崎高校の先生', 'JP', 'teacher', 'JP', '8888', '[]', true]
+      ['TW01', '周沚褕', 'TW', 'student', '01', '6586', '[]', true],
+      ['TW02', '吳沛儒', 'TW', 'student', '02', '9959', '[]', true],
+      ['TW03', '戴開妍', 'TW', 'student', '03', '2256', '[]', true],
+      ['TW04', '黃伃岑', 'TW', 'student', '04', '2149', '[]', true],
+      ['TW05', '郭芃輝', 'TW', 'student', '05', '2047', '[]', true],
+      ['TW06', '沈怡婕', 'TW', 'student', '06', '5348', '[]', true],
+      ['TW07', '陳韡妮', 'TW', 'student', '07', '6327', '[]', true],
+      ['TW08', '簡瑞伶', 'TW', 'student', '08', '4244', '[]', true],
+      ['TW09', '徐筱媗', 'TW', 'student', '09', '6721', '[]', true],
+      ['TW10', '張翊岑', 'TW', 'student', '10', '6597', '[]', true],
+      ['JP01', 'Sakurako Hoshino', 'JP', 'student', '01', '5285', '[]', true],
+      ['JP02', 'Sara Ichikawa', 'JP', 'student', '02', '6653', '[]', true],
+      ['JP03', 'Miku 実久', 'JP', 'student', '03', '7930', '[]', true],
+      ['JP04', 'Kotoha 琴羽', 'JP', 'student', '04', '2030', '[]', true],
+      ['JP05', 'Eika 瑛香', 'JP', 'student', '05', '2557', '[]', true],
+      ['TEACHER_TW', 'Ms. Chen', 'TW', 'teacher', 'TW', '9001', '[]', true],
+      ['TEACHER_JP', 'Mr. MORISHITA', 'JP', 'teacher', 'JP', '9002', '[]', true]
     ];
     seedUsers.forEach((r) => shUsers.appendRow(r));
   }
@@ -329,7 +331,8 @@ function buildPublicState() {
   };
 }
 
-function buildFullState(isTeacher) {
+function buildFullState(me) {
+  const isTeacher = me && me.role === 'teacher';
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const readJsonCol = (sheetName, colIdx) => {
     const sh = ss.getSheetByName(sheetName);
@@ -371,7 +374,8 @@ function buildFullState(isTeacher) {
 
   return {
     settings: readSettings(),
-    users: readUsers().map((u) => stripPin(u, isTeacher)),
+    // 老師只能看到「自己學校學生與自己」的 PIN，看不到對方學校與對方老師的密碼！
+    users: readUsers().map((u) => stripPin(u, isTeacher && u.team === me.team)),
     intros: readJsonCol(SHEETS.INTROS, 2),
     rounds: readJsonCol(SHEETS.ROUNDS, 1),
     posts: readJsonCol(SHEETS.POSTS, 4),
@@ -381,9 +385,21 @@ function buildFullState(isTeacher) {
   };
 }
 
-/* ==================== 業務寫入處理 ==================== */
+/* ==================== 業務寫入處理（嚴格依學校隔離老師權限） ==================== */
+function assertCanManageTargetUser(me, targetUid) {
+  if (String(me.id) === String(targetUid)) return;
+  if (me.role !== 'teacher') {
+    throw new Error('沒有權限修改或刪除他人的檔案 / Permission denied');
+  }
+  const target = readUsers().find((u) => u.id === String(targetUid));
+  if (!target || target.team !== me.team) {
+    throw new Error('老師僅能修正或刪除自己學校學生的檔案 / Teachers can only edit or delete their own school students');
+  }
+}
+
 function handleSaveIntro(me, item) {
-  const uid = me.role === 'teacher' && item.userId ? item.userId : me.id;
+  const uid = me.role === 'teacher' && item.userId ? String(item.userId) : me.id;
+  assertCanManageTargetUser(me, uid);
   const id = 'intro_' + uid;
   const photos = processPhotos(item.photos, id);
   const now = new Date().toISOString();
@@ -430,6 +446,24 @@ function handleSaveIntro(me, item) {
 
 function handleSavePost(me, item) {
   const id = item.id || `${item.kind || 'daily'}_${Date.now()}`;
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.POSTS);
+  const vals = sh.getDataRange().getValues();
+  let existingRowIdx = -1;
+  let ownerUid = me.id;
+
+  for (let i = 1; i < vals.length; i++) {
+    if (String(vals[i][0]) === id) {
+      existingRowIdx = i;
+      ownerUid = String(vals[i][3]);
+      assertCanManageTargetUser(me, ownerUid);
+      break;
+    }
+  }
+  if (existingRowIdx < 0 && me.role === 'teacher' && item.userId && String(item.userId) !== me.id) {
+    assertCanManageTargetUser(me, item.userId);
+    ownerUid = String(item.userId);
+  }
+
   const photos = processPhotos(item.photos, id);
   const now = item.createdAt || new Date().toISOString();
 
@@ -441,7 +475,7 @@ function handleSavePost(me, item) {
     replyToPostId: item.replyToPostId || null,
     replyToUserId: item.replyToUserId || null,
     replyToQuestion: String(item.replyToQuestion || ''),
-    userId: me.id,
+    userId: ownerUid,
     style: item.style || 'airmail',
     layout: item.layout || 'right',
     effect: item.effect || 'cinema',
@@ -453,29 +487,34 @@ function handleSavePost(me, item) {
     createdAt: now
   };
 
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.POSTS);
-  const vals = sh.getDataRange().getValues();
-  for (let i = 1; i < vals.length; i++) {
-    if (String(vals[i][0]) === id) {
-      if (me.role !== 'teacher' && String(vals[i][3]) !== me.id) {
-        throw new Error('不能修改別人的貼文');
-      }
-      sh.getRange(i + 1, 1, 1, 6).setValues([[id, record.kind, record.roundNo || '', record.userId, JSON.stringify(record), now]]);
-      return record;
-    }
+  if (existingRowIdx >= 0) {
+    sh.getRange(existingRowIdx + 1, 1, 1, 6).setValues([[id, record.kind, record.roundNo || '', record.userId, JSON.stringify(record), now]]);
+    return record;
   }
   sh.appendRow([id, record.kind, record.roundNo || '', record.userId, JSON.stringify(record), now]);
   return record;
 }
 
 function handleDeletePost(me, postId) {
+  const pid = String(postId || '');
+  if (pid.indexOf('intro_') === 0) {
+    const shI = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.INTROS);
+    const valsI = shI.getDataRange().getValues();
+    for (let i = 1; i < valsI.length; i++) {
+      if (String(valsI[i][0]) === pid) {
+        assertCanManageTargetUser(me, String(valsI[i][1]));
+        shI.deleteRow(i + 1);
+        return;
+      }
+    }
+    return;
+  }
+
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.POSTS);
   const vals = sh.getDataRange().getValues();
   for (let i = 1; i < vals.length; i++) {
-    if (String(vals[i][0]) === String(postId)) {
-      if (me.role !== 'teacher' && String(vals[i][3]) !== me.id) {
-        throw new Error('沒有刪除權限');
-      }
+    if (String(vals[i][0]) === pid) {
+      assertCanManageTargetUser(me, String(vals[i][3]));
       sh.deleteRow(i + 1);
       return;
     }
@@ -535,22 +574,42 @@ function handleStartNextRound(roundObj, scheduleMode) {
   saveSettingsObj(settings);
 }
 
-function handleSaveRoster(users, settings) {
+function handleSaveRoster(me, users, settings) {
   if (settings) saveSettingsObj(settings);
   if (!Array.isArray(users)) return;
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.USERS);
   const vals = sh.getDataRange().getValues();
   const map = {};
   users.forEach((u) => { map[u.id] = u; });
+  const existingIds = {};
 
   for (let i = 1; i < vals.length; i++) {
     const id = String(vals[i][0]);
+    const rowTeam = String(vals[i][2]);
+    existingIds[id] = true;
     const u = map[id];
-    if (u) {
+    // 嚴格隔離：老師只能修正「自己學校」的學生與自己的帳號，絕不動到對方學校！
+    if (u && rowTeam === me.team) {
       sh.getRange(i + 1, 2).setValue(String(u.name !== undefined ? u.name : vals[i][1]));
       sh.getRange(i + 1, 5).setValue(String(u.avatar || vals[i][4]));
-      sh.getRange(i + 1, 6).setValue(String(u.pin || vals[i][5]));
+      if (u.pin) sh.getRange(i + 1, 6).setValue(String(u.pin));
       sh.getRange(i + 1, 8).setValue(u.active !== false);
     }
   }
+
+  // 若有新增「自己學校」的學生名額，安全補在下方
+  users.forEach((u) => {
+    if (!u || !u.id || existingIds[u.id]) return;
+    if (String(u.team || '') !== me.team) return;
+    sh.appendRow([
+      String(u.id),
+      String(u.name || ''),
+      String(u.team),
+      String(u.role || 'student'),
+      String(u.avatar || u.id.slice(-2)),
+      String(u.pin || '5000'),
+      JSON.stringify(Array.isArray(u.interests) ? u.interests : []),
+      u.active !== false
+    ]);
+  });
 }

@@ -205,6 +205,274 @@ img { max-width: 100%; display: block; }
   font-size: 13px;
 }
 
+/* ===== 常駐未看／未留言／待辦提醒列（關掉彈窗後持續顯示）===== */
+.reminder-bar {
+  position: sticky;
+  top: 58px;
+  z-index: 25;
+  background: var(--surface);
+  border-bottom: 2px solid var(--ink);
+  flex-shrink: 0;
+}
+.reminder-bar-in {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6px clamp(14px, 3vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.reminder-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.rem-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1.5px solid var(--ink);
+  background: var(--bg);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.14s, background 0.14s;
+}
+.rem-pill:hover { transform: translateY(-1px); background: var(--surface-alt); }
+.rem-pill.alert {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.rem-pill.gold {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: #6B5018;
+}
+.rem-pill.done {
+  background: var(--sage-soft);
+  border-color: var(--sage);
+  color: var(--sage);
+}
+.rem-open-btn {
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  border-radius: 99px;
+  padding: 3.5px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+.rem-open-btn:hover { opacity: 0.86; }
+
+/* 登入簡報彈窗（未看／未留言／待辦任務） */
+.briefing-wrap { max-width: 680px; margin: 0 auto; }
+.briefing-head {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.briefing-kicker {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: var(--accent);
+}
+.briefing-head h2 {
+  margin: 4px 0 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.15;
+}
+.briefing-head p { margin: 0; font-size: 13px; color: var(--muted); }
+.briefing-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.briefing-section {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.briefing-section-title {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.briefing-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--bg);
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.briefing-task-row:last-child { margin-bottom: 0; }
+.briefing-task-row.todo { background: var(--accent-soft); border-color: var(--accent); }
+.briefing-task-row.done { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
+.briefing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.briefing-item-btn {
+  width: 100%;
+  text-align: left;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 8px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.14s, background 0.14s;
+}
+.briefing-item-btn:hover { background: var(--surface-alt); transform: translateX(2px); }
+.briefing-item-main { min-width: 0; flex: 1; }
+.briefing-item-who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.briefing-item-snippet {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.briefing-kind-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+}
+.briefing-go {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.briefing-empty {
+  font-size: 13px;
+  color: var(--sage);
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.briefing-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* 日常日記鎖定按鈕與提示框 */
+.btn-locked {
+  opacity: 0.72;
+  border-style: dashed !important;
+  background: var(--surface-alt) !important;
+  color: var(--ink-soft) !important;
+}
+.diary-lock-banner {
+  border: 2px dashed var(--ink);
+  border-radius: 16px;
+  background: var(--gold-soft);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5E4514;
+}
+
+/* 成員卡片與貼文卡上的未看／待留言小徽章 */
+.member-status-badges {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.status-chip {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 1.5px solid var(--ink);
+  letter-spacing: 0.04em;
+}
+.status-chip.unseen { background: var(--accent); color: #fff; border-color: var(--ink); }
+.status-chip.uncommented { background: #FBF6E9; color: #6B5018; border-color: var(--ink); }
+
+.post-unread-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  margin-bottom: -4px;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--accent-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.post-unread-strip.comment-only {
+  background: var(--gold-soft);
+  color: #6B5018;
+}
+
+@media (max-width: 767px) {
+  .reminder-bar { top: 54px; }
+  .reminder-bar-in { padding: 5px 12px; gap: 6px; }
+  .rem-pill { font-size: 11px; padding: 2.5px 8px; }
+  .rem-open-btn { font-size: 11px; padding: 3px 10px; }
+}
+
 /* 手機底部導覽 */
 .mobile-nav {
   display: none;
@@ -1227,6 +1495,52 @@ body.is-cover #tab-cover.on {
 .stamp-btn:hover { border-color: var(--ink); }
 .stamp-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
 .stamp-btn.meetup-star.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+/* 線上見面會專屬特別貼紙（一眼吸睛！） */
+.stamp-btn.talk-sticker {
+  border: 2px solid var(--ink);
+  background: linear-gradient(135deg, #FFF3CC 0%, #FFE0B5 100%);
+  color: var(--ink);
+  font-weight: 800;
+  padding: 4.5px 12px;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(-1deg);
+  transition: transform 0.16s, box-shadow 0.16s, background 0.16s;
+}
+.stamp-btn.talk-sticker:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.stamp-btn.talk-sticker.active {
+  background: var(--ink);
+  color: #FFE49E;
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--gold);
+  transform: rotate(0deg);
+}
+.talk-box-shell {
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 26px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.talk-vote-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1.5px solid var(--ink);
+  background: #FFF3CC;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.talk-card-wrap {
+  grid-column: span 12;
+}
 .stamp-pop { animation: stampBounce 0.3s ease; }
 @keyframes stampBounce { 45% { transform: scale(1.2); } }
 
@@ -1556,6 +1870,9 @@ body.is-cover #tab-cover.on {
     </div>
   </header>
 
+  <!-- 登入後常駐提醒列（關掉彈跳視窗後依然一直看得到：還沒看／還沒留言／待辦任務） -->
+  <div id="reminderBar" class="reminder-bar" hidden></div>
+
   <!-- 主視覺內容區 -->
   <main class="container main-content">
     <!-- 0. 雜誌封面（4 區塊不對稱時尚拼貼） -->
@@ -1654,7 +1971,6 @@ body.is-cover #tab-cover.on {
   </div>
 
   <script>
-/* ===== config.js ===== */
 /**
  * ============================================================
  *  基隆市立中山高中 × 日本岩崎高校 非同步交流網站設定檔
@@ -1700,8 +2016,8 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh'
 };
 
-
-/* ===== i18n.js ===== */
+</script>
+  <script>
 /**
  * 繁體中文 / English / 日本語 三語介面字典
  * 所有按鈕與提示都力求簡短直白、一看就懂！
@@ -1713,7 +2029,7 @@ window.I18N = {
     demoReset: '重設預覽資料',
     navCover: '封面',
     navHighlights: '精選與倒數',
-    navDiaries: '成員日記',
+    navDiaries: '照片日記',
     navRelay: 'C&Q 接龍',
     navAdmin: '後台',
     navHighlightsShort: '精選',
@@ -1727,10 +2043,10 @@ window.I18N = {
     coverTagline: '— You, Me, and Every Moment Between',
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: '倒數相見與精選時刻',
-    coverBlock1Desc: '距離 3/17 台灣相見歡倒數，與大家收藏的 ⭐ 精選貼文。',
-    coverBlock2Kicker: '02 · MOMENTS ROLL · 拾光日記',
-    coverBlock2Title: '拾光日記 · Moments Roll',
-    coverBlock2Desc: '13 位成員的專屬日記：隨時記錄日常 moments，第一個任務先用 10 張照片介紹自己，累積成 35mm 膠卷播放。',
+    coverBlock1Desc: '距離 3/17 台灣相見歡倒數、🎙️ 線上見面會話題箱與 ⭐ 精選貼文。',
+    coverBlock2Kicker: '02 · PHOTO DIARY · 照片日記',
+    coverBlock2Title: '照片日記 · Photo Diary',
+    coverBlock2Desc: '15 位成員的專屬照片日記：隨時記錄日常，第一個任務先用 10 張照片介紹自己，累積成 35mm 膠卷播放。',
     coverBlock3Kicker: '03 · TAIWAN × JAPAN Q&A RELAY',
     coverBlock3Title: '台日 C&Q 問答接龍',
     coverBlock3Desc: '固定週一日本、週四台灣（週末休息），公平抽籤、以照片回應並拋出下一個問題。',
@@ -1744,7 +2060,7 @@ window.I18N = {
     claimBanner: '👋 歡迎初次報到！先填寫你的名字、上傳第一組照片與自我介紹，大家就會看到你囉！',
     claimNowBtn: '✨ 建立我的第一個自我介紹',
     playFilmReel: '🎞️ 膠卷播放全部日記',
-    diaryWelcomeTitle: '歡迎來到「拾光日記 · Moments Roll」',
+    diaryWelcomeTitle: '歡迎來到「照片日記 · Photo Diary」',
     diaryWelcomeBody: '你可以在任何時候——一天數次、一天一次，或是幾天一次——上傳任何你想要記錄下來的 moments，累積起來就會像 35mm 膠卷一樣播放。',
     diaryMissionBadge: 'MISSION 01 · 你的第一個任務',
     diaryMissionBody: '請先用 10 張照片介紹自己，每一張照片說明一句話，不用很長，但都得跟自己有關。',
@@ -1766,7 +2082,7 @@ window.I18N = {
     filmReelDownload: '⬇️ 下載膠卷影片',
     teacherPinPrompt: '請先以「老師身分」登入後台喔！',
 
-    loginTitle: '歡迎來到台日交流站！',
+    loginTitle: '歡迎來到 ONLINE PAL！',
     loginSub: '選你的名字，再輸入 4 位數 PIN 碼',
     teamTW: '台灣（中山）',
     teamJP: '日本（岩ヶ崎）',
@@ -1780,11 +2096,11 @@ window.I18N = {
     countdownLabel: '距離 3/17 相見歡',
     daysUnit: '天',
     ribbonWarmupTitle: '12/14 正式起跑：第一輪即將由日本岩ヶ崎高校出發！',
-    ribbonWarmupSub: '固定週一日本、週四台灣（週末放假）· 隨時可到「拾光日記」記錄日常 moments',
+    ribbonWarmupSub: '固定週一日本、週四台灣（週末放假）· 隨時可到「照片日記」記錄日常',
     ribbonRelayTitle: '第 {n} 輪接龍進行中：{side}',
-    ribbonRelaySub: '固定週一日本、週四台灣（週末放假！）· 隨時可到「隨時隨手拍」分享日常',
+    ribbonRelaySub: '固定週一日本、週四台灣（週末放假！）· 隨時可到「照片日記」分享日常',
     ribbonPausedTitle: '☕ 目前為休兵期間（寒假／段考）',
-    ribbonPausedSub: '接龍暫停中，歡迎在「隨時隨手拍」自由分享照片！',
+    ribbonPausedSub: '接龍暫停中，歡迎在「照片日記」自由分享照片！',
     sideJP: '日本岩ヶ崎高校輪值',
     sideTW: '台灣中山高中輪值',
 
@@ -1794,7 +2110,7 @@ window.I18N = {
     makeMyIntro: '🎬 製作／編輯我的自介小電影',
     passportTitle: '🛂 我的認識護照',
     passportDescTW: '看完 5 位日本同學的自介並蓋章打招呼，解鎖破冰徽章！',
-    passportDescJP: '看完 8 位台灣同學的自介並蓋章打招呼，解鎖破冰徽章！',
+    passportDescJP: '看完 10 位台灣同學的自介並蓋章打招呼，解鎖破冰徽章！',
     passportComplete: '🎉 太棒了！你已經認識所有遠方朋友了！',
     passportProgress: '已完成 {done} / {total} 位',
     passportActionTitle: '🛂 完成認識蓋章！',
@@ -1819,7 +2135,7 @@ window.I18N = {
     alreadyPostedTurn: '✅ 你這輪已經完成接龍囉！太棒了！',
     editMyReply: '✏️ 修改我這輪的貼文',
     restTurnTitle: '☕ 這輪換其他同學上場，你可以輕鬆逛逛！',
-    restTurnSub: '想去「隨時隨手拍」分享今天看到的有趣事物也很歡迎喔！',
+    restTurnSub: '想去「照片日記」分享今天看到的有趣事物也很歡迎喔！',
     otherSideTurnTitle: '✈️ 本輪由 {side} 發文中！',
     otherSideTurnSub: '趁現在多幫大家蓋可愛印章、留言互動吧！',
     viewByRound: '📅 依輪次看',
@@ -1908,7 +2224,7 @@ window.I18N = {
     mileJan: '1 月線上同步見面',
     mileFeb: '2 月線上同步見面',
     mileFinal: '3/17 台灣相見歡！',
-    connMapTitle: '🕸️ 5 × 8 台日交流連線圖',
+    connMapTitle: '🕸️ 5 × 10 台日交流連線圖',
     connMapSub: '每完成一次接龍配對或互相打招呼，兩位同學之間就會點亮一條彩線！',
     topicBoxTitle: '⭐ 精選見面會話題（{n} 則）',
     spinTopicBtn: '🎲 大螢幕隨機抽話題卡！',
@@ -1920,7 +2236,7 @@ window.I18N = {
     adminTitle: '⚙️ 老師管理與完成度總覽',
     adminSub: '不用審核貼文，但每位學生完成了什麼、漏交什麼，這裡一目了然！',
     adminMasterTitle: '📊 全體學生「誰完成了什麼」總表',
-    adminFilterAll: '全部 13 人',
+    adminFilterAll: '全部 15 人',
     adminFilterIncomplete: '⚠️ 只看有缺項的同學',
     adminCopySummary: '📋 複製進度摘要（可貼 LINE）',
     adminRoundCtrlTitle: '🗓️ 排程與輪次控制',
@@ -1979,8 +2295,15 @@ window.I18N = {
       e_paw: { ico: '🐾', label: '' },
       e_mind: { ico: '🤯', label: '' },
       e_party: { ico: '🎉', label: '' },
+      talk: { ico: '🎙️', label: '線上見面想聊這個！' },
       meetup: { ico: '★', label: '推上精選時刻' }
     },
+    talkBoxTitle: '🎙️ 線上見面會想聊的主題箱（{n} 個話題）',
+    talkBoxSub: '在任何照片日記、自介或 C&Q 貼文按下特別貼紙「🎙️ 線上見面想聊這個！」，就會自動收集到這裡並依人氣排序！',
+    talkBoxEmpty: '還沒收集到見面會話題！看到想在 1 月／2 月線上見面聊的主題，快按下卡片上的「🎙️ 線上見面想聊這個！」特別貼紙吧！',
+    talkVotesLabel: '🎙️ {n} 人想聊：{who}',
+    talkToastOn: '🎙️ 已收進「線上見面會想聊的主題箱」！',
+    highlightsBoxTitle: '⭐ 封面精選時刻（{n} 則）',
     moreStamps: '＋ 更多情緒／表情',
     lessStamps: '收合',
     badgesTitle: '成就徽章 · MILESTONE BADGES',
@@ -1994,6 +2317,38 @@ window.I18N = {
       social10: { code: '05', name: '溫暖互動王', desc: '留言或貼紙互動達 10 次' },
       featured: { code: '06', name: '精選時刻之星', desc: '作品登上封面精選時刻' }
     },
+    diaryLockedBtn: '🔒 寫今天的日記（先完成 10 張自介）',
+    diaryLockedToast: '請先完成「MISSION 01 · 10 張照片自我介紹」（目前 {n}/10 張），就能解鎖日常日記功能！',
+    diaryLockedNote: '🔒 尚未解鎖日常日記：先完成上方「10 張照片自我介紹」（目前 {n}/10 張），即可自由上傳每日 moments！',
+    briefingKicker: 'YOUR ACTIVITY BRIEFING',
+    briefingTitle: '嗨 {name}，歡迎回來！',
+    briefingSub: '以下是你目前還沒看、還沒留言的作品與待辦任務（關掉後上方提醒列會一直保留喔）',
+    briefingTeacherSub: '老師快速總覽：學生自介進度、最新未看與未留言的作品。',
+    briefingMyTasks: '📌 我的待辦任務',
+    briefingTaskIntroTodo: 'MISSION 01 · 10 張照片自我介紹（目前 {n}/10 張，完成即解鎖日常日記）',
+    briefingTaskIntroDone: '✅ MISSION 01 · 10 張照片自我介紹已完成，日常日記已解鎖！',
+    briefingTaskRelayTodo: '🎯 本輪 C&Q 接龍（Round {r}）輪到你發文囉！',
+    briefingUnviewedTitle: '👀 還沒看的作品（{n}）',
+    briefingUncommentedTitle: '💬 還沒留言的作品（{n}）',
+    briefingAllViewed: '✨ 太棒了！目前同學的作品你都看過囉！',
+    briefingAllCommented: '✨ 超棒！同學的作品你都留過言了！',
+    briefingEmptyFeed: '目前還沒有其他同學發布作品，等你或大家發第一篇！',
+    briefingGoBtn: '前往查看 →',
+    briefingCloseBtn: '我知道了，開始逛逛',
+    briefingBadgesProgress: '我的成就徽章：{c} / 6',
+    briefingKindIntro: '自我介紹',
+    briefingKindDaily: '照片日記',
+    briefingKindRelay: 'C&Q 接龍',
+    barUnviewed: '還沒看 {n}',
+    barUncommented: '還沒留言 {n}',
+    barIntroLock: '待辦自介 {n}/10',
+    barRelayTurn: '輪到你接龍',
+    barAllCaughtUp: '✨ 全部都看過也留過言了！',
+    barViewList: '查看清單',
+    barTeacherSummary: '自介 {c}/{t}',
+    badgeNewUnseen: 'NEW 未看',
+    badgeNeedComment: '待留言',
+    markViewedBtn: '✓ 標記已看',
     // 興趣標籤
     interests: {
       music: '🎵 音樂',
@@ -2015,11 +2370,11 @@ window.I18N = {
     demoReset: 'Reset Preview',
     navCover: 'Cover',
     navHighlights: 'Highlights',
-    navDiaries: 'Diaries',
+    navDiaries: 'Photo Diary',
     navRelay: 'Q&A Relay',
     navAdmin: 'Admin',
-    navHighlightsShort: 'Picks',
-    navDiariesShort: 'Diaries',
+    navHighlightsShort: 'Topics',
+    navDiariesShort: 'Diary',
     navRelayShort: 'Relay',
     navAdminShort: 'Admin',
     backToCover: '← Back to Cover',
@@ -2029,10 +2384,10 @@ window.I18N = {
     coverTagline: '— You, Me, and Every Moment Between',
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: 'Countdown & Highlights',
-    coverBlock1Desc: 'Counting down to Mar 17 in Taiwan, plus everyone’s ⭐ curated highlights.',
-    coverBlock2Kicker: '02 · MOMENTS ROLL',
-    coverBlock2Title: 'Moments Roll · Member Diaries',
-    coverBlock2Desc: '13 personal diaries — capture any moments anytime, start with your 10-photo self-intro, and replay as a 35mm film strip.',
+    coverBlock1Desc: 'Counting down to Mar 17 in Taiwan, 🎙️ Online Meetup Talk Topics & ⭐ Highlights.',
+    coverBlock2Kicker: '02 · PHOTO DIARY',
+    coverBlock2Title: 'Photo Diary',
+    coverBlock2Desc: '15 personal photo diaries — post anytime, start with your 10-photo self-intro, and replay as a 35mm film strip.',
     coverBlock3Kicker: '03 · TAIWAN × JAPAN Q&A RELAY',
     coverBlock3Title: 'Taiwan × Japan Q&A Relay',
     coverBlock3Desc: 'Mon (Japan) & Thu (Taiwan), weekends free — random draw photo replies & next questions.',
@@ -2046,7 +2401,7 @@ window.I18N = {
     claimBanner: '👋 Welcome! Enter your name, intro, and first photos so classmates can meet you.',
     claimNowBtn: '✨ Create My First Self-Intro',
     playFilmReel: '🎞️ Play Diary as Film Strip',
-    diaryWelcomeTitle: 'Welcome to Moments Roll',
+    diaryWelcomeTitle: 'Welcome to Photo Diary',
     diaryWelcomeBody: 'Anytime you feel like it — several times a day, once a day, or every few days — upload any moments you want to keep. Together they play like your own 35mm film strip.',
     diaryMissionBadge: 'MISSION 01 · YOUR FIRST TASK',
     diaryMissionBody: 'Introduce yourself using 10 photos, with one short sentence for each photo — nothing long, just something true about yourself.',
@@ -2068,7 +2423,7 @@ window.I18N = {
     filmReelDownload: '⬇️ Download Film Video',
     teacherPinPrompt: 'Please sign in as Teacher to open the Editor’s Desk.',
 
-    loginTitle: 'Welcome to SkyMail Exchange!',
+    loginTitle: 'Welcome to ONLINE PAL!',
     loginSub: 'Pick your name and enter your 4-digit PIN',
     teamTW: 'Taiwan (Zhongshan)',
     teamJP: 'Japan (Iwagasaki)',
@@ -2082,11 +2437,11 @@ window.I18N = {
     countdownLabel: 'Until Mar 17 Meetup',
     daysUnit: 'days',
     ribbonWarmupTitle: 'Dec 14 Kickoff: Round 1 Starts with Iwagasaki High!',
-    ribbonWarmupSub: 'Mon (Japan) & Thu (Taiwan), weekends free · Share moments anytime in Moments Roll',
+    ribbonWarmupSub: 'Mon (Japan) & Thu (Taiwan), weekends free · Share anytime in Photo Diary',
     ribbonRelayTitle: 'Round {n} Active: {side}',
-    ribbonRelaySub: 'Mon = Japan, Thu = Taiwan (Weekends OFF!) · Daily Snap is open anytime!',
+    ribbonRelaySub: 'Mon = Japan, Thu = Taiwan (Weekends OFF!) · Photo Diary is open anytime!',
     ribbonPausedTitle: '☕ Holiday Break Mode',
-    ribbonPausedSub: 'Relay is paused for break. Feel free to share on Daily Snap!',
+    ribbonPausedSub: 'Relay is paused for break. Feel free to share in Photo Diary!',
     sideJP: '🇯🇵 Iwagasaki High Turn',
     sideTW: '🇹🇼 Zhongshan High Turn',
 
@@ -2095,7 +2450,7 @@ window.I18N = {
     makeMyIntro: '🎬 Create / Edit My Intro Movie',
     passportTitle: '🛂 My Friend Passport',
     passportDescTW: 'Watch all 5 Japanese classmates’ intros & leave a hello to earn your badge!',
-    passportDescJP: 'Watch all 8 Taiwanese classmates’ intros & leave a hello to earn your badge!',
+    passportDescJP: 'Watch all 10 Taiwanese classmates’ intros & leave a hello to earn your badge!',
     passportComplete: '🎉 Awesome! You met every single classmate!',
     passportProgress: '{done} / {total} stamped',
     passportActionTitle: '🛂 Stamp Your Passport!',
@@ -2119,7 +2474,7 @@ window.I18N = {
     alreadyPostedTurn: '✅ You finished this round! Great job!',
     editMyReply: '✏️ Edit My Reply',
     restTurnTitle: '☕ Chill Round for You!',
-    restTurnSub: 'You’re resting this round — feel free to post on Daily Snap or leave cute comments!',
+    restTurnSub: 'You’re resting this round — feel free to post in Photo Diary or leave cute comments!',
     otherSideTurnTitle: '✈️ Waiting for {side}!',
     otherSideTurnSub: 'While they post, drop cute stamps and comments on your favorite cards!',
     viewByRound: '📅 By Round',
@@ -2204,7 +2559,7 @@ window.I18N = {
     mileJan: 'Jan Online Meetup',
     mileFeb: 'Feb Online Meetup',
     mileFinal: 'Mar 17 Meetup in Taiwan!',
-    connMapTitle: '🕸️ 5 × 8 Connection Web',
+    connMapTitle: '🕸️ 5 × 10 Connection Web',
     connMapSub: 'Every relay match & intro hello lights up a colorful line between classmates!',
     topicBoxTitle: '⭐ Starred Meetup Topics ({n})',
     spinTopicBtn: '🎲 Big-Screen Topic Spinner!',
@@ -2214,8 +2569,8 @@ window.I18N = {
 
     adminTitle: '⚙️ Teacher Desk & Completion Tracker',
     adminSub: 'Instant publishing with full visibility — see exactly who completed what at a glance!',
-    adminMasterTitle: '📊 Who Completed What (All 13 Students)',
-    adminFilterAll: 'All 13 Students',
+    adminMasterTitle: '📊 Who Completed What (All 15 Students)',
+    adminFilterAll: 'All 15 Students',
     adminFilterIncomplete: '⚠️ Incomplete Only',
     adminCopySummary: '📋 Copy Progress Report',
     adminRoundCtrlTitle: '🗓️ Schedule & Round Controls',
@@ -2271,8 +2626,15 @@ window.I18N = {
       e_paw: { ico: '🐾', label: '' },
       e_mind: { ico: '🤯', label: '' },
       e_party: { ico: '🎉', label: '' },
+      talk: { ico: '🎙️', label: 'Let’s Talk Online!' },
       meetup: { ico: '★', label: 'Feature on Cover' }
     },
+    talkBoxTitle: '🎙️ Online Meetup Talk Topics ({n})',
+    talkBoxSub: 'Tap the special “🎙️ Let’s Talk Online!” sticker on any post or intro — it automatically collects here for our Jan & Feb online meetups!',
+    talkBoxEmpty: 'No talk topics collected yet! Tap the special “🎙️ Let’s Talk Online!” sticker on any topic you want to discuss online.',
+    talkVotesLabel: '🎙️ {n} want to talk: {who}',
+    talkToastOn: '🎙️ Added to Online Meetup Talk Topics!',
+    highlightsBoxTitle: '⭐ Featured Highlights ({n})',
     moreStamps: '+ More Moods / Emoji',
     lessStamps: 'Less',
     badgesTitle: 'MILESTONE BADGES',
@@ -2286,6 +2648,38 @@ window.I18N = {
       social10: { code: '05', name: 'Warm Heart', desc: '10 comments or reactions' },
       featured: { code: '06', name: 'Cover Star', desc: 'Featured in Highlights' }
     },
+    diaryLockedBtn: '🔒 Add Diary (Finish 10-Photo Intro First)',
+    diaryLockedToast: 'Complete MISSION 01 (10-photo self-intro, currently {n}/10) first to unlock daily diary posting!',
+    diaryLockedNote: '🔒 Daily Diary Locked: Finish your 10-photo self-intro above ({n}/10 so far) to unlock posting daily moments anytime!',
+    briefingKicker: 'YOUR ACTIVITY BRIEFING',
+    briefingTitle: 'Welcome back, {name}!',
+    briefingSub: 'Here is what you haven’t viewed or commented on yet (stays pinned in the top bar after you close this).',
+    briefingTeacherSub: 'Teacher quick check: student self-intro progress plus posts you haven’t viewed or commented on yet.',
+    briefingMyTasks: '📌 My Tasks',
+    briefingTaskIntroTodo: 'MISSION 01 · 10-Photo Self-Intro ({n}/10 uploaded — finish to unlock Photo Diary)',
+    briefingTaskIntroDone: '✅ MISSION 01 · 10-Photo Self-Intro complete! Photo Diary unlocked.',
+    briefingTaskRelayTodo: '🎯 It’s your turn in Q&A Relay (Round {r})!',
+    briefingUnviewedTitle: '👀 Not Yet Viewed ({n})',
+    briefingUncommentedTitle: '💬 Not Yet Commented ({n})',
+    briefingAllViewed: '✨ Awesome! You’ve viewed all classmates’ posts so far.',
+    briefingAllCommented: '✨ Amazing! You’ve commented on all classmates’ posts!',
+    briefingEmptyFeed: 'No classmates have posted yet — check back soon!',
+    briefingGoBtn: 'Open →',
+    briefingCloseBtn: 'Got it, let’s explore',
+    briefingBadgesProgress: 'My Badges: {c} / 6',
+    briefingKindIntro: 'Self-Intro',
+    briefingKindDaily: 'Photo Diary',
+    briefingKindRelay: 'Q&A Relay',
+    barUnviewed: 'Unviewed {n}',
+    barUncommented: 'Uncommented {n}',
+    barIntroLock: 'Intro {n}/10',
+    barRelayTurn: 'Your Relay Turn',
+    barAllCaughtUp: '✨ All viewed & commented!',
+    barViewList: 'View Checklist',
+    barTeacherSummary: 'Intros {c}/{t}',
+    badgeNewUnseen: 'NEW',
+    badgeNeedComment: 'Reply',
+    markViewedBtn: '✓ Mark Viewed',
     interests: {
       music: '🎵 Music',
       food: '🍜 Food',
@@ -2306,10 +2700,10 @@ window.I18N = {
     demoReset: 'リセット',
     navCover: '表紙',
     navHighlights: '特集・カウントダウン',
-    navDiaries: 'メンバー日記',
+    navDiaries: 'フォト日記',
     navRelay: 'Q&Aリレー',
     navAdmin: '先生用',
-    navHighlightsShort: '特集',
+    navHighlightsShort: '話題',
     navDiariesShort: '日記',
     navRelayShort: 'リレー',
     navAdminShort: '先生',
@@ -2320,10 +2714,10 @@ window.I18N = {
     coverTagline: '— You, Me, and Every Moment Between',
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: 'カウントダウン ＆ 特集',
-    coverBlock1Desc: '3/17 の対面交流までのカウントダウンと、みんなの ⭐ お気に入り特集。',
-    coverBlock2Kicker: '02 · MOMENTS ROLL',
-    coverBlock2Title: 'モーメント日記 · Moments Roll',
-    coverBlock2Desc: '13人それぞれのフォト日記。いつでも日常の moments を残せて、35mmフィルムのように再生できます。',
+    coverBlock1Desc: '3/17 の対面交流までのカウントダウン、🎙️ オンライン交流会テーマ箱 ＆ ⭐ 特集。',
+    coverBlock2Kicker: '02 · PHOTO DIARY',
+    coverBlock2Title: 'フォト日記 · Photo Diary',
+    coverBlock2Desc: '15人それぞれのフォト日記。いつでも日常の写真を残せて、35mmフィルムのように再生できます。',
     coverBlock3Kicker: '03 · TAIWAN × JAPAN Q&A RELAY',
     coverBlock3Title: '台日 Q&A リレー',
     coverBlock3Desc: '月曜(日本)・木曜(台湾)の固定リズム（土日休み）。ランダム抽選で写真と質問をつなごう。',
@@ -2337,7 +2731,7 @@ window.I18N = {
     claimBanner: '👋 ようこそ！まずは名前・自己紹介・写真を登録すると、サイトに名前が表示されます。',
     claimNowBtn: '✨ 最初の自己紹介を作る',
     playFilmReel: '🎞️ フィルム再生で見る',
-    diaryWelcomeTitle: '「モーメント日記 · Moments Roll」へようこそ',
+    diaryWelcomeTitle: '「フォト日記 · Photo Diary」へようこそ',
     diaryWelcomeBody: '1日に何回でも、1日1回でも、数日に1回でも——残したい moments をいつでも自由にアップできます。たまった写真は 35mm フィルムのように再生されます。',
     diaryMissionBadge: 'MISSION 01 · さいしょのミッション',
     diaryMissionBody: 'まずは10枚の写真で自己紹介しよう。1枚ごとに短いひとことを添えてね。長くなくてOK、すべて「自分に関すること」で。',
@@ -2359,7 +2753,7 @@ window.I18N = {
     filmReelDownload: '⬇️ フィルム動画を保存',
     teacherPinPrompt: '先生アカウントでログインしてください。',
 
-    loginTitle: '台日交流サイトへようこそ！',
+    loginTitle: 'ONLINE PAL へようこそ！',
     loginSub: '自分の名前を選んで、4けたのPINを入力してね',
     teamTW: '台湾（中山高校）',
     teamJP: '日本（岩ヶ崎高校）',
@@ -2373,11 +2767,11 @@ window.I18N = {
     countdownLabel: '3/17 会える日まであと',
     daysUnit: '日',
     ribbonWarmupTitle: '12/14 スタート：第1回は岩ヶ崎高校から！',
-    ribbonWarmupSub: '月曜(日本)・木曜(台湾) 固定（土日休み）·「モーメント日記」はいつでも投稿OK',
+    ribbonWarmupSub: '月曜(日本)・木曜(台湾) 固定（土日休み）·「フォト日記」はいつでも投稿OK',
     ribbonRelayTitle: '第 {n} 回リレー進行中：{side}',
-    ribbonRelaySub: '月曜＝日本、木曜＝台湾（土日おやすみ！）·「まいにち写真」はいつでもOK',
+    ribbonRelaySub: '月曜＝日本、木曜＝台湾（土日おやすみ！）·「フォト日記」はいつでもOK',
     ribbonPausedTitle: '☕ おやすみ期間中（冬休み・テスト期間）',
-    ribbonPausedSub: 'リレーはお休み中です。「まいにち写真」には自由に投稿できます！',
+    ribbonPausedSub: 'リレーはお休み中です。「フォト日記」には自由に投稿できます！',
     sideJP: '岩ヶ崎高校の番',
     sideTW: '中山高校の番',
 
@@ -2386,7 +2780,7 @@ window.I18N = {
     makeMyIntro: '🎬 自分の自己紹介を作る・編集',
     passportTitle: '🛂 ともだちパスポート',
     passportDescTW: '日本の5人の自己紹介を見てあいさつするとバッジがもらえるよ！',
-    passportDescJP: '台湾の8人の自己紹介を見てあいさつするとバッジがもらえるよ！',
+    passportDescJP: '台湾の10人の自己紹介を見てあいさつするとバッジがもらえるよ！',
     passportComplete: '🎉 すごい！みんなとあいさつできたね！',
     passportProgress: '{done} / {total} 人クリア',
     passportActionTitle: '🛂 パスポートにスタンプを押そう！',
@@ -2410,7 +2804,7 @@ window.I18N = {
     alreadyPostedTurn: '✅ 今回のリレー完了！ありがとう！',
     editMyReply: '✏️ 自分の投稿を編集',
     restTurnTitle: '☕ 今回はおやすみの回です！',
-    restTurnSub: '「まいにち写真」で日常をシェアしたり、みんなにコメントしてみよう！',
+    restTurnSub: '「フォト日記」で日常をシェアしたり、みんなにコメントしてみよう！',
     otherSideTurnTitle: '✈️ 今は {side} の番です！',
     otherSideTurnSub: 'みんなの投稿にスタンプやコメントを送って楽しもう！',
     viewByRound: '📅 回ごとに見る',
@@ -2495,7 +2889,7 @@ window.I18N = {
     mileJan: '1月 オンライン交流会',
     mileFeb: '2月 オンライン交流会',
     mileFinal: '3/17 台湾で会おう！',
-    connMapTitle: '🕸️ 5 × 8 つながりマップ',
+    connMapTitle: '🕸️ 5 × 10 つながりマップ',
     connMapSub: 'リレーやあいさつをするたびに、2人のあいだにカラフルな線がつながります！',
     topicBoxTitle: '⭐ 交流会で話したいトピック（{n}件）',
     spinTopicBtn: '🎲 大画面ランダムトピックくじ！',
@@ -2505,8 +2899,8 @@ window.I18N = {
 
     adminTitle: '⚙️ 先生用ダッシュボード（達成状況）',
     adminSub: '承認なしで即時公開されますが、だれが何を完了したか一目でわかります！',
-    adminMasterTitle: '📊 全員13名の達成状況まとめ',
-    adminFilterAll: '全員 13名',
+    adminMasterTitle: '📊 全員15名の達成状況まとめ',
+    adminFilterAll: '全員 15名',
     adminFilterIncomplete: '⚠️ 未完了がある生徒のみ',
     adminCopySummary: '📋 進捗まとめをコピー',
     adminRoundCtrlTitle: '🗓️ スケジュール＆回の管理',
@@ -2562,8 +2956,15 @@ window.I18N = {
       e_paw: { ico: '🐾', label: '' },
       e_mind: { ico: '🤯', label: '' },
       e_party: { ico: '🎉', label: '' },
+      talk: { ico: '🎙️', label: 'オンラインで話したい！' },
       meetup: { ico: '★', label: '表紙の特集へ' }
     },
+    talkBoxTitle: '🎙️ オンライン交流会で話したいテーマ箱（{n}件）',
+    talkBoxSub: 'どの投稿でも特別ステッカー「🎙️ オンラインで話したい！」を押すと自動でここに集まり、人気順に並びます！',
+    talkBoxEmpty: 'まだテーマが集まっていません。1月・2月のオンライン交流会で話したい投稿に「🎙️ オンラインで話したい！」を押してね！',
+    talkVotesLabel: '🎙️ {n}人が話したい：{who}',
+    talkToastOn: '🎙️「オンライン交流会で話したいテーマ箱」に追加しました！',
+    highlightsBoxTitle: '⭐ 表紙ピックアップ特集（{n}件）',
     moreStamps: '＋ もっとリアクション',
     lessStamps: 'とじる',
     badgesTitle: 'バッジ・達成記録',
@@ -2577,6 +2978,38 @@ window.I18N = {
       social10: { code: '05', name: 'リアクション王', desc: 'コメント・スタンプ10回' },
       featured: { code: '06', name: '表紙スター', desc: '特集モーメントに掲載' }
     },
+    diaryLockedBtn: '🔒 日記を書く（先に写真10枚の自己紹介を完了）',
+    diaryLockedToast: '先に「MISSION 01・写真10枚の自己紹介」（現在 {n}/10枚）を完了すると、日常日記が使えるようになります！',
+    diaryLockedNote: '🔒 日常日記はロック中：上の「写真10枚の自己紹介」（現在 {n}/10枚）を完了すると解放されます！',
+    briefingKicker: 'YOUR ACTIVITY BRIEFING',
+    briefingTitle: 'おかえりなさい、{name}さん！',
+    briefingSub: 'まだ見ていない投稿・まだコメントしていない投稿の確認リストです（閉じても上のバーにずっと表示されます）',
+    briefingTeacherSub: '先生用クイック確認：自己紹介の進捗と、未確認・未コメントの生徒投稿。',
+    briefingMyTasks: '📌 自分のミッション',
+    briefingTaskIntroTodo: 'MISSION 01 · 写真10枚の自己紹介（現在 {n}/10枚・完了で日記機能が解放）',
+    briefingTaskIntroDone: '✅ MISSION 01 · 写真10枚の自己紹介クリア！日常日記が解放されました！',
+    briefingTaskRelayTodo: '🎯 今回の Q&A リレー（第 {r} 回）はあなたの番です！',
+    briefingUnviewedTitle: '👀 まだ見ていない投稿（{n}）',
+    briefingUncommentedTitle: '💬 まだコメントしていない投稿（{n}）',
+    briefingAllViewed: '✨ すごい！みんなの投稿はすべてチェック済みです！',
+    briefingAllCommented: '✨ ばっちり！みんなの投稿にコメント済みです！',
+    briefingEmptyFeed: 'まだ他のメンバーの投稿がありません。',
+    briefingGoBtn: '見にいく →',
+    briefingCloseBtn: 'OK、見はじめる',
+    briefingBadgesProgress: '獲得バッジ：{c} / 6',
+    briefingKindIntro: '自己紹介',
+    briefingKindDaily: 'フォト日記',
+    briefingKindRelay: 'Q&Aリレー',
+    barUnviewed: '未閲覧 {n}',
+    barUncommented: '未コメント {n}',
+    barIntroLock: '自己紹介 {n}/10',
+    barRelayTurn: 'リレーの番',
+    barAllCaughtUp: '✨ すべて閲覧＆コメント済み！',
+    barViewList: '一覧を見る',
+    barTeacherSummary: '自己紹介 {c}/{t}',
+    badgeNewUnseen: 'NEW 未閲覧',
+    badgeNeedComment: '未コメント',
+    markViewedBtn: '✓ 閲覧済みにする',
     interests: {
       music: '🎵 音楽',
       food: '🍜 グルメ',
@@ -2605,8 +3038,8 @@ window.QUESTION_IDEAS = [
   'What are you most excited to do together on March 17?'
 ];
 
-
-/* ===== demo-data.js ===== */
+</script>
+  <script>
 /**
  * 內建超可愛示範資料（尚未貼上 Google Apps Script 網址時自動載入）
  * 使用輕量內嵌 SVG 卡片當作範例照片，免外部圖床、100% 離線不破圖！
@@ -2637,26 +3070,29 @@ window.createDemoState = function () {
   const art = window.DEMO_UTILS.makeArt;
 
   const users = [
-    // 台灣基隆市立中山高中 8 人（示範：前3位已建自介填入名字，後5位保留未登錄狀態讓你測試自領流程！）
-    { id: 'TW01', name: 'Mina', claimed: true, active: true, team: 'TW', role: 'student', avatar: '01', pin: '1111', interests: ['music', 'cafe', 'photo'] },
-    { id: 'TW02', name: 'Leo', claimed: true, active: true, team: 'TW', role: 'student', avatar: '02', pin: '1112', interests: ['sports', 'food', 'games'] },
-    { id: 'TW03', name: 'Chloe', claimed: true, active: true, team: 'TW', role: 'student', avatar: '03', pin: '1113', interests: ['cafe', 'anime', 'pets'] },
-    { id: 'TW04', name: '', claimed: false, active: true, team: 'TW', role: 'student', avatar: '04', pin: '1114', interests: [] },
-    { id: 'TW05', name: '', claimed: false, active: true, team: 'TW', role: 'student', avatar: '05', pin: '1115', interests: [] },
-    { id: 'TW06', name: '', claimed: false, active: true, team: 'TW', role: 'student', avatar: '06', pin: '1116', interests: [] },
-    { id: 'TW07', name: '', claimed: false, active: true, team: 'TW', role: 'student', avatar: '07', pin: '1117', interests: [] },
-    { id: 'TW08', name: '', claimed: false, active: true, team: 'TW', role: 'student', avatar: '08', pin: '1118', interests: [] },
+    // 台灣基隆市立中山高中 A 組（TW01~TW05）
+    { id: 'TW01', name: '周沚褕', claimed: true, active: true, team: 'TW', role: 'student', avatar: '01', pin: '6586', interests: ['music', 'cafe', 'photo'] },
+    { id: 'TW02', name: '吳沛儒', claimed: true, active: true, team: 'TW', role: 'student', avatar: '02', pin: '9959', interests: ['sports', 'food', 'games'] },
+    { id: 'TW03', name: '戴開妍', claimed: true, active: true, team: 'TW', role: 'student', avatar: '03', pin: '2256', interests: ['cafe', 'anime', 'pets'] },
+    { id: 'TW04', name: '黃伃岑', claimed: true, active: true, team: 'TW', role: 'student', avatar: '04', pin: '2149', interests: [] },
+    { id: 'TW05', name: '郭芃輝', claimed: true, active: true, team: 'TW', role: 'student', avatar: '05', pin: '2047', interests: [] },
+    // 台灣基隆市立中山高中 B 組（TW06~TW10）
+    { id: 'TW06', name: '沈怡婕', claimed: true, active: true, team: 'TW', role: 'student', avatar: '06', pin: '5348', interests: [] },
+    { id: 'TW07', name: '陳韡妮', claimed: true, active: true, team: 'TW', role: 'student', avatar: '07', pin: '6327', interests: [] },
+    { id: 'TW08', name: '簡瑞伶', claimed: true, active: true, team: 'TW', role: 'student', avatar: '08', pin: '4244', interests: [] },
+    { id: 'TW09', name: '徐筱媗', claimed: true, active: true, team: 'TW', role: 'student', avatar: '09', pin: '6721', interests: [] },
+    { id: 'TW10', name: '張翊岑', claimed: true, active: true, team: 'TW', role: 'student', avatar: '10', pin: '6597', interests: [] },
 
-    // 日本岩ヶ崎高校 5 人（示範：前3位已建自介填入名字，後2位尚未登錄！）
-    { id: 'JP01', name: 'Kenji', claimed: true, active: true, team: 'JP', role: 'student', avatar: '01', pin: '2221', interests: ['food', 'music', 'travel'] },
-    { id: 'JP02', name: 'Aoi', claimed: true, active: true, team: 'JP', role: 'student', avatar: '02', pin: '2222', interests: ['cafe', 'photo', 'anime'] },
-    { id: 'JP03', name: 'Haruto', claimed: true, active: true, team: 'JP', role: 'student', avatar: '03', pin: '2223', interests: ['sports', 'games', 'food'] },
-    { id: 'JP04', name: '', claimed: false, active: true, team: 'JP', role: 'student', avatar: '04', pin: '2224', interests: [] },
-    { id: 'JP05', name: '', claimed: false, active: true, team: 'JP', role: 'student', avatar: '05', pin: '2225', interests: [] },
+    // 日本岩ヶ崎高校 5 人
+    { id: 'JP01', name: 'Sakurako Hoshino', claimed: true, active: true, team: 'JP', role: 'student', avatar: '01', pin: '5285', interests: ['food', 'music', 'travel'] },
+    { id: 'JP02', name: 'Sara Ichikawa', claimed: true, active: true, team: 'JP', role: 'student', avatar: '02', pin: '6653', interests: ['cafe', 'photo', 'anime'] },
+    { id: 'JP03', name: 'Miku 実久', claimed: true, active: true, team: 'JP', role: 'student', avatar: '03', pin: '7930', interests: ['sports', 'games', 'food'] },
+    { id: 'JP04', name: 'Kotoha 琴羽', claimed: true, active: true, team: 'JP', role: 'student', avatar: '04', pin: '2030', interests: [] },
+    { id: 'JP05', name: 'Eika 瑛香', claimed: true, active: true, team: 'JP', role: 'student', avatar: '05', pin: '2557', interests: [] },
 
-    // 老師管理員
-    { id: 'TEACHER_TW', name: 'Ms. Chen (ZSSH)', claimed: true, active: true, team: 'TW', role: 'teacher', avatar: 'TW', pin: '9999', interests: [] },
-    { id: 'TEACHER_JP', name: 'Iwagasaki Sensei', claimed: true, active: true, team: 'JP', role: 'teacher', avatar: 'JP', pin: '8888', interests: [] }
+    // 老師管理員（僅能修正／刪除自己學校的學生檔案）
+    { id: 'TEACHER_TW', name: 'Ms. Chen', claimed: true, active: true, team: 'TW', role: 'teacher', avatar: 'TW', pin: '9001', interests: [] },
+    { id: 'TEACHER_JP', name: 'Mr. MORISHITA', claimed: true, active: true, team: 'JP', role: 'teacher', avatar: 'JP', pin: '9002', interests: [] }
   ];
 
   // 自介小電影（多張照片串成影片）
@@ -3098,8 +3534,8 @@ window.createDemoState = function () {
   };
 };
 
-
-/* ===== studio.js ===== */
+</script>
+  <script>
 /**
  * =====================================================================
  *  studio.js — 明信片多風格渲染 + 1~10張照片變多元動態影片引擎
@@ -3915,8 +4351,11 @@ window.createDemoState = function () {
       </div>
     `;
 
-    // 右上角輪次或刪除按鈕
-    const canDelete = !isPreview && me && (me.role === 'teacher' || me.id === item.userId) && item.kind;
+    // 右上角輪次、編輯與刪除按鈕（嚴格依學校隔離：老師只能修正／刪除自己學校學生的檔案！）
+    const isSameSchoolTeacher = !!(me && me.role === 'teacher' && author && me.team === author.team);
+    const canManage = !isPreview && !!me && (me.id === item.userId || isSameSchoolTeacher);
+    const canEdit = canManage;
+    const canDelete = canManage;
     const badgeHtml = item.kind === 'relay'
       ? `<span class="pill ${author.team === 'JP' ? 'pill-jp' : 'pill-tw'}">${esc(t('roundLabel').replace('{n}', item.roundNo || 1))} · #${item.threadNo || 1}</span>`
       : item.kind === 'daily'
@@ -3941,10 +4380,11 @@ window.createDemoState = function () {
         const whoNames = list.map((s) => (getUser(s.userId)?.name || s.userId)).join(', ');
         const titleTip = list.length ? `${t('stampedBy')}${whoNames}` : (def.label || def.ico);
         const isStar = key === 'meetup';
+        const isTalk = key === 'talk';
         const isEmojiOnly = !def.label;
         return `
           <button type="button"
-                  class="stamp-btn ${isStar ? 'meetup-star' : ''} ${isStar && !canFeature ? 'locked-star' : ''} ${isEmojiOnly ? 'emoji-only' : ''} ${mine ? 'active' : ''}"
+                  class="stamp-btn ${isTalk ? 'talk-sticker' : ''} ${isStar ? 'meetup-star' : ''} ${isStar && !canFeature ? 'locked-star' : ''} ${isEmojiOnly ? 'emoji-only' : ''} ${mine ? 'active' : ''}"
                   data-action="stamp"
                   data-target="${esc(itemId)}"
                   data-stamp="${key}"
@@ -3956,12 +4396,12 @@ window.createDemoState = function () {
         `;
       };
 
-      // 預設露出 4 句常用情緒＋已有別人按過的情緒＋「推上精選時刻」
+      // 特別貼紙「🎙️ 線上見面想聊這個！」永遠擺在最顯眼的第一格；接著 4 句常用情緒＋「推上精選時刻」
       const visibleKeys = allKeys.filter((k) => {
-        if (k === 'meetup') return false;
+        if (k === 'meetup' || k === 'talk') return false;
         return primaryKeys.includes(k) || itemStamps.some((s) => s.stamp === k);
       });
-      const extraKeys = allKeys.filter((k) => k !== 'meetup' && !visibleKeys.includes(k));
+      const extraKeys = allKeys.filter((k) => k !== 'meetup' && k !== 'talk' && !visibleKeys.includes(k));
       const pickerEmojis = ['😄','🤣','😆','😅','😲','🤯','🥺','😭','😤','🫶','❤️','🔥','👏','🙌','✨','🧋','🍜','🐱','🐶','🌸','✈️','📷','🎉','💯'];
 
       const commentsHtml = itemComments.map((c) => {
@@ -3985,6 +4425,7 @@ window.createDemoState = function () {
       footerHtml = `
         <div class="pc-footer">
           <div class="stamps-row">
+            ${makeStampBtn('talk')}
             ${visibleKeys.map(makeStampBtn).join('')}
             ${extraKeys.length ? `
               <button type="button" class="btn-chip ${drawerOpen ? 'on' : ''}"
@@ -4045,8 +4486,10 @@ window.createDemoState = function () {
                 <small>${esc(dateStr)}</small>
               </span>
             </button>
-            <div style="display:flex;align-items:center;gap:6px">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+              ${opts.unreadBadgeHtml || ''}
               ${badgeHtml}
+              ${canEdit ? `<button type="button" class="btn-chip" data-action="edit-item" data-target="${esc(itemId)}" data-mode="${esc(item.kind || 'intro')}" data-uid="${esc(item.userId)}" title="編輯 / Edit">✏️</button>` : ''}
               ${canDelete ? `<button type="button" class="btn-chip" data-action="delete-post" data-target="${esc(itemId)}" title="${esc(t('deletePost'))}">🗑️</button>` : ''}
             </div>
           </div>
@@ -4172,8 +4615,8 @@ window.createDemoState = function () {
   };
 })();
 
-
-/* ===== app.js ===== */
+</script>
+  <script>
 /**
  * =====================================================================
  *  app.js — ONLINEPAL 主程式（時尚雜誌 4 區塊封面版）
@@ -4248,6 +4691,273 @@ window.createDemoState = function () {
     return !!(u.name && u.name.trim());
   }
 
+  function getIntroPhotoCount(u) {
+    if (!u || !state) return 0;
+    const intro = (state.intros || []).find((i) => i.userId === u.id);
+    return (intro && Array.isArray(intro.photos)) ? intro.photos.length : 0;
+  }
+
+  // 產生不連續、無重複數字三連號、不以 0 開頭的 4 位數亂數 PIN 碼
+  function generateRandomPin(usedSet = new Set()) {
+    const isBad = (s) => {
+      if (/(\d)\1\1/.test(s)) return true;
+      if (s === '8888' || s === '9999') return true;
+      for (let i = 0; i <= 1; i++) {
+        const a = +s[i], b = +s[i + 1], c = +s[i + 2];
+        if ((b - a === 1 && c - b === 1) || (a - b === 1 && b - c === 1)) return true;
+      }
+      return false;
+    };
+    for (let tries = 0; tries < 500; tries++) {
+      const s = String(1000 + Math.floor(Math.random() * 9000));
+      if (!isBad(s) && !usedSet.has(s)) {
+        usedSet.add(s);
+        return s;
+      }
+    }
+    return String(1000 + Math.floor(Math.random() * 9000));
+  }
+
+  function hasUploadedIntro(u) {
+    if (!u || !state) return false;
+    return (state.intros || []).some((i) => i.userId === u.id && Array.isArray(i.photos) && i.photos.length > 0);
+  }
+
+  // 完成 10 張照片自我介紹後，才解鎖「拾光日記」日常上傳功能！
+  function hasCompletedIntro(u) {
+    if (!u) return false;
+    if (u.role === 'teacher') return true;
+    return isClaimed(u) && getIntroPhotoCount(u) >= 10;
+  }
+
+  // ===== 未看／未留言追蹤（本機記錄已看 ＋ 雲端同步留言／印章）=====
+  function seenKey(uid) {
+    return `onlinepal_seen_v1_${uid}`;
+  }
+
+  function getSeenSet(uid) {
+    if (!uid) return new Set();
+    try {
+      const arr = JSON.parse(localStorage.getItem(seenKey(uid)) || '[]');
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function markSeen(ids, silent = false) {
+    if (!me || !me.id) return;
+    const list = (Array.isArray(ids) ? ids : [ids]).filter(Boolean);
+    if (!list.length) return;
+    const set = getSeenSet(me.id);
+    let changed = false;
+    list.forEach((id) => {
+      if (!set.has(id)) {
+        set.add(id);
+        changed = true;
+      }
+    });
+    if (changed) {
+      try { localStorage.setItem(seenKey(me.id), JSON.stringify([...set])); } catch (_) {}
+      if (!silent) renderReminderBar();
+    }
+  }
+
+  function getItemStatusForMe(item) {
+    if (!me || !item || item.userId === me.id) {
+      return { hasViewed: true, hasCommented: true, hasStamped: true };
+    }
+    const seenSet = getSeenSet(me.id);
+    const isIntro = !item.kind || item.kind === 'intro' || item._kind === 'intro';
+    const hasCommented = (state.comments || []).some((c) => c.targetId === item.id && c.userId === me.id)
+      || (isIntro && (state.passports || []).some((p) => p.viewerId === me.id && p.targetUserId === item.userId));
+    const hasStamped = (state.stamps || []).some((s) => s.targetId === item.id && s.userId === me.id);
+    const hasViewed = seenSet.has(item.id) || hasCommented || hasStamped;
+    return { hasViewed, hasCommented, hasStamped };
+  }
+
+  function computeReminderSummary() {
+    if (!me || !state) return null;
+    const otherIntros = (state.intros || [])
+      .filter((i) => i.userId !== me.id)
+      .map((i) => ({ ...i, _kind: 'intro' }));
+    const otherPosts = (state.posts || [])
+      .filter((p) => p.userId !== me.id)
+      .map((p) => ({ ...p, _kind: p.kind || 'daily' }));
+
+    const allOther = [...otherIntros, ...otherPosts]
+      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+    const unviewedItems = [];
+    const uncommentedItems = [];
+    allOther.forEach((item) => {
+      const st = getItemStatusForMe(item);
+      if (!st.hasViewed) unviewedItems.push(item);
+      if (!st.hasCommented) uncommentedItems.push(item);
+    });
+
+    const curR = getCurrentRound();
+    const isStudent = me.role === 'student';
+    const introPhotos = isStudent ? getIntroPhotoCount(me) : 10;
+    const introDone = isStudent ? hasCompletedIntro(me) : true;
+    const activeRelayTurn = isStudent && curR && !state.settings.paused
+      && (curR.assignments || []).some((a) => a.userId === me.id)
+      && !(state.posts || []).some((p) => p.kind === 'relay' && Number(p.roundNo) === Number(curR.roundNo) && p.userId === me.id);
+
+    const allStudents = getStudents();
+    return {
+      isStudent,
+      introDone,
+      introPhotos,
+      activeRelayTurn,
+      activeRoundNo: curR ? curR.roundNo : 0,
+      totalOtherItems: allOther.length,
+      unviewedItems,
+      uncommentedItems,
+      badgesInfo: computeUserBadges(me.id),
+      claimedCount: allStudents.filter(hasUploadedIntro).length,
+      totalStudents: allStudents.length
+    };
+  }
+
+  function renderReminderBar() {
+    const bar = $('reminderBar');
+    if (!bar) return;
+    if (!me || !state) {
+      bar.hidden = true;
+      bar.innerHTML = '';
+      return;
+    }
+    const s = computeReminderSummary();
+    if (!s) { bar.hidden = true; return; }
+
+    bar.hidden = false;
+    const allClear = s.unviewedItems.length === 0 && s.uncommentedItems.length === 0
+      && (!s.isStudent || (s.introDone && !s.activeRelayTurn));
+
+    let pillsHtml = '';
+    if (s.isStudent) {
+      if (!s.introDone) {
+        pillsHtml += `<button type="button" class="rem-pill gold" data-action="open-studio" data-mode="intro">🔒 ${esc(t('barIntroLock', { n: s.introPhotos }))}</button>`;
+      }
+      if (s.activeRelayTurn) {
+        pillsHtml += `<button type="button" class="rem-pill alert" data-action="go-tab" data-tab="relay">🎯 ${esc(t('barRelayTurn'))}</button>`;
+      }
+      if (allClear && s.totalOtherItems > 0) {
+        pillsHtml += `<button type="button" class="rem-pill done" data-action="open-briefing">${esc(t('barAllCaughtUp'))}</button>`;
+      } else {
+        pillsHtml += `<button type="button" class="rem-pill ${s.unviewedItems.length ? 'alert' : 'done'}" data-action="open-briefing">👀 ${esc(t('barUnviewed', { n: s.unviewedItems.length }))}</button>`;
+        pillsHtml += `<button type="button" class="rem-pill ${s.uncommentedItems.length ? 'gold' : 'done'}" data-action="open-briefing">💬 ${esc(t('barUncommented', { n: s.uncommentedItems.length }))}</button>`;
+      }
+    } else {
+      pillsHtml += `<button type="button" class="rem-pill" data-action="go-tab" data-tab="admin">📊 ${esc(t('barTeacherSummary', { c: s.claimedCount, t: s.totalStudents }))}</button>`;
+      pillsHtml += `<button type="button" class="rem-pill ${s.unviewedItems.length ? 'alert' : 'done'}" data-action="open-briefing">👀 ${esc(t('barUnviewed', { n: s.unviewedItems.length }))}</button>`;
+      pillsHtml += `<button type="button" class="rem-pill ${s.uncommentedItems.length ? 'gold' : 'done'}" data-action="open-briefing">💬 ${esc(t('barUncommented', { n: s.uncommentedItems.length }))}</button>`;
+    }
+
+    bar.innerHTML = `
+      <div class="reminder-bar-in">
+        <div class="reminder-pills">${pillsHtml}</div>
+        <button type="button" class="rem-open-btn" data-action="open-briefing">${esc(t('barViewList'))} ↗</button>
+      </div>
+    `;
+  }
+
+  function openBriefingModal() {
+    if (!me || !state) return;
+    const s = computeReminderSummary();
+    if (!s) return;
+
+    const kindLabel = (k) => k === 'intro' ? t('briefingKindIntro') : k === 'relay' ? t('briefingKindRelay') : t('briefingKindDaily');
+
+    const renderBriefingList = (items, emptyMsg) => {
+      if (!s.totalOtherItems) {
+        return `<div class="briefing-empty" style="color:var(--muted)">${esc(t('briefingEmptyFeed'))}</div>`;
+      }
+      if (!items.length) {
+        return `<div class="briefing-empty">${esc(emptyMsg)}</div>`;
+      }
+      return `
+        <div class="briefing-list">
+          ${items.map((item) => {
+            const author = getUser(item.userId);
+            const flag = author?.team === 'JP' ? '🇯🇵' : '🇹🇼';
+            const snippet = (item.comment || item.question || '').trim().slice(0, 72);
+            return `
+              <button type="button" class="briefing-item-btn"
+                      data-action="briefing-jump"
+                      data-target="${esc(item.id)}"
+                      data-kind="${esc(item._kind)}"
+                      data-uid="${esc(item.userId)}">
+                <div class="briefing-item-main">
+                  <div class="briefing-item-who">
+                    <span>${flag} ${esc(displayName(author))}</span>
+                    <span class="briefing-kind-tag">${esc(kindLabel(item._kind))}</span>
+                    ${item.roundNo ? `<span class="briefing-kind-tag">R${item.roundNo}</span>` : ''}
+                  </div>
+                  <div class="briefing-item-snippet">${esc(snippet || '—')}</div>
+                </div>
+                <span class="briefing-go">${esc(t('briefingGoBtn'))}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    };
+
+    const tasksHtml = s.isStudent ? `
+      <div class="briefing-section">
+        <h3 class="briefing-section-title">
+          <span>${esc(t('briefingMyTasks'))}</span>
+          <span class="pill pill-lav">${esc(t('briefingBadgesProgress', { c: s.badgesInfo.count }))}</span>
+        </h3>
+        <div class="briefing-task-row ${s.introDone ? 'done' : 'todo'}">
+          <span>${esc(s.introDone ? t('briefingTaskIntroDone') : t('briefingTaskIntroTodo', { n: s.introPhotos }))}</span>
+          ${!s.introDone ? `<button type="button" class="btn btn-dark btn-sm" data-action="open-studio" data-mode="intro">${esc(isClaimed(me) ? t('makeMyIntro') : t('claimNowBtn'))}</button>` : ''}
+        </div>
+        ${s.activeRelayTurn ? `
+          <div class="briefing-task-row todo">
+            <span>${esc(t('briefingTaskRelayTodo', { r: s.activeRoundNo }))}</span>
+            <button type="button" class="btn btn-dark btn-sm" data-action="briefing-go-relay">${esc(t('briefingGoBtn'))}</button>
+          </div>
+        ` : ''}
+      </div>
+    ` : '';
+
+    const html = `
+      <div class="briefing-wrap">
+        <div class="briefing-head">
+          <div class="briefing-kicker">${esc(t('briefingKicker'))}</div>
+          <h2>${esc(t('briefingTitle', { name: displayName(me) }))}</h2>
+          <p>${esc(s.isStudent ? t('briefingSub') : t('briefingTeacherSub'))}</p>
+          <div class="briefing-stats">
+            <span class="pill ${s.unviewedItems.length ? 'pill-jp' : 'pill-mint'}">👀 ${esc(t('barUnviewed', { n: s.unviewedItems.length }))}</span>
+            <span class="pill ${s.uncommentedItems.length ? 'pill-butter' : 'pill-mint'}">💬 ${esc(t('barUncommented', { n: s.uncommentedItems.length }))}</span>
+          </div>
+        </div>
+
+        ${tasksHtml}
+
+        <div class="briefing-section">
+          <h3 class="briefing-section-title">${esc(t('briefingUnviewedTitle', { n: s.unviewedItems.length }))}</h3>
+          ${renderBriefingList(s.unviewedItems, t('briefingAllViewed'))}
+        </div>
+
+        <div class="briefing-section">
+          <h3 class="briefing-section-title">${esc(t('briefingUncommentedTitle', { n: s.uncommentedItems.length }))}</h3>
+          ${renderBriefingList(s.uncommentedItems, t('briefingAllCommented'))}
+        </div>
+
+        <div class="briefing-footer">
+          ${!s.isStudent ? `<button type="button" class="btn btn-soft" data-action="briefing-go-admin">${esc(t('coverBlock4Title'))} →</button>` : ''}
+          <button type="button" class="btn btn-dark" data-action="close-briefing">${esc(t('briefingCloseBtn'))}</button>
+        </div>
+      </div>
+    `;
+
+    openModal(html);
+  }
+
   function displayName(u) {
     if (!u) return '';
     if (isClaimed(u)) return u.name.trim();
@@ -4256,6 +4966,26 @@ window.createDemoState = function () {
 
   function getStudents(team) {
     return (state?.users || []).filter((u) => u.role === 'student' && (!team || u.team === team));
+  }
+
+  // 台灣 10 位學生分為固定 A 組與 B 組（每組 5 人輪流接龍，組內仍優先配對未配對過的日本同學）
+  const TW_GROUP_A_NAMES = new Set(['周沚褕', '吳沛儒', '戴開妍', '黃伃岑', '郭芃輝']);
+  const TW_GROUP_A_IDS = new Set(['TW01', 'TW02', 'TW03', 'TW04', 'TW05']);
+
+  function getTwGroup(u) {
+    if (!u || u.team !== 'TW' || u.role !== 'student') return '';
+    if (u.name && TW_GROUP_A_NAMES.has(u.name.trim())) return 'A';
+    if (u.name && u.name.trim()) return 'B';
+    return TW_GROUP_A_IDS.has(u.id) ? 'A' : 'B';
+  }
+
+  // 老師權限檢查：Ms. Chen 只能修正／刪除台灣學生，Mr. MORISHITA 只能修正／刪除日本學生
+  function canManageUser(targetUid) {
+    if (!me || !targetUid) return false;
+    if (me.id === targetUid) return true;
+    if (me.role !== 'teacher') return false;
+    const target = getUser(targetUid);
+    return !!(target && target.team === me.team);
   }
 
   function findItemById(id) {
@@ -4379,11 +5109,14 @@ window.createDemoState = function () {
     const twSchool = state.settings.schoolTW?.[lang] || '基隆市立中山高中';
     const jpSchool = state.settings.schoolJP?.[lang] || '日本岩ヶ崎高校';
 
-    // 精選貼文（最多取 3 張照片作封面精選條）
+    // 精選貼文與線上見面會話題數（最多取 3 張照片作封面精選條）
+    const talkIds = new Set((state.stamps || []).filter((s) => s.stamp === 'talk').map((s) => s.targetId));
     const starIds = new Set((state.stamps || []).filter((s) => s.stamp === 'meetup').map((s) => s.targetId));
-    let featured = (state.posts || []).filter((p) => starIds.has(p.id));
+    const allItemsForCover = [...(state.posts || []), ...(state.intros || [])];
+    const talkCount = allItemsForCover.filter((x) => talkIds.has(x.id)).length;
+    let featured = allItemsForCover.filter((p) => talkIds.has(p.id) || starIds.has(p.id));
     if (featured.length < 3) {
-      featured = [...featured, ...(state.posts || []).filter((p) => !starIds.has(p.id))].slice(0, 3);
+      featured = [...featured, ...(state.posts || []).filter((p) => !talkIds.has(p.id) && !starIds.has(p.id))].slice(0, 3);
     } else {
       featured = featured.slice(0, 3);
     }
@@ -4398,9 +5131,9 @@ window.createDemoState = function () {
         }
       });
 
-    // 成員名單膠囊（未登錄者只顯示編號，不顯示假名字）
+    // 成員名單膠囊（統計已上傳自介人數）
     const allStudents = getStudents();
-    const claimedCount = allStudents.filter(isClaimed).length;
+    const claimedCount = allStudents.filter(hasUploadedIntro).length;
 
     // 接龍狀態
     const curR = getCurrentRound();
@@ -4449,7 +5182,7 @@ window.createDemoState = function () {
         <div class="mag-tile tile-countdown" data-action="go-tab" data-tab="highlights" role="button" tabindex="0">
           <div>
             <div class="tile-kicker">
-              <span>${esc(t('coverBlock1Kicker'))}</span>
+              <span>${esc(t('coverBlock1Kicker'))}${talkCount ? ` · 🎙️ ${talkCount}` : ''}</span>
               <span class="tile-arrow">↗</span>
             </div>
             <div class="cd-hero-row">
@@ -4556,10 +5289,21 @@ window.createDemoState = function () {
     const dates = state.settings.dates;
     const daysLeft = getDaysLeft();
 
+    const talkStampsByTarget = {};
+    (state.stamps || []).filter((s) => s.stamp === 'talk').forEach((s) => {
+      if (!talkStampsByTarget[s.targetId]) talkStampsByTarget[s.targetId] = [];
+      talkStampsByTarget[s.targetId].push(s.userId);
+    });
+    const allFeedItems = [...(state.posts || []), ...(state.intros || [])];
+    const talkItems = allFeedItems
+      .filter((item) => (talkStampsByTarget[item.id] || []).length > 0)
+      .sort((a, b) => ((talkStampsByTarget[b.id]?.length || 0) - (talkStampsByTarget[a.id]?.length || 0))
+        || (new Date(b.createdAt || 0) - new Date(a.createdAt || 0)));
+
     const starIds = new Set((state.stamps || []).filter((s) => s.stamp === 'meetup').map((s) => s.targetId));
-    const topicPosts = (state.posts || [])
+    const topicPosts = allFeedItems
       .filter((p) => starIds.has(p.id))
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
 
     const jpList = getStudents('JP');
     const twList = getStudents('TW');
@@ -4579,10 +5323,14 @@ window.createDemoState = function () {
       if (target) bump(c.userId, target.userId);
     });
 
-    const W = 720, H = 430;
+    const W = 720;
+    const maxCount = Math.max(jpList.length, twList.length, 5);
+    const H = Math.max(430, 56 + maxCount * 46);
     const jpPos = {}, twPos = {};
-    jpList.forEach((u, i) => { jpPos[u.id] = { x: 145, y: 65 + i * 76 }; });
-    twList.forEach((u, i) => { twPos[u.id] = { x: 575, y: 38 + i * 50 }; });
+    const jpStep = jpList.length > 1 ? (H - 110) / (jpList.length - 1) : 0;
+    const twStep = twList.length > 1 ? (H - 80) / (twList.length - 1) : 0;
+    jpList.forEach((u, i) => { jpPos[u.id] = { x: 145, y: Math.round(55 + i * jpStep) }; });
+    twList.forEach((u, i) => { twPos[u.id] = { x: 575, y: Math.round(40 + i * twStep) }; });
 
     let linesSvg = '';
     jpList.forEach((j) => {
@@ -4660,8 +5408,31 @@ window.createDemoState = function () {
         </svg>
       </div>
 
+      <!-- 🎙️ 線上見面會想聊的主題收集箱（按特別貼紙自動收集並依人氣排序！） -->
+      <div class="talk-box-shell">
+        <div class="section-head" style="margin-bottom:8px">
+          <div>
+            <h3>${esc(t('talkBoxTitle', { n: talkItems.length }))}</h3>
+            <p class="section-sub">${esc(t('talkBoxSub'))}</p>
+          </div>
+          ${talkItems.length ? `<button type="button" class="btn btn-accent btn-sm" data-action="open-spinner">${esc(t('spinTopicBtn'))}</button>` : ''}
+        </div>
+        ${talkItems.length
+          ? `<div class="posts-grid single-col">${talkItems.map((item) => {
+              const voters = [...new Set(talkStampsByTarget[item.id] || [])].map((uid) => displayName(getUser(uid)));
+              return `
+                <div class="talk-card-wrap">
+                  <div class="talk-vote-ribbon">${esc(t('talkVotesLabel', { n: voters.length, who: voters.join('、') }))}</div>
+                  ${renderPostCard(item)}
+                </div>
+              `;
+            }).join('')}</div>`
+          : `<div style="text-align:center;padding:24px 12px;color:var(--muted);font-size:13.5px">${esc(t('talkBoxEmpty'))}</div>`}
+      </div>
+
+      <!-- ⭐ 封面精選時刻 -->
       <div class="section-head">
-        <h3>${esc(t('topicBoxTitle', { n: topicPosts.length }))}</h3>
+        <h3>${esc(t('highlightsBoxTitle', { n: topicPosts.length }))}</h3>
       </div>
       ${topicPosts.length
         ? `<div class="posts-grid collage">${topicPosts.map((p) => renderPostCard(p)).join('')}</div>`
@@ -4784,6 +5555,14 @@ window.createDemoState = function () {
       const allFrames = collectMemberFilmFrames(u.id);
 
       const isMe = me && me.id === u.id;
+      const myIntroDone = isMe ? hasCompletedIntro(me) : true;
+      const myIntroPhotos = isMe ? getIntroPhotoCount(me) : 0;
+      // 打開別人的個人日記頁，立刻標記其自介與目前日記為「已看」！
+      if (me && !isMe) {
+        const seenIds = [intro?.id, ...diaries.map((d) => d.id)].filter(Boolean);
+        markSeen(seenIds, true);
+        renderReminderBar();
+      }
       const isOppositeStudent = me && me.role === 'student' && me.team !== u.team && u.role === 'student';
       const alreadyStamped = isOppositeStudent && (state.passports || []).some((p) => p.viewerId === me.id && p.targetUserId === u.id);
       const intDict = window.I18N[lang]?.interests || window.I18N.zh.interests;
@@ -4825,7 +5604,7 @@ window.createDemoState = function () {
           <div class="diary-hero-actions">
             ${allFrames.length ? `<button type="button" class="btn btn-dark" data-action="open-film-reel" data-uid="${esc(u.id)}">${esc(t('playFilmReel'))}</button>` : ''}
             ${isMe ? `
-              <button type="button" class="btn btn-accent" data-action="open-studio" data-mode="daily">${esc(t('writeDiaryToday'))}</button>
+              <button type="button" class="btn ${myIntroDone ? 'btn-accent' : 'btn-soft btn-locked'}" data-action="open-studio" data-mode="daily">${esc(myIntroDone ? t('writeDiaryToday') : t('diaryLockedBtn'))}</button>
               <button type="button" class="btn btn-soft" data-action="open-studio" data-mode="intro">${esc(isClaimed(u) ? t('makeMyIntro') : t('claimNowBtn'))}</button>
             ` : ''}
           </div>
@@ -4858,8 +5637,14 @@ window.createDemoState = function () {
         <!-- 每日累積日記 -->
         <div class="section-head" style="margin-top:26px">
           <h3>02 · Daily Diary Entries (${diaries.length})</h3>
-          ${isMe ? `<button type="button" class="btn btn-soft btn-sm" data-action="open-studio" data-mode="daily">${esc(t('writeDiaryToday'))}</button>` : ''}
+          ${isMe ? `<button type="button" class="btn btn-soft btn-sm ${myIntroDone ? '' : 'btn-locked'}" data-action="open-studio" data-mode="daily">${esc(myIntroDone ? t('writeDiaryToday') : t('diaryLockedBtn'))}</button>` : ''}
         </div>
+        ${isMe && !myIntroDone ? `
+          <div class="diary-lock-banner">
+            <span>${esc(t('diaryLockedNote', { n: myIntroPhotos }))}</span>
+            <button type="button" class="btn btn-dark btn-sm" data-action="open-studio" data-mode="intro">${esc(isClaimed(u) ? t('makeMyIntro') : t('claimNowBtn'))}</button>
+          </div>
+        ` : ''}
         ${diaries.length
           ? `<div class="posts-grid collage">${diaries.map((p) => renderPostCard(p)).join('')}</div>`
           : `<div class="card" style="text-align:center;padding:34px;color:var(--muted)">${esc(isMe ? t('diaryEmptyMine') : t('diaryEmptyOther'))}</div>`}
@@ -4924,6 +5709,9 @@ window.createDemoState = function () {
               const coverImg = frames[0]?.src || '';
               const stamped = myStamped.has(u.id);
               const shared = (u.interests || []).filter((k) => myInterests.has(k) && u.id !== me?.id);
+              const memberItems = [...(intro ? [{ ...intro, _kind: 'intro' }] : []), ...diaries.map((d) => ({ ...d, _kind: 'daily' }))];
+              const unseenCount = (me && u.id !== me.id) ? memberItems.filter((it) => !getItemStatusForMe(it).hasViewed).length : 0;
+              const uncommCount = (me && u.id !== me.id) ? memberItems.filter((it) => !getItemStatusForMe(it).hasCommented).length : 0;
 
               return `
                 <button type="button" class="member-card ${claimed ? '' : 'unclaimed'}" data-action="open-member" data-uid="${esc(u.id)}">
@@ -4931,6 +5719,12 @@ window.createDemoState = function () {
                     ${coverImg ? `<img src="${esc(coverImg)}" alt="">` : `<span style="font-size:12px;letter-spacing:0.12em;color:var(--muted)">${esc(u.id)}</span>`}
                     <span class="member-slot-tag">${esc(u.id)}</span>
                     ${stamped ? `<span class="stamped-ribbon">STAMPED</span>` : ''}
+                    ${(unseenCount > 0 || uncommCount > 0) ? `
+                      <div class="member-status-badges">
+                        ${unseenCount > 0 ? `<span class="status-chip unseen">${esc(t('badgeNewUnseen'))}</span>` : ''}
+                        ${uncommCount > 0 ? `<span class="status-chip uncommented">💬 ${uncommCount}</span>` : ''}
+                      </div>
+                    ` : ''}
                   </div>
                   <div class="member-card-body">
                     <div class="member-name">${claimed ? esc(u.name) : esc(t('unclaimedSlot'))}</div>
@@ -4968,7 +5762,7 @@ window.createDemoState = function () {
         </div>
         ${isStudent ? `
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            ${isClaimed(me) ? `<button type="button" class="btn btn-accent" data-action="open-studio" data-mode="daily">${esc(t('writeDiaryToday'))}</button>` : ''}
+            <button type="button" class="btn ${hasCompletedIntro(me) ? 'btn-accent' : 'btn-soft btn-locked'}" data-action="open-studio" data-mode="daily">${esc(hasCompletedIntro(me) ? t('writeDiaryToday') : t('diaryLockedBtn'))}</button>
             <button type="button" class="btn btn-dark" data-action="open-studio" data-mode="intro">${esc(isClaimed(me) ? t('makeMyIntro') : t('claimNowBtn'))}</button>
           </div>
         ` : ''}
@@ -5300,7 +6094,7 @@ window.createDemoState = function () {
                   <tr>
                     <td>
                       <button type="button" class="author-chip" data-action="open-member" data-uid="${esc(u.id)}">
-                        <span><strong>${esc(u.id)} · ${isClaimed(u) ? esc(u.name) : esc(t('unclaimedSlot'))}</strong><small>${u.team === 'JP' ? 'Japan' : 'Taiwan'}</small></span>
+                        <span><strong>${esc(u.id)} · ${isClaimed(u) ? esc(u.name) : esc(t('unclaimedSlot'))}</strong><small>${u.team === 'JP' ? 'Japan' : `Taiwan · ${getTwGroup(u)}組`}</small></span>
                       </button>
                     </td>
                     <td>${st.intro && isClaimed(u) ? `<span class="pill pill-mint">✓ ${(st.intro.photos || []).length}張</span>` : `<span class="pill pill-butter">尚未建立</span>`}</td>
@@ -5331,8 +6125,18 @@ window.createDemoState = function () {
           <h3 style="margin-top:0;font-family:var(--font-serif)">${esc(t('adminRoundCtrlTitle'))}</h3>
           <p class="section-sub">
             ${esc(t('adminCurrentRound'))}：<b>Round ${state.settings.currentRound}</b>
-            ${curR ? `(${curR.side === 'JP' ? 'Japan' : 'Taiwan'} · ${curR.startDate} ~ ${curR.dueDate})` : '(12/14 起跑準備中)'}
+            ${curR ? `(${curR.side === 'JP' ? 'Japan' : `Taiwan${curR.twGroup ? ' ' + curR.twGroup + '組' : ''}`} · ${curR.startDate} ~ ${curR.dueDate})` : '(12/14 起跑準備中)'}
           </p>
+          ${(() => {
+            const nextNo = (Number(state.settings.currentRound) || 0) + 1;
+            const nextSide = nextNo % 2 === 1 ? 'JP' : 'TW';
+            if (nextSide === 'JP') {
+              return `<p style="font-size:12px;color:var(--jp);font-weight:700;margin:4px 0 8px">下一輪預告：Round ${nextNo} · 日本岩ヶ崎 5 人（優先配對未遇過的台灣同學）</p>`;
+            }
+            const nextGrp = ((state.rounds || []).filter((r) => r.side === 'TW').length % 2 === 0) ? 'A' : 'B';
+            const grpMembers = getStudents('TW').filter((u) => getTwGroup(u) === nextGrp && u.active !== false).map((u) => displayName(u));
+            return `<p style="font-size:12px;color:var(--tw);font-weight:700;margin:4px 0 8px">下一輪預告：Round ${nextNo} · 台灣 ${nextGrp} 組（${esc(grpMembers.join('、'))}）優先配對未遇過的日本同學</p>`;
+          })()}
           <label class="field-lbl">${esc(t('adminScheduleMode'))}</label>
           <select id="adminSchedSelect" class="select">
             <option value="mon_thu" ${state.settings.scheduleMode === 'mon_thu' ? 'selected' : ''}>${esc(t('modeMonThu'))}</option>
@@ -5356,14 +6160,22 @@ window.createDemoState = function () {
       <!-- 3. 互看護照矩陣 -->
       <div class="card" style="margin-bottom:20px">
         <h3 style="margin-top:0;font-family:var(--font-serif)">${esc(t('adminPassportGridTitle'))}</h3>
-        ${matrixTable(twList, jpList, '台灣中山（8人）看日本岩ヶ崎（5人）')}
-        ${matrixTable(jpList, twList, '日本岩ヶ崎（5人）看台灣中山（8人）')}
+        ${matrixTable(twList, jpList, `台灣中山（${twList.length}人）看日本岩ヶ崎（${jpList.length}人）`)}
+        ${matrixTable(jpList, twList, `日本岩ヶ崎（${jpList.length}人）看台灣中山（${twList.length}人）`)}
       </div>
 
-      <!-- 4. 名額、PIN 碼與見面會日期管理 -->
+      <!-- 4. 名額、PIN 碼與見面會日期管理（僅顯示並允許修正「自己學校」學生與自己的帳號） -->
       <div class="card">
-        <h3 style="margin-top:0;font-family:var(--font-serif)">${esc(t('adminRosterTitle'))}</h3>
-        <p class="section-sub" style="margin-bottom:12px">提示：學生名字可保持空白，等他們第一次放上自我介紹時自行輸入！老師也可在這裡代改或重設 PIN 碼。</p>
+        <div class="section-head" style="margin-bottom:6px">
+          <h3 style="margin:0;font-family:var(--font-serif)">${esc(t('adminRosterTitle'))}</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-soft btn-sm" data-action="randomize-all-pins">🎲 重抽本校學生 4 位數亂數 PIN</button>
+            <button type="button" class="btn btn-soft btn-sm" data-action="copy-student-pins">📋 複製本校學生帳密發放表</button>
+          </div>
+        </div>
+        <p class="section-sub" style="margin-bottom:12px">
+          🔒 <b>權限隔離中</b>：目前登入為 <b>${esc(me.name)}</b>，你只能修正／刪除 <b>${me.team === 'TW' ? '台灣中山 (TW)' : '日本岩ヶ崎 (JP)'}</b> 學生的檔案、名字與密碼（對方學校僅可檢視進度）。
+        </p>
         <div class="admin-grid" style="margin-bottom:12px">
           <div><label class="field-lbl">1月線上見面日期</label><input id="cfgJanDate" class="input" type="date" value="${esc(state.settings.dates.MEETUP_JAN)}"></div>
           <div><label class="field-lbl">2月線上見面日期</label><input id="cfgFebDate" class="input" type="date" value="${esc(state.settings.dates.MEETUP_FEB)}"></div>
@@ -5371,13 +6183,13 @@ window.createDemoState = function () {
         </div>
         <div style="overflow-x:auto">
           <table class="nice-table">
-            <thead><tr><th>編號 ID</th><th>組別</th><th>名字（空白＝待學生自填）</th><th>接龍狀態（人員斷掉可暫停）</th><th>PIN 碼（已隱藏）</th></tr></thead>
+            <thead><tr><th>編號 ID</th><th>組別</th><th>名字</th><th>接龍狀態（人員斷掉可暫停）</th><th>PIN 碼（已隱藏）</th></tr></thead>
             <tbody>
-              ${state.users.map((u) => `
+              ${[...getStudents(me.team), ...state.users.filter((u) => u.role === 'teacher' && u.team === me.team)].map((u) => `
                 <tr>
                   <td><b>${esc(u.id)}</b></td>
-                  <td>${u.role === 'teacher' ? '老師' : (u.team === 'JP' ? '日本岩ヶ崎' : '台灣中山')}</td>
-                  <td><input class="input" style="padding:6px 10px" data-roster-name="${esc(u.id)}" value="${esc(u.name || '')}" placeholder="留白由學生自填"></td>
+                  <td>${u.role === 'teacher' ? '老師（本人）' : (u.team === 'JP' ? '日本岩ヶ崎' : `台灣 ${getTwGroup(u)} 組`)}</td>
+                  <td><input class="input" style="padding:6px 10px" data-roster-name="${esc(u.id)}" value="${esc(u.name || '')}" placeholder="輸入名字"></td>
                   <td>
                     ${u.role === 'student' ? `
                       <select class="select" style="padding:6px 8px;font-size:12px" data-roster-active="${esc(u.id)}">
@@ -5390,6 +6202,7 @@ window.createDemoState = function () {
                     <div style="display:flex;gap:4px;align-items:center">
                       <input class="input" type="password" style="width:86px;padding:6px 8px" data-roster-pin="${esc(u.id)}" value="${esc(u.pin)}" autocomplete="off">
                       <button type="button" class="btn-chip" data-action="toggle-pin-eye" data-uid="${esc(u.id)}" title="顯示／隱藏">👁</button>
+                      ${u.role === 'student' ? `<button type="button" class="btn-chip" data-action="randomize-one-pin" data-uid="${esc(u.id)}" title="隨機重抽 4 位數 PIN">🎲</button>` : ''}
                     </div>
                   </td>
                 </tr>
@@ -5440,18 +6253,23 @@ window.createDemoState = function () {
     const teamSize = Math.max(1, Math.min(5, activeJP.length, activeTW.length));
 
     let selected = [];
+    let twGroupUsed = '';
     if (nextSide === 'JP') {
       selected = activeJP.slice(0, teamSize);
     } else {
+      // 台灣 10 位學生固定分 A 組（周沚褕、吳沛儒、戴開妍、黃伃岑、郭芃輝）與 B 組（另外 5 人）輪流上陣！
       const prevTwRounds = (state.rounds || []).filter((r) => r.side === 'TW');
-      const lastTwRound = prevTwRounds[prevTwRounds.length - 1];
-      const lastSet = new Set((lastTwRound?.assignments || []).map((a) => a.userId));
+      twGroupUsed = prevTwRounds.length % 2 === 0 ? 'A' : 'B';
       const counts = {};
       activeTW.forEach((id) => { counts[id] = 0; });
       prevTwRounds.forEach((r) => (r.assignments || []).forEach((a) => { if (counts[a.userId] !== undefined) counts[a.userId]++; }));
-      const rested = activeTW.filter((id) => !lastSet.has(id));
-      const worked = activeTW.filter((id) => lastSet.has(id)).sort((a, b) => (counts[a] - counts[b]) || (Math.random() - 0.5));
-      selected = [...rested, ...worked].slice(0, teamSize);
+
+      const primary = activeTW.filter((id) => getTwGroup(getUser(id)) === twGroupUsed);
+      // 若該組有人請假／暫停，從另一組補「參與次數最少」的人，確保 5 條線絕不中斷
+      const backup = activeTW
+        .filter((id) => getTwGroup(getUser(id)) !== twGroupUsed)
+        .sort((a, b) => (counts[a] - counts[b]) || (Math.random() - 0.5));
+      selected = [...primary, ...backup].slice(0, teamSize);
     }
 
     let targets = [];
@@ -5462,28 +6280,66 @@ window.createDemoState = function () {
       }
     }
 
+    // 累積所有歷史配對次數（同時統計已交件貼文 ＋ 歷屆輪次配對紀錄，確保優先排之前沒遇過的人！）
     const history = {};
+    const addHist = (u1, u2) => {
+      if (!u1 || !u2) return;
+      history[`${u1}__${u2}`] = (history[`${u1}__${u2}`] || 0) + 1;
+      history[`${u2}__${u1}`] = (history[`${u2}__${u1}`] || 0) + 1;
+    };
+    const countedPairs = new Set();
     (state.posts || []).filter((p) => p.kind === 'relay' && p.replyToUserId).forEach((p) => {
-      history[`${p.userId}__${p.replyToUserId}`] = (history[`${p.userId}__${p.replyToUserId}`] || 0) + 1;
-      history[`${p.replyToUserId}__${p.userId}`] = (history[`${p.replyToUserId}__${p.userId}`] || 0) + 1;
+      const key = `${p.roundNo}:${p.userId}->${p.replyToUserId}`;
+      if (!countedPairs.has(key)) { countedPairs.add(key); addHist(p.userId, p.replyToUserId); }
+    });
+    (state.rounds || []).forEach((r) => {
+      (r.assignments || []).forEach((a) => {
+        if (!a.targetPostId) return;
+        const tp = findItemById(a.targetPostId);
+        if (!tp) return;
+        const key = `${r.roundNo}:${a.userId}->${tp.userId}`;
+        if (!countedPairs.has(key)) { countedPairs.add(key); addHist(a.userId, tp.userId); }
+      });
     });
 
+    // 精確窮舉所有排列（5! = 120 種），找出「重複配對數最低（優先 0 重複！）」的所有最佳組合再隨機抽一組！
     const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
-    let bestPerm = shuffle(selected);
-    if (targets.length === selected.length) {
-      let bestScore = Infinity;
-      for (let tries = 0; tries < 60; tries++) {
-        const perm = shuffle(selected);
-        let score = 0;
-        perm.forEach((uid, idx) => { score += (history[`${uid}__${targets[idx].userId}`] || 0) * 10; });
-        if (score < bestScore) { bestScore = score; bestPerm = perm; }
+    const allPerms = (arr) => {
+      if (arr.length <= 1) return [arr];
+      const res = [];
+      for (let i = 0; i < arr.length; i++) {
+        const rest = [...arr.slice(0, i), ...arr.slice(i + 1)];
+        allPerms(rest).forEach((p) => res.push([arr[i], ...p]));
       }
+      return res;
+    };
+
+    let bestPerm = shuffle(selected);
+    if (targets.length === selected.length && selected.length <= 6) {
+      const perms = allPerms(selected);
+      let bestScore = Infinity;
+      let tiedBest = [];
+      perms.forEach((perm) => {
+        let score = 0;
+        perm.forEach((uid, idx) => {
+          const c = history[`${uid}__${targets[idx].userId}`] || 0;
+          score += c * 100 + c * c * 10;
+        });
+        if (score < bestScore) {
+          bestScore = score;
+          tiedBest = [perm];
+        } else if (score === bestScore) {
+          tiedBest.push(perm);
+        }
+      });
+      bestPerm = tiedBest[Math.floor(Math.random() * tiedBest.length)];
     }
 
     const { startDate, dueDate } = computeNextDates(prevRound);
     const newRound = {
       roundNo: nextNo,
       side: nextSide,
+      twGroup: twGroupUsed,
       startDate,
       dueDate,
       assignments: bestPerm.map((uid, i) => ({
@@ -5512,26 +6368,49 @@ window.createDemoState = function () {
     renderAll();
   }
 
-  // ===== 統一創作器（第一個自介含「key 名字」＋ 每日日記 ＋ 接龍）=====
-  function openStudioModal(mode, editId = null) {
+  // ===== 統一創作器（第一個自介含「key 名字」＋ 每日日記 ＋ 接龍，支援老師修正本校學生檔案）=====
+  function openStudioModal(mode, editId = null, targetUid = null) {
     if (!me) { openLoginModal(); return; }
+    const ownerUid = targetUid || me.id;
+    if (!canManageUser(ownerUid)) {
+      toast('你只能修正自己學校學生的檔案！');
+      return;
+    }
+    const ownerUser = getUser(ownerUid) || me;
+
+    // 日常日記必須先完成「MISSION 01 · 10 張照片自我介紹」才能解鎖！
+    if (mode === 'daily' && !editId && me.role === 'student' && !hasCompletedIntro(me)) {
+      toast(t('diaryLockedToast', { n: getIntroPhotoCount(me) }), 4400);
+      openStudioModal('intro');
+      return;
+    }
 
     let existing = null;
-    if (mode === 'intro') existing = (state.intros || []).find((i) => i.userId === me.id) || null;
+    if (mode === 'intro') existing = (state.intros || []).find((i) => i.userId === ownerUid) || null;
     else if (editId) existing = findItemById(editId);
 
     let replyInfo = { replyToPostId: null, replyToUserId: null, replyToQuestion: '', roundNo: null, threadNo: null };
     if (mode === 'relay') {
-      const curR = getCurrentRound();
-      const assign = (curR?.assignments || []).find((a) => a.userId === me.id);
-      const tp = assign?.targetPostId ? findItemById(assign.targetPostId) : null;
-      replyInfo = {
-        roundNo: curR?.roundNo || 1,
-        threadNo: assign?.threadNo || 1,
-        replyToPostId: tp?.id || null,
-        replyToUserId: tp?.userId || null,
-        replyToQuestion: tp?.question || ''
-      };
+      if (existing) {
+        replyInfo = {
+          roundNo: existing.roundNo || 1,
+          threadNo: existing.threadNo || 1,
+          replyToPostId: existing.replyToPostId || null,
+          replyToUserId: existing.replyToUserId || null,
+          replyToQuestion: existing.replyToQuestion || ''
+        };
+      } else {
+        const curR = getCurrentRound();
+        const assign = (curR?.assignments || []).find((a) => a.userId === ownerUid);
+        const tp = assign?.targetPostId ? findItemById(assign.targetPostId) : null;
+        replyInfo = {
+          roundNo: curR?.roundNo || 1,
+          threadNo: assign?.threadNo || 1,
+          replyToPostId: tp?.id || null,
+          replyToUserId: tp?.userId || null,
+          replyToQuestion: tp?.question || ''
+        };
+      }
     }
 
     const parsedFx = window.Studio.parseEffect(existing?.effect);
@@ -5540,8 +6419,8 @@ window.createDemoState = function () {
       mode,
       editId: existing?.id || null,
       ...replyInfo,
-      userId: me.id,
-      displayName: me.name || '',
+      userId: ownerUid,
+      displayName: ownerUser.name || '',
       style: existing?.style || 'polaroid',
       layout: existing?.layout || 'right',
       effect: parsedFx.fx,
@@ -5550,7 +6429,7 @@ window.createDemoState = function () {
       bgm: existing?.bgm || 'lofi',
       comment: existing?.comment || '',
       question: existing?.question || '',
-      interests: [...(me.interests || [])],
+      interests: [...(ownerUser.interests || [])],
       photos: (existing?.photos || []).map((p) => ({ ...p }))
     };
 
@@ -5888,6 +6767,9 @@ window.createDemoState = function () {
     if (countWords(d.comment) > 100) { toast(t('wordLimitOver'), 3600); return; }
     if (d.mode === 'relay' && !d.question.trim()) { toast('請寫下要問下一位同學的問題！'); return; }
 
+    const targetOwnerId = d.userId || me.id;
+    if (!canManageUser(targetOwnerId)) { toast('沒有權限修改其他學校的學生檔案！'); return; }
+
     const itemPayload = {
       id: d.editId || `${d.mode}_${Date.now()}`,
       kind: d.mode === 'intro' ? 'intro' : d.mode,
@@ -5896,7 +6778,7 @@ window.createDemoState = function () {
       replyToPostId: d.replyToPostId,
       replyToUserId: d.replyToUserId,
       replyToQuestion: d.replyToQuestion,
-      userId: me.id,
+      userId: targetOwnerId,
       displayName: d.mode === 'intro' ? d.displayName.trim() : '',
       style: d.style,
       layout: d.layout,
@@ -5926,17 +6808,19 @@ window.createDemoState = function () {
         caption: p.caption || ''
       }));
       if (d.mode === 'intro') {
-        itemPayload.id = 'intro_' + me.id;
-        const u = getUser(me.id);
+        itemPayload.id = 'intro_' + targetOwnerId;
+        const u = getUser(targetOwnerId);
         if (u) {
           u.name = d.displayName.trim();
           u.claimed = true;
           u.interests = [...d.interests];
-          me.name = u.name;
-          me.claimed = true;
-          me.interests = [...d.interests];
+          if (me.id === targetOwnerId) {
+            me.name = u.name;
+            me.claimed = true;
+            me.interests = [...d.interests];
+          }
         }
-        const idx = state.intros.findIndex((i) => i.userId === me.id);
+        const idx = state.intros.findIndex((i) => i.userId === targetOwnerId);
         if (idx >= 0) state.intros[idx] = itemPayload;
         else state.intros.push(itemPayload);
       } else {
@@ -5950,8 +6834,10 @@ window.createDemoState = function () {
     closeModal();
     window.Studio.launchConfetti();
     toast('發布成功！');
+    updateHeaderUser();
+    renderReminderBar();
     if (d.mode === 'intro' || d.mode === 'daily') {
-      switchTab('diaries', me.id);
+      switchTab('diaries', targetOwnerId);
     } else {
       renderAll();
     }
@@ -6028,6 +6914,15 @@ window.createDemoState = function () {
 
   function renderPostCard(post) {
     const canFeature = me ? computeUserBadges(me.id).canFeature : false;
+    let unreadBadgeHtml = '';
+    if (me && post.userId !== me.id) {
+      const st = getItemStatusForMe(post);
+      if (!st.hasViewed) {
+        unreadBadgeHtml = `<button type="button" class="status-chip unseen" data-action="mark-item-seen" data-target="${esc(post.id)}" title="${esc(t('markViewedBtn'))}">👀 ${esc(t('badgeNewUnseen'))} · ${esc(t('markViewedBtn'))}</button>`;
+      } else if (!st.hasCommented) {
+        unreadBadgeHtml = `<span class="status-chip uncommented">💬 ${esc(t('badgeNeedComment'))}</span>`;
+      }
+    }
     return window.Studio.renderPostcardHTML(post, {
       t,
       getUser: getDisplayUser,
@@ -6037,7 +6932,8 @@ window.createDemoState = function () {
       bubblesOn: !!bubblesState[post.id],
       drawerOpen: !!stampsDrawerState[post.id],
       emojiOpen: !!emojiTrayState[post.id],
-      canFeature
+      canFeature,
+      unreadBadgeHtml
     });
   }
 
@@ -6056,10 +6952,14 @@ window.createDemoState = function () {
     $('modalBody').innerHTML = '';
   }
 
-  // 再三確認刪文視窗（台灣老師 & 日本老師都能安全刪文，防手滑誤刪！）
+  // 再三確認刪文視窗（嚴格依學校隔離：台灣老師只能刪台灣學生、日本老師只能刪日本學生！）
   function openDeleteConfirmModal(postId) {
     const p = findItemById(postId);
     if (!p) return;
+    if (!canManageUser(p.userId)) {
+      toast('你只能刪除自己學校學生的檔案！');
+      return;
+    }
     const author = getUser(p.userId);
     const dt = p.createdAt ? new Date(p.createdAt).toLocaleString() : '';
 
@@ -6112,7 +7012,11 @@ window.createDemoState = function () {
         }
         setLoading(false);
       } else {
-        state.posts = state.posts.filter((x) => x.id !== postId);
+        if (String(postId).startsWith('intro_')) {
+          state.intros = state.intros.filter((x) => x.id !== postId);
+        } else {
+          state.posts = state.posts.filter((x) => x.id !== postId);
+        }
         saveDemo();
       }
       closeModal();
@@ -6122,11 +7026,15 @@ window.createDemoState = function () {
   }
 
   function openTopicSpinner() {
+    const talkIds = new Set((state.stamps || []).filter((s) => s.stamp === 'talk').map((s) => s.targetId));
     const starIds = new Set((state.stamps || []).filter((s) => s.stamp === 'meetup').map((s) => s.targetId));
-    const pool = (state.posts || []).filter((p) => starIds.has(p.id));
+    const allItems = [...(state.posts || []), ...(state.intros || [])];
+    // 優先抽大家貼了「🎙️ 線上見面想聊這個！」的話題，若還沒人貼再抽 ⭐ 精選
+    let pool = allItems.filter((p) => talkIds.has(p.id));
+    if (!pool.length) pool = allItems.filter((p) => starIds.has(p.id));
     $('spinnerOverlay').hidden = false;
     if (!pool.length) {
-      $('spinnerContent').innerHTML = `<h2>${esc(t('spinnerTitle'))}</h2><p class="section-sub" style="margin:20px 0">${esc(t('spinnerEmpty'))}</p>`;
+      $('spinnerContent').innerHTML = `<h2>${esc(t('spinnerTitle'))}</h2><p class="section-sub" style="margin:20px 0">${esc(t('talkBoxEmpty'))}</p>`;
       return;
     }
     spinOneTopic(pool);
@@ -6212,13 +7120,9 @@ window.createDemoState = function () {
     $('loginBackdrop').hidden = true;
     renderAll();
 
-    // 若學生是第一次登入尚未填名字與自介，自動彈出「建立第一個自我介紹」引導！
-    if (me.role === 'student' && !isClaimed(me)) {
-      toast('👋 歡迎！先寫下你的名字和第一個自我介紹吧！', 3600);
-      openStudioModal('intro');
-    } else {
-      toast(`Welcome, ${displayName(me)}!`);
-    }
+    // 登入後先跳出「未看／未留言／待辦任務」提示彈窗；關掉後上方常駐提醒列會一直保留！
+    try { sessionStorage.setItem('onlinepal_briefed_' + me.id, '1'); } catch (_) {}
+    openBriefingModal();
   }
 
   // ===== 全域事件委派 =====
@@ -6227,7 +7131,9 @@ window.createDemoState = function () {
       btn.onclick = () => {
         lang = btn.dataset.lang;
         localStorage.setItem(LANG_KEY, lang);
+        const briefingOpen = !$('modalBackdrop').hidden && !!$('modalBody').querySelector('.briefing-wrap');
         renderAll();
+        if (briefingOpen) openBriefingModal();
       };
     });
 
@@ -6313,12 +7219,62 @@ window.createDemoState = function () {
         return;
       }
       if (act === 'open-studio') {
-        openStudioModal(btn.dataset.mode, btn.dataset.editId || null);
+        openStudioModal(btn.dataset.mode, btn.dataset.editId || null, btn.dataset.uid || null);
+        return;
+      }
+      if (act === 'edit-item') {
+        openStudioModal(btn.dataset.mode || 'daily', btn.dataset.target || null, btn.dataset.uid || null);
+        return;
+      }
+      if (act === 'open-briefing') {
+        openBriefingModal();
+        return;
+      }
+      if (act === 'close-briefing') {
+        closeModal();
+        return;
+      }
+      if (act === 'briefing-go-relay') {
+        closeModal();
+        switchTab('relay');
+        return;
+      }
+      if (act === 'briefing-go-admin') {
+        closeModal();
+        switchTab('admin');
+        return;
+      }
+      if (act === 'briefing-jump') {
+        const tid = btn.dataset.target;
+        const kind = btn.dataset.kind;
+        const uid = btn.dataset.uid;
+        markSeen([tid]);
+        if (kind === 'intro' || kind === 'daily') {
+          closeModal();
+          switchTab('diaries', uid);
+        } else {
+          const item = findItemById(tid);
+          if (item) {
+            renderCurrentTab();
+            openModal(renderPostCard(item));
+          } else {
+            closeModal();
+            switchTab('relay');
+          }
+        }
+        return;
+      }
+      if (act === 'mark-item-seen') {
+        markSeen([btn.dataset.target]);
+        renderAllKeepingModal();
         return;
       }
       if (act === 'open-post-modal') {
         const p = findItemById(btn.dataset.target);
-        if (p) openModal(renderPostCard(p));
+        if (p) {
+          markSeen([p.id]);
+          openModal(renderPostCard(p));
+        }
         return;
       }
       if (act === 'relay-view') { relayView = btn.dataset.val; renderCurrentTab(); return; }
@@ -6391,13 +7347,17 @@ window.createDemoState = function () {
         if (idx >= 0) state.stamps.splice(idx, 1);
         else {
           state.stamps.push({ targetId, stamp, userId: me.id });
-          if (stamp === 'meetup') {
+          if (stamp === 'talk') {
+            window.Studio.launchConfetti();
+            toast(t('talkToastOn'));
+          } else if (stamp === 'meetup') {
             window.Studio.launchConfetti();
             toast('★ 已將這則作品推上封面「精選時刻」！');
           }
         }
         if (LIVE) apiCall('toggleStamp', { targetId, stamp }).catch((err) => toast(err.message));
         else saveDemo();
+        markSeen([targetId]);
         setTimeout(() => renderAllKeepingModal(), 200);
         return;
       }
@@ -6408,6 +7368,43 @@ window.createDemoState = function () {
       if (act === 'toggle-pin-eye') {
         const inp = document.querySelector(`[data-roster-pin="${btn.dataset.uid}"]`);
         if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+        return;
+      }
+      if (act === 'randomize-one-pin') {
+        const uid = btn.dataset.uid;
+        if (!canManageUser(uid)) { toast('只能重抽本校學生的密碼！'); return; }
+        const used = new Set(Array.from(document.querySelectorAll('[data-roster-pin]')).map((i) => i.value.trim()).filter(Boolean));
+        const inp = document.querySelector(`[data-roster-pin="${uid}"]`);
+        if (inp) {
+          inp.value = generateRandomPin(used);
+          inp.type = 'text';
+          toast(`已為 ${uid} 產生新亂數 PIN（請記得按下方儲存！）`);
+        }
+        return;
+      }
+      if (act === 'randomize-all-pins') {
+        const used = new Set(state.users.filter((u) => u.role === 'teacher').map((u) => String(u.pin)));
+        getStudents(me.team).forEach((u) => {
+          const inp = document.querySelector(`[data-roster-pin="${u.id}"]`);
+          if (inp) {
+            inp.value = generateRandomPin(used);
+            inp.type = 'text';
+          }
+        });
+        toast('已為本校學生重新產生不連續 4 位數亂數 PIN！請按下方「儲存」生效。', 4000);
+        return;
+      }
+      if (act === 'copy-student-pins') {
+        const lines = [];
+        lines.push(me.team === 'JP' ? '【日本岩ヶ崎高校 Iwagasaki】' : '【基隆市立中山高中 ZSSH】');
+        getStudents(me.team).forEach((u) => {
+          const nm = document.querySelector(`[data-roster-name="${u.id}"]`)?.value.trim() || u.name || u.id;
+          const pn = document.querySelector(`[data-roster-pin="${u.id}"]`)?.value.trim() || u.pin;
+          const grp = u.team === 'TW' ? ` (${getTwGroup(u)}組)` : '';
+          lines.push(`${u.id}${grp}  ${nm}  ｜  PIN: ${pn}`);
+        });
+        const txt = lines.join('\n');
+        navigator.clipboard?.writeText(txt).then(() => toast('已複製本校學生帳密發放表（不含老師密碼）！')).catch(() => alert(txt));
         return;
       }
       if (act === 'start-next-round') {
@@ -6452,6 +7449,8 @@ window.createDemoState = function () {
         state.settings.dates.MEETUP_FINAL = $('cfgFinalDate').value || state.settings.dates.MEETUP_FINAL;
         state.settings.scheduleMode = $('adminSchedSelect').value;
         state.users.forEach((u) => {
+          // 嚴格僅儲存「本校」學生與本人老師帳號
+          if (u.team !== me.team) return;
           const nm = document.querySelector(`[data-roster-name="${u.id}"]`);
           const pn = document.querySelector(`[data-roster-pin="${u.id}"]`);
           const ac = document.querySelector(`[data-roster-active="${u.id}"]`);
@@ -6459,12 +7458,13 @@ window.createDemoState = function () {
             u.name = nm.value.trim();
             u.claimed = u.role === 'teacher' || u.name.length > 0;
           }
-          if (pn) u.pin = pn.value.trim() || u.pin;
+          if (pn && pn.value.trim()) u.pin = pn.value.trim();
           if (ac) u.active = ac.value !== 'false';
         });
+        const mySchoolUsers = state.users.filter((u) => u.team === me.team);
         if (LIVE) {
           setLoading(true);
-          try { await apiCall('saveRoster', { users: state.users, settings: state.settings }); await syncFromServer(true); }
+          try { await apiCall('saveRoster', { users: mySchoolUsers, settings: state.settings }); await syncFromServer(true); }
           catch (err) { toast(err.message); }
           setLoading(false);
         } else {
@@ -6492,6 +7492,7 @@ window.createDemoState = function () {
         input.value = '';
         if (LIVE) apiCall('addComment', { comment: newC }).catch((err) => toast(err.message));
         else saveDemo();
+        markSeen([targetId]);
         renderAllKeepingModal();
         return;
       }
@@ -6517,8 +7518,9 @@ window.createDemoState = function () {
           saveDemo();
         }
         window.Studio.launchConfetti();
+        markSeen([introId]);
         toast('已蓋上認識章！');
-        renderCurrentTab();
+        renderAll();
       }
     });
   }
@@ -6529,6 +7531,7 @@ window.createDemoState = function () {
     const activePostEl = modalOpen ? $('modalBody').querySelector('.postcard') : null;
     const activePostId = activePostEl?.dataset.postId;
 
+    renderReminderBar();
     renderCurrentTab();
 
     if (modalOpen && !studioDraft && activePostId) {
@@ -6568,6 +7571,7 @@ window.createDemoState = function () {
     applyStaticI18n();
     updateHeaderUser();
     renderDemoBar();
+    renderReminderBar();
     renderCurrentTab();
   }
 
@@ -6625,7 +7629,16 @@ window.createDemoState = function () {
         setLoading(false);
       }
       renderAll();
-      if (!me) openLoginModal();
+      if (!me) {
+        openLoginModal();
+      } else {
+        // 若沿用自動登入，同一個瀏覽器工作階段首次進入也先彈出未看／未留言提醒
+        const sessKey = 'onlinepal_briefed_' + me.id;
+        if (!sessionStorage.getItem(sessKey)) {
+          try { sessionStorage.setItem(sessKey, '1'); } catch (_) {}
+          openBriefingModal();
+        }
+      }
     } else {
       try {
         const saved = localStorage.getItem(DEMO_KEY);
@@ -6642,6 +7655,6 @@ window.createDemoState = function () {
   init();
 })();
 
-  </script>
+</script>
 </body>
 </html>
