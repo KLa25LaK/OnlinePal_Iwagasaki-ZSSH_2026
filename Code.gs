@@ -112,6 +112,8 @@ function doPost(e) {
         case 'revealMatch':
           handleRevealMatch(me, body.roundNo);
           return jsonOut({ ok: true });
+        case 'claimLetter':
+          return jsonOut({ ok: true, assignment: handleClaimLetter(me, body.roundNo, body.targetPostId, body.threadNo, body.side, body.twGroup) });
         case 'startNextRound':
           requireTeacher(realMe);
           handleStartNextRound(body.round, body.scheduleMode);
@@ -671,6 +673,59 @@ function handleRevealMatch(me, roundNo) {
       return;
     }
   }
+}
+
+function handleClaimLetter(me, roundNo, targetPostId, threadNo, side, twGroup) {
+  const rNo = Number(roundNo || 1);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.ROUNDS);
+  const vals = sh.getDataRange().getValues();
+  let rowIdx = -1;
+  let obj = null;
+
+  for (let i = 1; i < vals.length; i++) {
+    if (Number(vals[i][0]) === rNo) {
+      rowIdx = i;
+      try { obj = JSON.parse(vals[i][1]); } catch (_) { obj = null; }
+      break;
+    }
+  }
+  if (!obj) {
+    obj = { roundNo: rNo, side: side || me.team, twGroup: twGroup || '', startDate: '', dueDate: '', assignments: [] };
+  }
+  if (!Array.isArray(obj.assignments)) obj.assignments = [];
+
+  // 若本人已經領過這一輪，直接回傳原本的配對
+  const mine = obj.assignments.find((a) => a.userId === me.id && a.targetPostId);
+  if (mine) return mine;
+
+  // 若這封信剛好在 1 秒前被別的同學搶先領走，自動從同一上一輪挑另一封尚未被領的！
+  let finalTargetId = String(targetPostId || '');
+  let finalThread = Number(threadNo || 1);
+  const taken = {};
+  obj.assignments.forEach((a) => { if (a.targetPostId) taken[String(a.targetPostId)] = true; });
+  if (taken[finalTargetId]) {
+    const shP = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.POSTS);
+    const pVals = shP.getDataRange().getValues();
+    for (let i = 1; i < pVals.length; i++) {
+      if (String(pVals[i][1]) === 'relay' && Number(pVals[i][2]) === rNo - 1 && !taken[String(pVals[i][0])]) {
+        finalTargetId = String(pVals[i][0]);
+        try {
+          const po = JSON.parse(pVals[i][4]);
+          finalThread = Number(po.threadNo || 1);
+        } catch (_) {}
+        break;
+      }
+    }
+  }
+
+  const assign = { userId: me.id, threadNo: finalThread, targetPostId: finalTargetId, revealed: true };
+  obj.assignments.push(assign);
+  if (rowIdx >= 0) {
+    sh.getRange(rowIdx + 1, 2).setValue(JSON.stringify(obj));
+  } else {
+    sh.appendRow([rNo, JSON.stringify(obj)]);
+  }
+  return assign;
 }
 
 function handleStartNextRound(roundObj, scheduleMode) {
