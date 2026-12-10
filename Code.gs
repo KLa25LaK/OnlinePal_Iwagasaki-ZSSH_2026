@@ -14,17 +14,17 @@
  * =====================================================================
  */
 
-const MEDIA_FOLDER_NAME = 'SkyMail_Zhongshan_Iwasaki_Media';
+const MEDIA_FOLDER_NAME = 'ONLINEPAL_Iwagasaki_ZSSH_Media';
 
 const SHEETS = {
-  SETTINGS: 'Settings',
-  USERS: 'Users',
-  INTROS: 'Intros',
-  ROUNDS: 'Rounds',
-  POSTS: 'Posts',
-  COMMENTS: 'Comments',
-  STAMPS: 'Stamps',
-  PASSPORTS: 'Passports'
+  SETTINGS: 'OP_Settings',
+  USERS: 'OP_Users',
+  INTROS: 'OP_Intros',
+  ROUNDS: 'OP_Rounds',
+  POSTS: 'OP_Posts',
+  COMMENTS: 'OP_Comments',
+  STAMPS: 'OP_Stamps',
+  PASSPORTS: 'OP_Passports'
 };
 
 function doGet() {
@@ -52,6 +52,10 @@ function doPost(e) {
 
     if (action === 'bootstrap') {
       return jsonOut({ ok: true, state: buildFullState(me.role === 'teacher') });
+    }
+
+    if (action === 'getPhotoData') {
+      return jsonOut({ ok: true, map: handleGetPhotoData(body.fileIds || []) });
     }
 
     // 寫入動作全部加鎖，避免多人同時上傳互蓋
@@ -136,9 +140,9 @@ function setupDatabase() {
   const shSet = ensureSheet(SHEETS.SETTINGS, ['key', 'value']);
   if (shSet.getLastRow() <= 1) {
     const defaultSettings = {
-      siteTitle: 'SkyMail Exchange',
-      schoolTW: { zh: '基隆市立中山高中', en: 'Keelung Zhongshan High School', ja: '基隆市立中山高校' },
-      schoolJP: { zh: '日本岩崎高校', en: 'Iwasaki High School', ja: '岩崎高校' },
+      siteTitle: 'ONLINEPAL',
+      schoolTW: { zh: '基隆市立中山高中', en: 'Keelung Zhongshan High School (ZSSH)', ja: '基隆市立中山高校' },
+      schoolJP: { zh: '日本岩ヶ崎高校', en: 'Iwagasaki High School', ja: '岩ヶ崎高校' },
       dates: {
         WARMUP_START: '2026-12-14',
         PASSPORT_START: '2026-12-17',
@@ -154,24 +158,25 @@ function setupDatabase() {
     shSet.appendRow(['settings_json', JSON.stringify(defaultSettings)]);
   }
 
-  const shUsers = ensureSheet(SHEETS.USERS, ['id', 'name', 'team', 'role', 'avatar', 'pin', 'interests_json']);
+  const shUsers = ensureSheet(SHEETS.USERS, ['id', 'name', 'team', 'role', 'avatar', 'pin', 'interests_json', 'active']);
   if (shUsers.getLastRow() <= 1) {
+    // 學生名字預設全部留白！等學生第一次放上自我介紹 key 上名字後才出現
     const seedUsers = [
-      ['TW01', 'TW Student 1', 'TW', 'student', '🐱', '1111', '[]'],
-      ['TW02', 'TW Student 2', 'TW', 'student', '🏀', '1112', '[]'],
-      ['TW03', 'TW Student 3', 'TW', 'student', '🧋', '1113', '[]'],
-      ['TW04', 'TW Student 4', 'TW', 'student', '🎸', '1114', '[]'],
-      ['TW05', 'TW Student 5', 'TW', 'student', '🌸', '1115', '[]'],
-      ['TW06', 'TW Student 6', 'TW', 'student', '🍜', '1116', '[]'],
-      ['TW07', 'TW Student 7', 'TW', 'student', '☁️', '1117', '[]'],
-      ['TW08', 'TW Student 8', 'TW', 'student', '🐶', '1118', '[]'],
-      ['JP01', 'JP Student 1', 'JP', 'student', '🦊', '2221', '[]'],
-      ['JP02', 'JP Student 2', 'JP', 'student', '🎀', '2222', '[]'],
-      ['JP03', 'JP Student 3', 'JP', 'student', '⚽', '2223', '[]'],
-      ['JP04', 'JP Student 4', 'JP', 'student', '🐾', '2224', '[]'],
-      ['JP05', 'JP Student 5', 'JP', 'student', '📷', '2225', '[]'],
-      ['TEACHER_TW', '中山高中老師', 'TW', 'teacher', '👩‍🏫', '9999', '[]'],
-      ['TEACHER_JP', '岩崎高校の先生', 'JP', 'teacher', '👨‍🏫', '8888', '[]']
+      ['TW01', '', 'TW', 'student', '01', '1111', '[]', true],
+      ['TW02', '', 'TW', 'student', '02', '1112', '[]', true],
+      ['TW03', '', 'TW', 'student', '03', '1113', '[]', true],
+      ['TW04', '', 'TW', 'student', '04', '1114', '[]', true],
+      ['TW05', '', 'TW', 'student', '05', '1115', '[]', true],
+      ['TW06', '', 'TW', 'student', '06', '1116', '[]', true],
+      ['TW07', '', 'TW', 'student', '07', '1117', '[]', true],
+      ['TW08', '', 'TW', 'student', '08', '1118', '[]', true],
+      ['JP01', '', 'JP', 'student', '01', '2221', '[]', true],
+      ['JP02', '', 'JP', 'student', '02', '2222', '[]', true],
+      ['JP03', '', 'JP', 'student', '03', '2223', '[]', true],
+      ['JP04', '', 'JP', 'student', '04', '2224', '[]', true],
+      ['JP05', '', 'JP', 'student', '05', '2225', '[]', true],
+      ['TEACHER_TW', '中山高中老師', 'TW', 'teacher', 'TW', '9999', '[]', true],
+      ['TEACHER_JP', '岩ヶ崎高校の先生', 'JP', 'teacher', 'JP', '8888', '[]', true]
     ];
     seedUsers.forEach((r) => shUsers.appendRow(r));
   }
@@ -200,27 +205,47 @@ function getMediaFolder() {
   return folder;
 }
 
-/* ==================== 照片上傳至 Google Drive ==================== */
+/* ==================== 照片與 5 秒內影片上傳／直讀（支援正式版下載影片！） ==================== */
 function processPhotos(photos, prefix) {
   const folder = getMediaFolder();
   return (photos || []).slice(0, 10).map((p, idx) => {
+    const isVid = p.mediaType === 'video' || String(p.mime || '').startsWith('video/');
     if (p.base64) {
       const bytes = Utilities.base64Decode(p.base64);
-      const mime = p.mime || 'image/jpeg';
-      const blob = Utilities.newBlob(bytes, mime, `${prefix}_${Date.now()}_${idx + 1}.jpg`);
+      const mime = p.mime || (isVid ? 'video/mp4' : 'image/jpeg');
+      const ext = isVid ? 'mp4' : 'jpg';
+      const blob = Utilities.newBlob(bytes, mime, `${prefix}_${Date.now()}_${idx + 1}.${ext}`);
       const file = folder.createFile(blob);
       file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
       return {
         fileId: file.getId(),
+        mediaType: isVid ? 'video' : 'photo',
+        mime,
         caption: String(p.caption || '').slice(0, 80)
       };
     }
     return {
       fileId: p.fileId || '',
+      mediaType: isVid ? 'video' : 'photo',
+      mime: p.mime || (isVid ? 'video/mp4' : 'image/jpeg'),
       url: p.fileId ? '' : (p.url || ''),
       caption: String(p.caption || '').slice(0, 80)
     };
   });
+}
+
+function handleGetPhotoData(fileIds) {
+  const out = {};
+  (fileIds || []).slice(0, 15).forEach((fid) => {
+    if (!fid) return;
+    try {
+      const file = DriveApp.getFileById(String(fid));
+      const blob = file.getBlob();
+      const mime = blob.getContentType() || 'image/jpeg';
+      out[fid] = `data:${mime};base64,${Utilities.base64Encode(blob.getBytes())}`;
+    } catch (_) {}
+  });
+  return out;
 }
 
 /* ==================== 讀取資料工具 ==================== */
@@ -258,10 +283,12 @@ function readUsers() {
     try { interests = JSON.parse(r[6] || '[]'); } catch (_) {}
     out.push({
       id: String(r[0]),
-      name: String(r[1]),
+      name: String(r[1] || '').trim(),
+      claimed: String(r[1] || '').trim().length > 0,
+      active: r[7] === false || String(r[7]).toUpperCase() === 'FALSE' ? false : true,
       team: String(r[2]),
       role: String(r[3]),
-      avatar: String(r[4] || '🐾'),
+      avatar: String(r[4] || '01'),
       pin: String(r[5]),
       interests
     });
@@ -272,7 +299,9 @@ function readUsers() {
 function stripPin(u, keepPin) {
   return {
     id: u.id,
-    name: u.name,
+    name: u.name || '',
+    claimed: !!u.claimed || (u.name && u.name.trim().length > 0),
+    active: u.active !== false,
     team: u.team,
     role: u.role,
     avatar: u.avatar,
@@ -372,15 +401,18 @@ function handleSaveIntro(me, item) {
     createdAt: now
   };
 
-  // 更新興趣標籤
-  if (Array.isArray(item.interests)) {
-    const shU = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.USERS);
-    const vals = shU.getDataRange().getValues();
-    for (let i = 1; i < vals.length; i++) {
-      if (String(vals[i][0]) === uid) {
-        shU.getRange(i + 1, 7).setValue(JSON.stringify(item.interests.slice(0, 3)));
-        break;
+  // 更新學生親手 key 的名字與興趣標籤
+  const shU = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.USERS);
+  const valsU = shU.getDataRange().getValues();
+  for (let i = 1; i < valsU.length; i++) {
+    if (String(valsU[i][0]) === uid) {
+      if (item.displayName && String(item.displayName).trim()) {
+        shU.getRange(i + 1, 2).setValue(String(item.displayName).trim().slice(0, 40));
       }
+      if (Array.isArray(item.interests)) {
+        shU.getRange(i + 1, 7).setValue(JSON.stringify(item.interests.slice(0, 3)));
+      }
+      break;
     }
   }
 
@@ -515,9 +547,10 @@ function handleSaveRoster(users, settings) {
     const id = String(vals[i][0]);
     const u = map[id];
     if (u) {
-      sh.getRange(i + 1, 2).setValue(String(u.name || vals[i][1]));
+      sh.getRange(i + 1, 2).setValue(String(u.name !== undefined ? u.name : vals[i][1]));
       sh.getRange(i + 1, 5).setValue(String(u.avatar || vals[i][4]));
       sh.getRange(i + 1, 6).setValue(String(u.pin || vals[i][5]));
+      sh.getRange(i + 1, 8).setValue(u.active !== false);
     }
   }
 }
