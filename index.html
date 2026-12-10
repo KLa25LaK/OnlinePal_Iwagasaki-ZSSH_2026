@@ -3391,7 +3391,7 @@ window.createDemoState = function () {
     { id: 'JP05', name: 'Eika 瑛香', claimed: true, active: true, team: 'JP', role: 'student', avatar: '05', pin: '2557', interests: [] },
 
     // 老師管理員（僅能修正／刪除自己學校的學生檔案）
-    { id: 'TEACHER_TW', name: 'Ms. Chen', claimed: true, active: true, team: 'TW', role: 'teacher', avatar: 'TW', pin: '9001', interests: [] },
+    { id: 'TEACHER_TW', name: 'Ms Chen', claimed: true, active: true, team: 'TW', role: 'teacher', avatar: 'TW', pin: '9001', interests: [] },
     { id: 'TEACHER_JP', name: 'Mr. Morishita', claimed: true, active: true, team: 'JP', role: 'teacher', avatar: 'JP', pin: '9002', interests: [] }
   ];
 
@@ -7894,10 +7894,16 @@ window.createDemoState = function () {
         if (j.error) throw new Error(j.error);
         state = j.state;
         if (savedAuth && savedAuth.id && savedAuth.pin) {
-          me = { id: savedAuth.id, pin: savedAuth.pin };
-          await syncFromServer(true);
-          const found = getUser(savedAuth.id);
-          me = found ? { ...found, pin: savedAuth.pin } : null;
+          try {
+            me = { id: savedAuth.id, pin: savedAuth.pin };
+            await syncFromServer(true);
+            const found = getUser(savedAuth.id);
+            me = found ? { ...found, pin: savedAuth.pin } : null;
+          } catch (_) {
+            // 密碼已更新或舊登入失效 → 自動清除瀏覽器記憶，直接跳回乾淨的登入視窗！
+            localStorage.removeItem(AUTH_KEY);
+            me = null;
+          }
         }
       } catch (e) {
         setLoading(false);
