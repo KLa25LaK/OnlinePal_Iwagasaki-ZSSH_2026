@@ -1429,7 +1429,7 @@ body.is-cover #tab-cover.on {
   <div id="loginBackdrop" class="modal-backdrop" hidden>
     <div class="modal-card login-card" role="dialog" aria-modal="true">
       <div class="login-hero">
-        <div class="login-eyebrow">MEMBER ACCESS · ZSSH × IWAGASAKI</div>
+        <div class="login-eyebrow">MEMBER ACCESS · IWAGASAKI × ZSSH</div>
         <h2 data-i18n="loginTitle">選擇身分並登入</h2>
         <p id="loginSubtitle" data-i18n="loginSub">第一次登入請選你的編號與 PIN 碼，建立自介後就會顯示你的名字</p>
       </div>
@@ -5977,8 +5977,34 @@ window.createDemoState = function () {
           me = found ? { ...found, pin: savedAuth.pin } : null;
         }
       } catch (e) {
-        toast('連線失敗：' + e.message, 5000);
-        state = window.createDemoState();
+        setLoading(false);
+        state = {
+          settings: {
+            siteTitle: window.APP_CONFIG.SITE_TITLE,
+            schoolTW: window.APP_CONFIG.SCHOOL_TW,
+            schoolJP: window.APP_CONFIG.SCHOOL_JP,
+            dates: window.APP_CONFIG.DATES,
+            scheduleMode: window.APP_CONFIG.SCHEDULE_MODE,
+            paused: false,
+            currentRound: 0
+          },
+          users: [], intros: [], rounds: [], posts: [], comments: [], stamps: [], passports: []
+        };
+        renderAll();
+        openModal(`
+          <div style="max-width:520px;margin:0 auto;text-align:center;padding:12px 0">
+            <div style="font-size:11px;letter-spacing:0.16em;color:var(--accent);font-weight:700">CONNECTION CHECK</div>
+            <h2 style="font-family:var(--font-serif);font-size:26px;margin:8px 0">尚未連上新版 Google 後端</h2>
+            <p class="section-sub" style="margin-bottom:14px">伺服器回傳：<b>${esc(e.message)}</b></p>
+            <p style="font-size:13px;color:var(--ink-soft);text-align:left;background:var(--surface);border:1.5px solid var(--ink);border-radius:14px;padding:14px">
+              請確認：<br>
+              1. 已在 Google 試算表「擴充功能 → Apps Script」貼上最新版 19KB 的 <b>Code.gs</b> 並存檔。<br>
+              2. 已按右上角「部署 → 管理部署作業 → ✏️ 編輯 → 版本選<b>建立新版本</b> → 部署」。
+            </p>
+            <button type="button" class="btn btn-dark" style="margin-top:14px" onclick="location.reload()">↻ 重新連線</button>
+          </div>
+        `);
+        return;
       } finally {
         setLoading(false);
       }
