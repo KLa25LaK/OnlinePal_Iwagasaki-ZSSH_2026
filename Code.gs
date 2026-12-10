@@ -27,31 +27,61 @@ const SHEETS = {
   PASSPORTS: 'OP_Passports'
 };
 
+const SANDBOX_SHEETS = {
+  SETTINGS: 'SB_Settings',
+  USERS: 'SB_Users',
+  INTROS: 'SB_Intros',
+  ROUNDS: 'SB_Rounds',
+  POSTS: 'SB_Posts',
+  COMMENTS: 'SB_Comments',
+  STAMPS: 'SB_Stamps',
+  PASSPORTS: 'SB_Passports'
+};
+
+let ACTIVE_SHEETS = SHEETS;
+
 function doGet() {
-  return jsonOut({ ok: true, service: 'SkyMail Exchange API (Zhongshan × Iwasaki)' });
+  return jsonOut({ ok: true, service: 'ONLINE PAL API (Iwagasaki × ZSSH)' });
 }
 
 function doPost(e) {
   try {
     const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     const action = body.action || '';
+    const isSandbox = !!body.sandbox;
+    ACTIVE_SHEETS = SHEETS;
     ensureSetup();
 
-    if (action === 'publicRoster') {
+    if (action === 'publicRoster' && !isSandbox) {
       return jsonOut({ ok: true, state: buildPublicState() });
     }
 
-    if (action === 'login') {
+    if (action === 'login' && !isSandbox) {
       const user = authenticate(body.uid, body.pin);
       if (!user) return jsonOut({ error: 'PIN 碼錯誤 / Invalid PIN' });
       return jsonOut({ ok: true, user: stripPin(user, false) });
     }
 
-    const me = authenticate(body.uid, body.pin);
-    if (!me) return jsonOut({ error: '身分驗證失敗，請重新登入 / Unauthorized' });
+    // 永遠先以正式 OP_Users 驗證真實身分
+    const realMe = authenticate(body.uid, body.pin);
+    if (!realMe) return jsonOut({ error: '身分驗證失敗，請重新登入 / Unauthorized' });
+
+    let me = realMe;
+    if (isSandbox) {
+      // 老師專屬雙人測試區：僅限老師進入，資料完全隔離於 SB_* 分頁，絕不動到正式 OP_*！
+      requireTeacher(realMe);
+      ACTIVE_SHEETS = SANDBOX_SHEETS;
+      ensureSandboxSetup();
+      const sbUsers = readUsers();
+      const asRole = body.asRole === 'teacher' ? 'teacher' : 'student';
+      const mappedId = asRole === 'teacher'
+        ? realMe.id
+        : (realMe.team === 'JP' ? 'SB_JP' : 'SB_TW');
+      me = sbUsers.find((u) => u.id === mappedId) || realMe;
+    }
 
     if (action === 'bootstrap') {
-      return jsonOut({ ok: true, state: buildFullState(me) });
+      return jsonOut({ ok: true, state: buildFullState(me), me: stripPin(me, false) });
     }
 
     if (action === 'getPhotoData') {
@@ -83,16 +113,21 @@ function doPost(e) {
           handleRevealMatch(me, body.roundNo);
           return jsonOut({ ok: true });
         case 'startNextRound':
-          requireTeacher(me);
+          requireTeacher(realMe);
           handleStartNextRound(body.round, body.scheduleMode);
           return jsonOut({ ok: true });
         case 'saveSettings':
-          requireTeacher(me);
+          requireTeacher(realMe);
           saveSettingsObj(body.settings);
           return jsonOut({ ok: true });
         case 'saveRoster':
-          requireTeacher(me);
+          requireTeacher(realMe);
           handleSaveRoster(me, body.users, body.settings);
+          return jsonOut({ ok: true });
+        case 'resetSandbox':
+          if (!isSandbox) throw new Error('僅限測試區執行 / Sandbox only');
+          requireTeacher(realMe);
+          handleResetSandbox();
           return jsonOut({ ok: true });
         default:
           return jsonOut({ error: 'Unknown action: ' + action });
@@ -194,6 +229,79 @@ function setupDatabase() {
   getMediaFolder();
 }
 
+/* ==================== 兩位老師獨立測試區 (SB_*) 初始化與重設 ==================== */
+function ensureSandboxSetup() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ensureSheet = (name, headers) => {
+    let sh = ss.getSheetByName(name);
+    if (!sh) sh = ss.insertSheet(name);
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(headers);
+      sh.setFrozenRows(1);
+    }
+    return sh;
+  };
+
+  const shSet = ensureSheet(SANDBOX_SHEETS.SETTINGS, ['key', 'value']);
+  if (shSet.getLastRow() <= 1) {
+    const sbSettings = {
+      siteTitle: 'ONLINE PAL',
+      schoolTW: { zh: '基隆市立中山高中', en: 'Keelung Zhongshan High School (ZSSH)', ja: '基隆市立中山高校' },
+      schoolJP: { zh: '日本岩ヶ崎高校', en: 'Iwagasaki High School', ja: '岩ヶ崎高校' },
+      dates: {
+        WARMUP_START: '2026-12-14',
+        PASSPORT_START: '2026-12-17',
+        RELAY_START: '2026-12-14',
+        MEETUP_JAN: '2027-01-22',
+        MEETUP_FEB: '2027-02-19',
+        MEETUP_FINAL: '2027-03-17'
+      },
+      scheduleMode: 'mon_thu',
+      paused: false,
+      currentRound: 0
+    };
+    shSet.appendRow(['settings_json', JSON.stringify(sbSettings)]);
+  }
+
+  const shUsers = ensureSheet(SANDBOX_SHEETS.USERS, ['id', 'name', 'team', 'role', 'avatar', 'pin', 'interests_json', 'active']);
+  if (shUsers.getLastRow() <= 1) {
+    const sbUsers = [
+      ['SB_TW', 'Ms Chen (Test)', 'TW', 'student', 'TW', '9001', '[]', true],
+      ['SB_JP', 'Mr. Morishita (Test)', 'JP', 'student', 'JP', '9002', '[]', true],
+      ['TEACHER_TW', 'Ms Chen', 'TW', 'teacher', 'TW', '9001', '[]', true],
+      ['TEACHER_JP', 'Mr. Morishita', 'JP', 'teacher', 'JP', '9002', '[]', true]
+    ];
+    sbUsers.forEach((r) => shUsers.appendRow(r));
+  }
+
+  ensureSheet(SANDBOX_SHEETS.INTROS, ['id', 'userId', 'json', 'updatedAt']);
+  ensureSheet(SANDBOX_SHEETS.ROUNDS, ['roundNo', 'json']);
+  ensureSheet(SANDBOX_SHEETS.POSTS, ['id', 'kind', 'roundNo', 'userId', 'json', 'createdAt']);
+  ensureSheet(SANDBOX_SHEETS.COMMENTS, ['id', 'targetId', 'userId', 'text', 'createdAt']);
+  ensureSheet(SANDBOX_SHEETS.STAMPS, ['targetId', 'stamp', 'userId']);
+  ensureSheet(SANDBOX_SHEETS.PASSPORTS, ['viewerId', 'targetUserId', 'stampedAt']);
+}
+
+function handleResetSandbox() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const clearDataRows = (sheetName) => {
+    const sh = ss.getSheetByName(sheetName);
+    if (sh && sh.getLastRow() > 1) {
+      sh.deleteRows(2, sh.getLastRow() - 1);
+    }
+  };
+  clearDataRows(SANDBOX_SHEETS.INTROS);
+  clearDataRows(SANDBOX_SHEETS.ROUNDS);
+  clearDataRows(SANDBOX_SHEETS.POSTS);
+  clearDataRows(SANDBOX_SHEETS.COMMENTS);
+  clearDataRows(SANDBOX_SHEETS.STAMPS);
+  clearDataRows(SANDBOX_SHEETS.PASSPORTS);
+  const st = readSettings();
+  st.currentRound = 0;
+  st.paused = false;
+  saveSettingsObj(st);
+}
+
 function getMediaFolder() {
   const props = PropertiesService.getScriptProperties();
   const savedId = props.getProperty('MEDIA_FOLDER_ID');
@@ -252,7 +360,7 @@ function handleGetPhotoData(fileIds) {
 
 /* ==================== 讀取資料工具 ==================== */
 function readSettings() {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.SETTINGS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.SETTINGS);
   const vals = sh.getDataRange().getValues();
   for (let i = 1; i < vals.length; i++) {
     if (vals[i][0] === 'settings_json') {
@@ -263,7 +371,7 @@ function readSettings() {
 }
 
 function saveSettingsObj(obj) {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.SETTINGS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.SETTINGS);
   const vals = sh.getDataRange().getValues();
   for (let i = 1; i < vals.length; i++) {
     if (vals[i][0] === 'settings_json') {
@@ -275,7 +383,7 @@ function saveSettingsObj(obj) {
 }
 
 function readUsers() {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.USERS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.USERS);
   const vals = sh.getDataRange().getValues();
   const out = [];
   for (let i = 1; i < vals.length; i++) {
@@ -345,7 +453,7 @@ function buildFullState(me) {
     return arr;
   };
 
-  const shC = ss.getSheetByName(SHEETS.COMMENTS).getDataRange().getValues();
+  const shC = ss.getSheetByName(ACTIVE_SHEETS.COMMENTS).getDataRange().getValues();
   const comments = [];
   for (let i = 1; i < shC.length; i++) {
     if (!shC[i][0]) continue;
@@ -358,14 +466,14 @@ function buildFullState(me) {
     });
   }
 
-  const shS = ss.getSheetByName(SHEETS.STAMPS).getDataRange().getValues();
+  const shS = ss.getSheetByName(ACTIVE_SHEETS.STAMPS).getDataRange().getValues();
   const stamps = [];
   for (let i = 1; i < shS.length; i++) {
     if (!shS[i][0]) continue;
     stamps.push({ targetId: String(shS[i][0]), stamp: String(shS[i][1]), userId: String(shS[i][2]) });
   }
 
-  const shP = ss.getSheetByName(SHEETS.PASSPORTS).getDataRange().getValues();
+  const shP = ss.getSheetByName(ACTIVE_SHEETS.PASSPORTS).getDataRange().getValues();
   const passports = [];
   for (let i = 1; i < shP.length; i++) {
     if (!shP[i][0]) continue;
@@ -376,9 +484,9 @@ function buildFullState(me) {
     settings: readSettings(),
     // 老師只能看到「自己學校學生與自己」的 PIN，看不到對方學校與對方老師的密碼！
     users: readUsers().map((u) => stripPin(u, isTeacher && u.team === me.team)),
-    intros: readJsonCol(SHEETS.INTROS, 2),
-    rounds: readJsonCol(SHEETS.ROUNDS, 1),
-    posts: readJsonCol(SHEETS.POSTS, 4),
+    intros: readJsonCol(ACTIVE_SHEETS.INTROS, 2),
+    rounds: readJsonCol(ACTIVE_SHEETS.ROUNDS, 1),
+    posts: readJsonCol(ACTIVE_SHEETS.POSTS, 4),
     comments,
     stamps,
     passports
@@ -418,7 +526,7 @@ function handleSaveIntro(me, item) {
   };
 
   // 更新學生親手 key 的名字與興趣標籤
-  const shU = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.USERS);
+  const shU = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.USERS);
   const valsU = shU.getDataRange().getValues();
   for (let i = 1; i < valsU.length; i++) {
     if (String(valsU[i][0]) === uid) {
@@ -432,7 +540,7 @@ function handleSaveIntro(me, item) {
     }
   }
 
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.INTROS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.INTROS);
   const vals = sh.getDataRange().getValues();
   for (let i = 1; i < vals.length; i++) {
     if (String(vals[i][1]) === uid) {
@@ -446,7 +554,7 @@ function handleSaveIntro(me, item) {
 
 function handleSavePost(me, item) {
   const id = item.id || `${item.kind || 'daily'}_${Date.now()}`;
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.POSTS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.POSTS);
   const vals = sh.getDataRange().getValues();
   let existingRowIdx = -1;
   let ownerUid = me.id;
@@ -498,7 +606,7 @@ function handleSavePost(me, item) {
 function handleDeletePost(me, postId) {
   const pid = String(postId || '');
   if (pid.indexOf('intro_') === 0) {
-    const shI = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.INTROS);
+    const shI = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.INTROS);
     const valsI = shI.getDataRange().getValues();
     for (let i = 1; i < valsI.length; i++) {
       if (String(valsI[i][0]) === pid) {
@@ -510,7 +618,7 @@ function handleDeletePost(me, postId) {
     return;
   }
 
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.POSTS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.POSTS);
   const vals = sh.getDataRange().getValues();
   for (let i = 1; i < vals.length; i++) {
     if (String(vals[i][0]) === pid) {
@@ -522,13 +630,13 @@ function handleDeletePost(me, postId) {
 }
 
 function handleAddComment(me, c) {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.COMMENTS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.COMMENTS);
   const id = c.id || ('c_' + Date.now());
   sh.appendRow([id, String(c.targetId), me.id, String(c.text || '').trim().slice(0, 300), new Date().toISOString()]);
 }
 
 function handleToggleStamp(me, targetId, stamp) {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.STAMPS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.STAMPS);
   const vals = sh.getDataRange().getValues();
   for (let i = 1; i < vals.length; i++) {
     if (String(vals[i][0]) === String(targetId) && String(vals[i][1]) === String(stamp) && String(vals[i][2]) === me.id) {
@@ -541,7 +649,7 @@ function handleToggleStamp(me, targetId, stamp) {
 
 function handleStampPassport(me, comment, passport) {
   if (comment && comment.text) handleAddComment(me, comment);
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.PASSPORTS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.PASSPORTS);
   const vals = sh.getDataRange().getValues();
   const targetUid = String(passport.targetUserId);
   for (let i = 1; i < vals.length; i++) {
@@ -551,7 +659,7 @@ function handleStampPassport(me, comment, passport) {
 }
 
 function handleRevealMatch(me, roundNo) {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.ROUNDS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.ROUNDS);
   const vals = sh.getDataRange().getValues();
   for (let i = 1; i < vals.length; i++) {
     if (Number(vals[i][0]) === Number(roundNo)) {
@@ -566,7 +674,7 @@ function handleRevealMatch(me, roundNo) {
 }
 
 function handleStartNextRound(roundObj, scheduleMode) {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.ROUNDS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.ROUNDS);
   sh.appendRow([Number(roundObj.roundNo), JSON.stringify(roundObj)]);
   const settings = readSettings();
   settings.currentRound = Number(roundObj.roundNo);
@@ -577,7 +685,7 @@ function handleStartNextRound(roundObj, scheduleMode) {
 function handleSaveRoster(me, users, settings) {
   if (settings) saveSettingsObj(settings);
   if (!Array.isArray(users)) return;
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.USERS);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ACTIVE_SHEETS.USERS);
   const vals = sh.getDataRange().getValues();
   const map = {};
   users.forEach((u) => { map[u.id] = u; });

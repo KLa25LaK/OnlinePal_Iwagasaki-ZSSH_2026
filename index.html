@@ -101,6 +101,58 @@ img { max-width: 100%; display: block; }
 .demo-select option { color: #161618; background: #fff; }
 .demo-bar .btn-chip { background: transparent; color: #EAE7E1; border-color: rgba(255,255,255,0.28); }
 
+/* ===== 老師雙人測試區專屬頂部列 ===== */
+.sandbox-bar {
+  background: #161618;
+  color: #FFE9B0;
+  border-bottom: 2px solid #D6B26B;
+  padding: 6px clamp(12px, 3vw, 32px);
+  flex-shrink: 0;
+  z-index: 35;
+}
+.sandbox-bar-in {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sandbox-bar-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #FFE9B0;
+}
+.sandbox-bar-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sb-btn {
+  border: 1.5px solid rgba(255, 233, 176, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFF7DF;
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sb-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.sb-btn.on {
+  background: #FFE49E;
+  color: #161618;
+  border-color: #FFE49E;
+}
+.sb-btn.exit {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 /* ===== 極簡時尚雜誌刊頭 ===== */
 .topbar {
   position: sticky;
@@ -194,13 +246,14 @@ img { max-width: 100%; display: block; }
   border-bottom-color: var(--ink);
 }
 
-.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .lang-switch {
   display: flex;
   border: 2px solid var(--ink);
   border-radius: 99px;
   overflow: hidden;
   background: var(--surface);
+  flex-shrink: 0;
 }
 .lang-btn {
   border: 0;
@@ -238,14 +291,22 @@ img { max-width: 100%; display: block; }
 .user-pill {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   border: 2px solid var(--ink);
   background: var(--surface);
   border-radius: 99px;
-  padding: 3px 12px 3px 5px;
+  padding: 3px 11px 3px 5px;
   font-size: 12.5px;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: transform 0.16s;
+}
+.user-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 124px;
 }
 .user-pill:hover { transform: translateY(-1px); }
 .user-avatar {
@@ -256,6 +317,18 @@ img { max-width: 100%; display: block; }
   display: grid;
   place-items: center;
   font-size: 13px;
+  flex-shrink: 0;
+}
+@media (max-width: 1120px) {
+  .topbar-in { gap: 10px; }
+  .nav-tab { padding: 8px 9px; font-size: 12.5px; }
+}
+@media (max-width: 767px) {
+  .topbar-in { gap: 8px; }
+  .topbar-actions { gap: 6px; }
+  .lang-btn { padding: 4px 7px; font-size: 11px; }
+  .user-pill { padding: 3px 9px 3px 4px; font-size: 12px; gap: 5px; }
+  .user-name { max-width: 84px; }
 }
 
 /* ===== 常駐未看／未留言／待辦提醒列（關掉彈窗後持續顯示）===== */
@@ -378,6 +451,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-wrap: wrap;
   padding: 9px 12px;
   border: 1.5px solid var(--ink);
   border-radius: 12px;
@@ -386,6 +460,8 @@ img { max-width: 100%; display: block; }
   font-size: 13px;
   font-weight: 600;
 }
+.briefing-task-row > span { flex: 1 1 220px; min-width: 0; }
+.briefing-task-row .btn { white-space: nowrap; flex-shrink: 0; }
 .briefing-task-row:last-child { margin-bottom: 0; }
 .briefing-task-row.todo { background: var(--accent-soft); border-color: var(--accent); }
 .briefing-task-row.done { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
@@ -947,15 +1023,92 @@ body.is-cover #tab-cover.on {
   background: var(--surface-alt);
   border: 1.5px solid var(--ink);
 }
+.relay-mini-photo.is-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 6px;
+  gap: 3px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--bg),
+    var(--bg) 8px,
+    var(--surface-alt) 8px,
+    var(--surface-alt) 16px
+  );
+  border-style: dashed;
+}
+.relay-mini-photo.is-placeholder .rmp-flag { font-size: 20px; line-height: 1; }
+.relay-mini-photo.is-placeholder b {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+.relay-mini-photo.is-placeholder small {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.25;
+}
 .relay-mini-photo img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Block 4: 老師後台入口（右下精巧 4 欄） */
+/* Block 4: 老師後台入口（右下精巧 4 欄；老師登入時一分為二：左後台 ＋ 右雙人測試區！） */
 .tile-admin {
   grid-column: 9 / span 4;
   grid-row: 2;
   background: var(--surface-alt);
 }
 .tile-admin .tile-title { font-size: clamp(19px, 2vw, 24px); }
+.tile-admin-split {
+  grid-column: 9 / span 4;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-height: 0;
+}
+.tile-admin-split .mag-tile {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  padding: clamp(11px, 1.3vw, 15px);
+  border-radius: 22px;
+  gap: 6px;
+}
+.tile-admin-split .tile-title {
+  font-size: clamp(16px, 1.55vw, 20px);
+  margin: 2px 0;
+}
+.tile-admin-split .tile-desc {
+  font-size: 11px;
+  line-height: 1.35;
+  -webkit-line-clamp: 3;
+}
+.tile-admin-split .admin-mini-stat {
+  gap: 4px;
+  padding-top: 7px;
+  font-size: 10px;
+}
+.tile-admin-split .admin-mini-stat b { font-size: 15px; }
+.tile-sandbox {
+  background: linear-gradient(155deg, #FFF5D6 0%, #F9E5B4 100%);
+  color: var(--ink);
+}
+.tile-sandbox .tile-kicker { color: #7C5C14; }
+.tile-sandbox .tile-desc { color: #4C3A12; }
+.sandbox-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1.5px solid var(--ink);
+  background: #161618;
+  color: #FFE49E;
+  font-size: 10.5px;
+  font-weight: 800;
+  align-self: flex-start;
+}
 .admin-mini-stat {
   display: flex;
   justify-content: space-between;
@@ -1854,7 +2007,7 @@ body.is-cover #tab-cover.on {
   .tile-countdown { grid-column: 1 / span 7; }
   .tile-diaries { grid-column: 8 / span 5; }
   .tile-relay { grid-column: 1 / span 7; }
-  .tile-admin { grid-column: 8 / span 5; }
+  .tile-admin, .tile-admin-split { grid-column: 8 / span 5; }
   .relay-cover-split { grid-template-columns: 1fr; }
   .relay-mini-pair { display: none; }
 }
@@ -1885,6 +2038,20 @@ body.is-cover #tab-cover.on {
     padding: 22px 18px 16px;
     justify-content: space-between;
   }
+  body.is-cover .tile-admin-split {
+    height: 100%;
+    min-height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+  }
+  body.is-cover .tile-admin-split .mag-tile {
+    height: auto;
+    min-height: 0;
+    margin-bottom: 0;
+  }
   body.is-cover .mag-tile:last-child { margin-bottom: 0; }
   body.is-cover .mobile-swipe-cue { display: block; }
   body.is-cover .tile-desc { -webkit-line-clamp: 4; font-size: 13.5px; }
@@ -1912,6 +2079,9 @@ body.is-cover #tab-cover.on {
       <button id="demoResetBtn" class="btn-chip" type="button" data-i18n="demoReset">重設預覽資料</button>
     </div>
   </div>
+
+  <!-- 老師雙人測試區專屬頂部切換列（僅進入測試區時出現） -->
+  <div id="sandboxBar" class="sandbox-bar" hidden></div>
 
   <!-- 極簡時尚雜誌刊頭 -->
   <header class="topbar">
@@ -2315,7 +2485,7 @@ window.I18N = {
 
     // 見面會
     meetupTitle: '🎉 見面會話題箱 & 交流地圖',
-    meetupSub: '1月、2月線上見面與 3/17 相見歡專用！按過 ⭐ 的貼文都會自動收進這裡。',
+    meetupSub: '1月、2月線上見面與 3/17 相見歡專用！按過 🎙️ 的話題與 ★ 精選作品都會收進這裡。',
     mileJan: '1 月線上同步見面',
     mileFeb: '2 月線上同步見面',
     mileFinal: '3/17 台灣相見歡！',
@@ -2325,7 +2495,7 @@ window.I18N = {
     spinTopicBtn: '🎲 大螢幕隨機抽話題卡！',
     spinnerTitle: '🎲 見面會隨機話題卡',
     spinnerAgain: '🎲 再抽一張！',
-    spinnerEmpty: '還沒有人按 ⭐「想在見面會聊這個」喔！快去幫喜歡的貼文按顆星星！',
+    spinnerEmpty: '目前還沒有作品登上「封面精選時刻」喔！達成進階任務解鎖精選權的同學（或老師）按下 ★「推上精選時刻」，就會收進這裡。',
 
     // 老師後台
     adminTitle: '⚙️ 老師管理與完成度總覽',
@@ -2490,7 +2660,28 @@ window.I18N = {
     groupTeacherSelf: '老師（本人）',
     groupJP: '日本岩ヶ崎',
     groupTW: '台灣 {g} 組',
-    teamTagTWGroup: 'Taiwan · {g}組',
+    teamTagTWGroup: '台灣 · {g}組',
+    teamTagJP: '日本 · 岩ヶ崎',
+    relayNotStartedHint: '第 1 輪接龍尚未開啟——等老師按下「開啟下一輪」完成隨機配對後，輪到的同學就會在這裡看到自己的任務卡！現在先到「照片日記」完成你的 10 張照片自我介紹吧。',
+    relayEmptyWaiting: '12/14 起跑後，等老師開啟第 1 輪接龍，大家的跨海問答貼文就會陸續出現在這裡！',
+    relayCardSlot1Top: 'MON · JP',
+    relayCardSlot1Sub: '12/14 Round 1 起跑',
+    relayCardSlot2Top: 'THU · TW',
+    relayCardSlot2Sub: '台灣 A / B 組輪流接棒',
+    sandboxTileKicker: '04B · SANDBOX',
+    sandboxTileTitle: '老師雙人測試區',
+    sandboxTileDesc: 'Ms Chen × Mr. Morishita 專屬練習室，不影響正式學生資料。',
+    sandboxBarTitle: '🧪 老師雙人測試區（不影響正式 15 位學生）',
+    sandboxAsStudent: '體驗學生身分',
+    sandboxAsTeacher: '切換老師後台',
+    sandboxResetBtn: '清空測試資料',
+    sandboxExitBtn: '← 返回正式站',
+    sandboxResetConfirm: '確定要清空測試區的所有練習貼文、自介與輪次嗎？（不會影響正式學生資料）',
+    sandboxResetDone: '已清空測試區資料！',
+    sandboxEnteredToast: '🧪 已進入老師雙人測試區（目前身分：體驗學生，1張照片即可解鎖日記！）',
+    sandboxExitedToast: '已返回正式站！',
+    sandboxTeacherOnlyToast: '此區僅限 Ms Chen 與 Mr. Morishita 兩位老師進入測試。',
+    sandboxNeedUpdateCodeGs: '請先把最新版 Code.gs 貼進 Google Apps Script 並部署「建立新版本」，就能啟用老師雙人測試區！',
     nameInputPh: '輸入名字',
     pinToggleTitle: '顯示／隱藏',
     pinRandomTitle: '隨機重抽 4 位數 PIN',
@@ -2723,7 +2914,7 @@ window.I18N = {
     movieBadge: '🎬 {n}-Photo Movie',
 
     meetupTitle: '🎉 Meetup Hub & Connection Map',
-    meetupSub: 'For our Jan & Feb online calls and Mar 17 meetup in Taiwan! Starred ⭐ posts collect here.',
+    meetupSub: 'For our Jan & Feb online calls and Mar 17 meetup in Taiwan! 🎙️ Talk Topics and ★ Cover Highlights collect here.',
     mileJan: 'Jan Online Meetup',
     mileFeb: 'Feb Online Meetup',
     mileFinal: 'Mar 17 Meetup in Taiwan!',
@@ -2733,7 +2924,7 @@ window.I18N = {
     spinTopicBtn: '🎲 Big-Screen Topic Spinner!',
     spinnerTitle: '🎲 Meetup Topic Spinner',
     spinnerAgain: '🎲 Spin Another!',
-    spinnerEmpty: 'No starred ⭐ posts yet! Tap the ⭐ Meetup button on fun posts to add them here.',
+    spinnerEmpty: 'No featured highlights yet! Teachers or students who unlocked Cover Spotlight can tap ★ “Feature on Cover” on any post.',
 
     adminTitle: '⚙️ Teacher Desk & Completion Tracker',
     adminSub: 'Instant publishing with full visibility — see exactly who completed what at a glance!',
@@ -2895,6 +3086,27 @@ window.I18N = {
     groupJP: 'Iwagasaki (JP)',
     groupTW: 'Taiwan Group {g}',
     teamTagTWGroup: 'Taiwan · Group {g}',
+    teamTagJP: 'Japan · Iwagasaki',
+    relayNotStartedHint: 'Round 1 has not started yet. Once a teacher starts Round 1 and matches partners, your mission card will appear right here! Meanwhile, head to Photo Diary to finish your 10-photo self-intro.',
+    relayEmptyWaiting: 'Kicks off Dec 14! Once Round 1 opens, Q&A Relay postcards from Japan and Taiwan will appear here.',
+    relayCardSlot1Top: 'MON · JP',
+    relayCardSlot1Sub: 'Dec 14 · Round 1',
+    relayCardSlot2Top: 'THU · TW',
+    relayCardSlot2Sub: 'Group A & B Turns',
+    sandboxTileKicker: '04B · SANDBOX',
+    sandboxTileTitle: 'Teacher Sandbox',
+    sandboxTileDesc: 'Private test room for Ms Chen & Mr. Morishita. Student data stays untouched.',
+    sandboxBarTitle: '🧪 TEACHER SANDBOX (Isolated — real student data is safe)',
+    sandboxAsStudent: 'Try as Student',
+    sandboxAsTeacher: 'Try as Teacher',
+    sandboxResetBtn: 'Reset Sandbox',
+    sandboxExitBtn: '← Back to Live Site',
+    sandboxResetConfirm: 'Clear all test posts, intros, and rounds inside Teacher Sandbox? (Live student data is never touched.)',
+    sandboxResetDone: 'Sandbox cleared!',
+    sandboxEnteredToast: '🧪 Entered Teacher Sandbox (acting as Student — 1 intro photo unlocks Photo Diary!)',
+    sandboxExitedToast: 'Back to Live Site!',
+    sandboxTeacherOnlyToast: 'Teacher Sandbox is for Ms Chen and Mr. Morishita only.',
+    sandboxNeedUpdateCodeGs: 'Please paste the latest Code.gs into Google Apps Script and deploy a New Version to activate Teacher Sandbox!',
     nameInputPh: 'Enter name',
     pinToggleTitle: 'Show / Hide',
     pinRandomTitle: 'Generate random 4-digit PIN',
@@ -3126,7 +3338,7 @@ window.I18N = {
     movieBadge: '🎬 写真{n}枚ムービー',
 
     meetupTitle: '🎉 交流会ネタ箱 ＆ つながりマップ',
-    meetupSub: '1月・2月のオンライン交流会や3/17の対面交流で使おう！⭐を押した投稿が集まります。',
+    meetupSub: '1月・2月のオンライン交流会や3/17の対面交流で使おう！🎙️ 話したいテーマと ★ 特集が集まります。',
     mileJan: '1月 オンライン交流会',
     mileFeb: '2月 オンライン交流会',
     mileFinal: '3/17 台湾で会おう！',
@@ -3136,7 +3348,7 @@ window.I18N = {
     spinTopicBtn: '🎲 大画面ランダムトピックくじ！',
     spinnerTitle: '🎲 交流会トピックくじ',
     spinnerAgain: '🎲 もう1回ひく！',
-    spinnerEmpty: 'まだ ⭐ が押された投稿がありません。気になる投稿に ⭐ を押してね！',
+    spinnerEmpty: 'まだ表紙ピックアップ特集がありません。特集権を解放した生徒や先生が ★「表紙の特集へ」を押すとここに集まります。',
 
     adminTitle: '⚙️ 先生用ダッシュボード（達成状況）',
     adminSub: '承認なしで即時公開されますが、だれが何を完了したか一目でわかります！',
@@ -3297,7 +3509,28 @@ window.I18N = {
     groupTeacherSelf: '先生（ご本人）',
     groupJP: '日本・岩ヶ崎',
     groupTW: '台湾 {g}組',
-    teamTagTWGroup: 'Taiwan · {g}組',
+    teamTagTWGroup: '台湾 · {g}組',
+    teamTagJP: '日本 · 岩ヶ崎',
+    relayNotStartedHint: '第1回リレーはまだ開始前です。先生が「次の回を開始」を押してペアが決まると、ここにミッションカードが表示されます！それまでは「フォト日記」で写真10枚の自己紹介を完成させよう。',
+    relayEmptyWaiting: '12/14 スタート！先生が第1回リレーを開始すると、みんなのQ&Aはがきがここに並びます。',
+    relayCardSlot1Top: 'MON · JP',
+    relayCardSlot1Sub: '12/14 第1回スタート',
+    relayCardSlot2Top: 'THU · TW',
+    relayCardSlot2Sub: '台湾 A / B 組交代制',
+    sandboxTileKicker: '04B · SANDBOX',
+    sandboxTileTitle: '先生テスト体験区',
+    sandboxTileDesc: 'Ms Chen と Mr. Morishita 専用の練習室。生徒データには影響しません。',
+    sandboxBarTitle: '🧪 先生テスト体験区（本番の生徒データには影響しません）',
+    sandboxAsStudent: '生徒として体験',
+    sandboxAsTeacher: '先生として管理',
+    sandboxResetBtn: 'テスト初期化',
+    sandboxExitBtn: '← 本番サイトへ戻る',
+    sandboxResetConfirm: 'テスト体験区の投稿・自己紹介・リレーをすべてリセットしますか？（本番の生徒データは安全です）',
+    sandboxResetDone: 'テスト体験区をリセットしました！',
+    sandboxEnteredToast: '🧪 先生テスト体験区に入りました（生徒体験モード：写真1枚で日記解放！）',
+    sandboxExitedToast: '本番サイトに戻りました！',
+    sandboxTeacherOnlyToast: 'テスト体験区は先生専用です。',
+    sandboxNeedUpdateCodeGs: '最新の Code.gs を Google Apps Script に貼り付けて「新バージョン」でデプロイするとテスト体験区が使えます！',
     nameInputPh: '名前を入力',
     pinToggleTitle: '表示／非表示',
     pinRandomTitle: '4桁ランダムPINを生成',
@@ -4975,6 +5208,10 @@ window.createDemoState = function () {
   const emojiTrayState = {};
   let studioDraft = null;
   let activeSpinnerPostId = null;
+  let sandboxMode = false;
+  let sandboxRole = 'student';    // 'student' | 'teacher'
+  let realTeacherAuth = null;
+  let savedLiveState = null;
 
   // ===== 工具函式 =====
   function t(key, vars) {
@@ -5045,11 +5282,12 @@ window.createDemoState = function () {
     return (state.intros || []).some((i) => i.userId === u.id && Array.isArray(i.photos) && i.photos.length > 0);
   }
 
-  // 完成 10 張照片自我介紹後，才解鎖「拾光日記」日常上傳功能！
+  // 完成 10 張照片自我介紹後，才解鎖「照片日記」日常上傳功能（測試區只需 1 張即可快速體驗！）
   function hasCompletedIntro(u) {
     if (!u) return false;
     if (u.role === 'teacher') return true;
-    return isClaimed(u) && getIntroPhotoCount(u) >= 10;
+    const minNeeded = sandboxMode ? 1 : 10;
+    return isClaimed(u) && getIntroPhotoCount(u) >= minNeeded;
   }
 
   // ===== 未看／未留言追蹤（本機記錄已看 ＋ 雲端同步留言／印章）=====
@@ -5332,12 +5570,15 @@ window.createDemoState = function () {
     }
   }
 
-  // ===== 後端 API（LIVE 模式串接 Google Apps Script）=====
+  // ===== 後端 API（LIVE 模式串接 Google Apps Script，支援老師獨立 SB_* 測試區）=====
   async function apiCall(action, payload = {}) {
     if (!LIVE) return null;
+    const authUid = (sandboxMode && realTeacherAuth) ? realTeacherAuth.id : (me?.id || '');
+    const authPin = (sandboxMode && realTeacherAuth) ? realTeacherAuth.pin : (me?.pin || '');
+    const extra = sandboxMode ? { sandbox: true, asRole: sandboxRole } : {};
     const res = await fetch(window.APP_CONFIG.API_URL, {
       method: 'POST',
-      body: JSON.stringify({ action, uid: me?.id || '', pin: me?.pin || '', ...payload })
+      body: JSON.stringify({ action, uid: authUid, pin: authPin, ...extra, ...payload })
     });
     const json = await res.json();
     if (json.error) throw new Error(json.error);
@@ -5346,12 +5587,18 @@ window.createDemoState = function () {
 
   async function syncFromServer(quiet = false) {
     if (!LIVE) return;
-    if (!quiet) setLoading(true, 'Syncing with Google Drive…');
+    if (!quiet) setLoading(true, sandboxMode ? 'Loading Teacher Sandbox…' : 'Syncing with Google Drive…');
     try {
       const res = await apiCall('bootstrap');
       if (res && res.state) {
         state = res.state;
-        if (me) {
+        if (sandboxMode && realTeacherAuth) {
+          const mappedId = sandboxRole === 'teacher'
+            ? realTeacherAuth.id
+            : (realTeacherAuth.team === 'JP' ? 'SB_JP' : 'SB_TW');
+          const fresh = getUser(mappedId) || res.me;
+          if (fresh) me = { ...fresh, pin: realTeacherAuth.pin };
+        } else if (me) {
           const fresh = getUser(me.id);
           if (fresh) me = { ...fresh, pin: me.pin };
         }
@@ -5359,6 +5606,138 @@ window.createDemoState = function () {
     } finally {
       if (!quiet) setLoading(false);
     }
+  }
+
+  function buildLocalSandboxState() {
+    return {
+      settings: { ...(state?.settings || {}), currentRound: 0, paused: false },
+      users: [
+        { id: 'SB_TW', name: 'Ms Chen (Test)', claimed: true, active: true, team: 'TW', role: 'student', avatar: 'TW', pin: '9001', interests: [] },
+        { id: 'SB_JP', name: 'Mr. Morishita (Test)', claimed: true, active: true, team: 'JP', role: 'student', avatar: 'JP', pin: '9002', interests: [] },
+        { id: 'TEACHER_TW', name: 'Ms Chen', claimed: true, active: true, team: 'TW', role: 'teacher', avatar: 'TW', pin: '9001', interests: [] },
+        { id: 'TEACHER_JP', name: 'Mr. Morishita', claimed: true, active: true, team: 'JP', role: 'teacher', avatar: 'JP', pin: '9002', interests: [] }
+      ],
+      intros: [], rounds: [], posts: [], comments: [], stamps: [], passports: []
+    };
+  }
+
+  async function enterSandbox() {
+    if (!me || me.role !== 'teacher') {
+      toast(t('sandboxTeacherOnlyToast'));
+      return;
+    }
+    realTeacherAuth = { id: me.id, pin: me.pin, name: me.name, team: me.team };
+    sandboxMode = true;
+    sandboxRole = 'student';
+
+    if (LIVE) {
+      try {
+        await syncFromServer(false);
+      } catch (e) {
+        sandboxMode = false;
+        me = { ...(getUser(realTeacherAuth.id) || me), pin: realTeacherAuth.pin };
+        realTeacherAuth = null;
+        toast('Error: ' + e.message, 4000);
+        renderAll();
+        return;
+      }
+      // 安全防呆鎖：確認後端真的回傳獨立的 SB_TW 測試區帳號，絕不讓測試寫進正式 OP_*！
+      if (!(state?.users || []).some((u) => u.id === 'SB_TW')) {
+        sandboxMode = false;
+        const fresh = getUser(realTeacherAuth.id);
+        if (fresh) me = { ...fresh, pin: realTeacherAuth.pin };
+        realTeacherAuth = null;
+        renderAll();
+        toast(t('sandboxNeedUpdateCodeGs'), 5200);
+        return;
+      }
+    } else {
+      savedLiveState = state;
+      state = buildLocalSandboxState();
+      const mappedId = realTeacherAuth.team === 'JP' ? 'SB_JP' : 'SB_TW';
+      me = { ...getUser(mappedId) };
+    }
+
+    switchTab('cover');
+    renderAll();
+    toast(t('sandboxEnteredToast'), 4200);
+  }
+
+  async function switchSandboxRole(role, targetTab = null) {
+    if (!sandboxMode || !realTeacherAuth) return;
+    sandboxRole = role === 'teacher' ? 'teacher' : 'student';
+    if (LIVE) {
+      await syncFromServer(false);
+    } else {
+      const mappedId = sandboxRole === 'teacher'
+        ? realTeacherAuth.id
+        : (realTeacherAuth.team === 'JP' ? 'SB_JP' : 'SB_TW');
+      me = { ...getUser(mappedId) };
+    }
+    if (targetTab) switchTab(targetTab);
+    renderAll();
+  }
+
+  async function resetSandboxData() {
+    if (!sandboxMode || !realTeacherAuth) return;
+    if (!confirm(t('sandboxResetConfirm'))) return;
+    if (LIVE) {
+      setLoading(true, 'Resetting Sandbox…');
+      try {
+        await apiCall('resetSandbox');
+        await syncFromServer(true);
+      } catch (e) { toast('Error: ' + e.message); setLoading(false); return; }
+      setLoading(false);
+    } else {
+      state = buildLocalSandboxState();
+      const mappedId = sandboxRole === 'teacher'
+        ? realTeacherAuth.id
+        : (realTeacherAuth.team === 'JP' ? 'SB_JP' : 'SB_TW');
+      me = { ...getUser(mappedId) };
+    }
+    renderAll();
+    toast(t('sandboxResetDone'));
+  }
+
+  async function exitSandbox() {
+    if (!sandboxMode) return;
+    const auth = realTeacherAuth;
+    sandboxMode = false;
+    sandboxRole = 'student';
+    realTeacherAuth = null;
+    if (LIVE) {
+      me = auth ? { id: auth.id, pin: auth.pin } : null;
+      await syncFromServer(false);
+    } else {
+      if (savedLiveState) { state = savedLiveState; savedLiveState = null; }
+      me = auth ? { ...(getUser(auth.id) || auth), pin: auth.pin } : state.users[0];
+    }
+    switchTab('cover');
+    renderAll();
+    toast(t('sandboxExitedToast'));
+  }
+
+  function renderSandboxBar() {
+    const bar = $('sandboxBar');
+    if (!bar) return;
+    if (!sandboxMode || !realTeacherAuth) {
+      bar.hidden = true;
+      bar.innerHTML = '';
+      return;
+    }
+    bar.hidden = false;
+    const stuFlag = realTeacherAuth.team === 'JP' ? '🇯🇵' : '🇹🇼';
+    bar.innerHTML = `
+      <div class="sandbox-bar-in">
+        <span class="sandbox-bar-title">${esc(t('sandboxBarTitle'))}</span>
+        <div class="sandbox-bar-acts">
+          <button type="button" class="sb-btn ${sandboxRole === 'student' ? 'on' : ''}" data-action="sandbox-role" data-role="student">${stuFlag} ${esc(t('sandboxAsStudent'))}</button>
+          <button type="button" class="sb-btn ${sandboxRole === 'teacher' ? 'on' : ''}" data-action="sandbox-role" data-role="teacher">⚙️ ${esc(t('sandboxAsTeacher'))}</button>
+          <button type="button" class="sb-btn" data-action="sandbox-reset">🔄 ${esc(t('sandboxResetBtn'))}</button>
+          <button type="button" class="sb-btn exit" data-action="sandbox-exit">${esc(t('sandboxExitBtn'))}</button>
+        </div>
+      </div>
+    `;
   }
 
   function countWords(text) {
@@ -5575,31 +5954,103 @@ window.createDemoState = function () {
               </div>
             </div>
             <div class="relay-mini-pair">
-              ${[0, 1].map((i) => `
-                <div class="relay-mini-photo">${relayThumbs[i] ? `<img src="${esc(relayThumbs[i])}" alt="">` : ''}</div>
-              `).join('')}
+              ${[0, 1].map((i) => {
+                if (relayThumbs[i]) {
+                  return `<div class="relay-mini-photo"><img src="${esc(relayThumbs[i])}" alt=""></div>`;
+                }
+                const flag = i === 0 ? '🇯🇵' : '🇹🇼';
+                const topTxt = i === 0 ? t('relayCardSlot1Top') : t('relayCardSlot2Top');
+                const subTxt = i === 0 ? t('relayCardSlot1Sub') : t('relayCardSlot2Sub');
+                return `
+                  <div class="relay-mini-photo is-placeholder">
+                    <span class="rmp-flag">${flag}</span>
+                    <b>${esc(topTxt)}</b>
+                    <small>${esc(subTxt)}</small>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
           <div class="mobile-swipe-cue">${esc(t('swipeCue3'))}</div>
         </div>
 
-        <!-- Block 4: 老師後台精巧入口 -->
-        <div class="mag-tile tile-admin" data-action="go-tab" data-tab="admin" role="button" tabindex="0">
-          <div>
-            <div class="tile-kicker">
-              <span>${esc(t('coverBlock4Kicker'))}</span>
-              <span class="tile-arrow">↗</span>
+        <!-- Block 4: 老師後台（老師登入時一分為二：左後台 ＋ 右雙人測試區；學生登入完全看不到測試區！） -->
+        ${(me && me.role === 'teacher' && !sandboxMode) ? `
+          <div class="tile-admin-split">
+            <div class="mag-tile tile-admin" data-action="go-tab" data-tab="admin" role="button" tabindex="0">
+              <div>
+                <div class="tile-kicker">
+                  <span>04A · DESK</span>
+                  <span class="tile-arrow">↗</span>
+                </div>
+                <h2 class="tile-title">${esc(t('coverBlock4Title'))}</h2>
+                <p class="tile-desc">${esc(t('coverBlock4Desc'))}</p>
+              </div>
+              <div class="admin-mini-stat">
+                <div><b>${claimedCount}/${allStudents.length}</b><span>${esc(t('statIntrosDone'))}</span></div>
+                <div><b>R${state.settings.currentRound}</b><span>${esc(t('statCurrentRound'))}</span></div>
+              </div>
             </div>
-            <h2 class="tile-title">${esc(t('coverBlock4Title'))}</h2>
-            <p class="tile-desc">${esc(t('coverBlock4Desc'))}</p>
+
+            <div class="mag-tile tile-sandbox" data-action="enter-sandbox" role="button" tabindex="0">
+              <div>
+                <div class="tile-kicker">
+                  <span>${esc(t('sandboxTileKicker'))}</span>
+                  <span class="tile-arrow">↗</span>
+                </div>
+                <h2 class="tile-title">${esc(t('sandboxTileTitle'))}</h2>
+                <p class="tile-desc">${esc(t('sandboxTileDesc'))}</p>
+              </div>
+              <span class="sandbox-pill-tag">🧪 Ms Chen × Mr. Morishita</span>
+            </div>
           </div>
-          <div class="admin-mini-stat">
-            <div><b>${claimedCount}/${allStudents.length}</b><span>${esc(t('statIntrosDone'))}</span></div>
-            <div><b>R${state.settings.currentRound}</b><span>${esc(t('statCurrentRound'))}</span></div>
-            <div><b>${(state.posts || []).length}</b><span>${esc(t('statTotalPosts'))}</span></div>
+        ` : sandboxMode ? `
+          <div class="tile-admin-split">
+            <div class="mag-tile tile-admin" data-action="sandbox-open-admin" role="button" tabindex="0">
+              <div>
+                <div class="tile-kicker">
+                  <span>SANDBOX DESK</span>
+                  <span class="tile-arrow">↗</span>
+                </div>
+                <h2 class="tile-title">${esc(t('coverBlock4Title'))}</h2>
+                <p class="tile-desc">${esc(t('coverBlock4Desc'))}</p>
+              </div>
+              <div class="admin-mini-stat">
+                <div><b>R${state.settings.currentRound}</b><span>${esc(t('statCurrentRound'))}</span></div>
+                <div><b>${(state.posts || []).length}</b><span>${esc(t('statTotalPosts'))}</span></div>
+              </div>
+            </div>
+
+            <div class="mag-tile tile-sandbox" data-action="sandbox-exit" role="button" tabindex="0">
+              <div>
+                <div class="tile-kicker">
+                  <span>LIVE SITE</span>
+                  <span class="tile-arrow">↩</span>
+                </div>
+                <h2 class="tile-title">${esc(t('sandboxExitBtn'))}</h2>
+                <p class="tile-desc">${esc(t('sandboxBarTitle'))}</p>
+              </div>
+              <span class="sandbox-pill-tag">EXIT SANDBOX</span>
+            </div>
           </div>
-          <div class="mobile-swipe-cue">${esc(t('swipeCue4'))}</div>
-        </div>
+        ` : `
+          <div class="mag-tile tile-admin" data-action="go-tab" data-tab="admin" role="button" tabindex="0">
+            <div>
+              <div class="tile-kicker">
+                <span>${esc(t('coverBlock4Kicker'))}</span>
+                <span class="tile-arrow">↗</span>
+              </div>
+              <h2 class="tile-title">${esc(t('coverBlock4Title'))}</h2>
+              <p class="tile-desc">${esc(t('coverBlock4Desc'))}</p>
+            </div>
+            <div class="admin-mini-stat">
+              <div><b>${claimedCount}/${allStudents.length}</b><span>${esc(t('statIntrosDone'))}</span></div>
+              <div><b>R${state.settings.currentRound}</b><span>${esc(t('statCurrentRound'))}</span></div>
+              <div><b>${(state.posts || []).length}</b><span>${esc(t('statTotalPosts'))}</span></div>
+            </div>
+            <div class="mobile-swipe-cue">${esc(t('swipeCue4'))}</div>
+          </div>
+        `}
       </div>
     `;
   }
@@ -6115,7 +6566,20 @@ window.createDemoState = function () {
     const relayPosts = (state.posts || []).filter((p) => p.kind === 'relay');
 
     let missionHtml = '';
-    if (curR && !state.settings.paused && me && me.role === 'student') {
+    if (!curR) {
+      missionHtml = `
+        <div class="mission-card">
+          <div class="section-head" style="margin-bottom:6px">
+            <div>
+              <span class="pill pill-butter">12/14 KICKOFF</span>
+              <h3 style="margin:6px 0 4px">${esc(t('ribbonWarmupTitle'))}</h3>
+              <p class="section-sub" style="margin:0">${esc(t('relayNotStartedHint'))}</p>
+            </div>
+            <button type="button" class="btn btn-dark btn-sm" style="white-space:nowrap;flex-shrink:0" data-action="go-tab" data-tab="diaries">${esc(t('navDiaries'))} →</button>
+          </div>
+        </div>
+      `;
+    } else if (curR && !state.settings.paused && me && me.role === 'student') {
       const myAssign = (curR.assignments || []).find((a) => a.userId === me.id);
       const myExisting = relayPosts.find((p) => Number(p.roundNo) === Number(curR.roundNo) && p.userId === me.id);
 
@@ -6202,7 +6666,7 @@ window.createDemoState = function () {
         </div>
         ${filtered.length
           ? `<div class="posts-grid collage">${filtered.map((p) => renderPostCard(p)).join('')}</div>`
-          : `<div class="card" style="text-align:center;padding:34px;color:var(--muted)">${esc(t('noPostsYet'))}</div>`}
+          : `<div class="card" style="text-align:center;padding:34px;color:var(--muted)">${esc(t('relayEmptyWaiting'))}</div>`}
       `;
     } else {
       listHtml = `
@@ -6235,7 +6699,7 @@ window.createDemoState = function () {
                       `;
                     }).join('')}
                   </div>
-                ` : `<p class="section-sub">${esc(t('noPostsYet'))}</p>`}
+                ` : `<p class="section-sub">${esc(t('relayEmptyWaiting'))}</p>`}
               </div>
             `;
           }).join('')}
@@ -6307,7 +6771,9 @@ window.createDemoState = function () {
         <div class="card" style="max-width:460px;margin:24px auto;text-align:center;padding:38px 24px">
           <div style="font-size:11px;letter-spacing:0.16em;color:var(--muted);font-weight:700">EDITOR’S DESK</div>
           <h3 style="font-family:var(--font-serif);font-size:26px;margin:8px 0 18px">${esc(t('teacherPinPrompt'))}</h3>
-          <button type="button" class="btn btn-dark" data-action="open-teacher-login">${esc(t('loginAsTeacherBtn'))}</button>
+          ${sandboxMode
+            ? `<button type="button" class="btn btn-dark" data-action="sandbox-open-admin">⚙️ ${esc(t('sandboxAsTeacher'))}</button>`
+            : `<button type="button" class="btn btn-dark" data-action="open-teacher-login">${esc(t('loginAsTeacherBtn'))}</button>`}
         </div>
       `;
       return;
@@ -6415,7 +6881,7 @@ window.createDemoState = function () {
                   <tr>
                     <td>
                       <button type="button" class="author-chip" data-action="open-member" data-uid="${esc(u.id)}">
-                        <span><strong>${esc(u.id)} · ${isClaimed(u) ? esc(u.name) : esc(t('unclaimedSlot'))}</strong><small>${u.team === 'JP' ? 'Japan' : esc(t('teamTagTWGroup', { g: getTwGroup(u) }))}</small></span>
+                        <span><strong>${esc(u.id)} · ${isClaimed(u) ? esc(u.name) : esc(t('unclaimedSlot'))}</strong><small>${esc(u.team === 'JP' ? t('teamTagJP') : t('teamTagTWGroup', { g: getTwGroup(u) }))}</small></span>
                       </button>
                     </td>
                     <td>${st.intro && isClaimed(u) ? `<span class="pill pill-mint">✓ ${(st.intro.photos || []).length} ${esc(t('photosUnit'))}</span>` : `<span class="pill pill-butter">${esc(t('notCreatedYet'))}</span>`}</td>
@@ -7466,7 +7932,13 @@ window.createDemoState = function () {
       btn.onclick = () => switchTab(btn.dataset.tab);
     });
     $('brandBtn').onclick = () => switchTab('cover');
-    $('userBadgeBtn').onclick = () => openLoginModal(me?.role === 'teacher' ? 'TEACHER' : (me?.team || 'TW'));
+    $('userBadgeBtn').onclick = () => {
+      if (sandboxMode) {
+        switchSandboxRole(sandboxRole === 'student' ? 'teacher' : 'student');
+        return;
+      }
+      openLoginModal(me?.role === 'teacher' ? 'TEACHER' : (me?.team || 'TW'));
+    };
 
     $('modalCloseBtn').onclick = closeModal;
     $('modalBackdrop').onclick = (e) => { if (e.target === $('modalBackdrop')) closeModal(); };
@@ -7525,6 +7997,11 @@ window.createDemoState = function () {
       const act = btn.dataset.action;
 
       if (act === 'go-tab') { switchTab(btn.dataset.tab); return; }
+      if (act === 'enter-sandbox') { await enterSandbox(); return; }
+      if (act === 'sandbox-exit') { await exitSandbox(); return; }
+      if (act === 'sandbox-reset') { await resetSandboxData(); return; }
+      if (act === 'sandbox-role') { await switchSandboxRole(btn.dataset.role); return; }
+      if (act === 'sandbox-open-admin') { await switchSandboxRole('teacher', 'admin'); return; }
       if (act === 'open-member') {
         closeModal();
         switchTab('diaries', btn.dataset.uid);
@@ -7896,6 +8373,7 @@ window.createDemoState = function () {
     applyStaticI18n();
     updateHeaderUser();
     renderDemoBar();
+    renderSandboxBar();
     renderReminderBar();
     renderCurrentTab();
   }
