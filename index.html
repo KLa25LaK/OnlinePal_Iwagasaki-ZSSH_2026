@@ -1132,6 +1132,89 @@ body.is-cover #tab-cover.on {
 .pc-text-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .pc-answer-tag { font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--bg); border-left: 2.5px solid var(--ink); padding: 6px 10px; }
 .pc-comment { margin: 0; font-size: 14px; line-height: 1.72; white-space: pre-wrap; word-break: break-word; }
+
+/* ===== 4 種時尚文字動態特效（配合照片與影片在旁邊動起來！）===== */
+.pc-comment.ta-typewriter::after {
+  content: '▍';
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blinkCaret 0.9s steps(1) infinite;
+}
+.pc-comment.ta-typewriter.done::after { opacity: 0; animation: none; }
+@keyframes blinkCaret { 50% { opacity: 0; } }
+
+.pc-comment.ta-slide {
+  animation: editorialSlideIn 0.85s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes editorialSlideIn {
+  from { opacity: 0; transform: translateY(14px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.pc-marquee-wrap {
+  position: relative;
+  overflow: hidden;
+  max-height: 155px;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  padding: 12px 0;
+}
+.pc-marquee-inner {
+  animation: softCreditsRoll 14s linear infinite;
+}
+.pc-marquee-wrap:hover .pc-marquee-inner { animation-play-state: paused; }
+@keyframes softCreditsRoll {
+  0% { transform: translateY(18%); opacity: 0.2; }
+  10% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(-65%); opacity: 0.2; }
+}
+
+/* 拾光日記歡迎專欄卡 */
+.moments-welcome {
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 0 4px 0 var(--ink);
+  padding: 22px 26px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  align-items: center;
+}
+.moments-welcome h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.5vw, 28px);
+  line-height: 1.2;
+}
+.moments-welcome p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
+.mission-callout {
+  background: var(--ink);
+  color: #F6F4EF;
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+.mission-callout .m-tag {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: #E8C77B;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.mission-callout p { color: #E2DFD7; font-size: 13px; margin: 0 0 10px; line-height: 1.6; }
+.mission-callout .m-hook {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+@media (max-width: 820px) {
+  .moments-welcome { grid-template-columns: 1fr; padding: 18px; }
+}
 .pc-question { margin-top: auto; background: var(--gold-soft); border-left: 3px solid var(--gold); padding: 8px 12px; font-size: 13.5px; font-weight: 700; color: #6B5018; }
 
 .pc-footer { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 9px; }
@@ -1159,9 +1242,107 @@ body.is-cover #tab-cover.on {
 .comment-who { font-weight: 700; font-size: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .comment-who time { font-weight: 500; color: var(--muted); font-size: 11px; }
 .comment-text { margin: 2px 0 0; word-break: break-word; }
-.comment-form { display: flex; gap: 6px; margin-top: 2px; }
-.comment-input { flex: 1; min-width: 0; border: 1px solid var(--line-strong); border-radius: 99px; padding: 6px 13px; background: var(--surface); font-size: 13px; outline: 0; }
-.comment-input:focus { border-color: var(--ink); }
+.comment-form { display: flex; gap: 6px; margin-top: 2px; position: relative; align-items: center; }
+.comment-input { flex: 1; min-width: 0; border: 1.5px solid var(--ink); border-radius: 99px; padding: 6px 13px; background: var(--surface); font-size: 13px; outline: 0; }
+.comment-input:focus { box-shadow: 0 0 0 3px rgba(22,22,24,0.1); }
+
+/* 情緒展開抽屜與留言表情貼盤 */
+.stamps-drawer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px;
+  background: var(--bg);
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+}
+.pc-style-film .stamps-drawer { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); }
+.stamp-btn.emoji-only { padding: 3.5px 8px; font-size: 14px; }
+.stamp-btn.locked-star { opacity: 0.72; border-style: dashed; }
+
+.emoji-toggle-btn {
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.emoji-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  margin-top: 4px;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+}
+.emoji-pick {
+  border: 0;
+  background: transparent;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 17px;
+  display: grid;
+  place-items: center;
+}
+.emoji-pick:hover { background: var(--surface-alt); transform: scale(1.15); }
+
+/* 6 枚極簡時尚徽章展示列 */
+.badges-bar {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.badge-medal {
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 14px;
+  padding: 10px 11px;
+  background: var(--bg);
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0.65;
+}
+.badge-medal.earned {
+  border-style: solid;
+  border-color: var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  opacity: 1;
+  box-shadow: 0 2px 0 var(--ink);
+}
+.badge-medal .b-code {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: var(--gold);
+}
+.badge-medal.earned .b-code { color: var(--accent); }
+.badge-medal strong { font-size: 13px; }
+.badge-medal small { font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+.quick-greet-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
 
 /* ===== 接龍任務卡 & 脈絡 ===== */
 .mission-card { background: var(--surface); border: 2.5px solid var(--ink); border-radius: 22px; box-shadow: 0 4px 0 var(--ink); padding: 22px; margin-bottom: 24px; }
@@ -1504,11 +1685,9 @@ window.APP_CONFIG = {
     ja: '岩ヶ崎高校'
   },
 
-  // 重要日程（YYYY-MM-DD）
+  // 重要日程（YYYY-MM-DD）— 12/14 直接開跑第一輪！
   DATES: {
-    WARMUP_START: '2026-12-14',   // 暖身週開始（10張照片自介小電影）
-    PASSPORT_START: '2026-12-17', // 互看集章破冰開始
-    RELAY_START: '2026-12-21',    // 正式週一＆週四 C&Q 接龍開始
+    RELAY_START: '2026-12-14',    // 12/14 第一間學校（日本岩ヶ崎高校）正式開跑！
     MEETUP_JAN: '2027-01-22',     // 1月線上同步見面會（後台可改）
     MEETUP_FEB: '2027-02-19',     // 2月線上同步見面會（後台可改）
     MEETUP_FINAL: '2027-03-17'    // 3/17 台灣相見歡！
@@ -1549,9 +1728,9 @@ window.I18N = {
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: '倒數相見與精選時刻',
     coverBlock1Desc: '距離 3/17 台灣相見歡倒數，與大家收藏的 ⭐ 精選貼文。',
-    coverBlock2Kicker: '02 · MEMBER FILM DIARIES',
-    coverBlock2Title: '每個成員的日常膠卷',
-    coverBlock2Desc: '13 位台日成員的專屬日記本：每天自由傳照片與話語，累積成 35mm 膠卷播放。',
+    coverBlock2Kicker: '02 · MOMENTS ROLL · 拾光日記',
+    coverBlock2Title: '拾光日記 · Moments Roll',
+    coverBlock2Desc: '13 位成員的專屬日記：隨時記錄日常 moments，第一個任務先用 10 張照片介紹自己，累積成 35mm 膠卷播放。',
     coverBlock3Kicker: '03 · TAIWAN × JAPAN Q&A RELAY',
     coverBlock3Title: '台日 C&Q 問答接龍',
     coverBlock3Desc: '固定週一日本、週四台灣（週末休息），公平抽籤、以照片回應並拋出下一個問題。',
@@ -1565,6 +1744,20 @@ window.I18N = {
     claimBanner: '👋 歡迎初次報到！先填寫你的名字、上傳第一組照片與自我介紹，大家就會看到你囉！',
     claimNowBtn: '✨ 建立我的第一個自我介紹',
     playFilmReel: '🎞️ 膠卷播放全部日記',
+    diaryWelcomeTitle: '歡迎來到「拾光日記 · Moments Roll」',
+    diaryWelcomeBody: '你可以在任何時候——一天數次、一天一次，或是幾天一次——上傳任何你想要記錄下來的 moments，累積起來就會像 35mm 膠卷一樣播放。',
+    diaryMissionBadge: 'MISSION 01 · 你的第一個任務',
+    diaryMissionBody: '請先用 10 張照片介紹自己，每一張照片說明一句話，不用很長，但都得跟自己有關。',
+    diaryMissionHook: '你夠了解自己嗎？',
+    textAnimLabel: '文字動態特效（4 種）',
+    textAnims: {
+      typewriter: '打字機逐字浮現',
+      slide: '雜誌柔滑進場',
+      marquee: '詩意捲動字幕',
+      static: '靜態純淨'
+    },
+    introPhotoCapPh: '寫一句關於這張照片與自己的話（簡短即可）',
+    introPhotoProgress: '第一個任務進度：已放入 {n} / 10 張照片',
     writeDiaryToday: '＋ 寫今天的日記',
     diaryEntriesCount: '{n} 篇日記 · {p} 張照片',
     diaryEmptyMine: '你的日記本還是空的！每天看到有趣的事都能拍一張傳上來，累積成你的專屬膠卷。',
@@ -1586,8 +1779,8 @@ window.I18N = {
 
     countdownLabel: '距離 3/17 相見歡',
     daysUnit: '天',
-    ribbonWarmupTitle: '暖身週：用 10 張照片認識彼此！',
-    ribbonWarmupSub: '12/14–16 上傳自介小電影 → 12/17–18 互看集章破冰',
+    ribbonWarmupTitle: '12/14 正式起跑：第一輪即將由日本岩ヶ崎高校出發！',
+    ribbonWarmupSub: '固定週一日本、週四台灣（週末放假）· 隨時可到「拾光日記」記錄日常 moments',
     ribbonRelayTitle: '第 {n} 輪接龍進行中：{side}',
     ribbonRelaySub: '固定週一日本、週四台灣（週末放假！）· 隨時可到「隨時隨手拍」分享日常',
     ribbonPausedTitle: '☕ 目前為休兵期間（寒假／段考）',
@@ -1738,7 +1931,7 @@ window.I18N = {
     adminPauseBtn: '☕ 切換休兵狀態（過年／段考）',
     adminStartNextRound: '🎲 開啟下一輪並智慧抽籤配對',
     adminCopyMissing: '📋 一鍵複製本輪未交名單',
-    adminPassportGridTitle: '🛂 暖身週「互看護照」詳細矩陣',
+    adminPassportGridTitle: '🛂 「認識護照」互看詳細矩陣',
     adminRosterTitle: '👥 學生名單、頭像與 PIN 碼管理',
     adminSaveRoster: '💾 儲存名單與設定',
     colStudent: '學生',
@@ -1768,14 +1961,38 @@ window.I18N = {
       dreamy: '夢幻柔焦',
       wipe: '可愛斜切'
     },
-    // 6 種可愛印章
+    // 喜怒哀樂傻眼好笑笑翻「一句話情緒貼紙」＋ 純表情貼
     stamps: {
-      yum: { ico: '🧋', label: 'Yum!' },
-      metoo: { ico: '🫶', label: 'Me too!' },
-      cool: { ico: '✨', label: 'So cool!' },
-      visit: { ico: '📍', label: 'Wanna visit!' },
-      cute: { ico: '🐾', label: 'Cute!' },
-      meetup: { ico: '⭐', label: '見面聊！' }
+      feelyou: { ico: '🫶', label: '我懂你的感覺！' },
+      ohno: { ico: '😅', label: '哎呀！真是糟糕！' },
+      lmao: { ico: '🤣', label: '笑翻了！太好笑！' },
+      haha: { ico: '😆', label: '好好笑喔！' },
+      shock: { ico: '😲', label: '傻眼！真的假的？！' },
+      sweet: { ico: '🥺', label: '太暖太可愛了！' },
+      angry: { ico: '😤', label: '太過分了吧！' },
+      cry: { ico: '😭', label: '天啊想哭…' },
+      cool: { ico: '✨', label: '超酷！好想去！' },
+      e_heart: { ico: '❤️', label: '' },
+      e_fire: { ico: '🔥', label: '' },
+      e_clap: { ico: '👏', label: '' },
+      e_boba: { ico: '🧋', label: '' },
+      e_paw: { ico: '🐾', label: '' },
+      e_mind: { ico: '🤯', label: '' },
+      e_party: { ico: '🎉', label: '' },
+      meetup: { ico: '★', label: '推上精選時刻' }
+    },
+    moreStamps: '＋ 更多情緒／表情',
+    lessStamps: '收合',
+    badgesTitle: '成就徽章 · MILESTONE BADGES',
+    spotlightUnlocked: '★ 已解鎖「精選時刻」推薦權！',
+    spotlightLockedHint: '完成任一進階任務（5篇日記／3輪接龍／10次互動）就能解鎖「推上精選時刻」資格！目前：日記 {d}/5、接龍 {r}/3、互動 {i}/10',
+    badgeDefs: {
+      self: { code: '01', name: '懂自己的人', desc: '完成 10 張自我介紹' },
+      passport: { code: '02', name: '破冰旅人', desc: '認識護照全集滿' },
+      diary5: { code: '03', name: '拾光收藏家', desc: '累積 5 篇日常日記' },
+      relay3: { code: '04', name: '跨海接棒手', desc: '完成 3 輪 C&Q 接龍' },
+      social10: { code: '05', name: '溫暖互動王', desc: '留言或貼紙互動達 10 次' },
+      featured: { code: '06', name: '精選時刻之星', desc: '作品登上封面精選時刻' }
     },
     // 興趣標籤
     interests: {
@@ -1813,9 +2030,9 @@ window.I18N = {
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: 'Countdown & Highlights',
     coverBlock1Desc: 'Counting down to Mar 17 in Taiwan, plus everyone’s ⭐ curated highlights.',
-    coverBlock2Kicker: '02 · MEMBER FILM DIARIES',
-    coverBlock2Title: 'Member Film Diaries',
-    coverBlock2Desc: '13 personal diaries — post photos & notes daily and watch them play like a 35mm film strip.',
+    coverBlock2Kicker: '02 · MOMENTS ROLL',
+    coverBlock2Title: 'Moments Roll · Member Diaries',
+    coverBlock2Desc: '13 personal diaries — capture any moments anytime, start with your 10-photo self-intro, and replay as a 35mm film strip.',
     coverBlock3Kicker: '03 · TAIWAN × JAPAN Q&A RELAY',
     coverBlock3Title: 'Taiwan × Japan Q&A Relay',
     coverBlock3Desc: 'Mon (Japan) & Thu (Taiwan), weekends free — random draw photo replies & next questions.',
@@ -1829,6 +2046,20 @@ window.I18N = {
     claimBanner: '👋 Welcome! Enter your name, intro, and first photos so classmates can meet you.',
     claimNowBtn: '✨ Create My First Self-Intro',
     playFilmReel: '🎞️ Play Diary as Film Strip',
+    diaryWelcomeTitle: 'Welcome to Moments Roll',
+    diaryWelcomeBody: 'Anytime you feel like it — several times a day, once a day, or every few days — upload any moments you want to keep. Together they play like your own 35mm film strip.',
+    diaryMissionBadge: 'MISSION 01 · YOUR FIRST TASK',
+    diaryMissionBody: 'Introduce yourself using 10 photos, with one short sentence for each photo — nothing long, just something true about yourself.',
+    diaryMissionHook: 'How well do you really know yourself?',
+    textAnimLabel: 'Text Motion Effect (4 styles)',
+    textAnims: {
+      typewriter: 'Typewriter Reveal',
+      slide: 'Editorial Slide-In',
+      marquee: 'Soft Scroll Ticker',
+      static: 'Clean Static'
+    },
+    introPhotoCapPh: 'One short sentence about yourself for this photo',
+    introPhotoProgress: 'Mission 01 Progress: {n} / 10 photos added',
     writeDiaryToday: '+ Add Today’s Diary',
     diaryEntriesCount: '{n} entries · {p} photos',
     diaryEmptyMine: 'Your diary is ready! Share a photo & thought any day to build your own film reel.',
@@ -1850,8 +2081,8 @@ window.I18N = {
 
     countdownLabel: 'Until Mar 17 Meetup',
     daysUnit: 'days',
-    ribbonWarmupTitle: 'Warm-up Week: Meet Us in 10 Photos!',
-    ribbonWarmupSub: 'Dec 14–16 Upload Intro Movie → Dec 17–18 Watch & Stamp Passport',
+    ribbonWarmupTitle: 'Dec 14 Kickoff: Round 1 Starts with Iwagasaki High!',
+    ribbonWarmupSub: 'Mon (Japan) & Thu (Taiwan), weekends free · Share moments anytime in Moments Roll',
     ribbonRelayTitle: 'Round {n} Active: {side}',
     ribbonRelaySub: 'Mon = Japan, Thu = Taiwan (Weekends OFF!) · Daily Snap is open anytime!',
     ribbonPausedTitle: '☕ Holiday Break Mode',
@@ -1995,7 +2226,7 @@ window.I18N = {
     adminPauseBtn: '☕ Toggle Holiday Pause',
     adminStartNextRound: '🎲 Start Next Round (Smart Match)',
     adminCopyMissing: '📋 Copy Missing List for LINE',
-    adminPassportGridTitle: '🛂 Warm-up Intro Passport Matrix',
+    adminPassportGridTitle: '🛂 Friend Passport Matrix',
     adminRosterTitle: '👥 Roster, Avatars & PIN Manager',
     adminSaveRoster: '💾 Save Roster & Settings',
     colStudent: 'Student',
@@ -2024,12 +2255,36 @@ window.I18N = {
       wipe: 'Cute Wipe'
     },
     stamps: {
-      yum: { ico: '🧋', label: 'Yum!' },
-      metoo: { ico: '🫶', label: 'Me too!' },
-      cool: { ico: '✨', label: 'So cool!' },
-      visit: { ico: '📍', label: 'Wanna visit!' },
-      cute: { ico: '🐾', label: 'Cute!' },
-      meetup: { ico: '⭐', label: 'Meetup!' }
+      feelyou: { ico: '🫶', label: 'I totally feel you!' },
+      ohno: { ico: '😅', label: 'Oh no! That’s rough!' },
+      lmao: { ico: '🤣', label: 'LMAO! Too funny!' },
+      haha: { ico: '😆', label: 'Haha love this!' },
+      shock: { ico: '😲', label: 'Wait, WHAT?!' },
+      sweet: { ico: '🥺', label: 'Aww so sweet!' },
+      angry: { ico: '😤', label: 'No way, unfair!' },
+      cry: { ico: '😭', label: 'I’m crying…' },
+      cool: { ico: '✨', label: 'So cool! Wanna go!' },
+      e_heart: { ico: '❤️', label: '' },
+      e_fire: { ico: '🔥', label: '' },
+      e_clap: { ico: '👏', label: '' },
+      e_boba: { ico: '🧋', label: '' },
+      e_paw: { ico: '🐾', label: '' },
+      e_mind: { ico: '🤯', label: '' },
+      e_party: { ico: '🎉', label: '' },
+      meetup: { ico: '★', label: 'Feature on Cover' }
+    },
+    moreStamps: '+ More Moods / Emoji',
+    lessStamps: 'Less',
+    badgesTitle: 'MILESTONE BADGES',
+    spotlightUnlocked: '★ Cover Spotlight Unlocked!',
+    spotlightLockedHint: 'Complete any advanced goal (5 diaries / 3 relays / 10 interactions) to unlock Cover Spotlight! Now: Diaries {d}/5, Relays {r}/3, Interactions {i}/10',
+    badgeDefs: {
+      self: { code: '01', name: 'Self Portrait', desc: 'Completed 10-photo intro' },
+      passport: { code: '02', name: 'Icebreaker', desc: 'Full Friend Passport' },
+      diary5: { code: '03', name: 'Film Collector', desc: '5 daily diary entries' },
+      relay3: { code: '04', name: 'Relay Runner', desc: '3 Q&A relay rounds' },
+      social10: { code: '05', name: 'Warm Heart', desc: '10 comments or reactions' },
+      featured: { code: '06', name: 'Cover Star', desc: 'Featured in Highlights' }
     },
     interests: {
       music: '🎵 Music',
@@ -2066,9 +2321,9 @@ window.I18N = {
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: 'カウントダウン ＆ 特集',
     coverBlock1Desc: '3/17 の対面交流までのカウントダウンと、みんなの ⭐ お気に入り特集。',
-    coverBlock2Kicker: '02 · MEMBER FILM DIARIES',
-    coverBlock2Title: 'メンバーの日記フィルム',
-    coverBlock2Desc: '13人それぞれの毎日フォト日記。たまった写真を35mmフィルムのように再生できます。',
+    coverBlock2Kicker: '02 · MOMENTS ROLL',
+    coverBlock2Title: 'モーメント日記 · Moments Roll',
+    coverBlock2Desc: '13人それぞれのフォト日記。いつでも日常の moments を残せて、35mmフィルムのように再生できます。',
     coverBlock3Kicker: '03 · TAIWAN × JAPAN Q&A RELAY',
     coverBlock3Title: '台日 Q&A リレー',
     coverBlock3Desc: '月曜(日本)・木曜(台湾)の固定リズム（土日休み）。ランダム抽選で写真と質問をつなごう。',
@@ -2082,6 +2337,20 @@ window.I18N = {
     claimBanner: '👋 ようこそ！まずは名前・自己紹介・写真を登録すると、サイトに名前が表示されます。',
     claimNowBtn: '✨ 最初の自己紹介を作る',
     playFilmReel: '🎞️ フィルム再生で見る',
+    diaryWelcomeTitle: '「モーメント日記 · Moments Roll」へようこそ',
+    diaryWelcomeBody: '1日に何回でも、1日1回でも、数日に1回でも——残したい moments をいつでも自由にアップできます。たまった写真は 35mm フィルムのように再生されます。',
+    diaryMissionBadge: 'MISSION 01 · さいしょのミッション',
+    diaryMissionBody: 'まずは10枚の写真で自己紹介しよう。1枚ごとに短いひとことを添えてね。長くなくてOK、すべて「自分に関すること」で。',
+    diaryMissionHook: 'あなたは、自分のことをどれくらい知っていますか？',
+    textAnimLabel: 'テキストの動き（4種類）',
+    textAnims: {
+      typewriter: 'タイプライター',
+      slide: 'スライドイン',
+      marquee: 'ゆるやかスクロール',
+      static: 'シンプル静止'
+    },
+    introPhotoCapPh: 'この写真と自分についての短いひとこと',
+    introPhotoProgress: 'ミッション01 進捗：{n} / 10 枚',
     writeDiaryToday: '＋ 今日の日記を書く',
     diaryEntriesCount: '日記 {n}件 · 写真 {p}枚',
     diaryEmptyMine: 'まだ日記がありません。毎日のちょっとした写真を投稿してフィルムを作ろう！',
@@ -2103,8 +2372,8 @@ window.I18N = {
 
     countdownLabel: '3/17 会える日まであと',
     daysUnit: '日',
-    ribbonWarmupTitle: '準備ウィーク：写真10枚で自己紹介しよう！',
-    ribbonWarmupSub: '12/14–16 自己紹介ムービー投稿 → 12/17–18 みんなのを見てスタンプ集め',
+    ribbonWarmupTitle: '12/14 スタート：第1回は岩ヶ崎高校から！',
+    ribbonWarmupSub: '月曜(日本)・木曜(台湾) 固定（土日休み）·「モーメント日記」はいつでも投稿OK',
     ribbonRelayTitle: '第 {n} 回リレー進行中：{side}',
     ribbonRelaySub: '月曜＝日本、木曜＝台湾（土日おやすみ！）·「まいにち写真」はいつでもOK',
     ribbonPausedTitle: '☕ おやすみ期間中（冬休み・テスト期間）',
@@ -2277,12 +2546,36 @@ window.I18N = {
       wipe: '斜めワイプ'
     },
     stamps: {
-      yum: { ico: '🧋', label: 'Yum!' },
-      metoo: { ico: '🫶', label: '私も！' },
-      cool: { ico: '✨', label: 'すごい！' },
-      visit: { ico: '📍', label: '行きたい！' },
-      cute: { ico: '🐾', label: 'かわいい！' },
-      meetup: { ico: '⭐', label: '交流会で！' }
+      feelyou: { ico: '🫶', label: 'その気持ちわかる！' },
+      ohno: { ico: '😅', label: 'あちゃ〜大変！' },
+      lmao: { ico: '🤣', label: '爆笑！ウケる！' },
+      haha: { ico: '😆', label: 'おもしろい！' },
+      shock: { ico: '😲', label: 'えっ、マジで？！' },
+      sweet: { ico: '🥺', label: '尊い・かわいい！' },
+      angry: { ico: '😤', label: 'それはひどい！' },
+      cry: { ico: '😭', label: '泣ける…' },
+      cool: { ico: '✨', label: 'すごい！行きたい！' },
+      e_heart: { ico: '❤️', label: '' },
+      e_fire: { ico: '🔥', label: '' },
+      e_clap: { ico: '👏', label: '' },
+      e_boba: { ico: '🧋', label: '' },
+      e_paw: { ico: '🐾', label: '' },
+      e_mind: { ico: '🤯', label: '' },
+      e_party: { ico: '🎉', label: '' },
+      meetup: { ico: '★', label: '表紙の特集へ' }
+    },
+    moreStamps: '＋ もっとリアクション',
+    lessStamps: 'とじる',
+    badgesTitle: 'バッジ・達成記録',
+    spotlightUnlocked: '★「特集」への掲載資格をゲット！',
+    spotlightLockedHint: '日記5件・リレー3回・交流10回のいずれかを達成すると「表紙の特集」へ投稿を載せられます！（現在：日記{d}/5・リレー{r}/3・交流{i}/10）',
+    badgeDefs: {
+      self: { code: '01', name: '自分を知る人', desc: '写真10枚の自己紹介を完了' },
+      passport: { code: '02', name: 'パスポート制覇', desc: '全員の自己紹介にあいさつ' },
+      diary5: { code: '03', name: 'フィルム収集家', desc: '日常日記を5件投稿' },
+      relay3: { code: '04', name: 'リレー走者', desc: 'Q&Aリレーを3回完了' },
+      social10: { code: '05', name: 'リアクション王', desc: 'コメント・スタンプ10回' },
+      featured: { code: '06', name: '表紙スター', desc: '特集モーメントに掲載' }
     },
     interests: {
       music: '🎵 音楽',
@@ -2755,19 +3048,19 @@ window.createDemoState = function () {
 
   // 可愛貼紙印章（含 ⭐ 見面會話題收藏）
   const stamps = [
-    { targetId: 'p_r1_1', stamp: 'yum', userId: 'TW01' },
+    { targetId: 'p_r1_1', stamp: 'feelyou', userId: 'TW01' },
     { targetId: 'p_r1_1', stamp: 'meetup', userId: 'TW01' },
     { targetId: 'p_r1_1', stamp: 'cool', userId: 'TW03' },
-    { targetId: 'p_r1_2', stamp: 'yum', userId: 'TW03' },
+    { targetId: 'p_r1_2', stamp: 'sweet', userId: 'TW03' },
     { targetId: 'p_r1_2', stamp: 'meetup', userId: 'TW02' },
-    { targetId: 'p_r1_4', stamp: 'cute', userId: 'TW08' },
+    { targetId: 'p_r1_4', stamp: 'lmao', userId: 'TW08' },
     { targetId: 'p_r1_4', stamp: 'meetup', userId: 'TW05' },
-    { targetId: 'p_r2_3', stamp: 'yum', userId: 'JP03' },
-    { targetId: 'p_r2_3', stamp: 'visit', userId: 'JP01' },
+    { targetId: 'p_r2_3', stamp: 'cool', userId: 'JP03' },
+    { targetId: 'p_r2_3', stamp: 'e_fire', userId: 'JP01' },
     { targetId: 'p_r2_3', stamp: 'meetup', userId: 'JP03' },
-    { targetId: 'p_daily_1', stamp: 'cool', userId: 'JP05' },
-    { targetId: 'p_daily_1', stamp: 'visit', userId: 'JP02' },
-    { targetId: 'p_daily_2', stamp: 'cute', userId: 'TW01' },
+    { targetId: 'p_daily_1', stamp: 'shock', userId: 'JP05' },
+    { targetId: 'p_daily_1', stamp: 'e_heart', userId: 'JP02' },
+    { targetId: 'p_daily_2', stamp: 'sweet', userId: 'TW01' },
     { targetId: 'p_daily_2', stamp: 'meetup', userId: 'TW03' }
   ];
 
@@ -3043,7 +3336,15 @@ window.createDemoState = function () {
     requestAnimationFrame(tick);
   }
 
-  // ===== 4. 媒體 URL 解析（支援本機 DataURL、一般網址、Google Drive fileId）=====
+  // ===== 4. 媒體 URL 與動態特效解析 =====
+  function parseEffect(raw) {
+    const parts = String(raw || 'cinema|typewriter').split('|');
+    return {
+      fx: parts[0] || 'cinema',
+      textAnim: parts[1] || 'typewriter'
+    };
+  }
+
   function photoSrc(photo) {
     if (!photo) return '';
     if (photo.url) return photo.url;
@@ -3119,7 +3420,32 @@ window.createDemoState = function () {
         return seg;
       });
       const totalSec = Math.max(1.5, cursor);
-      const fx = item.effect || 'cinema';
+      const parsed = parseEffect(item.effect);
+      const fx = parsed.fx;
+      const textAnim = item.textAnim || parsed.textAnim || 'typewriter';
+      const hasSideText = (item.layout === 'right' || item.layout === 'left') && Boolean(item.comment);
+      const mediaW = hasSideText ? Math.round(W * 0.62) : W;
+      const mediaX = (hasSideText && item.layout === 'left') ? (W - mediaW) : 0;
+      const textX = (hasSideText && item.layout === 'left') ? 0 : mediaW;
+      const textW = W - mediaW;
+
+      const wrapLines = (text, maxWidth, font) => {
+        ctx.font = font;
+        const words = String(text || '').split(/\s+/);
+        const lines = [];
+        let line = '';
+        for (const w of words) {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      };
 
       const mimes = [
         'video/mp4;codecs=avc1',
@@ -3184,58 +3510,109 @@ window.createDemoState = function () {
         ctx.fillStyle = '#141418';
         ctx.fillRect(0, 0, W, H);
 
+        // 影像繪製區（若文字在左右兩側，則左／右並排呈現完整明信片！）
         ctx.save();
+        ctx.beginPath();
+        ctx.rect(mediaX, 0, mediaW, H);
+        ctx.clip();
         if (fx === 'cinema') {
           if (prevSeg && local < 0.25) {
             ctx.globalAlpha = 1;
-            drawCover(prevSeg.el, 0, 0, W, H, 1.08);
+            drawCover(prevSeg.el, mediaX, 0, mediaW, H, 1.08);
             ctx.globalAlpha = local / 0.25;
           }
-          drawCover(seg.el, 0, 0, W, H, seg.kind === 'video' ? 1 : (1 + local * 0.1), -local * 14, -local * 8);
+          drawCover(seg.el, mediaX, 0, mediaW, H, seg.kind === 'video' ? 1 : (1 + local * 0.1), -local * 14, -local * 8);
         } else if (fx === 'film' && prevSeg && local < 0.28) {
           const p = local / 0.28;
-          drawCover(prevSeg.el, -p * W, 0, W, H, 1);
-          drawCover(seg.el, (1 - p) * W, 0, W, H, 1);
+          drawCover(prevSeg.el, mediaX - p * mediaW, 0, mediaW, H, 1);
+          drawCover(seg.el, mediaX + (1 - p) * mediaW, 0, mediaW, H, 1);
         } else if (fx === 'sticker' && local < 0.25) {
           const p = local / 0.25;
-          if (prevSeg) drawCover(prevSeg.el, 0, 0, W, H, 1);
-          ctx.translate(W / 2, H / 2);
+          if (prevSeg) drawCover(prevSeg.el, mediaX, 0, mediaW, H, 1);
+          ctx.translate(mediaX + mediaW / 2, H / 2);
           ctx.scale(0.68 + p * 0.32, 0.68 + p * 0.32);
           ctx.rotate(((1 - p) * -6 * Math.PI) / 180);
           ctx.globalAlpha = p;
-          drawCover(seg.el, -W / 2, -H / 2, W, H, 1);
+          drawCover(seg.el, -mediaW / 2, -H / 2, mediaW, H, 1);
         } else if (fx === 'wipe' && prevSeg && local < 0.3) {
           const p = local / 0.3;
-          drawCover(prevSeg.el, 0, 0, W, H, 1);
+          drawCover(prevSeg.el, mediaX, 0, mediaW, H, 1);
           ctx.beginPath();
-          ctx.rect(0, 0, W * p, H);
+          ctx.rect(mediaX, 0, mediaW * p, H);
           ctx.clip();
-          drawCover(seg.el, 0, 0, W, H, 1);
+          drawCover(seg.el, mediaX, 0, mediaW, H, 1);
         } else {
           if (prevSeg && local < 0.25) {
-            drawCover(prevSeg.el, 0, 0, W, H, 1);
+            drawCover(prevSeg.el, mediaX, 0, mediaW, H, 1);
             ctx.globalAlpha = local / 0.25;
           }
-          drawCover(seg.el, 0, 0, W, H, 1.02);
+          drawCover(seg.el, mediaX, 0, mediaW, H, 1.02);
         }
         ctx.restore();
 
         if (seg.caption) {
           ctx.save();
-          ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
-          const tw = Math.min(W - 80, ctx.measureText(seg.caption).width + 44);
+          ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+          const tw = Math.min(mediaW - 44, ctx.measureText(seg.caption).width + 38);
           ctx.fillStyle = 'rgba(22, 22, 24, 0.8)';
           ctx.beginPath();
-          ctx.roundRect((W - tw) / 2, H - 108, tw, 48, 24);
+          ctx.roundRect(mediaX + (mediaW - tw) / 2, H - 96, tw, 44, 22);
           ctx.fill();
           ctx.fillStyle = '#FFFFFF';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(seg.caption, W / 2, H - 84, W - 110);
+          ctx.fillText(seg.caption, mediaX + mediaW / 2, H - 74, mediaW - 64);
           ctx.restore();
         }
 
-        if (item.layout === 'overlay' && item.comment) {
+        // 若文字排在左／右旁邊，把動態文字明信片欄一起合成進下載的影片！
+        if (hasSideText) {
+          ctx.save();
+          ctx.fillStyle = item.style === 'film' ? '#17171A' : '#FAF9F5';
+          ctx.fillRect(textX, 0, textW, H);
+          ctx.strokeStyle = '#161618';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(item.layout === 'left' ? textW : mediaW, 0);
+          ctx.lineTo(item.layout === 'left' ? textW : mediaW, H);
+          ctx.stroke();
+
+          const fullText = String(item.comment || '');
+          const progress = Math.min(1, t / Math.min(totalSec * 0.75, 4.5));
+          const shownText = textAnim === 'typewriter'
+            ? fullText.slice(0, Math.max(1, Math.floor(fullText.length * progress)))
+            : fullText;
+
+          const lines = wrapLines(shownText, textW - 52, '600 22px "Noto Sans TC", sans-serif');
+          ctx.fillStyle = item.style === 'film' ? '#F3F0EA' : '#161618';
+          ctx.font = '600 22px "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+
+          let startY = 86;
+          if (textAnim === 'slide') {
+            const p = Math.min(1, t / 0.9);
+            ctx.globalAlpha = p;
+            startY += (1 - p) * 28;
+          } else if (textAnim === 'marquee') {
+            startY = 120 - (t / totalSec) * Math.max(60, lines.length * 16);
+          }
+
+          lines.slice(0, 14).forEach((ln, li) => {
+            ctx.fillText(ln, textX + 26, startY + li * 34, textW - 52);
+          });
+
+          if (item.question) {
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = '#A98132';
+            ctx.font = 'bold 18px "Noto Sans TC", sans-serif';
+            const qLines = wrapLines('Q: ' + item.question, textW - 52, 'bold 18px "Noto Sans TC", sans-serif');
+            qLines.slice(0, 3).forEach((ql, qi) => {
+              ctx.fillText(ql, textX + 26, H - 110 + qi * 24, textW - 52);
+            });
+          }
+          ctx.restore();
+        } else if (item.layout === 'overlay' && item.comment) {
           ctx.save();
           ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
           ctx.beginPath();
@@ -3244,15 +3621,19 @@ window.createDemoState = function () {
           ctx.fillStyle = '#161618';
           ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
           ctx.textAlign = 'left';
-          const snippet = item.comment.slice(0, 95) + (item.comment.length > 95 ? '…' : '');
+          const progress = Math.min(1, t / Math.min(totalSec * 0.75, 4));
+          const txt = textAnim === 'typewriter'
+            ? item.comment.slice(0, Math.max(1, Math.floor(item.comment.length * progress)))
+            : item.comment;
+          const snippet = txt.slice(0, 95) + (txt.length > 95 ? '…' : '');
           ctx.fillText(snippet, 84, 98, W - 168);
           ctx.restore();
         }
 
-        ctx.fillStyle = 'rgba(255,255,255,0.85)';
-        ctx.font = 'bold 17px sans-serif';
+        ctx.fillStyle = hasSideText && item.style !== 'film' ? 'rgba(22,22,24,0.65)' : 'rgba(255,255,255,0.85)';
+        ctx.font = 'bold 16px sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText(`ONLINEPAL · ZSSH × Iwagasaki (${idx + 1}/${timeline.length})`, W - 24, H - 18);
+        ctx.fillText(`ONLINE PAL · Iwagasaki × ZSSH (${idx + 1}/${timeline.length})`, W - 22, H - 18);
       };
 
       rec.start();
@@ -3421,6 +3802,28 @@ window.createDemoState = function () {
       }, 2600);
       activeTimers.add(tid);
     });
+
+    // 掛載打字機文字動態特效
+    root.querySelectorAll('.pc-comment.ta-typewriter[data-tw-text]').forEach((el) => {
+      if (el.dataset.twMounted === '1') return;
+      el.dataset.twMounted = '1';
+      const full = el.dataset.twText || '';
+      if (!full) return;
+      el.textContent = '';
+      let pos = 0;
+      const step = Math.max(1, Math.ceil(full.length / 85));
+      const tid = setInterval(() => {
+        if (!document.body.contains(el)) { clearInterval(tid); activeTimers.delete(tid); return; }
+        pos += step;
+        el.textContent = full.slice(0, pos);
+        if (pos >= full.length) {
+          el.classList.add('done');
+          clearInterval(tid);
+          activeTimers.delete(tid);
+        }
+      }, 36);
+      activeTimers.add(tid);
+    });
   }
 
   // ===== 7. 統一明信片卡片渲染（自介、接龍、隨手拍、即時預覽共用！）=====
@@ -3430,7 +3833,9 @@ window.createDemoState = function () {
     const author = getUser(item.userId) || { id: item.userId, name: item.userId, team: 'TW', avatar: '🐾' };
     const style = item.style || 'airmail';
     const layout = item.layout || 'right';
-    const effect = item.effect || 'cinema';
+    const parsedFx = parseEffect(item.effect);
+    const effect = parsedFx.fx;
+    const textAnim = item.textAnim || parsedFx.textAnim || 'typewriter';
     const speed = Number(item.speed) || 2200;
     const bgm = item.bgm || 'off';
     const photos = item.photos || [];
@@ -3518,29 +3923,46 @@ window.createDemoState = function () {
         ? `<span class="pill pill-mint">📸 Daily</span>`
         : `<span class="pill pill-lav">👋 Intro</span>`;
 
-    // 底部印章與動態留言（預覽模式隱藏互動區）
+    // 底部一句話情緒貼紙、純表情貼、精選解鎖按鈕與附表情盤的動態留言
     let footerHtml = '';
     if (!isPreview) {
       const stampDefs = window.I18N[window.AppUI?.lang || 'zh'].stamps;
-      const stampButtons = Object.keys(stampDefs).map((key) => {
+      const allKeys = Object.keys(stampDefs);
+      const primaryKeys = ['feelyou', 'ohno', 'lmao', 'sweet'];
+      const canFeature = opts.canFeature !== false;
+      const drawerOpen = !!opts.drawerOpen;
+      const emojiOpen = !!opts.emojiOpen;
+
+      const makeStampBtn = (key) => {
         const def = stampDefs[key];
+        if (!def) return '';
         const list = itemStamps.filter((s) => s.stamp === key);
         const mine = me && list.some((s) => s.userId === me.id);
         const whoNames = list.map((s) => (getUser(s.userId)?.name || s.userId)).join(', ');
-        const titleTip = list.length ? `${t('stampedBy')}${whoNames}` : def.label;
+        const titleTip = list.length ? `${t('stampedBy')}${whoNames}` : (def.label || def.ico);
+        const isStar = key === 'meetup';
+        const isEmojiOnly = !def.label;
         return `
           <button type="button"
-                  class="stamp-btn ${key === 'meetup' ? 'meetup-star' : ''} ${mine ? 'active' : ''}"
+                  class="stamp-btn ${isStar ? 'meetup-star' : ''} ${isStar && !canFeature ? 'locked-star' : ''} ${isEmojiOnly ? 'emoji-only' : ''} ${mine ? 'active' : ''}"
                   data-action="stamp"
                   data-target="${esc(itemId)}"
                   data-stamp="${key}"
                   title="${esc(titleTip)}">
             <span>${def.ico}</span>
-            <span>${esc(def.label)}</span>
+            ${def.label ? `<span>${esc(def.label)}</span>` : ''}
             ${list.length ? `<b>${list.length}</b>` : ''}
           </button>
         `;
-      }).join('');
+      };
+
+      // 預設露出 4 句常用情緒＋已有別人按過的情緒＋「推上精選時刻」
+      const visibleKeys = allKeys.filter((k) => {
+        if (k === 'meetup') return false;
+        return primaryKeys.includes(k) || itemStamps.some((s) => s.stamp === k);
+      });
+      const extraKeys = allKeys.filter((k) => k !== 'meetup' && !visibleKeys.includes(k));
+      const pickerEmojis = ['😄','🤣','😆','😅','😲','🤯','🥺','😭','😤','🫶','❤️','🔥','👏','🙌','✨','🧋','🍜','🐱','🐶','🌸','✈️','📷','🎉','💯'];
 
       const commentsHtml = itemComments.map((c) => {
         const cu = getUser(c.userId) || { name: c.userId, team: 'TW', avatar: '💬' };
@@ -3563,7 +3985,14 @@ window.createDemoState = function () {
       footerHtml = `
         <div class="pc-footer">
           <div class="stamps-row">
-            ${stampButtons}
+            ${visibleKeys.map(makeStampBtn).join('')}
+            ${extraKeys.length ? `
+              <button type="button" class="btn-chip ${drawerOpen ? 'on' : ''}"
+                      data-action="toggle-stamps-drawer" data-target="${esc(itemId)}">
+                ${esc(drawerOpen ? t('lessStamps') : t('moreStamps'))}
+              </button>
+            ` : ''}
+            ${makeStampBtn('meetup')}
             ${itemComments.length ? `
               <button type="button" class="btn-chip ${bubblesOn ? 'on' : ''}"
                       data-action="toggle-bubbles" data-target="${esc(itemId)}">
@@ -3571,18 +4000,38 @@ window.createDemoState = function () {
               </button>
             ` : ''}
           </div>
+          ${drawerOpen && extraKeys.length ? `
+            <div class="stamps-drawer">
+              ${extraKeys.map(makeStampBtn).join('')}
+            </div>
+          ` : ''}
           <div class="comments-area">
             ${commentsHtml}
             ${me ? `
               <form class="comment-form" data-action="comment-form" data-target="${esc(itemId)}">
+                <button type="button" class="emoji-toggle-btn" data-action="toggle-emoji-tray" data-target="${esc(itemId)}" title="Emoji">😊</button>
                 <input class="comment-input" name="text" maxlength="200" placeholder="${esc(t('commentPh'))}" required>
-                <button type="submit" class="btn btn-pink btn-sm">${esc(t('send'))}</button>
+                <button type="submit" class="btn btn-dark btn-sm">${esc(t('send'))}</button>
               </form>
+              ${emojiOpen ? `
+                <div class="emoji-tray" data-emoji-for="${esc(itemId)}">
+                  ${pickerEmojis.map((em) => `<button type="button" class="emoji-pick" data-action="insert-emoji" data-target="${esc(itemId)}" data-emoji="${em}">${em}</button>`).join('')}
+                </div>
+              ` : ''}
             ` : ''}
           </div>
         </div>
       `;
     }
+
+    const rawComment = item.comment || '';
+    const commentBlockHtml = textAnim === 'typewriter'
+      ? `<p class="pc-comment ta-typewriter" data-tw-text="${esc(rawComment)}">${esc(rawComment)}</p>`
+      : textAnim === 'slide'
+        ? `<p class="pc-comment ta-slide">${esc(rawComment)}</p>`
+        : textAnim === 'marquee'
+          ? `<div class="pc-marquee-wrap"><p class="pc-comment pc-marquee-inner">${esc(rawComment)}</p></div>`
+          : `<p class="pc-comment">${esc(rawComment)}</p>`;
 
     return `
       <article class="postcard pc-style-${esc(style)} pc-layout-${esc(layout)}" data-post-id="${esc(itemId)}">
@@ -3606,7 +4055,7 @@ window.createDemoState = function () {
             ${mediaHtml}
             <div class="pc-text-col">
               ${answerHtml}
-              <p class="pc-comment">${esc(item.comment || '')}</p>
+              ${commentBlockHtml}
               ${item.question ? `<div class="pc-question">${esc(t('nextQPrefix'))}${esc(item.question)}</div>` : ''}
             </div>
           </div>
@@ -3710,6 +4159,7 @@ window.createDemoState = function () {
     compressPhoto,
     readShortVideo,
     isVideoItem,
+    parseEffect,
     BGM,
     launchConfetti,
     photoSrc,
@@ -3756,6 +4206,8 @@ window.createDemoState = function () {
   let relayRoundFilter = 'all';
   let adminFilter = 'all';
   const bubblesState = {};
+  const stampsDrawerState = {};
+  const emojiTrayState = {};
   let studioDraft = null;
   let activeSpinnerPostId = null;
 
@@ -4345,8 +4797,14 @@ window.createDemoState = function () {
             <div class="passport-box" style="margin:18px 0">
               <strong>${esc(t('passportActionTitle'))}</strong>
               <p class="section-sub">${esc(t('passportActionHint', { name: displayName(u) }))}</p>
-              <form class="comment-form" style="margin-top:10px" data-action="passport-stamp-form" data-target-uid="${esc(u.id)}" data-intro-id="${esc(intro.id)}">
-                <input class="comment-input" name="hello" maxlength="160" placeholder="Hi ${esc(displayName(u))}! Nice to meet you! ..." required>
+              <div class="quick-greet-row">
+                <button type="button" class="btn-chip" data-action="fill-greet" data-text="Nice to meet you! 🙌✨">Nice to meet you! 🙌</button>
+                <button type="button" class="btn-chip" data-action="fill-greet" data-text="I totally feel you! Your photos are awesome! 🫶📷">I feel you! 🫶</button>
+                <button type="button" class="btn-chip" data-action="fill-greet" data-text="Haha I love your intro! Can’t wait for March 17! 🤣🎉">Love this! 🤣🎉</button>
+                <button type="button" class="btn-chip" data-action="fill-greet" data-text="Aww so sweet! Let’s be good friends! 🥺❤️">So sweet! 🥺❤️</button>
+              </div>
+              <form class="comment-form" style="margin-top:8px" data-action="passport-stamp-form" data-target-uid="${esc(u.id)}" data-intro-id="${esc(intro.id)}">
+                <input id="passportGreetInput" class="comment-input" name="hello" maxlength="160" placeholder="Hi ${esc(displayName(u))}! Nice to meet you! ..." required>
                 <button type="submit" class="btn btn-mint btn-sm">${esc(t('passportStampBtn'))}</button>
               </form>
             </div>
@@ -4374,13 +4832,20 @@ window.createDemoState = function () {
         </div>
 
         ${(u.interests || []).length ? `
-          <div class="member-tags" style="margin-bottom:18px">
+          <div class="member-tags" style="margin-bottom:16px">
             ${u.interests.map((k) => `<span class="mini-tag">${esc(intDict[k] || k)}</span>`).join('')}
           </div>
         ` : ''}
 
-        <!-- 第一個自我介紹 -->
-        <div class="section-head"><h3>01 · Self-Introduction</h3></div>
+        ${u.role === 'student' ? renderBadgesBar(u.id) : ''}
+
+        <!-- 第一個任務：10 張照片自我介紹（你夠了解自己嗎？） -->
+        <div class="section-head">
+          <div>
+            <h3>01 · ${esc(t('diaryMissionBadge'))} — ${esc(t('diaryMissionHook'))}</h3>
+            <p class="section-sub">${esc(t('diaryMissionBody'))}</p>
+          </div>
+        </div>
         ${intro
           ? `<div style="margin-bottom:24px">${renderPostCard(intro)}</div>`
           : `<div class="card" style="text-align:center;padding:34px;color:var(--muted);margin-bottom:24px">
@@ -4508,6 +4973,20 @@ window.createDemoState = function () {
           </div>
         ` : ''}
       </div>
+
+      <!-- 拾光日記歡迎專欄 ＋ 第一個任務：你夠了解自己嗎？ -->
+      <div class="moments-welcome">
+        <div>
+          <h3>${esc(t('diaryWelcomeTitle'))}</h3>
+          <p>${esc(t('diaryWelcomeBody'))}</p>
+        </div>
+        <div class="mission-callout">
+          <div class="m-tag">${esc(t('diaryMissionBadge'))}</div>
+          <p>${esc(t('diaryMissionBody'))}</p>
+          <div class="m-hook">${esc(t('diaryMissionHook'))}</div>
+        </div>
+      </div>
+
       ${passportHtml}
       ${renderGroup(`JAPAN · ${jpSchool}`, jpList, 'JP')}
       ${renderGroup(`TAIWAN · ${twSchool}`, twList, 'TW')}
@@ -4810,11 +5289,13 @@ window.createDemoState = function () {
                 <th>${esc(t('colRelay'))}</th>
                 <th>日常日記</th>
                 <th>${esc(t('colInteract'))}</th>
+                <th>徽章／精選權</th>
               </tr>
             </thead>
             <tbody>
               ${rows.map((u) => {
                 const st = computeStudentStats(u);
+                const bd = computeUserBadges(u.id);
                 return `
                   <tr>
                     <td>
@@ -4833,6 +5314,9 @@ window.createDemoState = function () {
                     </td>
                     <td><b>${st.dailyCount}</b> 篇</td>
                     <td>💬 ${st.commentCount} · 🏷 ${st.stampCount}</td>
+                    <td>
+                      <span class="pill ${bd.canFeature ? 'pill-butter' : 'pill-lav'}">${bd.count}/6 ${bd.canFeature ? '★精選權' : ''}</span>
+                    </td>
                   </tr>
                 `;
               }).join('')}
@@ -4847,7 +5331,7 @@ window.createDemoState = function () {
           <h3 style="margin-top:0;font-family:var(--font-serif)">${esc(t('adminRoundCtrlTitle'))}</h3>
           <p class="section-sub">
             ${esc(t('adminCurrentRound'))}：<b>Round ${state.settings.currentRound}</b>
-            ${curR ? `(${curR.side === 'JP' ? 'Japan' : 'Taiwan'} · ${curR.startDate} ~ ${curR.dueDate})` : '(暖身週)'}
+            ${curR ? `(${curR.side === 'JP' ? 'Japan' : 'Taiwan'} · ${curR.startDate} ~ ${curR.dueDate})` : '(12/14 起跑準備中)'}
           </p>
           <label class="field-lbl">${esc(t('adminScheduleMode'))}</label>
           <select id="adminSchedSelect" class="select">
@@ -4936,7 +5420,8 @@ window.createDemoState = function () {
       return cur;
     };
     if (!prevRound) {
-      const start = new Date(state.settings.dates.RELAY_START + 'T00:00:00+08:00');
+      // 12/14 週一就是第一輪正式起跑！
+      const start = new Date('2026-12-14T00:00:00+08:00');
       return { startDate: fmt(start), dueDate: fmt(addWeekdays(start, mode === 'mon_thu' ? 2 : 1)) };
     }
     const start = addWeekdays(d, 1);
@@ -5049,6 +5534,8 @@ window.createDemoState = function () {
       };
     }
 
+    const parsedFx = window.Studio.parseEffect(existing?.effect);
+
     studioDraft = {
       mode,
       editId: existing?.id || null,
@@ -5057,7 +5544,8 @@ window.createDemoState = function () {
       displayName: me.name || '',
       style: existing?.style || 'polaroid',
       layout: existing?.layout || 'right',
-      effect: existing?.effect || 'cinema',
+      effect: parsedFx.fx,
+      textAnim: existing?.textAnim || parsedFx.textAnim || 'typewriter',
       speed: Number(existing?.speed) || 2200,
       bgm: existing?.bgm || 'lofi',
       comment: existing?.comment || '',
@@ -5074,9 +5562,11 @@ window.createDemoState = function () {
     const titleKey = d.mode === 'intro' ? 'studioIntroTitle' : d.mode === 'relay' ? 'studioRelayTitle' : 'studioDailyTitle';
     const stylesDict = window.I18N[lang].styles;
     const fxDict = window.I18N[lang].effects;
+    const taDict = window.I18N[lang].textAnims;
     const intDict = window.I18N[lang].interests;
     const styleIcons = { airmail: '✉', polaroid: '▣', zine: '▤', film: '🎞', washi: '⊞', cloud: '▢' };
     const fxIcons = { cinema: '🎬', snap: '📸', film: '🎞', sticker: '✦', dreamy: '◌', wipe: '◧' };
+    const taIcons = { typewriter: '⌨', slide: '↑', marquee: '↕', static: '—' };
 
     const html = `
       <h2 style="margin:0 0 16px;font-family:var(--font-serif);font-size:28px">${esc(t(titleKey))}</h2>
@@ -5090,10 +5580,13 @@ window.createDemoState = function () {
       <div class="studio-grid">
         <div>
           ${d.mode === 'intro' ? `
-            <!-- 學生第一個自我介紹：親手 key 上名字！ -->
-            <div class="studio-step" style="border-left:3px solid var(--accent)">
-              <h4 class="studio-step-title"><span class="step-num">★</span> ${esc(t('claimYourNameTitle'))}</h4>
+            <!-- 第一個任務：你夠了解自己嗎？親手 key 上名字＋10張照片各配一句話 -->
+            <div class="studio-step" style="border-left:4px solid var(--accent)">
+              <div style="font-size:11px;letter-spacing:0.14em;color:var(--accent);font-weight:700;margin-bottom:4px">${esc(t('diaryMissionBadge'))}</div>
+              <p class="section-sub" style="margin:0 0 10px">${esc(t('diaryMissionBody'))} <b>${esc(t('diaryMissionHook'))}</b></p>
+              <label class="field-lbl" style="margin-top:0">${esc(t('claimYourNameTitle'))}</label>
               <input id="studioDisplayName" class="input" maxlength="32" value="${esc(d.displayName)}" placeholder="${esc(t('claimYourNamePh'))}">
+              <div style="font-size:12px;font-weight:700;color:var(--ink-soft);margin-top:8px">${esc(t('introPhotoProgress', { n: d.photos.length }))}</div>
             </div>
           ` : ''}
 
@@ -5125,6 +5618,16 @@ window.createDemoState = function () {
               <button type="button" class="opt-btn ${d.layout === 'left' ? 'on' : ''}" data-studio-set="layout" data-val="left"><span class="ico">◨</span>${esc(t('posLeft'))}</button>
               <button type="button" class="opt-btn ${d.layout === 'bottom' ? 'on' : ''}" data-studio-set="layout" data-val="bottom"><span class="ico">⬓</span>${esc(t('posBottom'))}</button>
               <button type="button" class="opt-btn ${d.layout === 'overlay' ? 'on' : ''}" data-studio-set="layout" data-val="overlay"><span class="ico">▣</span>${esc(t('posOverlay'))}</button>
+            </div>
+
+            <label class="field-lbl">${esc(t('textAnimLabel'))}</label>
+            <div class="option-grid cols-4">
+              ${Object.keys(taDict).map((k) => `
+                <button type="button" class="opt-btn ${d.textAnim === k ? 'on' : ''}" data-studio-set="textAnim" data-val="${k}">
+                  <span class="ico">${taIcons[k]}</span>
+                  <span>${esc(taDict[k])}</span>
+                </button>
+              `).join('')}
             </div>
           </div>
 
@@ -5219,7 +5722,7 @@ window.createDemoState = function () {
             <button type="button" data-tray-del="${i}">✕</button>
           </div>
         </div>
-        <input class="tray-cap" data-tray-cap="${i}" maxlength="80" value="${esc(p.caption || '')}" placeholder="${esc(t('photoCaptionPh'))}">
+        <input class="tray-cap" data-tray-cap="${i}" maxlength="80" value="${esc(p.caption || '')}" placeholder="${esc(t(studioDraft.mode === 'intro' ? 'introPhotoCapPh' : 'photoCaptionPh'))}">
       </div>
     `).join('');
   }
@@ -5244,7 +5747,8 @@ window.createDemoState = function () {
       userId: studioDraft.userId,
       style: studioDraft.style,
       layout: studioDraft.layout,
-      effect: studioDraft.effect,
+      effect: `${studioDraft.effect}|${studioDraft.textAnim}`,
+      textAnim: studioDraft.textAnim,
       speed: studioDraft.speed,
       bgm: studioDraft.bgm,
       comment: studioDraft.comment || 'Your English message will appear here…',
@@ -5396,7 +5900,8 @@ window.createDemoState = function () {
       displayName: d.mode === 'intro' ? d.displayName.trim() : '',
       style: d.style,
       layout: d.layout,
-      effect: d.effect,
+      effect: `${d.effect}|${d.textAnim}`,
+      textAnim: d.textAnim,
       speed: d.speed,
       bgm: d.bgm,
       comment: d.comment.trim(),
@@ -5452,6 +5957,68 @@ window.createDemoState = function () {
     }
   }
 
+  // ===== 6 枚自動成就徽章計算 ＋ 「精選時刻」解鎖資格 =====
+  function computeUserBadges(uid) {
+    const u = getUser(uid);
+    if (!u) return { badges: {}, count: 0, canFeature: false, diaryCount: 0, relayDone: 0, interactions: 0 };
+    if (u.role === 'teacher') return { badges: {}, count: 6, canFeature: true, diaryCount: 0, relayDone: 0, interactions: 0 };
+
+    const st = computeStudentStats(u);
+    const introPhotos = (st.intro && st.intro.photos) ? st.intro.photos.length : 0;
+    const interactions = st.commentCount + st.stampCount;
+    const myPostIds = new Set((state.posts || []).filter((p) => p.userId === uid).map((p) => p.id));
+    const hasFeatured = (state.stamps || []).some((s) => s.stamp === 'meetup' && myPostIds.has(s.targetId));
+
+    const badges = {
+      self: !!(st.intro && isClaimed(u) && introPhotos >= 10),
+      passport: st.passportTotal > 0 && st.passportDone >= st.passportTotal,
+      diary5: st.dailyCount >= 5,
+      relay3: st.relayDone >= 3,
+      social10: interactions >= 10,
+      featured: hasFeatured
+    };
+    const count = Object.values(badges).filter(Boolean).length;
+    // 完成 3, 4, 5, 6 任一進階任務 → 自動解鎖「發在精選時刻」資格！
+    const canFeature = badges.diary5 || badges.relay3 || badges.social10 || badges.featured;
+    return {
+      badges,
+      count,
+      canFeature,
+      diaryCount: st.dailyCount,
+      relayDone: st.relayDone,
+      interactions
+    };
+  }
+
+  function renderBadgesBar(uid) {
+    const info = computeUserBadges(uid);
+    const defs = window.I18N[lang]?.badgeDefs || window.I18N.zh.badgeDefs;
+    const keys = ['self', 'passport', 'diary5', 'relay3', 'social10', 'featured'];
+    return `
+      <div class="badges-bar">
+        <div class="passport-top">
+          <strong style="font-size:13px;letter-spacing:0.08em">${esc(t('badgesTitle'))} (${info.count} / 6)</strong>
+          ${info.canFeature
+            ? `<span class="pill pill-butter">${esc(t('spotlightUnlocked'))}</span>`
+            : `<span class="pill pill-lav">完成 #03~#06 任一項解鎖封面精選權</span>`}
+        </div>
+        <div class="badges-grid">
+          ${keys.map((k) => {
+            const d = defs[k];
+            const earned = !!info.badges[k];
+            return `
+              <div class="badge-medal ${earned ? 'earned' : ''}">
+                <span class="b-code">${earned ? '★ ' : ''}${esc(d.code)}</span>
+                <strong>${esc(d.name)}</strong>
+                <small>${esc(d.desc)}</small>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   // ===== 輔助：單張明信片渲染 =====
   function getDisplayUser(uid) {
     const u = getUser(uid);
@@ -5460,13 +6027,17 @@ window.createDemoState = function () {
   }
 
   function renderPostCard(post) {
+    const canFeature = me ? computeUserBadges(me.id).canFeature : false;
     return window.Studio.renderPostcardHTML(post, {
       t,
       getUser: getDisplayUser,
       me,
       comments: (state.comments || []).filter((c) => c.targetId === post.id),
       stamps: (state.stamps || []).filter((s) => s.targetId === post.id),
-      bubblesOn: !!bubblesState[post.id]
+      bubblesOn: !!bubblesState[post.id],
+      drawerOpen: !!stampsDrawerState[post.id],
+      emojiOpen: !!emojiTrayState[post.id],
+      canFeature
     });
   }
 
@@ -5760,6 +6331,37 @@ window.createDemoState = function () {
         renderAllKeepingModal();
         return;
       }
+      if (act === 'toggle-stamps-drawer') {
+        const tid = btn.dataset.target;
+        stampsDrawerState[tid] = !stampsDrawerState[tid];
+        renderAllKeepingModal();
+        return;
+      }
+      if (act === 'toggle-emoji-tray') {
+        const tid = btn.dataset.target;
+        emojiTrayState[tid] = !emojiTrayState[tid];
+        renderAllKeepingModal();
+        return;
+      }
+      if (act === 'insert-emoji') {
+        const tid = btn.dataset.target;
+        const em = btn.dataset.emoji || '';
+        const form = document.querySelector(`form[data-action="comment-form"][data-target="${tid}"]`);
+        const inp = form?.querySelector('input[name="text"]');
+        if (inp) {
+          inp.value = (inp.value || '') + em;
+          inp.focus();
+        }
+        return;
+      }
+      if (act === 'fill-greet') {
+        const inp = $('passportGreetInput');
+        if (inp) {
+          inp.value = btn.dataset.text || '';
+          inp.focus();
+        }
+        return;
+      }
       if (act === 'reveal-match') {
         const rNo = Number(btn.dataset.round);
         const r = state.rounds.find((x) => Number(x.roundNo) === rNo);
@@ -5776,10 +6378,24 @@ window.createDemoState = function () {
       if (act === 'stamp') {
         if (!me) { openLoginModal(); return; }
         const targetId = btn.dataset.target, stamp = btn.dataset.stamp;
+        // 檢查「推上精選時刻」解鎖條件（老師永遠解鎖；學生達成 3,4,5,6 任一進階任務即解鎖！）
+        if (stamp === 'meetup') {
+          const bd = computeUserBadges(me.id);
+          if (!bd.canFeature) {
+            toast(t('spotlightLockedHint', { d: bd.diaryCount, r: bd.relayDone, i: bd.interactions }), 4800);
+            return;
+          }
+        }
         btn.classList.add('stamp-pop');
         const idx = state.stamps.findIndex((s) => s.targetId === targetId && s.stamp === stamp && s.userId === me.id);
         if (idx >= 0) state.stamps.splice(idx, 1);
-        else state.stamps.push({ targetId, stamp, userId: me.id });
+        else {
+          state.stamps.push({ targetId, stamp, userId: me.id });
+          if (stamp === 'meetup') {
+            window.Studio.launchConfetti();
+            toast('★ 已將這則作品推上封面「精選時刻」！');
+          }
+        }
         if (LIVE) apiCall('toggleStamp', { targetId, stamp }).catch((err) => toast(err.message));
         else saveDemo();
         setTimeout(() => renderAllKeepingModal(), 200);
