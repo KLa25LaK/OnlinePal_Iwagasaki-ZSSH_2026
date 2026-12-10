@@ -158,18 +158,40 @@ img { max-width: 100%; display: block; }
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(247, 246, 242, 0.92);
+  background: rgba(247, 246, 242, 0.95);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1.5px solid var(--line-strong);
+  flex-shrink: 0;
 }
+.topbar-meta {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+}
+.topbar-meta-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 22px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.topbar-meta-in span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.topbar-meta-in span:last-child { color: var(--muted); flex-shrink: 0; }
 .topbar-in {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 58px;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  gap: 14px;
+  min-height: 44px;
+  padding-top: 4px;
+  padding-bottom: 4px;
 }
 .brand {
   border: 0;
@@ -177,18 +199,8 @@ img { max-width: 100%; display: block; }
   padding: 0;
   text-align: left;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   min-width: 0;
-  max-width: 48%;
-}
-.brand-kicker {
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .brand-main-row {
   display: flex;
@@ -200,11 +212,26 @@ img { max-width: 100%; display: block; }
 }
 .brand strong {
   font-family: var(--font-serif);
-  font-size: clamp(21px, 2.2vw, 27px);
+  font-size: clamp(20px, 2.1vw, 26px);
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.05;
   color: var(--ink);
+  flex-shrink: 0;
+}
+.sandbox-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: #B45309;
+  color: #FFFBEB;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
   flex-shrink: 0;
 }
 .brand-tagline {
@@ -216,12 +243,75 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .brand-tagline { display: none; }
 }
 @media (max-width: 767px) {
-  .brand { max-width: 58%; }
-  .brand-kicker { font-size: 9px; letter-spacing: 0.04em; }
+  .topbar-meta-in { font-size: 9.5px; letter-spacing: 0.03em; }
+  .topbar-meta-in span:last-child { display: none; }
+  .brand strong { font-size: 19px; }
+}
+
+/* ===== 老師測試區專屬視覺主題（暖琥珀橘色框線，一眼區分正式站！） ===== */
+body.is-sandbox {
+  --bg: #FFFBF2;
+  --surface-alt: #FEF3DF;
+  --sb-border: #B45309;
+}
+body.is-sandbox .topbar {
+  background: rgba(255, 251, 242, 0.96);
+  border-bottom: 2px solid var(--sb-border);
+}
+body.is-sandbox .topbar-meta {
+  background: #FEF3C7;
+  border-bottom-color: #E5B96B;
+  color: #92400E;
+}
+body.is-sandbox .topbar-meta-in span:last-child { color: #92400E; }
+body.is-sandbox .reminder-bar {
+  background: #FFFDF7;
+  border-bottom-color: var(--sb-border);
+}
+body.is-sandbox .mag-tile,
+body.is-sandbox .card,
+body.is-sandbox .postcard,
+body.is-sandbox .mission-card,
+body.is-sandbox .talk-box-shell,
+body.is-sandbox .badges-bar,
+body.is-sandbox .passport-box,
+body.is-sandbox .member-card,
+body.is-sandbox .graph-box,
+body.is-sandbox .mile-card,
+body.is-sandbox .chain-card,
+body.is-sandbox .briefing-section,
+body.is-sandbox .modal-card,
+body.is-sandbox .studio-step,
+body.is-sandbox .relay-status-box,
+body.is-sandbox .relay-mini-photo,
+body.is-sandbox .feat-mini,
+body.is-sandbox .lang-switch,
+body.is-sandbox .user-pill {
+  border-color: var(--sb-border) !important;
+}
+body.is-sandbox .mag-tile,
+body.is-sandbox .mission-card,
+body.is-sandbox .talk-box-shell,
+body.is-sandbox .badges-bar,
+body.is-sandbox .graph-box,
+body.is-sandbox .mile-card,
+body.is-sandbox .briefing-section {
+  box-shadow: 0 4px 0 var(--sb-border) !important;
+}
+body.is-sandbox .mag-tile:hover {
+  box-shadow: 0 7px 0 var(--sb-border) !important;
+}
+body.is-sandbox .tile-diaries {
+  background: #2C1A0E;
+  border-color: var(--sb-border) !important;
+}
+body.is-sandbox .nav-tab.on {
+  color: var(--sb-border);
+  border-bottom-color: var(--sb-border);
 }
 
 .desktop-nav {
@@ -334,7 +424,7 @@ img { max-width: 100%; display: block; }
 /* ===== 常駐未看／未留言／待辦提醒列（關掉彈窗後持續顯示）===== */
 .reminder-bar {
   position: sticky;
-  top: 58px;
+  top: 68px;
   z-index: 25;
   background: var(--surface);
   border-bottom: 2px solid var(--ink);
@@ -2085,11 +2175,17 @@ body.is-cover #tab-cover.on {
 
   <!-- 極簡時尚雜誌刊頭 -->
   <header class="topbar">
+    <div class="topbar-meta">
+      <div class="container topbar-meta-in">
+        <span id="brandSchoolsText">日本岩ヶ崎高校 × 基隆市立中山高中</span>
+        <span id="brandIssueText">ISSUE 01 · 2026.12.14 — 2027.03.17</span>
+      </div>
+    </div>
     <div class="container topbar-in">
       <button class="brand" id="brandBtn" type="button">
-        <span class="brand-kicker" id="brandKickerText">ISSUE 01 · 2026.12.14 — 2027.03.17 · 日本岩ヶ崎高校 × 基隆市立中山高中</span>
         <span class="brand-main-row">
           <strong id="siteTitleText">ONLINE PAL</strong>
+          <span class="sandbox-brand-badge" id="sandboxBrandBadge" hidden>🧪 測試區</span>
           <span class="brand-tagline" id="brandTaglineText">— You, Me, and Every Moment Between</span>
         </span>
       </button>
@@ -2669,19 +2765,21 @@ window.I18N = {
     relayCardSlot2Top: 'THU · TW',
     relayCardSlot2Sub: '台灣 A / B 組輪流接棒',
     sandboxTileKicker: '04B · SANDBOX',
-    sandboxTileTitle: '老師雙人測試區',
+    sandboxTileTitle: '老師測試區',
+    sandboxBrandTag: '🧪 測試區',
+    sandboxTopMeta: '🧪 老師測試區 · 不影響正式 15 位學生資料',
     sandboxTileDesc: 'Ms Chen × Mr. Morishita 專屬練習室，不影響正式學生資料。',
-    sandboxBarTitle: '🧪 老師雙人測試區（不影響正式 15 位學生）',
+    sandboxBarTitle: '🧪 老師測試區（不影響正式 15 位學生）',
     sandboxAsStudent: '體驗學生身分',
     sandboxAsTeacher: '切換老師後台',
     sandboxResetBtn: '清空測試資料',
     sandboxExitBtn: '← 返回正式站',
     sandboxResetConfirm: '確定要清空測試區的所有練習貼文、自介與輪次嗎？（不會影響正式學生資料）',
     sandboxResetDone: '已清空測試區資料！',
-    sandboxEnteredToast: '🧪 已進入老師雙人測試區（目前身分：體驗學生，1張照片即可解鎖日記！）',
+    sandboxEnteredToast: '🧪 已進入老師測試區（目前身分：體驗學生，1張照片即可解鎖日記！）',
     sandboxExitedToast: '已返回正式站！',
     sandboxTeacherOnlyToast: '此區僅限 Ms Chen 與 Mr. Morishita 兩位老師進入測試。',
-    sandboxNeedUpdateCodeGs: '請先把最新版 Code.gs 貼進 Google Apps Script 並部署「建立新版本」，就能啟用老師雙人測試區！',
+    sandboxNeedUpdateCodeGs: '請先把最新版 Code.gs 貼進 Google Apps Script 並部署「建立新版本」，就能啟用老師測試區！',
     nameInputPh: '輸入名字',
     pinToggleTitle: '顯示／隱藏',
     pinRandomTitle: '隨機重抽 4 位數 PIN',
@@ -3095,6 +3193,8 @@ window.I18N = {
     relayCardSlot2Sub: 'Group A & B Turns',
     sandboxTileKicker: '04B · SANDBOX',
     sandboxTileTitle: 'Teacher Sandbox',
+    sandboxBrandTag: '🧪 SANDBOX',
+    sandboxTopMeta: '🧪 TEACHER SANDBOX · Real student data is completely safe',
     sandboxTileDesc: 'Private test room for Ms Chen & Mr. Morishita. Student data stays untouched.',
     sandboxBarTitle: '🧪 TEACHER SANDBOX (Isolated — real student data is safe)',
     sandboxAsStudent: 'Try as Student',
@@ -3519,6 +3619,8 @@ window.I18N = {
     relayCardSlot2Sub: '台湾 A / B 組交代制',
     sandboxTileKicker: '04B · SANDBOX',
     sandboxTileTitle: '先生テスト体験区',
+    sandboxBrandTag: '🧪 テスト区',
+    sandboxTopMeta: '🧪 先生テスト区 · 本番の生徒データには影響しません',
     sandboxTileDesc: 'Ms Chen と Mr. Morishita 専用の練習室。生徒データには影響しません。',
     sandboxBarTitle: '🧪 先生テスト体験区（本番の生徒データには影響しません）',
     sandboxAsStudent: '生徒として体験',
@@ -5772,10 +5874,26 @@ window.createDemoState = function () {
       $('siteTitleText').textContent = t('coverTitle') || state.settings.siteTitle || 'ONLINE PAL';
       const jpSchool = state.settings.schoolJP?.[lang] || '日本岩ヶ崎高校';
       const twSchool = state.settings.schoolTW?.[lang] || '基隆市立中山高中';
-      const kickerEl = $('brandKickerText');
-      if (kickerEl) kickerEl.textContent = `ISSUE 01 · 2026.12.14 — 2027.03.17 · ${jpSchool} × ${twSchool}`;
+      const schoolsEl = $('brandSchoolsText');
+      const issueEl = $('brandIssueText');
+      const sbBadge = $('sandboxBrandBadge');
+      if (sandboxMode) {
+        if (schoolsEl) schoolsEl.textContent = t('sandboxTopMeta');
+        if (issueEl) issueEl.textContent = 'Ms Chen × Mr. Morishita';
+        if (sbBadge) {
+          sbBadge.textContent = t('sandboxBrandTag');
+          sbBadge.hidden = false;
+        }
+      } else {
+        if (schoolsEl) schoolsEl.textContent = `${jpSchool} × ${twSchool}`;
+        if (issueEl) issueEl.textContent = 'ISSUE 01 · 2026.12.14 — 2027.03.17';
+        if (sbBadge) sbBadge.hidden = true;
+      }
       const tagEl = $('brandTaglineText');
-      if (tagEl) tagEl.textContent = t('coverTagline');
+      if (tagEl) {
+        tagEl.textContent = t('coverTagline');
+        tagEl.hidden = sandboxMode;
+      }
     }
   }
 
@@ -8370,6 +8488,7 @@ window.createDemoState = function () {
 
   function renderAll() {
     document.body.classList.toggle('is-cover', currentTab === 'cover');
+    document.body.classList.toggle('is-sandbox', sandboxMode);
     applyStaticI18n();
     updateHeaderUser();
     renderDemoBar();
