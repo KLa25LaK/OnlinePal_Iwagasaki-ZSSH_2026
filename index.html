@@ -1616,109 +1616,959 @@ body.is-cover #tab-cover.on {
   margin-top: 16px;
 }
 
-/* ===== 雜誌不對稱貼文拼貼牆 ===== */
-.posts-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
+/* ===== 連續明信片條列（超小間距如明信片冊／膠卷！）+ 右側三顆互動鍵 ===== */
+.posts-grid,
+.postcard-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 900px;
+  margin: 0 auto;
 }
-.posts-grid > .postcard { grid-column: span 6; }
-.posts-grid.collage > .postcard:nth-child(5n+1) { grid-column: span 12; }
-.posts-grid.collage > .postcard:nth-child(5n+2) { grid-column: span 7; }
-.posts-grid.collage > .postcard:nth-child(5n+3) { grid-column: span 5; }
-.posts-grid.collage > .postcard:nth-child(5n+4) { grid-column: span 5; }
-.posts-grid.collage > .postcard:nth-child(5n+5) { grid-column: span 7; }
-.posts-grid.single-col { grid-template-columns: 1fr; }
-.posts-grid.single-col > .postcard { grid-column: span 1 !important; }
+.posts-grid > .pc-row,
+.postcard-strip > .pc-row { width: 100%; }
 
-/* 6 種時尚明信片風格 × 4 種文字位置 */
-.postcard {
+.pc-row {
   position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+.pc-row > .postcard {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 右側三顆直向功能鍵（👍 點讚貼紙 / 💬 點開留言 / 🎙️ 線上想聊這個主題） */
+.pc-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 46px;
+  flex-shrink: 0;
+  padding: 4px 0;
+}
+.rail-btn {
+  position: relative;
+  width: 42px;
+  min-height: 40px;
+  padding: 4px 2px;
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transition: transform 0.14s, background 0.14s, box-shadow 0.14s;
+}
+.rail-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--ink);
+}
+.rail-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.rail-btn .r-ico {
+  font-size: 16px;
+  line-height: 1.05;
+}
+.rail-btn .r-cnt {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+.rail-btn.on {
+  background: var(--ink);
+  color: #fff;
+}
+.rail-btn.on .r-cnt { color: #FFE49E; }
+.rail-btn.rail-talk.on {
+  background: linear-gradient(135deg, #FFE8A3 0%, #FFD07B 100%);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.rail-btn.rail-talk.on .r-cnt { color: var(--ink); }
+.rail-btn.rail-comment.has-unread {
+  border-color: var(--accent);
+  background: #FFF3F0;
+}
+.rail-btn.rail-comment.has-unread::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1.5px solid #fff;
+}
+.rail-divider {
+  width: 24px;
+  height: 1.5px;
+  background: var(--line-strong);
+  margin: 1px 0;
+}
+.rail-btn.rail-mini {
+  width: 34px;
+  min-height: 28px;
+  border-width: 1.5px;
+  border-radius: 10px;
+  box-shadow: 0 1.5px 0 var(--ink);
+}
+.rail-btn.rail-mini .r-ico { font-size: 12.5px; }
+.rail-btn.rail-mini.locked-star { opacity: 0.55; border-style: dashed; }
+
+/* 點讚與情緒貼紙彈出小盤（點 👍 才展開，平常保持極簡乾淨！） */
+.rail-popover {
+  position: absolute;
+  right: 52px;
+  top: 4px;
+  z-index: 35;
+  width: min(330px, 78vw);
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 11px 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  animation: bubbleIn 0.16s ease;
+}
+.rail-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.rail-popover-close {
+  border: 1.5px solid var(--ink);
+  background: var(--bg);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.rail-popover-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* 個人照片日記：35mm 實體膠卷外框（支援直式膠卷 ⇄ 橫式膠卷！） */
+.diary-film-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 22px 0 12px;
+}
+.diary-film-header h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+}
+.film-dir-toggle {
+  display: inline-flex;
   background: var(--surface);
   border: 2px solid var(--ink);
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 3px 0 var(--ink);
-  transition: box-shadow 0.2s, transform 0.2s;
+  border-radius: 99px;
+  padding: 3px;
+  gap: 3px;
+  box-shadow: 0 2px 0 var(--ink);
 }
-.postcard:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+.film-dir-btn {
+  border: 0;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  transition: background 0.16s, color 0.16s;
+}
+.film-dir-btn.on {
+  background: var(--ink);
+  color: #FFE49E;
+}
 
+.diary-film-strip {
+  position: relative;
+  background: #1D1D22;
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 6px 0 var(--ink);
+}
+.diary-film-strip.vertical {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* 兩側真實 35mm 圓角齒孔（精準對應手繪草圖！） */
+.diary-film-strip.vertical::before,
+.diary-film-strip.vertical::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  width: 22px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='28'%3E%3Crect x='3' y='5' width='16' height='16' rx='5' fill='%23F7F6F2' fill-opacity='0.9'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-size: 22px 28px;
+}
+.diary-film-strip.vertical::before { left: 9px; }
+.diary-film-strip.vertical::after { right: 9px; }
+
+.diary-film-strip.horizontal {
+  padding: 38px 18px;
+  display: flex;
+  flex-direction: row;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.diary-film-strip.horizontal::before,
+.diary-film-strip.horizontal::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 22px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Crect x='5' y='3' width='16' height='16' rx='5' fill='%23F7F6F2' fill-opacity='0.9'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 28px 22px;
+}
+.diary-film-strip.horizontal::before { top: 8px; }
+.diary-film-strip.horizontal::after { bottom: 8px; }
+
+.film-frame-slot {
+  position: relative;
+  background: #121216;
+  border: 1.5px solid #35353F;
+  border-radius: 14px;
+  padding: 8px 10px 10px;
+}
+.diary-film-strip.horizontal .film-frame-slot {
+  flex: 0 0 min(680px, 86vw);
+  scroll-snap-align: center;
+}
+.film-frame-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #E2BE74;
+  margin-bottom: 6px;
+  padding: 0 2px;
+}
+.diary-film-strip .pc-rail .rail-btn {
+  background: #2A2A32;
+  color: #F6F4EF;
+  border-color: #545464;
+  box-shadow: 0 2px 0 #0A0A0D;
+}
+.diary-film-strip .pc-rail .rail-btn .r-cnt { color: #D8D4CC; }
+.diary-film-strip .pc-rail .rail-btn.on { background: #E2BE74; color: #161618; border-color: #E2BE74; }
+.diary-film-strip .pc-rail .rail-btn.on .r-cnt { color: #161618; }
+.diary-film-strip .pc-rail .rail-divider { background: #3D3D49; }
+
+/* ===== 24 種可愛明信片造型 × 8 種版面切法（含斜切、手繪波浪切！）===== */
+.postcard {
+  --pc-paper: #FFFFFF;
+  --pc-accent: #2E64B5;
+  --pc-line: rgba(46, 100, 181, 0.24);
+  --pc-ink: #1E1E24;
+  --pc-muted: #6C6B73;
+  position: relative;
+  background: var(--pc-paper);
+  color: var(--pc-ink);
+  border: 2.5px solid var(--pc-accent);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 0 rgba(22, 22, 24, 0.16);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.postcard:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(22, 22, 24, 0.12);
+}
+
+/* 1~6: 原本 6 種風格（100% 向下相容舊資料） */
 .pc-style-airmail {
+  --pc-paper: #FFFFFF;
+  --pc-accent: #2C5E73;
+  --pc-line: rgba(198, 93, 75, 0.26);
   padding: 7px;
   border: 2px solid var(--ink);
   background-image: repeating-linear-gradient(-45deg, #C65D4B 0 10px, #fff 10px 20px, #2C5E73 20px 30px, #fff 30px 40px);
 }
-.pc-style-airmail .pc-inner { background: #fff; padding: 18px; border-radius: 16px; }
-.pc-style-polaroid { background: #fff; padding: 18px 18px 22px; border: 2px solid var(--ink); }
-.pc-style-zine { background: #fff; border: 2.5px solid var(--ink); padding: 18px; }
-.pc-style-film {
-  background: #17171A;
-  color: #F3F0EA;
-  border: 2px solid var(--ink);
-  padding: 22px 18px;
-  background-image:
-    radial-gradient(rgba(255,255,255,0.5) 2.5px, transparent 3px),
-    radial-gradient(rgba(255,255,255,0.5) 2.5px, transparent 3px);
-  background-size: 20px 100%;
-  background-position: 0 7px, 0 calc(100% - 7px);
-}
-.pc-style-film .pc-comment, .pc-style-film .pc-answer-tag { color: #F0ECE4; }
-.pc-style-film .pc-answer-tag { background: rgba(255,255,255,0.08); border-left-color: #E2BE74; }
-.pc-style-film .pc-question { background: rgba(226,190,116,0.14); color: #F3D999; border-color: #E2BE74; }
-.pc-style-film .pc-footer { border-color: rgba(255,255,255,0.14); }
-.pc-style-film .stamp-btn { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2); }
-.pc-style-film .author-chip strong { color: #fff; }
-.pc-style-film .author-chip small { color: #AAA7A0; }
-.pc-style-film .comment-bubble { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); color: #fff; }
-.pc-style-washi {
-  background: #FCFBF7;
-  background-image: linear-gradient(rgba(61,107,89,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(61,107,89,0.07) 1px, transparent 1px);
-  background-size: 20px 20px;
-  border: 1px solid #D5DED8;
-  padding: 18px;
-}
-.pc-style-cloud { background: #fff; border: 1px solid var(--line); padding: 20px; }
+.pc-style-airmail .pc-inner { background: #fff; border-radius: 10px; overflow: hidden; }
 
-.pc-inner { display: flex; flex-direction: column; gap: 14px; }
-.pc-body-grid { display: grid; gap: 16px; align-items: stretch; }
-.pc-layout-bottom .pc-body-grid { grid-template-columns: 1fr; }
-.pc-layout-right .pc-body-grid { grid-template-columns: 1.25fr 1fr; }
-.pc-layout-left .pc-body-grid { grid-template-columns: 1fr 1.25fr; }
+.pc-style-polaroid {
+  --pc-paper: #FFFDF8;
+  --pc-accent: #3B3A37;
+  --pc-line: rgba(59, 58, 55, 0.18);
+  padding: 10px 10px 16px;
+  border: 2.5px solid #2B2A28;
+}
+.pc-style-zine {
+  --pc-paper: #FFFFFF;
+  --pc-accent: #161618;
+  --pc-line: rgba(22, 22, 24, 0.18);
+  border: 3px solid #161618;
+  box-shadow: 3px 3px 0 #161618;
+}
+.pc-style-film {
+  --pc-paper: #17171B;
+  --pc-accent: #E2BE74;
+  --pc-line: rgba(226, 190, 116, 0.24);
+  --pc-ink: #F5F2EA;
+  --pc-muted: #B6B1A6;
+  background: #17171B;
+  border: 2.5px solid #2F2F37;
+  padding: 16px 10px;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.5) 2.2px, transparent 2.8px),
+    radial-gradient(rgba(255,255,255,0.5) 2.2px, transparent 2.8px);
+  background-size: 18px 100%;
+  background-position: 0 5px, 0 calc(100% - 5px);
+}
+.pc-style-washi {
+  --pc-paper: #FBF9F2;
+  --pc-accent: #4E7A66;
+  --pc-line: rgba(78, 122, 102, 0.22);
+  background-color: #FBF9F2;
+  background-image:
+    linear-gradient(rgba(78,122,102,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(78,122,102,0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.pc-style-cloud {
+  --pc-paper: #F7FAFF;
+  --pc-accent: #3164C4;
+  --pc-line: rgba(49, 100, 196, 0.28);
+  border: 2.5px solid #3164C4;
+}
+
+/* 7~24: 全新 18 種設計師明信片造型（共 24 種！） */
+.pc-style-crimson {
+  --pc-paper: #FFF7F7;
+  --pc-accent: #C93B3B;
+  --pc-line: rgba(201, 59, 59, 0.28);
+  border: 2.5px solid #C93B3B;
+}
+.pc-style-butter {
+  --pc-paper: #FFFDF2;
+  --pc-accent: #E2A31B;
+  --pc-line: rgba(226, 163, 27, 0.34);
+  border: 2.5px solid #E2A31B;
+}
+.pc-style-sakura {
+  --pc-paper: #FFF5F8;
+  --pc-accent: #E06E96;
+  --pc-line: rgba(224, 110, 150, 0.26);
+  background: linear-gradient(135deg, #FFF5F8 0%, #FFEAF2 100%);
+  border: 2.5px solid #E06E96;
+}
+.pc-style-matcha {
+  --pc-paper: #F4F9F2;
+  --pc-accent: #4F7F48;
+  --pc-line: rgba(79, 127, 72, 0.25);
+  border: 2.5px solid #4F7F48;
+}
+.pc-style-keelung {
+  --pc-paper: #F1F8FC;
+  --pc-accent: #1F6F94;
+  --pc-line: rgba(31, 111, 148, 0.26);
+  background: linear-gradient(180deg, #F1F8FC 0%, #E4F2FA 100%);
+  border: 2.5px solid #1F6F94;
+}
+.pc-style-sunset {
+  --pc-paper: #FFF7EF;
+  --pc-accent: #DE6C38;
+  --pc-line: rgba(222, 108, 56, 0.26);
+  background: linear-gradient(135deg, #FFF7EF 0%, #FFEBD8 100%);
+  border: 2.5px solid #DE6C38;
+}
+.pc-style-lavender {
+  --pc-paper: #F8F5FF;
+  --pc-accent: #7A5CC7;
+  --pc-line: rgba(122, 92, 199, 0.25);
+  border: 2.5px solid #7A5CC7;
+}
+.pc-style-espresso {
+  --pc-paper: #FBF5EE;
+  --pc-accent: #734A30;
+  --pc-line: rgba(115, 74, 48, 0.25);
+  border: 2.5px solid #734A30;
+}
+.pc-style-mint {
+  --pc-paper: #F0FCF8;
+  --pc-accent: #2B9B7E;
+  --pc-line: rgba(43, 155, 126, 0.24);
+  background-image: radial-gradient(rgba(43,155,126,0.14) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  border: 2.5px solid #2B9B7E;
+}
+.pc-style-ticket {
+  --pc-paper: #FCF6E8;
+  --pc-accent: #A96B2B;
+  --pc-line: rgba(169, 107, 43, 0.26);
+  border: 2.5px dashed #A96B2B;
+  box-shadow: inset 0 0 0 4px #FCF6E8, inset 0 0 0 5.5px rgba(169,107,43,0.35);
+}
+.pc-style-stamp {
+  --pc-paper: #FFFFFF;
+  --pc-accent: #B3435E;
+  --pc-line: rgba(179, 67, 94, 0.24);
+  padding: 6px;
+  border: 3px dotted #B3435E;
+  background: #FFF9FA;
+}
+.pc-style-stamp .pc-inner { border: 1.5px solid rgba(179,67,94,0.35); border-radius: 10px; overflow: hidden; }
+.pc-style-grid_pink {
+  --pc-paper: #FFF7FA;
+  --pc-accent: #D95F8C;
+  --pc-line: rgba(217, 95, 140, 0.24);
+  background-color: #FFF7FA;
+  background-image:
+    linear-gradient(rgba(217,95,140,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217,95,140,0.1) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 2.5px solid #D95F8C;
+}
+.pc-style-notebook {
+  --pc-paper: #FFFEFA;
+  --pc-accent: #3F6396;
+  --pc-line: rgba(63, 99, 150, 0.24);
+  border: 2.5px solid #3F6396;
+  box-shadow: inset 10px 0 0 #E95757, inset 12px 0 0 #FFFEFA;
+  padding-left: 10px;
+}
+.pc-style-midnight {
+  --pc-paper: #191E36;
+  --pc-accent: #F0C76E;
+  --pc-line: rgba(240, 199, 110, 0.25);
+  --pc-ink: #F4F5FA;
+  --pc-muted: #AEB6D4;
+  background: radial-gradient(circle at 82% 20%, rgba(240,199,110,0.16), transparent 45%), #191E36;
+  border: 2.5px solid #F0C76E;
+}
+.pc-style-sage_stripe {
+  --pc-paper: #F7FAF6;
+  --pc-accent: #4D7C5F;
+  --pc-line: rgba(77, 124, 95, 0.24);
+  background-image: repeating-linear-gradient(90deg, rgba(77,124,95,0.07) 0 14px, transparent 14px 28px);
+  border: 2.5px solid #4D7C5F;
+}
+.pc-style-peach_dot {
+  --pc-paper: #FFF7F2;
+  --pc-accent: #E27A53;
+  --pc-line: rgba(226, 122, 83, 0.26);
+  background-image: radial-gradient(rgba(226,122,83,0.18) 2px, transparent 2px);
+  background-size: 18px 18px;
+  border: 2.5px solid #E27A53;
+}
+.pc-style-denim {
+  --pc-paper: #233856;
+  --pc-accent: #F2D08B;
+  --pc-line: rgba(242, 208, 139, 0.28);
+  --pc-ink: #F5F7FA;
+  --pc-muted: #BAC8DC;
+  background: #233856;
+  border: 2.5px dashed #F2D08B;
+  box-shadow: inset 0 0 0 3px #233856;
+}
+.pc-style-gold_foil {
+  --pc-paper: #FFFBF1;
+  --pc-accent: #B88A2C;
+  --pc-line: rgba(184, 138, 44, 0.28);
+  border: 3px double #B88A2C;
+  box-shadow: inset 0 0 0 4px #FFFBF1, inset 0 0 0 5.5px #DFC178;
+}
+
+/* 深色主題專用細節（film / midnight / denim） */
+.pc-style-film .pc-answer-tag,
+.pc-style-midnight .pc-answer-tag,
+.pc-style-denim .pc-answer-tag {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--pc-ink);
+}
+.pc-style-film .pc-question,
+.pc-style-midnight .pc-question,
+.pc-style-denim .pc-question {
+  background: rgba(240, 199, 110, 0.16);
+  color: #FFE49E;
+  border-color: #F0C76E;
+}
+.pc-style-film .pc-paper-author strong,
+.pc-style-midnight .pc-paper-author strong,
+.pc-style-denim .pc-paper-author strong { color: #FFFFFF; }
+
+.pc-inner { display: flex; flex-direction: column; }
+
+/* 8 種切分版面核心結構 */
+.pc-body-grid {
+  position: relative;
+  display: grid;
+  align-items: stretch;
+  min-height: 230px;
+}
+
+/* 1. 左圖右字（對應草圖一藍色卡片！） */
+.pc-layout-right .pc-body-grid {
+  grid-template-columns: 1.08fr 1fr;
+}
+.pc-layout-right .media-col {
+  padding: 10px 0 10px 10px;
+}
+.pc-layout-right .media-stage {
+  height: 100%;
+  border: 2px solid var(--pc-accent);
+  border-radius: 10px;
+}
+
+/* 2. 左字右圖 */
+.pc-layout-left .pc-body-grid {
+  grid-template-columns: 1fr 1.08fr;
+}
 .pc-layout-left .pc-text-col { order: -1; }
-.pc-layout-overlay .pc-body-grid { position: relative; display: block; }
+.pc-layout-left .media-col {
+  padding: 10px 10px 10px 0;
+}
+.pc-layout-left .media-stage {
+  height: 100%;
+  border: 2px solid var(--pc-accent);
+  border-radius: 10px;
+}
+
+/* 3. 斜切・右圖（對應草圖一紅色卡片：左字 ／ 右斜切照片！） */
+.pc-layout-diag_r .pc-body-grid {
+  display: flex;
+  flex-direction: row-reverse;
+  min-height: 245px;
+}
+.pc-layout-diag_r .pc-text-col {
+  flex: 0 0 52%;
+  padding: 14px 36px 14px 16px;
+  z-index: 2;
+}
+.pc-layout-diag_r .media-col {
+  position: relative;
+  flex: 1;
+  margin-left: -42px;
+  padding: 0;
+}
+.pc-layout-diag_r .media-stage {
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 245px;
+  border-radius: 0;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+}
+.pc-layout-diag_r .circle-strip { display: none; }
+.pc-layout-diag_r .movie-badge,
+.pc-layout-wave_l .movie-badge { left: auto; right: 10px; }
+
+/* 4. 斜切・左圖（左斜切照片 ＼ 右字） */
+.pc-layout-diag_l .pc-body-grid {
+  display: flex;
+  flex-direction: row;
+  min-height: 245px;
+}
+.pc-layout-diag_l .media-col {
+  position: relative;
+  flex: 1;
+  margin-right: -42px;
+  padding: 0;
+}
+.pc-layout-diag_l .media-stage {
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 245px;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+}
+.pc-layout-diag_l .pc-text-col {
+  flex: 0 0 52%;
+  padding: 14px 16px 14px 36px;
+  z-index: 2;
+}
+.pc-layout-diag_l .circle-strip { display: none; }
+
+/* 斜切彩色裝飾線 SVG */
+.pc-cut-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* 5. 波浪・左圖（對應草圖一黃色卡片：左照片 ～ 右手繪波浪信箋！） */
+.pc-layout-wave_r .pc-body-grid {
+  grid-template-columns: 1.06fr 1fr;
+  min-height: 245px;
+}
+.pc-layout-wave_r .media-col {
+  position: relative;
+  padding: 0;
+}
+.pc-layout-wave_r .media-stage {
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 245px;
+  border-radius: 0;
+}
+.pc-layout-wave_r .circle-strip { display: none; }
+
+/* 6. 波浪・右圖（左手繪波浪信箋 ～ 右照片） */
+.pc-layout-wave_l .pc-body-grid {
+  grid-template-columns: 1fr 1.06fr;
+  min-height: 245px;
+}
+.pc-layout-wave_l .pc-text-col { order: -1; }
+.pc-layout-wave_l .media-col {
+  position: relative;
+  padding: 0;
+}
+.pc-layout-wave_l .media-stage {
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 245px;
+  border-radius: 0;
+}
+.pc-layout-wave_l .circle-strip { display: none; }
+
+.pc-wave-svg {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 34px;
+  height: calc(100% + 2px);
+  z-index: 6;
+  pointer-events: none;
+}
+.pc-wave-svg.on-right { right: -2px; }
+.pc-wave-svg.on-left { left: -2px; transform: scaleX(-1); }
+
+/* 7. 上圖下字（經典拍立得） */
+.pc-layout-bottom .pc-body-grid { grid-template-columns: 1fr; }
+.pc-layout-bottom .media-col { padding: 10px 10px 0; }
+.pc-layout-bottom .media-stage {
+  border: 2px solid var(--pc-accent);
+  border-radius: 10px;
+}
+
+/* 8~12. 文字直接寫在圖片裡面（5 種滿版雜誌／電影字幕／側邊漸層／居中詩意款！） */
+.pc-layout-overlay .pc-body-grid,
+.pc-layout-photo_bottom .pc-body-grid,
+.pc-layout-photo_top .pc-body-grid,
+.pc-layout-photo_side .pc-body-grid,
+.pc-layout-photo_center .pc-body-grid {
+  position: relative;
+  display: block;
+}
+.pc-layout-overlay .media-stage,
+.pc-layout-photo_bottom .media-stage,
+.pc-layout-photo_top .media-stage,
+.pc-layout-photo_side .media-stage,
+.pc-layout-photo_center .media-stage {
+  border-radius: 0;
+  aspect-ratio: 4 / 3;
+  min-height: 290px;
+}
+.postcard.pc-photo-portrait.pc-layout-overlay .media-stage,
+.postcard.pc-photo-portrait.pc-layout-photo_bottom .media-stage,
+.postcard.pc-photo-portrait.pc-layout-photo_top .media-stage,
+.postcard.pc-photo-portrait.pc-layout-photo_side .media-stage,
+.postcard.pc-photo-portrait.pc-layout-photo_center .media-stage {
+  aspect-ratio: 3 / 4;
+  max-height: 480px;
+}
+
+/* 8. 圖內・毛玻璃底卡 */
 .pc-layout-overlay .pc-text-col {
   position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
   z-index: 6;
-  background: rgba(255, 255, 255, 0.93);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
-  color: var(--ink) !important;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
+  color: #161618 !important;
+  padding: 12px 14px;
+  border: 2px solid var(--pc-accent);
+  border-radius: 12px;
   max-height: 60%;
   overflow-y: auto;
 }
-.pc-layout-overlay .pc-text-col .pc-comment { color: var(--ink) !important; }
+.pc-layout-overlay .pc-text-col .pc-comment,
+.pc-layout-overlay .pc-paper-author strong { color: #161618 !important; }
 
-/* 媒體與圓框拼貼縮圖 */
-.media-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+/* 9. 圖內・電影底部字幕（文字直接浮在照片底部柔黑漸層上） */
+.pc-layout-photo_bottom .pc-text-col {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  padding: 36px 20px 16px;
+  background: linear-gradient(180deg, rgba(14,14,18,0) 0%, rgba(14,14,18,0.68) 38%, rgba(14,14,18,0.88) 100%);
+  color: #FFFFFF;
+}
+.pc-layout-photo_bottom .pc-paper-meta { border-bottom-color: rgba(255,255,255,0.28); }
+.pc-layout-photo_bottom .pc-paper-author strong,
+.pc-layout-photo_bottom .pc-comment { color: #FFFFFF; text-shadow: 0 1px 4px rgba(0,0,0,0.45); line-height: 1.65; }
+.pc-layout-photo_bottom .pc-paper-author small { color: rgba(255,255,255,0.78); }
+.pc-layout-photo_bottom .pc-mini-badge { border-color: rgba(255,255,255,0.65); color: #fff; }
+.pc-layout-photo_bottom .pc-answer-tag { background: rgba(255,255,255,0.16); border-left-color: #FFE49E; color: #fff; }
+.pc-layout-photo_bottom .pc-question { background: rgba(255,228,158,0.22); border-left-color: #FFE49E; color: #FFF5D6; }
+.pc-layout-photo_bottom .movie-controls { bottom: auto; top: 8px; left: auto; right: 8px; }
+.pc-layout-photo_bottom .slide-caption { bottom: auto; top: 44px; }
+
+/* 10. 圖內・雜誌頂部標題（文字浮在照片上方天空／留白處） */
+.pc-layout-photo_top .pc-text-col {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 6;
+  padding: 16px 20px 38px;
+  background: linear-gradient(0deg, rgba(14,14,18,0) 0%, rgba(14,14,18,0.65) 42%, rgba(14,14,18,0.86) 100%);
+  color: #FFFFFF;
+}
+.pc-layout-photo_top .pc-paper-meta { border-bottom-color: rgba(255,255,255,0.28); }
+.pc-layout-photo_top .pc-paper-author strong,
+.pc-layout-photo_top .pc-comment { color: #FFFFFF; text-shadow: 0 1px 4px rgba(0,0,0,0.45); line-height: 1.65; }
+.pc-layout-photo_top .pc-paper-author small { color: rgba(255,255,255,0.78); }
+.pc-layout-photo_top .pc-mini-badge { border-color: rgba(255,255,255,0.65); color: #fff; }
+.pc-layout-photo_top .pc-answer-tag { background: rgba(255,255,255,0.16); border-left-color: #FFE49E; color: #fff; }
+.pc-layout-photo_top .pc-question { background: rgba(255,228,158,0.22); border-left-color: #FFE49E; color: #FFF5D6; }
+.pc-layout-photo_top .movie-badge { top: auto; bottom: 44px; }
+
+/* 11. 圖內・側邊柔霧漸層（整張照片滿版延伸在文字後面！） */
+.pc-layout-photo_side .pc-text-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 52%;
+  z-index: 6;
+  padding: 16px 18px 46px 32px;
+  background: linear-gradient(90deg, rgba(16,16,22,0) 0%, rgba(16,16,22,0.72) 22%, rgba(16,16,22,0.88) 100%);
+  color: #FFFFFF;
+  overflow-y: auto;
+}
+.pc-layout-photo_side .pc-paper-meta { border-bottom-color: rgba(255,255,255,0.28); }
+.pc-layout-photo_side .pc-paper-author strong,
+.pc-layout-photo_side .pc-comment { color: #FFFFFF; text-shadow: 0 1px 4px rgba(0,0,0,0.45); line-height: 1.68; }
+.pc-layout-photo_side .pc-paper-author small { color: rgba(255,255,255,0.78); }
+.pc-layout-photo_side .pc-mini-badge { border-color: rgba(255,255,255,0.65); color: #fff; }
+.pc-layout-photo_side .pc-answer-tag { background: rgba(255,255,255,0.16); border-left-color: #FFE49E; color: #fff; }
+.pc-layout-photo_side .pc-question { background: rgba(255,228,158,0.22); border-left-color: #FFE49E; color: #FFF5D6; }
+.pc-layout-photo_side .movie-controls { width: 46%; right: auto; }
+
+/* 12. 圖內・中央詩意明信片（文青 IG 封面感！） */
+.pc-layout-photo_center .pc-text-col {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 44px 28px 50px;
+  background: radial-gradient(circle at center, rgba(14,14,20,0.58) 0%, rgba(14,14,20,0.34) 100%);
+  color: #FFFFFF;
+}
+.pc-layout-photo_center .pc-paper-meta {
+  justify-content: center;
+  border-bottom: 1px solid rgba(255,255,255,0.38);
+  padding-bottom: 6px;
+}
+.pc-layout-photo_center .pc-paper-author strong,
+.pc-layout-photo_center .pc-comment {
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.55);
+  max-width: 520px;
+  line-height: 1.72;
+  font-weight: 600;
+}
+.pc-layout-photo_center .pc-paper-author small { color: rgba(255,255,255,0.82); }
+.pc-layout-photo_center .pc-mini-badge { border-color: rgba(255,255,255,0.75); color: #fff; }
+.pc-layout-photo_center .pc-answer-tag { background: rgba(255,255,255,0.18); border-left: 0; border-radius: 99px; padding: 4px 12px; color: #fff; }
+.pc-layout-photo_center .pc-question { margin-top: 6px; background: rgba(255,228,158,0.24); border-left: 0; border-radius: 99px; padding: 5px 14px; color: #FFF5D6; }
+.pc-layout-photo_center .slide-caption { bottom: auto; top: 10px; }
+
+/* 明信片內部信箋橫線 ＋ 直接印在明信片上的名字與日期（免頂部厚重標題列！） */
+.pc-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 16px;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 27px,
+    var(--pc-line) 27px 28.5px
+  );
+  background-position: 0 42px;
+}
+.pc-paper-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--pc-line);
+}
+.pc-paper-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.pc-paper-author strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--pc-ink);
+  line-height: 1.2;
+}
+.pc-paper-author small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--pc-muted);
+}
+.pc-paper-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.pc-mini-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 1.5px solid var(--pc-accent);
+  color: var(--pc-accent);
+  background: transparent;
+}
+.pc-answer-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--pc-ink);
+  background: rgba(22, 22, 24, 0.05);
+  border-left: 3px solid var(--pc-accent);
+  padding: 4px 8px;
+  border-radius: 0 6px 6px 0;
+}
+.pc-comment {
+  margin: 0;
+  font-size: 14px;
+  line-height: 28.5px;
+  color: var(--pc-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.pc-question {
+  margin-top: auto;
+  background: rgba(226, 163, 27, 0.14);
+  border-left: 3px solid var(--pc-accent);
+  border-radius: 0 8px 8px 0;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--pc-ink);
+}
+
+/* 媒體與圓框拼貼縮圖（自動偵測直式／橫式照片，不裁頭、不留黑邊！） */
+.media-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .media-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   background: #1C1C20;
   user-select: none;
 }
-.pc-layout-overlay .media-stage { aspect-ratio: 4 / 4.2; min-height: 300px; }
-.circle-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.stage-blur-bg {
+  position: absolute;
+  inset: -18px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.84) saturate(1.15);
+  transform: scale(1.08);
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.media-stage.has-blur-bg .stage-blur-bg { opacity: 1; }
+.slide-layer.fit-contain { object-fit: contain !important; }
+
+/* 直式照片自動優雅調框（3:4 直立比例，保留完整人像與食物不裁切！） */
+.postcard.pc-photo-portrait.pc-layout-right .pc-body-grid { grid-template-columns: 0.78fr 1.22fr; }
+.postcard.pc-photo-portrait.pc-layout-left .pc-body-grid { grid-template-columns: 1.22fr 0.78fr; }
+.postcard.pc-photo-portrait.pc-layout-right .media-stage,
+.postcard.pc-photo-portrait.pc-layout-left .media-stage {
+  aspect-ratio: 3 / 4;
+  max-height: 360px;
+}
+.postcard.pc-photo-portrait.pc-layout-wave_r .pc-body-grid { grid-template-columns: 0.82fr 1.18fr; min-height: 300px; }
+.postcard.pc-photo-portrait.pc-layout-wave_l .pc-body-grid { grid-template-columns: 1.18fr 0.82fr; min-height: 300px; }
+.postcard.pc-photo-portrait.pc-layout-wave_r .media-stage,
+.postcard.pc-photo-portrait.pc-layout-wave_l .media-stage,
+.postcard.pc-photo-portrait.pc-layout-diag_r .media-stage,
+.postcard.pc-photo-portrait.pc-layout-diag_l .media-stage {
+  min-height: 300px;
+  max-height: 380px;
+}
+.postcard.pc-photo-portrait.pc-layout-bottom .media-stage {
+  aspect-ratio: 3 / 4;
+  max-height: 420px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.pc-layout-overlay .media-stage { aspect-ratio: 4 / 3.8; min-height: 290px; }
+.postcard.pc-photo-portrait.pc-layout-overlay .media-stage { aspect-ratio: 3 / 4; max-height: 480px; }
+.circle-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 0 2px; }
 .circle-thumb {
-  width: 48px;
-  height: 48px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   overflow: hidden;
   border: 2px solid var(--line);
@@ -1727,8 +2577,83 @@ body.is-cover #tab-cover.on {
   transition: transform 0.16s, border-color 0.16s;
   flex-shrink: 0;
 }
-.circle-thumb.on { border-color: var(--ink); transform: scale(1.06); }
+.circle-thumb.on { border-color: var(--pc-accent); transform: scale(1.06); }
 .circle-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Studio 24 種風格色票選擇器 */
+.style-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 230px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+.style-opt-btn {
+  border: 1.5px solid var(--ink);
+  border-radius: 11px;
+  background: #fff;
+  padding: 6px 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+  transition: transform 0.12s, background 0.12s;
+}
+.style-opt-btn:hover { transform: translateY(-1px); }
+.style-opt-btn.on {
+  background: var(--ink);
+  color: #fff;
+}
+.style-swatch {
+  width: 28px;
+  height: 18px;
+  border-radius: 6px;
+  border: 2px solid var(--sw-accent, #161618);
+  background: var(--sw-bg, #fff);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
+}
+
+/* 點 💬 彈出的專屬留言視窗 */
+.comments-modal-wrap {
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cm-post-ref {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+.cm-post-thumb {
+  width: 68px;
+  height: 52px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  background: var(--surface-alt);
+  flex-shrink: 0;
+}
+.cm-post-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cm-reactions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 14px;
+}
 
 .slide-layer {
   position: absolute;
@@ -1786,9 +2711,7 @@ body.is-cover #tab-cover.on {
 .author-chip strong { display: block; font-size: 14px; font-weight: 700; line-height: 1.2; }
 .author-chip small { display: block; font-size: 11px; color: var(--muted); }
 
-.pc-text-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.pc-answer-tag { font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--bg); border-left: 2.5px solid var(--ink); padding: 6px 10px; }
-.pc-comment { margin: 0; font-size: 14px; line-height: 1.72; white-space: pre-wrap; word-break: break-word; }
+/* （明信片信箋橫線 .pc-text-col / .pc-answer-tag / .pc-comment / .pc-question 均定義於上方新版明信片區塊） */
 
 /* ===== 4 種時尚文字動態特效（配合照片與影片在旁邊動起來！）===== */
 .pc-comment.ta-typewriter::after {
@@ -1872,7 +2795,6 @@ body.is-cover #tab-cover.on {
 @media (max-width: 820px) {
   .moments-welcome { grid-template-columns: 1fr; padding: 18px; }
 }
-.pc-question { margin-top: auto; background: var(--gold-soft); border-left: 3px solid var(--gold); padding: 8px 12px; font-size: 13.5px; font-weight: 700; color: #6B5018; }
 
 .pc-footer { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 9px; }
 .stamps-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -2145,13 +3067,53 @@ body.is-cover #tab-cover.on {
 .loading-spin { width: 26px; height: 26px; margin: 0 auto 10px; border: 2px solid var(--line); border-top-color: var(--ink); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ===== 響應式：平板維持一畫面，手機每塊滿版往下滑！===== */
+/* 響應式微調：小螢幕維持明信片俐落與右側鍵不擠壓 */
 @media (max-width: 960px) {
   .studio-grid { grid-template-columns: 1fr; }
   .preview-sticky { position: static; }
-  .posts-grid.collage > .postcard { grid-column: span 12 !important; }
-  .pc-layout-right .pc-body-grid, .pc-layout-left .pc-body-grid { grid-template-columns: 1fr; }
-  .pc-layout-left .pc-text-col { order: 0; }
+  .style-picker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .pc-layout-right .pc-body-grid,
+  .pc-layout-left .pc-body-grid,
+  .pc-layout-wave_r .pc-body-grid,
+  .pc-layout-wave_l .pc-body-grid {
+    grid-template-columns: 1fr;
+  }
+  .pc-layout-left .pc-text-col,
+  .pc-layout-wave_l .pc-text-col { order: 0; }
+  .pc-layout-right .media-col,
+  .pc-layout-left .media-col { padding: 10px 10px 0; }
+  .pc-layout-diag_r .pc-body-grid,
+  .pc-layout-diag_l .pc-body-grid {
+    flex-direction: column;
+  }
+  .pc-layout-diag_r .media-col,
+  .pc-layout-diag_l .media-col {
+    margin: 0;
+    padding: 0;
+  }
+  .pc-layout-diag_r .media-stage,
+  .pc-layout-diag_l .media-stage {
+    clip-path: none;
+    min-height: 200px;
+  }
+  .pc-layout-diag_r .pc-text-col,
+  .pc-layout-diag_l .pc-text-col {
+    flex: auto;
+    padding: 12px 14px;
+  }
+  .pc-cut-svg,
+  .pc-wave-svg { display: none; }
+  .pc-layout-photo_side .pc-text-col { width: 68%; padding: 12px 14px 44px 20px; }
+  .pc-rail { width: 38px; gap: 5px; }
+  .rail-btn { width: 36px; min-height: 34px; border-radius: 10px; }
+  .rail-btn .r-ico { font-size: 14px; }
+  .diary-film-strip.vertical { padding: 12px 26px; }
+  .diary-film-strip.vertical::before,
+  .diary-film-strip.vertical::after { width: 16px; background-size: 16px 24px; }
+  .diary-film-strip.vertical::before { left: 5px; }
+  .diary-film-strip.vertical::after { right: 5px; }
 }
 
 /* 平板尺寸（768px ~ 1024px）：微調比例確保 4 塊一樣在同一個畫面裡 */
@@ -2612,12 +3574,30 @@ window.I18N = {
     pausedInRelay: '已暫停（不抽籤）',
     photoCaptionPh: '這張照片的小字幕（選填）',
     step2Style: '挑選明信片風格 & 文字位置',
-    cardStyleLabel: '明信片外觀（6 種風格）',
-    textPosLabel: '文字要放哪裡？（照片和影片都能搭！）',
-    posRight: '右邊',
-    posLeft: '左邊',
-    posBottom: '下方',
-    posOverlay: '畫面中央',
+    cardStyleLabel: '明信片造型（24 種可愛風格）',
+    textPosLabel: '版面切分與文字位置（12 種：7 種分欄 ＋ 5 種文字寫在圖片裡！）',
+    posRight: '左圖右字',
+    posLeft: '左字右圖',
+    posDiagR: '斜切・右圖',
+    posDiagL: '斜切・左圖',
+    posWaveR: '波浪・左圖',
+    posWaveL: '波浪・右圖',
+    posBottom: '上圖下字',
+    posOverlay: '圖內・毛玻璃',
+    posPhotoBottom: '圖內・底字幕',
+    posPhotoTop: '圖內・上標題',
+    posPhotoSide: '圖內・側邊字',
+    posPhotoCenter: '圖內・居中字',
+    filmDirVertical: '🎞️ 直式膠卷',
+    filmDirHorizontal: '🎞️ 橫式膠卷',
+    diaryFilmTitle: '個人紀錄膠卷',
+    railReactTip: '點讚與情緒貼紙',
+    railCommentTip: '點進去查看／寫留言',
+    railTalkTip: '想要在線上見面聊這個主題',
+    railSpotlightTip: '推上封面精選時刻',
+    commentsModalTitle: '💬 留言與互動',
+    noCommentsYet: '目前還沒有留言，快來搶頭香跟對方打招呼吧！',
+    reactionsSummary: '大家按的表情貼',
     step3Movie: '照片變影片特效（2 張以上啟用）',
     fxLabel: '轉場動畫風格（6 種）',
     speedLabel: '播放速度',
@@ -2695,14 +3675,32 @@ window.I18N = {
     statusDone: '✅ 已完成',
     statusTodo: '⏳ 未交',
 
-    // 6 種卡片風格
+    // 24 種可愛明信片造型
     styles: {
       airmail: '航空明信片',
       polaroid: '復古拍立得',
       zine: '日系可愛誌',
       film: '底片膠捲',
       washi: '和紙手帳',
-      cloud: '雲朵極簡'
+      cloud: '天空藍框',
+      crimson: '紅磚信箋',
+      butter: '奶油暖陽',
+      sakura: '櫻花粉箋',
+      matcha: '宇治抹茶',
+      keelung: '基隆海風',
+      sunset: '橘子夕陽',
+      lavender: '薰衣草霧',
+      espresso: '咖啡館',
+      mint: '薄荷蘇打',
+      ticket: '車票存根',
+      stamp: '郵票齒孔',
+      grid_pink: '粉紅方格',
+      notebook: '校園筆記',
+      midnight: '星空夜色',
+      sage_stripe: '野餐條紋',
+      peach_dot: '蜜桃點點',
+      denim: '丹寧縫線',
+      gold_foil: '金箔典藏'
     },
     // 6 種影片特效
     effects: {
@@ -2869,6 +3867,10 @@ window.I18N = {
     autoLastDoneHint: '✅ 你上次已完成第 {r} 輪信札',
     autoAdminModeNote: '✨ 已啟用「自動拆信箱」模式：第 1 輪現已開放，之後每批學生只要上一批有人寄信即可自動拆信配對，老師不需每次手動按下一輪！（寒假／段考只需按「☕ 休兵模式」即可暫停）',
     autoPausedNotice: '☕ 目前你的友伴信札配對已暫停，可隨時到「照片日記」分享日常喔！',
+    relayPartnerPostHeading: '💌 你這輪要回覆的友伴信札',
+    relayLockedTitle: '🔒 完成這輪回覆後，立即解鎖全部 5 條故事線！',
+    relayLockedSub: '為了讓你用最真實的想法回應對方，送出你的信札前只會顯示你要回覆的對象；一送出就能暢看大家全部的 5 條故事線喔！',
+    relayLockedBeforeFlip: '先點上方「✉️ 拆開我的友伴信札！」看看這輪是哪位朋友寄信給你，送出回覆後就會解鎖全部 5 條故事線！',
     sandboxTileDesc: 'Ms Chen × Mr. Morishita 專屬練習室，不影響正式學生資料。',
     sandboxBarTitle: '🧪 老師測試區（不影響正式 15 位學生）',
     sandboxAsStudent: '體驗學生身分',
@@ -3071,12 +4073,30 @@ window.I18N = {
     pausedInRelay: 'Paused (Skip Draw)',
     photoCaptionPh: 'Short caption for this photo (optional)',
     step2Style: 'Postcard Style & Text Position',
-    cardStyleLabel: 'Card Theme (6 cute styles)',
-    textPosLabel: 'Where should the text go? (Works for photo & movie!)',
-    posRight: 'Right',
-    posLeft: 'Left',
-    posBottom: 'Bottom',
-    posOverlay: 'Center Overlay',
+    cardStyleLabel: 'Postcard Theme (24 cute designs)',
+    textPosLabel: 'Layout & Text Position (12 styles: 7 split + 5 text inside photo!)',
+    posRight: 'Photo Left',
+    posLeft: 'Photo Right',
+    posDiagR: 'Diagonal · R',
+    posDiagL: 'Diagonal · L',
+    posWaveR: 'Wave · L',
+    posWaveL: 'Wave · R',
+    posBottom: 'Top Photo',
+    posOverlay: 'In-Photo Glass',
+    posPhotoBottom: 'In-Photo Bottom',
+    posPhotoTop: 'In-Photo Top',
+    posPhotoSide: 'In-Photo Side',
+    posPhotoCenter: 'In-Photo Center',
+    filmDirVertical: '🎞️ Vertical Film',
+    filmDirHorizontal: '🎞️ Horizontal Film',
+    diaryFilmTitle: 'Personal Memory Film Roll',
+    railReactTip: 'Like & Mood Stickers',
+    railCommentTip: 'Tap to read & write comments',
+    railTalkTip: 'Want to talk about this online!',
+    railSpotlightTip: 'Feature on Cover Spotlight',
+    commentsModalTitle: '💬 Comments & Reactions',
+    noCommentsYet: 'No comments yet — be the first to say hi!',
+    reactionsSummary: 'Reactions from friends',
     step3Movie: 'Photo-to-Video Effects (for 2+ photos)',
     fxLabel: 'Transition Effect (6 styles)',
     speedLabel: 'Playback Speed',
@@ -3157,7 +4177,25 @@ window.I18N = {
       zine: 'Kawaii Zine',
       film: 'Film Strip',
       washi: 'Washi Diary',
-      cloud: 'Cloud Minimal'
+      cloud: 'Sky Blue',
+      crimson: 'Crimson Ink',
+      butter: 'Sunny Butter',
+      sakura: 'Sakura Pink',
+      matcha: 'Uji Matcha',
+      keelung: 'Keelung Sea',
+      sunset: 'Sunset Glow',
+      lavender: 'Lavender Mist',
+      espresso: 'Cafe Latte',
+      mint: 'Mint Soda',
+      ticket: 'Train Ticket',
+      stamp: 'Postage Stamp',
+      grid_pink: 'Pink Grid',
+      notebook: 'Campus Note',
+      midnight: 'Midnight Sky',
+      sage_stripe: 'Sage Stripe',
+      peach_dot: 'Peach Dots',
+      denim: 'Denim Stitch',
+      gold_foil: 'Gold Foil'
     },
     effects: {
       cinema: 'Slow Cinema',
@@ -3322,6 +4360,10 @@ window.I18N = {
     autoLastDoneHint: '✅ Last completed: Round {r}',
     autoAdminModeNote: '✨ Auto-Mailbox Mode is ON: Round 1 is open now, and each batch automatically unlocks as soon as letters arrive — no manual “Next Round” clicks needed! (Use Break Mode anytime for holidays.)',
     autoPausedNotice: '☕ Your Dear Pal matching is currently paused. Feel free to post in Photo Diary anytime!',
+    relayPartnerPostHeading: '💌 The Letter You Are Replying To',
+    relayLockedTitle: '🔒 Submit your reply to unlock all 5 story threads!',
+    relayLockedSub: 'While it’s your turn, you only see the friend you’re replying to. As soon as you post your card, all 5 story threads open up!',
+    relayLockedBeforeFlip: 'Tap “✉️ Open My Dear Pal Letter!” above to meet your partner first. After you reply, all 5 story threads unlock!',
     sandboxTileDesc: 'Private test room for Ms Chen & Mr. Morishita. Student data stays untouched.',
     sandboxBarTitle: '🧪 TEACHER SANDBOX (Isolated — real student data is safe)',
     sandboxAsStudent: 'Try as Student',
@@ -3523,12 +4565,30 @@ window.I18N = {
     pausedInRelay: '一時停止（抽選外）',
     photoCaptionPh: 'この写真のひとこと（任意）',
     step2Style: 'はがきデザイン ＆ 文字の位置',
-    cardStyleLabel: 'カードスタイル（6種類）',
-    textPosLabel: '文字の位置（写真もムービーもOK！）',
-    posRight: '右がわ',
-    posLeft: '左がわ',
-    posBottom: '下',
-    posOverlay: 'まんなか重ね',
+    cardStyleLabel: 'はがきデザイン（24種類）',
+    textPosLabel: 'レイアウト＆文字配置（12種類：分割7種＋写真の中に文字5種！）',
+    posRight: '左写真・右文',
+    posLeft: '左文・右写真',
+    posDiagR: 'ななめ・右写真',
+    posDiagL: 'ななめ・左写真',
+    posWaveR: 'ウェーブ・左',
+    posWaveL: 'ウェーブ・右',
+    posBottom: '上写真・下文',
+    posOverlay: '写真内・すりガラス',
+    posPhotoBottom: '写真内・下字幕',
+    posPhotoTop: '写真内・上タイトル',
+    posPhotoSide: '写真内・右サイド',
+    posPhotoCenter: '写真内・中央',
+    filmDirVertical: '🎞️ 縦フィルム',
+    filmDirHorizontal: '🎞️ 横フィルム',
+    diaryFilmTitle: '個人メモリーフィルム',
+    railReactTip: 'いいね＆リアクション',
+    railCommentTip: 'タップしてコメントを見る・書く',
+    railTalkTip: 'オンライン交流会で話したいテーマ',
+    railSpotlightTip: '表紙ピックアップ特集へ',
+    commentsModalTitle: '💬 コメント＆リアクション',
+    noCommentsYet: 'まだコメントがありません。最初のひとことを送ってみよう！',
+    reactionsSummary: 'みんなのリアクション',
     step3Movie: '写真ムービーの演出（2枚以上のとき）',
     fxLabel: '切り替えエフェクト（6種類）',
     speedLabel: '再生スピード',
@@ -3609,7 +4669,25 @@ window.I18N = {
       zine: 'かわいい雑誌',
       film: 'フィルム風',
       washi: '和紙ノート',
-      cloud: 'クラウドミニマル'
+      cloud: 'スカイブルー',
+      crimson: 'くれない便箋',
+      butter: 'バターイエロー',
+      sakura: 'さくらピンク',
+      matcha: '宇治抹茶',
+      keelung: '基隆ブルー',
+      sunset: '夕焼けオレンジ',
+      lavender: 'ラベンダー',
+      espresso: 'カフェラテ',
+      mint: 'ミントソーダ',
+      ticket: 'きっぷ風',
+      stamp: '切手フレーム',
+      grid_pink: 'ピンク方眼',
+      notebook: 'スクールノート',
+      midnight: '星空ナイト',
+      sage_stripe: 'ピクニック縞',
+      peach_dot: 'ピーチドット',
+      denim: 'デニムステッチ',
+      gold_foil: 'ゴールド箔'
     },
     effects: {
       cinema: 'シネマズーム',
@@ -3774,6 +4852,10 @@ window.I18N = {
     autoLastDoneHint: '✅ 前回完了：第 {r} 回',
     autoAdminModeNote: '✨ 自動ペアリング稼働中：第1回は受付中で、お便りが届き次第つぎのグループが自動でひらけます（毎回手動で「次の回」を押す必要はありません）。',
     autoPausedNotice: '☕ 現在ペアリングを一時停止中です。「フォト日記」はいつでも投稿できます！',
+    relayPartnerPostHeading: '💌 あなたが返信するともだち便り',
+    relayLockedTitle: '🔒 返信を投稿すると、全5本のストーリーが解放されます！',
+    relayLockedSub: 'あなたの番のあいだは、返信相手の1通だけが表示されます。投稿が終わると全5本のともだち便りを自由に読めるようになります！',
+    relayLockedBeforeFlip: 'まずは上の「✉️ ともだち便りをひらく！」をタップしよう。返信を投稿すると全5本のストーリーが解放されます！',
     sandboxTileDesc: 'Ms Chen と Mr. Morishita 専用の練習室。生徒データには影響しません。',
     sandboxBarTitle: '🧪 先生テスト体験区（本番の生徒データには影響しません）',
     sandboxAsStudent: '生徒として体験',
@@ -3847,22 +4929,26 @@ window.QUESTION_IDEAS = [
  * 使用輕量內嵌 SVG 卡片當作範例照片，免外部圖床、100% 離線不破圖！
  */
 window.DEMO_UTILS = {
-  makeArt(bg1, bg2, emoji, title, subtitle) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  makeArt(bg1, bg2, emoji, title, subtitle, orient = 'landscape') {
+    const xesc = (s) => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const isP = orient === 'portrait';
+    const W = isP ? 600 : 800;
+    const H = isP ? 840 : 600;
+    const cx = W / 2;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
       <defs>
         <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="${bg1}"/>
           <stop offset="100%" stop-color="${bg2}"/>
         </linearGradient>
       </defs>
-      <rect width="800" height="600" fill="url(#g)"/>
-      <circle cx="130" cy="110" r="90" fill="#ffffff" fill-opacity="0.22"/>
-      <circle cx="680" cy="490" r="130" fill="#ffffff" fill-opacity="0.18"/>
-      <circle cx="660" cy="120" r="40" fill="#ffffff" fill-opacity="0.26"/>
-      <rect x="65" y="65" width="670" height="470" rx="36" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4"/>
-      <text x="400" y="295" text-anchor="middle" font-size="145">${emoji}</text>
-      <text x="400" y="405" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="38" fill="#2E2336">${title}</text>
-      <text x="400" y="452" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="24" fill="#4D3E59">${subtitle}</text>
+      <rect width="${W}" height="${H}" fill="url(#g)"/>
+      <circle cx="${Math.round(W * 0.18)}" cy="${Math.round(H * 0.18)}" r="90" fill="#ffffff" fill-opacity="0.22"/>
+      <circle cx="${Math.round(W * 0.84)}" cy="${Math.round(H * 0.82)}" r="120" fill="#ffffff" fill-opacity="0.18"/>
+      <rect x="52" y="52" width="${W - 104}" height="${H - 104}" rx="34" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4"/>
+      <text x="${cx}" y="${Math.round(H * 0.46)}" text-anchor="middle" font-size="${isP ? 150 : 145}">${emoji}</text>
+      <text x="${cx}" y="${Math.round(H * 0.64)}" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="36" fill="#2E2336">${xesc(title)}</text>
+      <text x="${cx}" y="${Math.round(H * 0.72)}" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="22" fill="#4D3E59">${xesc(subtitle)}</text>
     </svg>`;
     return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
   }
@@ -3967,7 +5053,7 @@ window.createDemoState = function () {
     {
       id: 'intro_TW02',
       userId: 'TW02',
-      style: 'zine',
+      style: 'cloud',
       layout: 'right',
       effect: 'snap',
       speed: 1600,
@@ -4038,8 +5124,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'JP01',
-      style: 'airmail',
-      layout: 'right',
+      style: 'butter',
+      layout: 'wave_r',
       effect: 'cinema',
       speed: 2200,
       bgm: 'musicbox',
@@ -4060,8 +5146,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'JP02',
-      style: 'polaroid',
-      layout: 'bottom',
+      style: 'sakura',
+      layout: 'wave_l',
       effect: 'dreamy',
       speed: 2200,
       bgm: 'lofi',
@@ -4081,8 +5167,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'JP03',
-      style: 'zine',
-      layout: 'right',
+      style: 'matcha',
+      layout: 'diag_l',
       effect: 'snap',
       speed: 1800,
       bgm: 'acoustic',
@@ -4103,8 +5189,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'JP04',
-      style: 'washi',
-      layout: 'left',
+      style: 'sakura',
+      layout: 'wave_l',
       effect: 'dreamy',
       speed: 2500,
       bgm: 'musicbox',
@@ -4124,8 +5210,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'JP05',
-      style: 'film',
-      layout: 'overlay',
+      style: 'midnight',
+      layout: 'diag_l',
       effect: 'film',
       speed: 2200,
       bgm: 'lofi',
@@ -4147,8 +5233,8 @@ window.createDemoState = function () {
       replyToUserId: 'JP03',
       replyToQuestion: 'What do you and your friends usually do right after school?',
       userId: 'TW02',
-      style: 'zine',
-      layout: 'right',
+      style: 'crimson',
+      layout: 'diag_r',
       effect: 'wipe',
       speed: 2000,
       bgm: 'acoustic',
@@ -4169,7 +5255,7 @@ window.createDemoState = function () {
       replyToUserId: 'JP02',
       replyToQuestion: 'What is your favorite bakery bread or dessert in Taiwan?',
       userId: 'TW03',
-      style: 'polaroid',
+      style: 'cloud',
       layout: 'right',
       effect: 'sticker',
       speed: 2200,
@@ -4177,7 +5263,7 @@ window.createDemoState = function () {
       comment: 'Your melonpan looks SO good! In Taiwan, I love taro cake and warm brown sugar bubble tea. Let’s go get boba together in March!',
       question: 'What is one Japanese snack you want to bring for us to try?',
       photos: [
-        { url: art('#F2DCFF', '#FFE6F0', '🍰', 'Taro Cream Cake', 'Soft, sweet & purple!'), caption: 'Taiwanese classic dessert!' },
+        { url: art('#F2DCFF', '#FFE6F0', '🍰', 'Taro Cream Cake', 'Soft, sweet & purple!', 'portrait'), caption: 'Taiwanese classic dessert!' },
         { url: art('#FFF0C9', '#FFD2B8', '🧋', 'Brown Sugar Boba', 'Warm pearls + cold milk'), caption: 'My #1 drink! 🧋' }
       ],
       createdAt: '2026-12-24T19:05:00+08:00'
@@ -4193,8 +5279,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'TW01',
-      style: 'cloud',
-      layout: 'bottom',
+      style: 'butter',
+      layout: 'wave_r',
       effect: 'dreamy',
       speed: 2400,
       bgm: 'lofi',
@@ -4215,8 +5301,8 @@ window.createDemoState = function () {
       replyToUserId: null,
       replyToQuestion: '',
       userId: 'TW01',
-      style: 'polaroid',
-      layout: 'right',
+      style: 'sakura',
+      layout: 'diag_r',
       effect: 'cinema',
       speed: 2200,
       bgm: 'musicbox',
@@ -4661,10 +5747,13 @@ window.createDemoState = function () {
       const parsed = parseEffect(item.effect);
       const fx = parsed.fx;
       const textAnim = item.textAnim || parsed.textAnim || 'typewriter';
-      const hasSideText = (item.layout === 'right' || item.layout === 'left') && Boolean(item.comment);
+      const sideLayouts = ['right', 'left', 'diag_r', 'diag_l', 'wave_r', 'wave_l'];
+      const hasSideText = sideLayouts.includes(item.layout) && Boolean(item.comment);
+      const textOnLeft = ['left', 'diag_r', 'wave_l'].includes(item.layout);
+      const isDarkCard = ['film', 'midnight', 'denim'].includes(item.style);
       const mediaW = hasSideText ? Math.round(W * 0.62) : W;
-      const mediaX = (hasSideText && item.layout === 'left') ? (W - mediaW) : 0;
-      const textX = (hasSideText && item.layout === 'left') ? 0 : mediaW;
+      const mediaX = (hasSideText && textOnLeft) ? (W - mediaW) : 0;
+      const textX = (hasSideText && textOnLeft) ? 0 : mediaW;
       const textW = W - mediaW;
 
       const wrapLines = (text, maxWidth, font) => {
@@ -4725,6 +5814,23 @@ window.createDemoState = function () {
         const mh = el.videoHeight || el.height || H;
         const ir = mw / mh;
         const cr = w / h;
+        const ratioMismatch = Math.max(ir / cr, cr / ir) > 1.32;
+        if (ratioMismatch) {
+          // 直式照片放進橫式影片框（或反之）：先鋪柔焦背景，再置中完整呈現不裁頭！
+          ctx.save();
+          ctx.filter = 'blur(16px) brightness(0.78)';
+          let bw, bh;
+          if (ir > cr) { bh = h * 1.12; bw = bh * ir; }
+          else { bw = w * 1.12; bh = bw / ir; }
+          ctx.drawImage(el, x + (w - bw) / 2, y + (h - bh) / 2, bw, bh);
+          ctx.restore();
+
+          let fw, fh;
+          if (ir > cr) { fw = w * Math.min(1, scale); fh = fw / ir; }
+          else { fh = h * Math.min(1, scale); fw = fh * ir; }
+          ctx.drawImage(el, x + (w - fw) / 2 + dx * 0.3, y + (h - fh) / 2 + dy * 0.3, fw, fh);
+          return;
+        }
         let dw, dh;
         if (ir > cr) { dh = h * scale; dw = dh * ir; }
         else { dw = w * scale; dh = dw / ir; }
@@ -4806,13 +5912,13 @@ window.createDemoState = function () {
         // 若文字排在左／右旁邊，把動態文字明信片欄一起合成進下載的影片！
         if (hasSideText) {
           ctx.save();
-          ctx.fillStyle = item.style === 'film' ? '#17171A' : '#FAF9F5';
+          ctx.fillStyle = isDarkCard ? '#17171A' : '#FAF9F5';
           ctx.fillRect(textX, 0, textW, H);
           ctx.strokeStyle = '#161618';
           ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.moveTo(item.layout === 'left' ? textW : mediaW, 0);
-          ctx.lineTo(item.layout === 'left' ? textW : mediaW, H);
+          ctx.moveTo(textOnLeft ? textW : mediaW, 0);
+          ctx.lineTo(textOnLeft ? textW : mediaW, H);
           ctx.stroke();
 
           const fullText = String(item.comment || '');
@@ -4822,7 +5928,7 @@ window.createDemoState = function () {
             : fullText;
 
           const lines = wrapLines(shownText, textW - 52, '600 22px "Nunito", "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif');
-          ctx.fillStyle = item.style === 'film' ? '#F3F0EA' : '#161618';
+          ctx.fillStyle = isDarkCard ? '#F3F0EA' : '#161618';
           ctx.font = '600 22px "Nunito", "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif';
           ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
@@ -4850,25 +5956,32 @@ window.createDemoState = function () {
             });
           }
           ctx.restore();
-        } else if (item.layout === 'overlay' && item.comment) {
+        } else if (['overlay', 'photo_bottom', 'photo_top', 'photo_side', 'photo_center'].includes(item.layout) && item.comment) {
           ctx.save();
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-          ctx.beginPath();
-          ctx.roundRect(56, 36, W - 112, 112, 18);
-          ctx.fill();
-          ctx.fillStyle = '#161618';
-          ctx.font = 'bold 22px "Nunito", "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif';
-          ctx.textAlign = 'left';
           const progress = Math.min(1, t / Math.min(totalSec * 0.75, 4));
           const txt = textAnim === 'typewriter'
             ? item.comment.slice(0, Math.max(1, Math.floor(item.comment.length * progress)))
             : item.comment;
-          const snippet = txt.slice(0, 95) + (txt.length > 95 ? '…' : '');
-          ctx.fillText(snippet, 84, 98, W - 168);
+          const isGlass = item.layout === 'overlay';
+          const isTop = item.layout === 'photo_top';
+          const isCenter = item.layout === 'photo_center';
+          const boxY = isTop ? 26 : (isCenter ? Math.round(H * 0.36) : H - 180);
+          ctx.fillStyle = isGlass ? 'rgba(255, 255, 255, 0.9)' : 'rgba(14, 14, 20, 0.68)';
+          ctx.beginPath();
+          ctx.roundRect(44, boxY, W - 88, 136, 18);
+          ctx.fill();
+          ctx.fillStyle = isGlass ? '#161618' : '#FFFFFF';
+          ctx.font = 'bold 22px "Nunito", "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif';
+          ctx.textAlign = isCenter ? 'center' : 'left';
+          ctx.textBaseline = 'top';
+          const oLines = wrapLines(txt, W - 140, 'bold 22px "Nunito", "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif');
+          oLines.slice(0, 3).forEach((ln, li) => {
+            ctx.fillText(ln, isCenter ? W / 2 : 70, boxY + 22 + li * 34, W - 140);
+          });
           ctx.restore();
         }
 
-        ctx.fillStyle = hasSideText && item.style !== 'film' ? 'rgba(22,22,24,0.65)' : 'rgba(255,255,255,0.85)';
+        ctx.fillStyle = hasSideText && !isDarkCard ? 'rgba(22,22,24,0.65)' : 'rgba(255,255,255,0.85)';
         ctx.font = 'bold 16px sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText(`ONLINE PAL · Iwagasaki × ZSSH (${idx + 1}/${timeline.length})`, W - 22, H - 18);
@@ -4923,7 +6036,10 @@ window.createDemoState = function () {
       const capWrap = stage.querySelector('.slide-caption');
       const playBtn = stage.querySelector('[data-mc="play"]');
       const bgmBtn = stage.querySelector('[data-mc="bgm"]');
+      const fitBtn = stage.querySelector('[data-mc="fit"]');
       const dlBtn = stage.querySelector('[data-mc="dl"]');
+      const blurBg = stage.querySelector('.stage-blur-bg');
+      const postcardEl = stage.closest('.postcard');
       const speed = Number(stage.dataset.speed) || 2200;
       const bgmMode = stage.dataset.bgm || 'off';
       const playerId = stage.dataset.pid || ('mv_' + Math.random().toString(36).slice(2));
@@ -4933,6 +6049,69 @@ window.createDemoState = function () {
       let idx = 0;
       let playing = slides.length > 1;
       let timer = null;
+      let forceFitMode = 'auto'; // 'auto' | 'contain' | 'cover'
+
+      const getSlideRatio = (el) => {
+        if (!el) return 0;
+        if (el.tagName === 'IMG' && el.naturalWidth && el.naturalHeight) return el.naturalWidth / el.naturalHeight;
+        if (el.tagName === 'VIDEO' && el.videoWidth && el.videoHeight) return el.videoWidth / el.videoHeight;
+        return 0;
+      };
+
+      const applySmartFit = (activeSlide) => {
+        if (!activeSlide) return;
+        const ir = getSlideRatio(activeSlide);
+        const rect = stage.getBoundingClientRect();
+        const cr = (rect.width > 10 && rect.height > 10) ? (rect.width / rect.height) : (4 / 3);
+
+        let useContain = false;
+        if (forceFitMode === 'contain') useContain = true;
+        else if (forceFitMode === 'cover') useContain = false;
+        else if (ir > 0) {
+          // 照片直橫比例與框框落差大（例如 9:16 直圖進橫框，或直橫混傳）→ 自動完整顯示＋柔焦背景，絕不裁頭！
+          useContain = Math.max(ir / cr, cr / ir) > 1.32;
+        }
+
+        activeSlide.classList.toggle('fit-contain', useContain);
+        if (blurBg) {
+          if (useContain && activeSlide.tagName === 'IMG' && activeSlide.src) {
+            blurBg.style.backgroundImage = `url("${activeSlide.src.replaceAll('"', '\\"')}")`;
+            stage.classList.add('has-blur-bg');
+          } else {
+            stage.classList.remove('has-blur-bg');
+          }
+        }
+        if (fitBtn) {
+          fitBtn.title = useContain ? '填滿畫面 / Fill' : '完整顯示 / Fit';
+          fitBtn.textContent = useContain ? '⤢' : '⛶';
+        }
+      };
+
+      const detectSlideOrientation = (el, slideIndex) => {
+        const ir = getSlideRatio(el);
+        if (!ir) return;
+        const isPortrait = ir < 0.9;
+        el.dataset.orient = isPortrait ? 'portrait' : (ir > 1.1 ? 'landscape' : 'square');
+        if (slideIndex === 0) {
+          stage.classList.toggle('is-portrait', isPortrait);
+          stage.classList.toggle('is-landscape', !isPortrait);
+          if (postcardEl) postcardEl.classList.toggle('pc-photo-portrait', isPortrait);
+        }
+        if (slideIndex === idx) {
+          // 等待版面依直式調框完畢後再判斷是否需要柔焦補邊
+          requestAnimationFrame(() => applySmartFit(el));
+        }
+      };
+
+      slides.forEach((s, si) => {
+        if (s.tagName === 'IMG') {
+          if (s.complete && s.naturalWidth) detectSlideOrientation(s, si);
+          else s.addEventListener('load', () => detectSlideOrientation(s, si), { once: true });
+        } else if (s.tagName === 'VIDEO') {
+          if (s.videoWidth) detectSlideOrientation(s, si);
+          else s.addEventListener('loadedmetadata', () => detectSlideOrientation(s, si), { once: true });
+        }
+      });
 
       const show = (nextIdx) => {
         const prevIdx = idx;
@@ -4949,6 +6128,7 @@ window.createDemoState = function () {
           capEl.textContent = caption;
           capWrap.hidden = !caption;
         }
+        applySmartFit(slides[idx]);
       };
 
       const startTimer = () => {
@@ -4983,6 +6163,16 @@ window.createDemoState = function () {
           const on = BGM.toggle(bgmMode, playerId);
           document.querySelectorAll('[data-mc="bgm"]').forEach((b) => { b.textContent = '🔇'; });
           bgmBtn.textContent = on ? '🎵' : '🔇';
+        };
+      }
+
+      if (fitBtn) {
+        fitBtn.onclick = (e) => {
+          e.stopPropagation();
+          const cur = slides[idx];
+          const currentlyContain = cur && cur.classList.contains('fit-contain');
+          forceFitMode = currentlyContain ? 'cover' : 'contain';
+          applySmartFit(cur);
         };
       }
 
@@ -5064,12 +6254,40 @@ window.createDemoState = function () {
     });
   }
 
-  // ===== 7. 統一明信片卡片渲染（自介、接龍、隨手拍、即時預覽共用！）=====
+  // ===== 6B. 24 種可愛明信片造型色票定義（給 Studio 選擇器與預覽用）=====
+  const STYLE_META = {
+    cloud: { bg: '#F7FAFF', accent: '#3164C4' },
+    crimson: { bg: '#FFF7F7', accent: '#C93B3B' },
+    butter: { bg: '#FFFDF2', accent: '#E2A31B' },
+    airmail: { bg: 'repeating-linear-gradient(-45deg,#C65D4B 0 5px,#fff 5px 10px,#2C5E73 10px 15px,#fff 15px 20px)', accent: '#2C5E73' },
+    polaroid: { bg: '#FFFDF8', accent: '#3B3A37' },
+    zine: { bg: '#FFFFFF', accent: '#161618' },
+    film: { bg: '#17171B', accent: '#E2BE74' },
+    washi: { bg: '#FBF9F2', accent: '#4E7A66' },
+    sakura: { bg: '#FFEAF2', accent: '#E06E96' },
+    matcha: { bg: '#F4F9F2', accent: '#4F7F48' },
+    keelung: { bg: '#E4F2FA', accent: '#1F6F94' },
+    sunset: { bg: '#FFEBD8', accent: '#DE6C38' },
+    lavender: { bg: '#F8F5FF', accent: '#7A5CC7' },
+    espresso: { bg: '#FBF5EE', accent: '#734A30' },
+    mint: { bg: '#F0FCF8', accent: '#2B9B7E' },
+    ticket: { bg: '#FCF6E8', accent: '#A96B2B' },
+    stamp: { bg: '#FFF9FA', accent: '#B3435E' },
+    grid_pink: { bg: '#FFF7FA', accent: '#D95F8C' },
+    notebook: { bg: 'linear-gradient(90deg,#E95757 0 22%,#FFFEFA 22%)', accent: '#3F6396' },
+    midnight: { bg: '#191E36', accent: '#F0C76E' },
+    sage_stripe: { bg: 'repeating-linear-gradient(90deg,#E7F0E9 0 6px,#F7FAF6 6px 12px)', accent: '#4D7C5F' },
+    peach_dot: { bg: '#FFF0E6', accent: '#E27A53' },
+    denim: { bg: '#233856', accent: '#F2D08B' },
+    gold_foil: { bg: '#FFFBF1', accent: '#B88A2C' }
+  };
+
+  // ===== 7. 統一純淨明信片渲染（24 種造型 × 8 種切法 ＋ 右側三顆精簡功能鍵！）=====
   function renderPostcardHTML(item, opts = {}) {
     const t = opts.t || ((k) => k);
     const getUser = opts.getUser || (() => ({ id: item.userId, name: item.userId, team: 'TW', avatar: '🐾' }));
     const author = getUser(item.userId) || { id: item.userId, name: item.userId, team: 'TW', avatar: '🐾' };
-    const style = item.style || 'airmail';
+    const style = item.style || 'cloud';
     const layout = item.layout || 'right';
     const parsedFx = parseEffect(item.effect);
     const effect = parsedFx.fx;
@@ -5099,7 +6317,7 @@ window.createDemoState = function () {
     let answerHtml = '';
     if (item.replyToQuestion) {
       const targetUser = item.replyToUserId ? getUser(item.replyToUserId) : null;
-      const targetName = targetUser ? `${targetUser.avatar} ${targetUser.name}` : 'Classmate';
+      const targetName = targetUser ? targetUser.name : 'Classmate';
       answerHtml = `<div class="pc-answer-tag">${esc(t('answeringPrefix').replace('{name}', targetName))}${esc(item.replyToQuestion)}</div>`;
     }
 
@@ -5118,6 +6336,22 @@ window.createDemoState = function () {
 
     const firstCap = (photos[0] && photos[0].caption) || '';
 
+    // 斜切與波浪切割線 SVG（精準呈現手繪草圖中的斜線切法＆有機波浪切法！）
+    let cutDecorHtml = '';
+    if (layout === 'diag_r') {
+      cutDecorHtml = `<svg class="pc-cut-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="16" y1="0" x2="0" y2="100" stroke="var(--pc-accent)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`;
+    } else if (layout === 'diag_l') {
+      cutDecorHtml = `<svg class="pc-cut-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="100" y1="0" x2="84" y2="100" stroke="var(--pc-accent)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`;
+    } else if (layout === 'wave_r' || layout === 'wave_l') {
+      cutDecorHtml = `
+        <svg class="pc-wave-svg ${layout === 'wave_r' ? 'on-right' : 'on-left'}" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M24,0 C6,34 38,66 18,100 C2,132 36,164 16,198 C2,226 30,246 20,260 L44,260 L44,0 Z" fill="var(--pc-paper)"/>
+          <path d="M24,0 C6,34 38,66 18,100 C2,132 36,164 16,198 C2,226 30,246 20,260" fill="none" stroke="var(--pc-accent)" stroke-width="3.6" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    const showCircles = isMovie && !['overlay', 'photo_bottom', 'photo_top', 'photo_side', 'photo_center', 'diag_r', 'diag_l', 'wave_r', 'wave_l'].includes(layout);
     const mediaHtml = `
       <div class="media-col">
         <div class="media-stage fx-${esc(effect)}"
@@ -5126,6 +6360,7 @@ window.createDemoState = function () {
              data-bgm="${esc(bgm)}"
              data-target-id="${esc(itemId)}"
              data-pid="${esc(itemId + '_' + (isPreview ? 'pv' : 'card'))}">
+          <div class="stage-blur-bg" aria-hidden="true"></div>
           ${slidesHtml}
           ${isMovie ? `<div class="movie-badge">${esc(t('movieBadge').replace('{n}', photos.length))}</div>` : ''}
           <div class="slide-caption" ${firstCap ? '' : 'hidden'}><span>${esc(firstCap)}</span></div>
@@ -5136,12 +6371,14 @@ window.createDemoState = function () {
               <div class="mc-dots">
                 ${photos.map((_, i) => `<span class="mc-dot ${i === 0 ? 'on' : ''}"></span>`).join('')}
               </div>
+              <button type="button" class="mc-btn" data-mc="fit" title="完整顯示 / 填滿">⛶</button>
               ${isMovie && bgm !== 'off' ? `<button type="button" class="mc-btn" data-mc="bgm" title="BGM">🔇</button>` : ''}
               ${!isPreview ? `<button type="button" class="mc-btn" data-mc="dl" title="${esc(t('downloadVideoBtn'))}">⬇️</button>` : ''}
             </div>
           ` : ''}
         </div>
-        ${isMovie && layout !== 'overlay' ? `
+        ${cutDecorHtml}
+        ${showCircles ? `
           <div class="circle-strip" data-circle-for="${esc(itemId + '_' + (isPreview ? 'pv' : 'card'))}">
             ${photos.slice(0, 5).map((p, i) => `
               <button type="button" class="circle-thumb ${i === 0 ? 'on' : ''}" data-jump-idx="${i}" title="${esc(p.caption || ('Photo ' + (i + 1)))}">
@@ -5153,119 +6390,14 @@ window.createDemoState = function () {
       </div>
     `;
 
-    // 右上角輪次、編輯與刪除按鈕（嚴格依學校隔離：老師只能修正／刪除自己學校學生的檔案！）
+    // 輪次／類型小標籤（精巧印在明信片信箋上）
     const isSameSchoolTeacher = !!(me && me.role === 'teacher' && author && me.team === author.team);
     const canManage = !isPreview && !!me && (me.id === item.userId || isSameSchoolTeacher);
-    const canEdit = canManage;
-    const canDelete = canManage;
-    const badgeHtml = item.kind === 'relay'
-      ? `<span class="pill ${author.team === 'JP' ? 'pill-jp' : 'pill-tw'}">${esc(t('roundLabel').replace('{n}', item.roundNo || 1))} · #${item.threadNo || 1}</span>`
+    const badgeText = item.kind === 'relay'
+      ? `R${item.roundNo || 1} · #${item.threadNo || 1}`
       : item.kind === 'daily'
-        ? `<span class="pill pill-mint">📸 Daily</span>`
-        : `<span class="pill pill-lav">👋 Intro</span>`;
-
-    // 底部一句話情緒貼紙、純表情貼、精選解鎖按鈕與附表情盤的動態留言
-    let footerHtml = '';
-    if (!isPreview) {
-      const stampDefs = window.I18N[window.AppUI?.lang || 'zh'].stamps;
-      const allKeys = Object.keys(stampDefs);
-      const primaryKeys = ['feelyou', 'ohno', 'lmao', 'sweet'];
-      const canFeature = opts.canFeature !== false;
-      const drawerOpen = !!opts.drawerOpen;
-      const emojiOpen = !!opts.emojiOpen;
-
-      const makeStampBtn = (key) => {
-        const def = stampDefs[key];
-        if (!def) return '';
-        const list = itemStamps.filter((s) => s.stamp === key);
-        const mine = me && list.some((s) => s.userId === me.id);
-        const whoNames = list.map((s) => (getUser(s.userId)?.name || s.userId)).join(', ');
-        const titleTip = list.length ? `${t('stampedBy')}${whoNames}` : (def.label || def.ico);
-        const isStar = key === 'meetup';
-        const isTalk = key === 'talk';
-        const isEmojiOnly = !def.label;
-        return `
-          <button type="button"
-                  class="stamp-btn ${isTalk ? 'talk-sticker' : ''} ${isStar ? 'meetup-star' : ''} ${isStar && !canFeature ? 'locked-star' : ''} ${isEmojiOnly ? 'emoji-only' : ''} ${mine ? 'active' : ''}"
-                  data-action="stamp"
-                  data-target="${esc(itemId)}"
-                  data-stamp="${key}"
-                  title="${esc(titleTip)}">
-            <span>${def.ico}</span>
-            ${def.label ? `<span>${esc(def.label)}</span>` : ''}
-            ${list.length ? `<b>${list.length}</b>` : ''}
-          </button>
-        `;
-      };
-
-      // 特別貼紙「🎙️ 線上見面想聊這個！」永遠擺在最顯眼的第一格；接著 4 句常用情緒＋「推上精選時刻」
-      const visibleKeys = allKeys.filter((k) => {
-        if (k === 'meetup' || k === 'talk') return false;
-        return primaryKeys.includes(k) || itemStamps.some((s) => s.stamp === k);
-      });
-      const extraKeys = allKeys.filter((k) => k !== 'meetup' && k !== 'talk' && !visibleKeys.includes(k));
-      const pickerEmojis = ['😄','🤣','😆','😅','😲','🤯','🥺','😭','😤','🫶','❤️','🔥','👏','🙌','✨','🧋','🍜','🐱','🐶','🌸','✈️','📷','🎉','💯'];
-
-      const commentsHtml = itemComments.map((c) => {
-        const cu = getUser(c.userId) || { name: c.userId, team: 'TW', avatar: '💬' };
-        const cFlag = cu.team === 'JP' ? '🇯🇵' : '🇹🇼';
-        const cTime = c.createdAt ? new Date(c.createdAt).toLocaleDateString() : '';
-        return `
-          <div class="comment-bubble">
-            <span class="comment-av">${esc(cu.avatar)}</span>
-            <div class="comment-body">
-              <div class="comment-who">
-                <span>${cFlag} ${esc(cu.name)}</span>
-                <time>${esc(cTime)}</time>
-              </div>
-              <p class="comment-text">${esc(c.text)}</p>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      footerHtml = `
-        <div class="pc-footer">
-          <div class="stamps-row">
-            ${makeStampBtn('talk')}
-            ${visibleKeys.map(makeStampBtn).join('')}
-            ${extraKeys.length ? `
-              <button type="button" class="btn-chip ${drawerOpen ? 'on' : ''}"
-                      data-action="toggle-stamps-drawer" data-target="${esc(itemId)}">
-                ${esc(drawerOpen ? t('lessStamps') : t('moreStamps'))}
-              </button>
-            ` : ''}
-            ${makeStampBtn('meetup')}
-            ${itemComments.length ? `
-              <button type="button" class="btn-chip ${bubblesOn ? 'on' : ''}"
-                      data-action="toggle-bubbles" data-target="${esc(itemId)}">
-                ${esc(bubblesOn ? t('bubbleToggleOn') : t('bubbleToggleOff'))}
-              </button>
-            ` : ''}
-          </div>
-          ${drawerOpen && extraKeys.length ? `
-            <div class="stamps-drawer">
-              ${extraKeys.map(makeStampBtn).join('')}
-            </div>
-          ` : ''}
-          <div class="comments-area">
-            ${commentsHtml}
-            ${me ? `
-              <form class="comment-form" data-action="comment-form" data-target="${esc(itemId)}">
-                <button type="button" class="emoji-toggle-btn" data-action="toggle-emoji-tray" data-target="${esc(itemId)}" title="Emoji">😊</button>
-                <input class="comment-input" name="text" maxlength="200" placeholder="${esc(t('commentPh'))}" required>
-                <button type="submit" class="btn btn-dark btn-sm">${esc(t('send'))}</button>
-              </form>
-              ${emojiOpen ? `
-                <div class="emoji-tray" data-emoji-for="${esc(itemId)}">
-                  ${pickerEmojis.map((em) => `<button type="button" class="emoji-pick" data-action="insert-emoji" data-target="${esc(itemId)}" data-emoji="${em}">${em}</button>`).join('')}
-                </div>
-              ` : ''}
-            ` : ''}
-          </div>
-        </div>
-      `;
-    }
+        ? 'Diary'
+        : 'Intro';
 
     const rawComment = item.comment || '';
     const commentBlockHtml = textAnim === 'typewriter'
@@ -5276,38 +6408,140 @@ window.createDemoState = function () {
           ? `<div class="pc-marquee-wrap"><p class="pc-comment pc-marquee-inner">${esc(rawComment)}</p></div>`
           : `<p class="pc-comment">${esc(rawComment)}</p>`;
 
-    return `
+    const cardHtml = `
       <article class="postcard pc-style-${esc(style)} pc-layout-${esc(layout)}" data-post-id="${esc(itemId)}">
         <div class="pc-inner">
-          <div class="pc-header">
-            <button type="button" class="author-chip ${author.team === 'TW' ? 'tw' : 'jp'}"
-                    data-action="open-member" data-uid="${esc(author.id)}">
-              <span class="av">${esc(author.avatar)}</span>
-              <span>
-                <strong>${flag} ${esc(author.name)}</strong>
-                <small>${esc(dateStr)}</small>
-              </span>
-            </button>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-              ${opts.unreadBadgeHtml || ''}
-              ${badgeHtml}
-              ${canEdit ? `<button type="button" class="btn-chip" data-action="edit-item" data-target="${esc(itemId)}" data-mode="${esc(item.kind || 'intro')}" data-uid="${esc(item.userId)}" title="編輯 / Edit">✏️</button>` : ''}
-              ${canDelete ? `<button type="button" class="btn-chip" data-action="delete-post" data-target="${esc(itemId)}" title="${esc(t('deletePost'))}">🗑️</button>` : ''}
-            </div>
-          </div>
-
           <div class="pc-body-grid">
             ${mediaHtml}
             <div class="pc-text-col">
+              <div class="pc-paper-meta">
+                <button type="button" class="pc-paper-author" data-action="open-member" data-uid="${esc(author.id)}">
+                  <strong>${flag} ${esc(author.name)}</strong>
+                  ${dateStr ? `<small>${esc(dateStr)}</small>` : ''}
+                </button>
+                <div class="pc-paper-tags">
+                  ${opts.unreadBadgeHtml || ''}
+                  <span class="pc-mini-badge">${esc(badgeText)}</span>
+                </div>
+              </div>
               ${answerHtml}
               ${commentBlockHtml}
               ${item.question ? `<div class="pc-question">${esc(t('nextQPrefix'))}${esc(item.question)}</div>` : ''}
             </div>
           </div>
-
-          ${footerHtml}
         </div>
       </article>
+    `;
+
+    if (isPreview) return cardHtml;
+
+    // 右側三顆核心直向按鈕（1. 👍 點讚與情緒貼紙 / 2. 💬 點開才看留言 / 3. 🎙️ 想聊這個主題）
+    const stampDefs = window.I18N[window.AppUI?.lang || 'zh'].stamps;
+    const moodKeys = Object.keys(stampDefs).filter((k) => k !== 'talk' && k !== 'meetup');
+    const moodStamps = itemStamps.filter((s) => s.stamp !== 'talk' && s.stamp !== 'meetup');
+    const myMood = me ? moodStamps.find((s) => s.userId === me.id) : null;
+    const myMoodIco = myMood && stampDefs[myMood.stamp] ? stampDefs[myMood.stamp].ico : '👍';
+
+    const talkList = itemStamps.filter((s) => s.stamp === 'talk');
+    const myTalk = !!(me && talkList.some((s) => s.userId === me.id));
+
+    const starList = itemStamps.filter((s) => s.stamp === 'meetup');
+    const myStar = !!(me && starList.some((s) => s.userId === me.id));
+    const canFeature = opts.canFeature !== false;
+    const reactOpen = !!opts.reactOpen;
+
+    let popoverHtml = '';
+    if (reactOpen) {
+      const makePopBtn = (key) => {
+        const def = stampDefs[key];
+        if (!def) return '';
+        const list = itemStamps.filter((s) => s.stamp === key);
+        const mine = me && list.some((s) => s.userId === me.id);
+        const isEmojiOnly = !def.label;
+        return `
+          <button type="button"
+                  class="stamp-btn ${isEmojiOnly ? 'emoji-only' : ''} ${mine ? 'active' : ''}"
+                  data-action="stamp"
+                  data-target="${esc(itemId)}"
+                  data-stamp="${key}">
+            <span>${def.ico}</span>
+            ${def.label ? `<span>${esc(def.label)}</span>` : ''}
+            ${list.length ? `<b>${list.length}</b>` : ''}
+          </button>
+        `;
+      };
+      popoverHtml = `
+        <div class="rail-popover" data-react-pop="${esc(itemId)}">
+          <div class="rail-popover-head">
+            <span>👍 ${esc(t('railReactTip'))}</span>
+            <button type="button" class="rail-popover-close" data-action="toggle-react-popover" data-target="${esc(itemId)}">✕</button>
+          </div>
+          <div class="rail-popover-grid">
+            ${moodKeys.map(makePopBtn).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    const railHtml = `
+      <aside class="pc-rail" aria-label="Postcard actions">
+        <button type="button"
+                class="rail-btn rail-like ${myMood || reactOpen ? 'on' : ''}"
+                data-action="toggle-react-popover"
+                data-target="${esc(itemId)}"
+                title="${esc(t('railReactTip'))}">
+          <span class="r-ico">${myMoodIco}</span>
+          ${moodStamps.length ? `<span class="r-cnt">${moodStamps.length}</span>` : ''}
+        </button>
+
+        <button type="button"
+                class="rail-btn rail-comment ${opts.needComment ? 'has-unread' : ''}"
+                data-action="open-comments-modal"
+                data-target="${esc(itemId)}"
+                title="${esc(t('railCommentTip'))}">
+          <span class="r-ico">💬</span>
+          ${itemComments.length ? `<span class="r-cnt">${itemComments.length}</span>` : ''}
+        </button>
+
+        <button type="button"
+                class="rail-btn rail-talk ${myTalk ? 'on' : ''}"
+                data-action="stamp"
+                data-target="${esc(itemId)}"
+                data-stamp="talk"
+                title="${esc(t('railTalkTip'))}">
+          <span class="r-ico">🎙️</span>
+          ${talkList.length ? `<span class="r-cnt">${talkList.length}</span>` : ''}
+        </button>
+
+        <span class="rail-divider"></span>
+
+        <button type="button"
+                class="rail-btn rail-mini ${myStar ? 'on' : ''} ${!canFeature ? 'locked-star' : ''}"
+                data-action="stamp"
+                data-target="${esc(itemId)}"
+                data-stamp="meetup"
+                title="${esc(t('railSpotlightTip'))}">
+          <span class="r-ico">★</span>
+        </button>
+
+        ${canManage ? `
+          <button type="button" class="rail-btn rail-mini" data-action="edit-item" data-target="${esc(itemId)}" data-mode="${esc(item.kind || 'intro')}" data-uid="${esc(item.userId)}" title="Edit">
+            <span class="r-ico">✏️</span>
+          </button>
+          <button type="button" class="rail-btn rail-mini" data-action="delete-post" data-target="${esc(itemId)}" title="${esc(t('deletePost'))}">
+            <span class="r-ico">🗑️</span>
+          </button>
+        ` : ''}
+
+        ${popoverHtml}
+      </aside>
+    `;
+
+    return `
+      <div class="pc-row" data-row-post-id="${esc(itemId)}">
+        ${cardHtml}
+        ${railHtml}
+      </div>
     `;
   }
 
@@ -5401,6 +6635,7 @@ window.createDemoState = function () {
   }
 
   window.Studio = {
+    STYLE_META,
     compressPhoto,
     readShortVideo,
     isVideoItem,
@@ -5458,10 +6693,13 @@ window.createDemoState = function () {
   let relayView = 'round';
   let relayRoundFilter = 'all';
   let adminFilter = 'all';
+  let diaryFilmDir = 'vertical';  // 'vertical' | 'horizontal'
   const bubblesState = {};
   const stampsDrawerState = {};
   const emojiTrayState = {};
+  const reactPopoverState = {};
   let studioDraft = null;
+  let activeCommentsPostId = null;
   let activeSpinnerPostId = null;
   let sandboxMode = false;
   let sandboxRole = 'student';    // 'student' | 'teacher'
@@ -5597,7 +6835,7 @@ window.createDemoState = function () {
       .filter((i) => i.userId !== me.id)
       .map((i) => ({ ...i, _kind: 'intro' }));
     const otherPosts = (state.posts || [])
-      .filter((p) => p.userId !== me.id)
+      .filter((p) => p.userId !== me.id && canStudentViewRelayPost(p))
       .map((p) => ({ ...p, _kind: p.kind || 'daily' }));
 
     const allOther = [...otherIntros, ...otherPosts]
@@ -5990,6 +7228,23 @@ window.createDemoState = function () {
     renderAll();
   }
 
+  // 交功課期間鎖定規則：輪到學生提交本輪友伴信札前，只看得到「自己要回的那一篇」；交完後立刻解鎖全部 5 條線！
+  function isRelayLockedForMe() {
+    if (!me || me.role !== 'student' || !state || state.settings?.paused) return false;
+    const info = getStudentAutoRelayInfo(me);
+    return !!(info && ['ready_round1', 'can_claim', 'claimed'].includes(info.status));
+  }
+
+  function canStudentViewRelayPost(post) {
+    if (!post || post.kind !== 'relay') return true;
+    if (!me || me.role !== 'student') return true;
+    if (!isRelayLockedForMe()) return true;
+    if (post.userId === me.id) return true;
+    const info = getStudentAutoRelayInfo(me);
+    if (info?.status === 'claimed' && info.targetPost && post.id === info.targetPost.id) return true;
+    return false;
+  }
+
   // 老師權限檢查：Ms Chen 只能修正／刪除台灣學生，Mr. Morishita 只能修正／刪除日本學生
   function canManageUser(targetUid) {
     if (!me || !targetUid) return false;
@@ -6296,14 +7551,15 @@ window.createDemoState = function () {
     const twSchool = state.settings.schoolTW?.[lang] || '基隆市立中山高中';
     const jpSchool = state.settings.schoolJP?.[lang] || '日本岩ヶ崎高校';
 
-    // 精選貼文與線上見面會話題數（最多取 3 張照片作封面精選條）
+    // 精選貼文與線上見面會話題數（若學生正處於友伴信札作答鎖定期，不提前露出其他人的信札！）
     const talkIds = new Set((state.stamps || []).filter((s) => s.stamp === 'talk').map((s) => s.targetId));
     const starIds = new Set((state.stamps || []).filter((s) => s.stamp === 'meetup').map((s) => s.targetId));
-    const allItemsForCover = [...(state.posts || []), ...(state.intros || [])];
+    const visiblePostsForCover = (state.posts || []).filter(canStudentViewRelayPost);
+    const allItemsForCover = [...visiblePostsForCover, ...(state.intros || [])];
     const talkCount = allItemsForCover.filter((x) => talkIds.has(x.id)).length;
     let featured = allItemsForCover.filter((p) => talkIds.has(p.id) || starIds.has(p.id));
     if (featured.length < 3) {
-      featured = [...featured, ...(state.posts || []).filter((p) => !talkIds.has(p.id) && !starIds.has(p.id))].slice(0, 3);
+      featured = [...featured, ...visiblePostsForCover.filter((p) => !talkIds.has(p.id) && !starIds.has(p.id))].slice(0, 3);
     } else {
       featured = featured.slice(0, 3);
     }
@@ -6323,7 +7579,7 @@ window.createDemoState = function () {
     const claimedCount = allStudents.filter(hasUploadedIntro).length;
 
     // 友伴信札狀態（自動拆信箱：第 1 輪現已開放！）
-    const relayPosts = (state.posts || []).filter((p) => p.kind === 'relay')
+    const relayPosts = (state.posts || []).filter((p) => p.kind === 'relay' && canStudentViewRelayPost(p))
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     const relayThumbs = relayPosts.slice(0, 2).map((p) => p.photos?.[0] ? window.Studio.photoSrc(p.photos[0]) : '').filter(Boolean);
     const activeRoundNum = getActiveRoundNumber();
@@ -6565,7 +7821,7 @@ window.createDemoState = function () {
       if (!talkStampsByTarget[s.targetId]) talkStampsByTarget[s.targetId] = [];
       talkStampsByTarget[s.targetId].push(s.userId);
     });
-    const allFeedItems = [...(state.posts || []), ...(state.intros || [])];
+    const allFeedItems = [...(state.posts || []).filter(canStudentViewRelayPost), ...(state.intros || [])];
     const talkItems = allFeedItems
       .filter((item) => (talkStampsByTarget[item.id] || []).length > 0)
       .sort((a, b) => ((talkStampsByTarget[b.id]?.length || 0) - (talkStampsByTarget[a.id]?.length || 0))
@@ -6689,7 +7945,7 @@ window.createDemoState = function () {
           ${talkItems.length ? `<button type="button" class="btn btn-accent btn-sm" data-action="open-spinner">${esc(t('spinTopicBtn'))}</button>` : ''}
         </div>
         ${talkItems.length
-          ? `<div class="posts-grid single-col">${talkItems.map((item) => {
+          ? `<div class="postcard-strip">${talkItems.map((item) => {
               const voters = [...new Set(talkStampsByTarget[item.id] || [])].map((uid) => displayName(getUser(uid)));
               return `
                 <div class="talk-card-wrap">
@@ -6706,7 +7962,7 @@ window.createDemoState = function () {
         <h3>${esc(t('highlightsBoxTitle', { n: topicPosts.length }))}</h3>
       </div>
       ${topicPosts.length
-        ? `<div class="posts-grid collage">${topicPosts.map((p) => renderPostCard(p)).join('')}</div>`
+        ? `<div class="postcard-strip">${topicPosts.map((p) => renderPostCard(p)).join('')}</div>`
         : `<div class="card" style="text-align:center;padding:34px;color:var(--muted)">${esc(t('spinnerEmpty'))}</div>`}
     `;
   }
@@ -6889,36 +8145,59 @@ window.createDemoState = function () {
 
         ${u.role === 'student' ? renderBadgesBar(u.id) : ''}
 
-        <!-- 第一個任務：10 張照片自我介紹（你夠了解自己嗎？） -->
-        <div class="section-head">
-          <div>
-            <h3>01 · ${esc(t('diaryMissionBadge'))} — ${esc(t('diaryMissionHook'))}</h3>
-            <p class="section-sub">${esc(t('diaryMissionBody'))}</p>
-          </div>
-        </div>
-        ${intro
-          ? `<div style="margin-bottom:24px">${renderPostCard(intro)}</div>`
-          : `<div class="card" style="text-align:center;padding:34px;color:var(--muted);margin-bottom:24px">
-              ${esc(t('noIntroYet'))}
-              ${isMe ? `<div style="margin-top:12px"><button type="button" class="btn btn-dark" data-action="open-studio" data-mode="intro">${esc(t('claimNowBtn'))}</button></div>` : ''}
-             </div>`}
-
         ${passportActionHtml}
 
-        <!-- 每日累積日記 -->
-        <div class="section-head" style="margin-top:26px">
-          <h3>02 · Daily Diary Entries (${diaries.length})</h3>
-          ${isMe ? `<button type="button" class="btn btn-soft btn-sm ${myIntroDone ? '' : 'btn-locked'}" data-action="open-studio" data-mode="daily">${esc(myIntroDone ? t('writeDiaryToday') : t('diaryLockedBtn'))}</button>` : ''}
-        </div>
         ${isMe && !myIntroDone ? `
-          <div class="diary-lock-banner">
+          <div class="diary-lock-banner" style="margin-bottom:16px">
             <span>${esc(t('diaryLockedNote', { n: myIntroPhotos }))}</span>
             <button type="button" class="btn btn-dark btn-sm" data-action="open-studio" data-mode="intro">${esc(isClaimed(u) ? t('makeMyIntro') : t('claimNowBtn'))}</button>
           </div>
         ` : ''}
-        ${diaries.length
-          ? `<div class="posts-grid collage">${diaries.map((p) => renderPostCard(p)).join('')}</div>`
-          : `<div class="card" style="text-align:center;padding:34px;color:var(--muted)">${esc(isMe ? t('diaryEmptyMine') : t('diaryEmptyOther'))}</div>`}
+
+        <!-- 35mm 個人紀錄膠卷（內含明信片，可一鍵切換直式膠卷 ⇄ 橫式膠卷！） -->
+        <div class="diary-film-header">
+          <div>
+            <h3>🎞️ ${esc(t('diaryFilmTitle'))} (${(intro ? 1 : 0) + diaries.length})</h3>
+            <p class="section-sub">${esc(t('diaryMissionBadge'))} · ${esc(t('diaryMissionHook'))}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div class="film-dir-toggle" role="group">
+              <button type="button" class="film-dir-btn ${diaryFilmDir === 'vertical' ? 'on' : ''}" data-action="diary-film-dir" data-val="vertical">${esc(t('filmDirVertical'))}</button>
+              <button type="button" class="film-dir-btn ${diaryFilmDir === 'horizontal' ? 'on' : ''}" data-action="diary-film-dir" data-val="horizontal">${esc(t('filmDirHorizontal'))}</button>
+            </div>
+            ${isMe ? `<button type="button" class="btn btn-soft btn-sm ${myIntroDone ? '' : 'btn-locked'}" data-action="open-studio" data-mode="daily">${esc(myIntroDone ? t('writeDiaryToday') : t('diaryLockedBtn'))}</button>` : ''}
+          </div>
+        </div>
+
+        ${(() => {
+          const filmItems = [
+            ...(intro ? [{ item: intro, label: '01A · MISSION 01 INTRO' }] : []),
+            ...diaries.map((d, idx) => ({
+              item: d,
+              label: `${String(idx + (intro ? 2 : 1)).padStart(2, '0')}A · DIARY · ${d.createdAt ? new Date(d.createdAt).toLocaleDateString() : ''}`
+            }))
+          ];
+          if (!filmItems.length) {
+            return `<div class="card" style="text-align:center;padding:34px;color:var(--muted)">
+              ${esc(isMe ? t('diaryEmptyMine') : t('noIntroYet'))}
+              ${isMe ? `<div style="margin-top:12px"><button type="button" class="btn btn-dark" data-action="open-studio" data-mode="intro">${esc(t('claimNowBtn'))}</button></div>` : ''}
+            </div>`;
+          }
+          return `
+            <div class="diary-film-strip ${diaryFilmDir}">
+              ${filmItems.map((entry, fi) => `
+                <div class="film-frame-slot">
+                  <div class="film-frame-code">
+                    <span>ONLINE PAL 35MM</span>
+                    <span>${esc(entry.label)}</span>
+                    <span>▸ ${String(fi + 1).padStart(2, '0')}</span>
+                  </div>
+                  ${renderPostCard(entry.item)}
+                </div>
+              `).join('')}
+            </div>
+          `;
+        })()}
       `;
       return;
     }
@@ -7160,10 +8439,31 @@ window.createDemoState = function () {
       `;
     }
 
+    const relayLocked = isRelayLockedForMe();
+    const myAutoInfo = (me && me.role === 'student') ? getStudentAutoRelayInfo(me) : null;
     const roundNums = [...new Set(relayPosts.map((p) => Number(p.roundNo)))].sort((a, b) => b - a);
     let listHtml = '';
 
-    if (relayView === 'round') {
+    if (relayLocked) {
+      // 交功課期間鎖定：只顯示「自己要回的那一篇」，其餘 5 條線等送出後立即全部解鎖！
+      const partnerCardHtml = (myAutoInfo?.status === 'claimed' && myAutoInfo.targetPost)
+        ? `
+          <div class="section-head" style="margin-top:6px">
+            <h3>${esc(t('relayPartnerPostHeading'))}</h3>
+          </div>
+          <div style="margin-bottom:20px">${renderPostCard(myAutoInfo.targetPost)}</div>
+        `
+        : '';
+      listHtml = `
+        ${partnerCardHtml}
+        <div class="card" style="text-align:center;padding:30px 22px;border-style:dashed;background:var(--surface-alt)">
+          <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:21px">${esc(t('relayLockedTitle'))}</h3>
+          <p class="section-sub" style="max-width:540px;margin:0 auto">
+            ${esc(myAutoInfo?.status === 'can_claim' ? t('relayLockedBeforeFlip') : t('relayLockedSub'))}
+          </p>
+        </div>
+      `;
+    } else if (relayView === 'round') {
       const filtered = relayPosts
         .filter((p) => relayRoundFilter === 'all' || String(p.roundNo) === String(relayRoundFilter))
         .sort((a, b) => (Number(b.roundNo) - Number(a.roundNo)) || (Number(a.threadNo) - Number(b.threadNo)));
@@ -7178,7 +8478,7 @@ window.createDemoState = function () {
           `).join('')}
         </div>
         ${filtered.length
-          ? `<div class="posts-grid collage">${filtered.map((p) => renderPostCard(p)).join('')}</div>`
+          ? `<div class="postcard-strip">${filtered.map((p) => renderPostCard(p)).join('')}</div>`
           : `<div class="card" style="text-align:center;padding:34px;color:var(--muted)">${esc(t('relayEmptyWaiting'))}</div>`}
       `;
     } else {
@@ -7227,10 +8527,12 @@ window.createDemoState = function () {
           <h2>${esc(t('coverBlock3Title'))}</h2>
           <p class="section-sub">${esc(t('relaySub'))}</p>
         </div>
-        <div class="view-tabs">
-          <button type="button" class="btn-chip ${relayView === 'round' ? 'on' : ''}" data-action="relay-view" data-val="round">${esc(t('viewByRound'))}</button>
-          <button type="button" class="btn-chip ${relayView === 'chain' ? 'on' : ''}" data-action="relay-view" data-val="chain">${esc(t('viewByChain'))}</button>
-        </div>
+        ${!relayLocked ? `
+          <div class="view-tabs">
+            <button type="button" class="btn-chip ${relayView === 'round' ? 'on' : ''}" data-action="relay-view" data-val="round">${esc(t('viewByRound'))}</button>
+            <button type="button" class="btn-chip ${relayView === 'chain' ? 'on' : ''}" data-action="relay-view" data-val="chain">${esc(t('viewByChain'))}</button>
+          </div>
+        ` : ''}
       </div>
       ${missionHtml}
       ${listHtml}
@@ -7822,10 +9124,10 @@ window.createDemoState = function () {
     const d = studioDraft;
     const titleKey = d.mode === 'intro' ? 'studioIntroTitle' : d.mode === 'relay' ? 'studioRelayTitle' : 'studioDailyTitle';
     const stylesDict = window.I18N[lang].styles;
+    const styleMeta = window.Studio.STYLE_META || {};
     const fxDict = window.I18N[lang].effects;
     const taDict = window.I18N[lang].textAnims;
     const intDict = window.I18N[lang].interests;
-    const styleIcons = { airmail: '✉', polaroid: '▣', zine: '▤', film: '🎞', washi: '⊞', cloud: '▢' };
     const fxIcons = { cinema: '🎬', snap: '📸', film: '🎞', sticker: '✦', dreamy: '◌', wipe: '◧' };
     const taIcons = { typewriter: '⌨', slide: '↑', marquee: '↕', static: '—' };
 
@@ -7864,21 +9166,32 @@ window.createDemoState = function () {
           <div class="studio-step">
             <h4 class="studio-step-title"><span class="step-num">2</span> ${esc(t('step2Style'))}</h4>
             <label class="field-lbl" style="margin-top:0">${esc(t('cardStyleLabel'))}</label>
-            <div class="option-grid">
-              ${Object.keys(stylesDict).map((k) => `
-                <button type="button" class="opt-btn ${d.style === k ? 'on' : ''}" data-studio-set="style" data-val="${k}">
-                  <span class="ico">${styleIcons[k]}</span>
-                  <span>${esc(stylesDict[k])}</span>
-                </button>
-              `).join('')}
+            <div class="style-picker-grid">
+              ${Object.keys(stylesDict).map((k) => {
+                const sw = styleMeta[k] || { bg: '#fff', accent: '#161618' };
+                return `
+                  <button type="button" class="style-opt-btn ${d.style === k ? 'on' : ''}" data-studio-set="style" data-val="${k}">
+                    <span class="style-swatch" style="--sw-bg:${sw.bg};--sw-accent:${sw.accent}"></span>
+                    <span>${esc(stylesDict[k])}</span>
+                  </button>
+                `;
+              }).join('')}
             </div>
 
             <label class="field-lbl">${esc(t('textPosLabel'))}</label>
             <div class="option-grid cols-4">
               <button type="button" class="opt-btn ${d.layout === 'right' ? 'on' : ''}" data-studio-set="layout" data-val="right"><span class="ico">◧</span>${esc(t('posRight'))}</button>
               <button type="button" class="opt-btn ${d.layout === 'left' ? 'on' : ''}" data-studio-set="layout" data-val="left"><span class="ico">◨</span>${esc(t('posLeft'))}</button>
+              <button type="button" class="opt-btn ${d.layout === 'diag_r' ? 'on' : ''}" data-studio-set="layout" data-val="diag_r"><span class="ico">⟋</span>${esc(t('posDiagR'))}</button>
+              <button type="button" class="opt-btn ${d.layout === 'diag_l' ? 'on' : ''}" data-studio-set="layout" data-val="diag_l"><span class="ico">⟍</span>${esc(t('posDiagL'))}</button>
+              <button type="button" class="opt-btn ${d.layout === 'wave_r' ? 'on' : ''}" data-studio-set="layout" data-val="wave_r"><span class="ico">〰</span>${esc(t('posWaveR'))}</button>
+              <button type="button" class="opt-btn ${d.layout === 'wave_l' ? 'on' : ''}" data-studio-set="layout" data-val="wave_l"><span class="ico">∿</span>${esc(t('posWaveL'))}</button>
               <button type="button" class="opt-btn ${d.layout === 'bottom' ? 'on' : ''}" data-studio-set="layout" data-val="bottom"><span class="ico">⬓</span>${esc(t('posBottom'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'overlay' ? 'on' : ''}" data-studio-set="layout" data-val="overlay"><span class="ico">▣</span>${esc(t('posOverlay'))}</button>
+              <button type="button" class="opt-btn ${d.layout === 'overlay' ? 'on' : ''}" data-studio-set="layout" data-val="overlay"><span class="ico">🪟</span>${esc(t('posOverlay'))}</button>
+              <button type="button" class="opt-btn ${d.layout === 'photo_bottom' ? 'on' : ''}" data-studio-set="layout" data-val="photo_bottom"><span class="ico">🎞️</span>${esc(t('posPhotoBottom'))}</button>
+              <button type="button" class="opt-btn ${d.layout === 'photo_top' ? 'on' : ''}" data-studio-set="layout" data-val="photo_top"><span class="ico">📰</span>${esc(t('posPhotoTop'))}</button>
+              <button type="button" class="opt-btn ${d.layout === 'photo_side' ? 'on' : ''}" data-studio-set="layout" data-val="photo_side"><span class="ico">◪</span>${esc(t('posPhotoSide'))}</button>
+              <button type="button" class="opt-btn ${d.layout === 'photo_center' ? 'on' : ''}" data-studio-set="layout" data-val="photo_center"><span class="ico">✦</span>${esc(t('posPhotoCenter'))}</button>
             </div>
 
             <label class="field-lbl">${esc(t('textAnimLabel'))}</label>
@@ -8297,13 +9610,13 @@ window.createDemoState = function () {
   function renderPostCard(post) {
     const canFeature = me ? computeUserBadges(me.id).canFeature : false;
     let unreadBadgeHtml = '';
+    let needComment = false;
     if (me && post.userId !== me.id) {
       const st = getItemStatusForMe(post);
       if (!st.hasViewed) {
-        unreadBadgeHtml = `<button type="button" class="status-chip unseen" data-action="mark-item-seen" data-target="${esc(post.id)}" title="${esc(t('markViewedBtn'))}">👀 ${esc(t('badgeNewUnseen'))} · ${esc(t('markViewedBtn'))}</button>`;
-      } else if (!st.hasCommented) {
-        unreadBadgeHtml = `<span class="status-chip uncommented">💬 ${esc(t('badgeNeedComment'))}</span>`;
+        unreadBadgeHtml = `<button type="button" class="status-chip unseen" data-action="mark-item-seen" data-target="${esc(post.id)}" title="${esc(t('markViewedBtn'))}">👀 ${esc(t('badgeNewUnseen'))}</button>`;
       }
+      if (!st.hasCommented) needComment = true;
     }
     return window.Studio.renderPostcardHTML(post, {
       t,
@@ -8312,11 +9625,110 @@ window.createDemoState = function () {
       comments: (state.comments || []).filter((c) => c.targetId === post.id),
       stamps: (state.stamps || []).filter((s) => s.targetId === post.id),
       bubblesOn: !!bubblesState[post.id],
-      drawerOpen: !!stampsDrawerState[post.id],
-      emojiOpen: !!emojiTrayState[post.id],
+      reactOpen: !!reactPopoverState[post.id],
+      needComment,
       canFeature,
       unreadBadgeHtml
     });
+  }
+
+  // ===== 專屬留言彈窗（平常隱藏留言，點擊明信片右側 💬 才看得到與留言！）=====
+  function openCommentsModal(targetId) {
+    const item = findItemById(targetId);
+    if (!item) return;
+    if (!canStudentViewRelayPost(item)) {
+      toast(t('relayLockedTitle'), 3600);
+      return;
+    }
+    activeCommentsPostId = targetId;
+    markSeen([targetId]);
+    renderReminderBar();
+
+    const author = getDisplayUser(item.userId);
+    const flag = author.team === 'JP' ? '🇯🇵' : '🇹🇼';
+    const thumb = item.photos?.[0] ? window.Studio.photoSrc(item.photos[0]) : '';
+    const itemComments = (state.comments || []).filter((c) => c.targetId === targetId);
+    const itemStamps = (state.stamps || []).filter((s) => s.targetId === targetId);
+    const stampDefs = window.I18N[lang]?.stamps || window.I18N.zh.stamps;
+    const moodKeys = Object.keys(stampDefs).filter((k) => k !== 'talk' && k !== 'meetup');
+    const emojiOpen = !!emojiTrayState[targetId];
+    const bubblesOn = !!bubblesState[targetId];
+    const pickerEmojis = ['😄','🤣','😆','😅','😲','🤯','🥺','😭','😤','🫶','❤️','🔥','👏','🙌','✨','🧋','🍜','🐱','🐶','🌸','✈️','📷','🎉','💯'];
+
+    const commentsHtml = itemComments.length
+      ? itemComments.map((c) => {
+          const cu = getDisplayUser(c.userId);
+          const cFlag = cu.team === 'JP' ? '🇯🇵' : '🇹🇼';
+          const cTime = c.createdAt ? new Date(c.createdAt).toLocaleDateString() : '';
+          return `
+            <div class="comment-bubble">
+              <span class="comment-av">${esc(cu.avatar)}</span>
+              <div class="comment-body">
+                <div class="comment-who">
+                  <span>${cFlag} ${esc(cu.name)}</span>
+                  <time>${esc(cTime)}</time>
+                </div>
+                <p class="comment-text">${esc(c.text)}</p>
+              </div>
+            </div>
+          `;
+        }).join('')
+      : `<div style="text-align:center;padding:22px 12px;color:var(--muted);font-size:13.5px">${esc(t('noCommentsYet'))}</div>`;
+
+    const reactionSummaryHtml = moodKeys.map((key) => {
+      const def = stampDefs[key];
+      const list = itemStamps.filter((s) => s.stamp === key);
+      const mine = me && list.some((s) => s.userId === me.id);
+      if (!list.length && !['feelyou', 'lmao', 'sweet', 'e_heart'].includes(key)) return '';
+      return `
+        <button type="button" class="stamp-btn ${!def.label ? 'emoji-only' : ''} ${mine ? 'active' : ''}" data-action="stamp" data-target="${esc(targetId)}" data-stamp="${key}">
+          <span>${def.ico}</span>
+          ${def.label ? `<span>${esc(def.label)}</span>` : ''}
+          ${list.length ? `<b>${list.length}</b>` : ''}
+        </button>
+      `;
+    }).join('');
+
+    openModal(`
+      <div class="comments-modal-wrap" data-comments-modal-for="${esc(targetId)}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-right:34px">
+          <h2 style="margin:0;font-family:var(--font-serif);font-size:24px">${esc(t('commentsModalTitle'))} (${itemComments.length})</h2>
+          ${itemComments.length ? `
+            <button type="button" class="btn-chip ${bubblesOn ? 'on' : ''}" data-action="toggle-bubbles" data-target="${esc(targetId)}">
+              ${esc(bubblesOn ? t('bubbleToggleOn') : t('bubbleToggleOff'))}
+            </button>
+          ` : ''}
+        </div>
+
+        <div class="cm-post-ref">
+          ${thumb ? `<div class="cm-post-thumb"><img src="${esc(thumb)}" alt=""></div>` : ''}
+          <div style="min-width:0;flex:1">
+            <div style="font-weight:800;font-size:13.5px">${flag} ${esc(author.name)}</div>
+            <div style="font-size:12.5px;color:var(--ink-soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.comment || '')}</div>
+          </div>
+        </div>
+
+        <div class="cm-reactions-bar">
+          ${reactionSummaryHtml}
+        </div>
+
+        <div class="comments-area">
+          ${commentsHtml}
+          ${me ? `
+            <form class="comment-form" style="margin-top:8px" data-action="comment-form" data-target="${esc(targetId)}">
+              <button type="button" class="emoji-toggle-btn" data-action="toggle-emoji-tray" data-target="${esc(targetId)}" title="Emoji">😊</button>
+              <input class="comment-input" name="text" maxlength="200" placeholder="${esc(t('commentPh'))}" required>
+              <button type="submit" class="btn btn-dark btn-sm">${esc(t('send'))}</button>
+            </form>
+            ${emojiOpen ? `
+              <div class="emoji-tray" data-emoji-for="${esc(targetId)}">
+                ${pickerEmojis.map((em) => `<button type="button" class="emoji-pick" data-action="insert-emoji" data-target="${esc(targetId)}" data-emoji="${em}">${em}</button>`).join('')}
+              </div>
+            ` : ''}
+          ` : ''}
+        </div>
+      </div>
+    `);
   }
 
   // ===== 彈窗與抽話題卡 =====
@@ -8330,6 +9742,7 @@ window.createDemoState = function () {
   function closeModal() {
     window.Studio.BGM.stop();
     studioDraft = null;
+    activeCommentsPostId = null;
     $('modalBackdrop').hidden = true;
     $('modalBody').innerHTML = '';
   }
@@ -8670,6 +10083,10 @@ window.createDemoState = function () {
       if (act === 'open-post-modal') {
         const p = findItemById(btn.dataset.target);
         if (p) {
+          if (!canStudentViewRelayPost(p)) {
+            toast(t('relayLockedTitle'), 3600);
+            return;
+          }
           markSeen([p.id]);
           openModal(renderPostCard(p));
         }
@@ -8677,8 +10094,21 @@ window.createDemoState = function () {
       }
       if (act === 'relay-view') { relayView = btn.dataset.val; renderCurrentTab(); return; }
       if (act === 'relay-round-filter') { relayRoundFilter = btn.dataset.val; renderCurrentTab(); return; }
+      if (act === 'diary-film-dir') { diaryFilmDir = btn.dataset.val || 'vertical'; renderCurrentTab(); return; }
       if (act === 'admin-filter') { adminFilter = btn.dataset.val; renderCurrentTab(); return; }
       if (act === 'open-spinner' || act === 'spin-again') { openTopicSpinner(); return; }
+      if (act === 'toggle-react-popover') {
+        const tid = btn.dataset.target;
+        const nextOpen = !reactPopoverState[tid];
+        Object.keys(reactPopoverState).forEach((k) => { reactPopoverState[k] = false; });
+        reactPopoverState[tid] = nextOpen;
+        renderAllKeepingModal();
+        return;
+      }
+      if (act === 'open-comments-modal') {
+        openCommentsModal(btn.dataset.target);
+        return;
+      }
       if (act === 'toggle-bubbles') {
         const tid = btn.dataset.target;
         bubblesState[tid] = !bubblesState[tid];
@@ -8939,7 +10369,9 @@ window.createDemoState = function () {
     renderReminderBar();
     renderCurrentTab();
 
-    if (modalOpen && !studioDraft && activePostId) {
+    if (modalOpen && !studioDraft && activeCommentsPostId) {
+      openCommentsModal(activeCommentsPostId);
+    } else if (modalOpen && !studioDraft && activePostId) {
       const p = findItemById(activePostId);
       if (p) openModal(renderPostCard(p));
     }
