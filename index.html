@@ -4250,6 +4250,10 @@ window.PalDesign = {
  render(item,opts,photoSrc,esc){const d=this.read(item.effect);const safe=(key,values,fallback)=>values.includes(d[key])?d[key]:fallback;const template=safe('template',Object.keys(this.templates),'quiet');const shape=safe('shape',['original','round','circle','arch','torn','wave'],'original');const tr=safe('transition',['fade','slide','zoom','wipe','mixed'],'fade');const mode=safe('mode',['split','backdrop'],'backdrop');const author=opts.getUser?.(item.userId)||{name:item.userId};const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';const photos=(item.photos||[]).slice(0,10);const firstStyle=this.photoStyle(d,0);const initial=this.textFor(item,d,0);const td=initial.style;const sz=this.clamp(td.size,12,120,28);const media=photos.map((p,i)=>{const frame=d.framing?.[i]||{};const payload=this.textFor(item,d,i);const photoDesign=this.photoStyle(d,i);const attrs=`style="object-position:${this.clamp(frame.x,0,100,50)}% ${this.clamp(frame.y,0,100,50)}%;transform:translate(${(50-this.clamp(frame.x,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%,${(50-this.clamp(frame.y,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%) scale(${this.clamp(frame.zoom,1,3,1)})"`;let element;if(p.mediaType==='video'||String(p.mime||'').startsWith('video/')){element=p.fileId&&!p.url?`<video data-drive-video="${esc(p.fileId)}" muted autoplay loop playsinline ${attrs}></video>`:`<video src="${esc(photoSrc(p))}" muted autoplay loop playsinline ${attrs}></video>`}else element=`<img src="${esc(photoSrc(p))}" alt="Photo ${i+1}" draggable="false" ${attrs}>`;return `<div class="slide-layer ${i===0?'active':''}" data-design-text="${esc(JSON.stringify(payload))}" data-photo-design="${esc(JSON.stringify(photoDesign))}"><div class="op-photo-window window-${photoDesign.shape}" style="${esc(this.maskStyle(photoDesign.shape))}">${element}</div></div>`}).join('');return `<article class="postcard op-design op-v2 op-v3 tpl-${firstStyle.template} mode-${mode} transition-${tr}" data-post-id="${esc(item.id||'preview')}" style="--op-photo-opacity:${this.clamp(firstStyle.opacity,15,100,100)/100}"><div class="op-canvas"><div class="media-col"><div class="media-stage" data-movie="1" data-speed="${this.clamp(item.speed,1300,15000,3500)}" data-design-transition="${tr}">${media}${!photos.length?'<div class="op-empty">＋ 加入你的照片</div>':''}<div class="gif-corner-pills">${photos.length>1||photos.some(p=>p.mediaType==='video'||String(p.mime||'').startsWith('video/'))?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}</div><div class="gif-dots">${photos.length>1?photos.map((_,i)=>`<span class="gif-dot ${i===0?'on':''}"></span>`).join(''):''}</div></div></div><div class="op-copy ${td.direction==='vertical'?'vertical-text':''}" data-text-group="${esc(initial.id)}" style="--op-font:${esc(this.fonts[td.font]||this.fonts.serif)};--op-size:${sz}px;--op-size-number:${sz};--op-align:${['left','center','right'].includes(td.align)?td.align:'center'};--op-text-color:${/^#[a-f\d]{6}$/i.test(td.color)?td.color:'#ffffff'};--op-panel:${this.clamp(td.panel,0,95,20)/100};left:${this.clamp(td.textX,5,95,50)}%;top:${this.clamp(td.textY,5,95,55)}%;width:${this.clamp(td.textWidth,20,95,72)}%"><p class="op-message">${esc(initial.text)}</p>${item.question?`<div class="op-question">${esc(item.question)}</div>`:''}</div><div class="op-signature"><span>${esc(author.name||'Your name')}</span><span>${esc(school)}</span></div><div class="op-editorial" aria-hidden="true">${esc(this.templates[firstStyle.template].split(' · ')[0])}</div></div></article>`}
 };
 </script>
+<script>
+/* 創作器（選模板／造型／字型等）三語文字：依目前介面語言顯示 */
+window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書頁", "hello": "Hello! · 可愛手帳", "cafe": "Café Break · 咖啡剪貼", "sea": "By the Sea · 海岸微風", "city": "City Lines · 黑白建築", "tea": "Tea Time · 和風茶帖", "dusk": "After Dusk · 暮色花園", "sport": "Off We Go · 活力海報", "street": "Old Streets · 台灣花磚", "ballet": "A Soft Pause · 柔光舞步"}, "shapes": {"original": "依模板", "full": "滿版", "half_left": "左側半版", "half_right": "右側半版", "half_top": "上方大圖", "wave": "雙邊波浪", "wave_left": "左圖波浪", "wave_right": "右圖波浪", "heart": "愛心", "arch": "拱形", "circle": "橢圓", "scallop": "花邊", "torn": "撕紙", "blob": "有機形", "diagonal": "斜切", "ticket": "票券", "round": "圓角"}, "fonts": {"serif": "典雅襯線", "rounded": "圓潤手帳", "sans": "簡約", "mono": "打字機", "hand": "手寫感"}, "aligns": {"left": "靠左", "center": "置中", "right": "靠右"}, "directions": {"horizontal": "橫排", "vertical": "直排"}, "transitions": {"fade": "淡入淡出", "slide": "滑動", "zoom": "推近", "wipe": "揭幕", "mixed": "混合"}, "designingPhoto": "正在設計照片 {n}", "applyAll": "將此張設計套用全部", "template": "模板", "currentShape": "目前照片造型", "font": "字型", "size": "文字大小 · 12–120", "color": "文字顏色", "align": "對齊", "direction": "方向", "panel": "文字底色深度", "textWidth": "文字區寬度", "textX": "文字左右位置", "textY": "文字上下位置", "zoom": "目前照片放大", "photoX": "目前照片左右取景", "photoY": "目前照片上下取景", "opacity": "此照片濃度", "transition": "照片轉場", "transitionAnim": "照片轉場 · Transition", "addGroup": "＋ 新增文字組", "groupN": "文字組 {n}", "editGroup": "調整此組字型／位置", "removeGroup": "移除此組", "photoN": "照片 {n}", "groupPh": "三個字，或一段故事都可以", "exitGrouped": "返回共用／逐張文字", "customGroups": "自訂照片分組", "steadyNote": "文字固定呈現，不隨照片轉場移動。Text stays steady while photos change.", "animNote": "共用文字保持固定。選擇「選排版 → 中央固定文字」將照片作為背景。", "thisTemplate": "此張模板", "thisShape": "此張造型", "fontSize": "字級", "centerText": "文字置中", "introNote": "解鎖第一步：一次完成 10 個照片或 5 秒內影片片段並發布自我介紹，開啟照片日記。", "dailyNote": "照片或 5 秒內影片，可混合，合計最多 10 個。", "editorHelp": "拖文字調位置；拖照片調取景。先點縮圖，每張可選不同模板與造型；「套用全部」才會統一。按 ▶ 預覽轉場。", "collectOwn": "📷 收集自己的片段", "editPhotoAria": "編輯照片 {n}", "pickGroupPhotos": "請先勾選這組要使用的照片", "processing": "處理照片／檢查 5 秒影片中…", "videoUnreadable": "這支影片無法讀取，請改用手機一般 MP4/MOV（5秒內）", "onlyMedia": "只收照片和 5 秒內短影片喔！", "readFail": "檔案讀取失敗，請改用 JPG / PNG 或 5 秒內 MP4", "max10": "每篇照片＋影片合計最多 10 個", "introNeed10": "請集齊 10 個照片或 5 秒內影片片段並發布自我介紹，才能解鎖照片日記。", "videoTooLong": "每支影片必須在 5 秒以內", "uploadFail": "上傳失敗："}, "en": {"templates": {"quiet": "Quiet Days · Classic Book Page", "hello": "Hello! · Cute Planner", "cafe": "Café Break · Café Scrapbook", "sea": "By the Sea · Seaside Breeze", "city": "City Lines · Monochrome Architecture", "tea": "Tea Time · Japanese Tea Note", "dusk": "After Dusk · Twilight Garden", "sport": "Off We Go · Energetic Poster", "street": "Old Streets · Taiwanese Tiles", "ballet": "A Soft Pause · Soft-Light Dance"}, "shapes": {"original": "Template default", "full": "Full bleed", "half_left": "Left half", "half_right": "Right half", "half_top": "Large top photo", "wave": "Double wave", "wave_left": "Wave (photo left)", "wave_right": "Wave (photo right)", "heart": "Heart", "arch": "Arch", "circle": "Oval", "scallop": "Scalloped", "torn": "Torn paper", "blob": "Organic", "diagonal": "Diagonal cut", "ticket": "Ticket", "round": "Rounded"}, "fonts": {"serif": "Classic serif", "rounded": "Rounded planner", "sans": "Simple", "mono": "Typewriter", "hand": "Handwritten"}, "aligns": {"left": "Left", "center": "Center", "right": "Right"}, "directions": {"horizontal": "Horizontal", "vertical": "Vertical"}, "transitions": {"fade": "Fade", "slide": "Slide", "zoom": "Zoom in", "wipe": "Reveal", "mixed": "Mixed"}, "designingPhoto": "Designing photo {n}", "applyAll": "Apply this design to all", "template": "Template", "currentShape": "Shape of this photo", "font": "Font", "size": "Text size · 12–120", "color": "Text color", "align": "Alignment", "direction": "Direction", "panel": "Text background strength", "textWidth": "Text box width", "textX": "Text position (left–right)", "textY": "Text position (up–down)", "zoom": "Zoom this photo", "photoX": "Photo framing (left–right)", "photoY": "Photo framing (up–down)", "opacity": "Photo opacity", "transition": "Photo transition", "transitionAnim": "Photo transition", "addGroup": "＋ Add text group", "groupN": "Text group {n}", "editGroup": "Edit this group’s font / position", "removeGroup": "Remove this group", "photoN": "Photo {n}", "groupPh": "A few words or a whole story — both are fine", "exitGrouped": "Back to shared / per-photo text", "customGroups": "Custom photo groups", "steadyNote": "Text stays steady while photos change.", "animNote": "Shared text stays in place. Choose “Layout → centered fixed text” to use the photo as a background.", "thisTemplate": "Template (this photo)", "thisShape": "Shape (this photo)", "fontSize": "Size", "centerText": "Center text", "introNote": "First step to unlock: collect 10 photos or video clips (5 sec or shorter) and publish your self-introduction to open Photo Diary.", "dailyNote": "Photos or videos up to 5 sec — mix freely, up to 10 in total.", "editorHelp": "Drag the text to move it; drag the photo to adjust the framing. Tap a thumbnail first — each photo can have its own template and shape; only “Apply to all” makes them the same. Press ▶ to preview transitions.", "collectOwn": "📷 Collect your moments", "editPhotoAria": "Edit photo {n}", "pickGroupPhotos": "Please tick the photos for this group first", "processing": "Processing photos / checking 5-sec videos…", "videoUnreadable": "This video can’t be read. Please use a regular phone MP4/MOV (5 sec or shorter).", "onlyMedia": "Only photos and videos of 5 seconds or less!", "readFail": "Couldn’t read the file. Please use JPG / PNG or an MP4 of 5 sec or less.", "max10": "Up to 10 photos + videos per post", "introNeed10": "Collect 10 photos or video clips (5 sec or shorter) and publish your introduction to unlock Photo Diary.", "videoTooLong": "Each video must be 5 seconds or shorter", "uploadFail": "Upload failed: "}, "ja": {"templates": {"quiet": "Quiet Days · 上品なブックページ", "hello": "Hello! · かわいい手帳", "cafe": "Café Break · カフェのスクラップ", "sea": "By the Sea · 海辺のそよ風", "city": "City Lines · モノクロ建築", "tea": "Tea Time · 和風の茶帖", "dusk": "After Dusk · 夕暮れの庭", "sport": "Off We Go · 元気なポスター", "street": "Old Streets · 台湾の花タイル", "ballet": "A Soft Pause · やわらかな光のステップ"}, "shapes": {"original": "テンプレート通り", "full": "全面", "half_left": "左半分", "half_right": "右半分", "half_top": "上に大きく", "wave": "両側ウェーブ", "wave_left": "左ウェーブ", "wave_right": "右ウェーブ", "heart": "ハート", "arch": "アーチ", "circle": "だ円", "scallop": "スカラップ", "torn": "ちぎり紙", "blob": "オーガニック", "diagonal": "ななめカット", "ticket": "チケット", "round": "角丸"}, "fonts": {"serif": "エレガント", "rounded": "まるもじ手帳", "sans": "シンプル", "mono": "タイプライター", "hand": "手書き風"}, "aligns": {"left": "左寄せ", "center": "中央", "right": "右寄せ"}, "directions": {"horizontal": "横書き", "vertical": "縦書き"}, "transitions": {"fade": "フェード", "slide": "スライド", "zoom": "ズーム", "wipe": "ワイプ", "mixed": "ミックス"}, "designingPhoto": "写真 {n} をデザイン中", "applyAll": "このデザインを全部に適用", "template": "テンプレート", "currentShape": "この写真の形", "font": "フォント", "size": "文字サイズ · 12–120", "color": "文字の色", "align": "そろえ", "direction": "向き", "panel": "文字の背景の濃さ", "textWidth": "文字エリアの幅", "textX": "文字の左右位置", "textY": "文字の上下位置", "zoom": "この写真を拡大", "photoX": "写真の左右の位置", "photoY": "写真の上下の位置", "opacity": "写真の濃さ", "transition": "写真の切り替え", "transitionAnim": "写真の切り替え", "addGroup": "＋ 文字グループを追加", "groupN": "文字グループ {n}", "editGroup": "このグループのフォント／位置を調整", "removeGroup": "このグループを削除", "photoN": "写真 {n}", "groupPh": "ひとことでも、長いストーリーでもOK", "exitGrouped": "共通／1枚ずつの文字に戻る", "customGroups": "写真をグループ分け", "steadyNote": "写真が切り替わっても、文字は動かずに表示されます。", "animNote": "共通の文字は固定されます。「デザイン → 中央固定テキスト」を選ぶと、写真を背景にできます。", "thisTemplate": "この写真のテンプレート", "thisShape": "この写真の形", "fontSize": "サイズ", "centerText": "文字を中央に", "introNote": "解除の第一歩：写真または5秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが使えるようになります。", "dailyNote": "写真と5秒以内の動画を自由に組み合わせて、合計10個まで。", "editorHelp": "文字をドラッグして位置を調整、写真をドラッグして構図を調整できます。まずサムネイルをタップすると、写真ごとに違うテンプレートと形を選べます（「全部に適用」で統一）。▶ で切り替えをプレビュー。", "collectOwn": "📷 自分のシーンを集める", "editPhotoAria": "写真 {n} を編集", "pickGroupPhotos": "まずこのグループで使う写真にチェックを入れてください", "processing": "写真を処理中／5秒動画を確認中…", "videoUnreadable": "この動画は読み込めません。スマホの通常のMP4/MOV（5秒以内）を使ってください。", "onlyMedia": "写真と5秒以内の動画だけアップできます！", "readFail": "ファイルを読み込めませんでした。JPG / PNG または5秒以内のMP4を使ってください。", "max10": "1投稿につき写真＋動画は合計10個まで", "introNeed10": "写真または5秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが解除されます。", "videoTooLong": "動画は1本5秒以内にしてください", "uploadFail": "アップロード失敗："}};
+</script>
 
 <style>
 /* Image-first postcards; scoped against legacy photo sizing and fit rules. */
@@ -4628,6 +4632,7 @@ window.I18N = {
     back: '返回',
     loginGo: '登入出發！',
     loginWrongPin: 'PIN 碼不對喔，再試一次！',
+    loginLocked: '輸入錯誤太多次，這個帳號暫時鎖住了，請稍後再試，或請老師協助。',
     logout: '切換／登出',
 
     countdownLabel: '距離 3/17 相見歡',
@@ -5175,6 +5180,7 @@ window.I18N = {
     back: 'Back',
     loginGo: 'Let’s Go!',
     loginWrongPin: 'Oops, wrong PIN! Please try again.',
+    loginLocked: 'Too many wrong PINs — this account is locked for a while. Please try again later or ask your teacher.',
     logout: 'Switch / Log Out',
 
     countdownLabel: 'Until Mar 17 Meetup',
@@ -5711,6 +5717,7 @@ window.I18N = {
     back: 'もどる',
     loginGo: 'ログイン！',
     loginWrongPin: 'PINがちがうみたいです。もう一度ためしてね！',
+    loginLocked: 'PINを何度もまちがえたため、しばらくロックされています。時間をおいてもう一度試すか、先生に相談してください。',
     logout: 'ログアウト',
 
     countdownLabel: '3/17 会える日まであと',
@@ -6229,28 +6236,28 @@ window.createDemoState = function () {
 
   const users = [
     // 台灣基隆市立中山高中 A 組（TW01~TW05）
-    { id: 'TW01', name: '周沚褕', claimed: true, active: true, team: 'TW', role: 'student', avatar: '01', pin: '6586', interests: ['music', 'cafe', 'photo'] },
-    { id: 'TW02', name: '吳沛儒', claimed: true, active: true, team: 'TW', role: 'student', avatar: '02', pin: '9959', interests: ['sports', 'food', 'games'] },
-    { id: 'TW03', name: '戴開妍', claimed: true, active: true, team: 'TW', role: 'student', avatar: '03', pin: '2256', interests: ['cafe', 'anime', 'pets'] },
-    { id: 'TW04', name: '黃伃岑', claimed: true, active: true, team: 'TW', role: 'student', avatar: '04', pin: '2149', interests: [] },
-    { id: 'TW05', name: '郭芃輝', claimed: true, active: true, team: 'TW', role: 'student', avatar: '05', pin: '2047', interests: [] },
+    { id: 'TW01', name: '周沚褕', claimed: true, active: true, team: 'TW', role: 'student', avatar: '01', pin: '1111', interests: ['music', 'cafe', 'photo'] },
+    { id: 'TW02', name: '吳沛儒', claimed: true, active: true, team: 'TW', role: 'student', avatar: '02', pin: '1111', interests: ['sports', 'food', 'games'] },
+    { id: 'TW03', name: '戴開妍', claimed: true, active: true, team: 'TW', role: 'student', avatar: '03', pin: '1111', interests: ['cafe', 'anime', 'pets'] },
+    { id: 'TW04', name: '黃伃岑', claimed: true, active: true, team: 'TW', role: 'student', avatar: '04', pin: '1111', interests: [] },
+    { id: 'TW05', name: '郭芃輝', claimed: true, active: true, team: 'TW', role: 'student', avatar: '05', pin: '1111', interests: [] },
     // 台灣基隆市立中山高中 B 組（TW06~TW10）
-    { id: 'TW06', name: '沈怡婕', claimed: true, active: true, team: 'TW', role: 'student', avatar: '06', pin: '5348', interests: [] },
-    { id: 'TW07', name: '陳韡妮', claimed: true, active: true, team: 'TW', role: 'student', avatar: '07', pin: '6327', interests: [] },
-    { id: 'TW08', name: '簡瑞伶', claimed: true, active: true, team: 'TW', role: 'student', avatar: '08', pin: '4244', interests: [] },
-    { id: 'TW09', name: '徐筱媗', claimed: true, active: true, team: 'TW', role: 'student', avatar: '09', pin: '6721', interests: [] },
-    { id: 'TW10', name: '張翊岑', claimed: true, active: true, team: 'TW', role: 'student', avatar: '10', pin: '6597', interests: [] },
+    { id: 'TW06', name: '沈怡婕', claimed: true, active: true, team: 'TW', role: 'student', avatar: '06', pin: '1111', interests: [] },
+    { id: 'TW07', name: '陳韡妮', claimed: true, active: true, team: 'TW', role: 'student', avatar: '07', pin: '1111', interests: [] },
+    { id: 'TW08', name: '簡瑞伶', claimed: true, active: true, team: 'TW', role: 'student', avatar: '08', pin: '1111', interests: [] },
+    { id: 'TW09', name: '徐筱媗', claimed: true, active: true, team: 'TW', role: 'student', avatar: '09', pin: '1111', interests: [] },
+    { id: 'TW10', name: '張翊岑', claimed: true, active: true, team: 'TW', role: 'student', avatar: '10', pin: '1111', interests: [] },
 
     // 日本岩ヶ崎高校 5 人
-    { id: 'JP01', name: 'Sakurako Hoshino', claimed: true, active: true, team: 'JP', role: 'student', avatar: '01', pin: '5285', interests: ['food', 'music', 'travel'] },
-    { id: 'JP02', name: 'Sara Ichikawa', claimed: true, active: true, team: 'JP', role: 'student', avatar: '02', pin: '6653', interests: ['cafe', 'photo', 'anime'] },
-    { id: 'JP03', name: 'Miku 実久', claimed: true, active: true, team: 'JP', role: 'student', avatar: '03', pin: '7930', interests: ['sports', 'games', 'food'] },
-    { id: 'JP04', name: 'Kotoha 琴羽', claimed: true, active: true, team: 'JP', role: 'student', avatar: '04', pin: '2030', interests: [] },
-    { id: 'JP05', name: 'Eika 瑛香', claimed: true, active: true, team: 'JP', role: 'student', avatar: '05', pin: '2557', interests: [] },
+    { id: 'JP01', name: 'Sakurako Hoshino', claimed: true, active: true, team: 'JP', role: 'student', avatar: '01', pin: '1111', interests: ['food', 'music', 'travel'] },
+    { id: 'JP02', name: 'Sara Ichikawa', claimed: true, active: true, team: 'JP', role: 'student', avatar: '02', pin: '1111', interests: ['cafe', 'photo', 'anime'] },
+    { id: 'JP03', name: 'Miku 実久', claimed: true, active: true, team: 'JP', role: 'student', avatar: '03', pin: '1111', interests: ['sports', 'games', 'food'] },
+    { id: 'JP04', name: 'Kotoha 琴羽', claimed: true, active: true, team: 'JP', role: 'student', avatar: '04', pin: '1111', interests: [] },
+    { id: 'JP05', name: 'Eika 瑛香', claimed: true, active: true, team: 'JP', role: 'student', avatar: '05', pin: '1111', interests: [] },
 
     // 老師管理員（僅能修正／刪除自己學校的學生檔案）
-    { id: 'TEACHER_TW', name: 'Ms Chen', claimed: true, active: true, team: 'TW', role: 'teacher', avatar: 'TW', pin: '9001', interests: [] },
-    { id: 'TEACHER_JP', name: 'Mr. Morishita', claimed: true, active: true, team: 'JP', role: 'teacher', avatar: 'JP', pin: '9002', interests: [] }
+    { id: 'TEACHER_TW', name: 'Ms Chen', claimed: true, active: true, team: 'TW', role: 'teacher', avatar: 'TW', pin: '0000', interests: [] },
+    { id: 'TEACHER_JP', name: 'Mr. Morishita', claimed: true, active: true, team: 'JP', role: 'teacher', avatar: 'JP', pin: '0000', interests: [] }
   ];
 
   // 自介小電影（多張照片串成影片）
@@ -8050,6 +8057,15 @@ window.createDemoState = function () {
     return val;
   }
 
+  function dt(key, vars) {
+    const L = window.PalDesignI18N || {};
+    let val = (L[lang] || L.zh || {})[key] ?? (L.zh || {})[key] ?? key;
+    if (typeof val === 'string' && vars) {
+      Object.keys(vars).forEach((k) => { val = val.replaceAll(`{${k}}`, vars[k]); });
+    }
+    return val;
+  }
+
   function toast(msg, ms = 2600) {
     const el = $('toast');
     if (!el) return;
@@ -8678,10 +8694,10 @@ window.createDemoState = function () {
     return {
       settings: { ...(state?.settings || {}), currentRound: 0, paused: false },
       users: [
-        { id: 'SB_TW', name: 'Ms Chen (Test)', claimed: true, active: true, team: 'TW', role: 'student', avatar: 'TW', pin: '9001', interests: [] },
-        { id: 'SB_JP', name: 'Mr. Morishita (Test)', claimed: true, active: true, team: 'JP', role: 'student', avatar: 'JP', pin: '9002', interests: [] },
-        { id: 'TEACHER_TW', name: 'Ms Chen', claimed: true, active: true, team: 'TW', role: 'teacher', avatar: 'TW', pin: '9001', interests: [] },
-        { id: 'TEACHER_JP', name: 'Mr. Morishita', claimed: true, active: true, team: 'JP', role: 'teacher', avatar: 'JP', pin: '9002', interests: [] }
+        { id: 'SB_TW', name: 'Ms Chen (Test)', claimed: true, active: true, team: 'TW', role: 'student', avatar: 'TW', pin: '0000', interests: [] },
+        { id: 'SB_JP', name: 'Mr. Morishita (Test)', claimed: true, active: true, team: 'JP', role: 'student', avatar: 'JP', pin: '0000', interests: [] },
+        { id: 'TEACHER_TW', name: 'Ms Chen', claimed: true, active: true, team: 'TW', role: 'teacher', avatar: 'TW', pin: '0000', interests: [] },
+        { id: 'TEACHER_JP', name: 'Mr. Morishita', claimed: true, active: true, team: 'JP', role: 'teacher', avatar: 'JP', pin: '0000', interests: [] }
       ],
       intros: [], rounds: [], posts: [], comments: [], stamps: [], passports: []
     };
@@ -10790,10 +10806,10 @@ window.createDemoState = function () {
     const frame=design.framing?.[design.editPhoto||0]||{x:50,y:50,zoom:1};
     const pick = (key, label, options) => `<label>${label}<select class="select" data-design-key="${key}">${Object.entries(options).map(([value,name])=>`<option value="${value}" ${String((['font','align','direction'].includes(key)?textStyle:['template','mode','opacity','transition'].includes(key)?photoDesign:key==='shape'?{shape:rawPhotoShape}:design)[key])===value?'selected':''}>${name}</option>`).join('')}</select></label>`;
     const range=(key,label,min,max,value,step=1)=>`<label>${label}<input data-design-key="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
-    const shapePicker=`<div class="op-shape-picker">${Object.entries(window.PalDesign.shapes).filter(([key])=>key!=='original').map(([key,name])=>`<button type="button" class="op-shape-choice ${photoDesign.shape===key?'on':''}" data-photo-shape="${key}"><span class="op-shape-swatch op-v3"><span class="op-photo-window window-${key}" style="${esc(window.PalDesign.maskStyle(key))}"></span></span>${name}</button>`).join('')}</div>`;
-    const designPanel=`<div class="op-controls"><div class="op-photo-scope"><strong id="photoScopeLabel">正在設計照片 ${(design.editPhoto||0)+1}</strong><button type="button" class="btn-chip" data-apply-photo-all>將此張設計套用全部</button></div><div class="op-controls-grid">${pick('template','模板',window.PalDesign.templates)}${pick('shape','目前照片造型',window.PalDesign.shapes)}${shapePicker}${pick('font','字型',{serif:'典雅襯線',rounded:'圓潤手帳',sans:'簡約',mono:'打字機',hand:'手寫感'})}${range('size','文字大小 · 12–120',12,120,textStyle.size)}<label>文字顏色<input data-design-key="color" type="color" value="${/^#[a-f\d]{6}$/i.test(textStyle.color)?textStyle.color:'#ffffff'}"></label>${pick('align','對齊',{left:'靠左',center:'置中',right:'靠右'})}${pick('direction','方向',{horizontal:'橫排',vertical:'直排'})}${range('panel','文字底色深度',0,95,textStyle.panel??20)}${range('textWidth','文字區寬度',20,95,textStyle.textWidth??72)}${range('textX','文字左右位置',8,92,textStyle.textX??50)}${range('textY','文字上下位置',8,92,textStyle.textY??55)}${range('zoom','目前照片放大',1,3,frame.zoom??1,.05)}${range('photoX','目前照片左右取景',0,100,frame.x??50)}${range('photoY','目前照片上下取景',0,100,frame.y??50)}${range('opacity','此照片濃度',15,100,photoDesign.opacity)}${pick('transition','照片轉場',{fade:'淡入淡出',slide:'滑動',zoom:'推近',wipe:'揭幕',mixed:'混合'})}</div></div>`;
+    const shapePicker=`<div class="op-shape-picker">${Object.entries(dt('shapes')).filter(([key])=>key!=='original').map(([key,name])=>`<button type="button" class="op-shape-choice ${photoDesign.shape===key?'on':''}" data-photo-shape="${key}"><span class="op-shape-swatch op-v3"><span class="op-photo-window window-${key}" style="${esc(window.PalDesign.maskStyle(key))}"></span></span>${name}</button>`).join('')}</div>`;
+    const designPanel=`<div class="op-controls"><div class="op-photo-scope"><strong id="photoScopeLabel">${esc(dt('designingPhoto',{n:(design.editPhoto||0)+1}))}</strong><button type="button" class="btn-chip" data-apply-photo-all>${esc(dt('applyAll'))}</button></div><div class="op-controls-grid">${pick('template',esc(dt('template')),dt('templates'))}${pick('shape',esc(dt('currentShape')),dt('shapes'))}${shapePicker}${pick('font',esc(dt('font')),dt('fonts'))}${range('size',esc(dt('size')),12,120,textStyle.size)}<label>${esc(dt('color'))}<input data-design-key="color" type="color" value="${/^#[a-f\d]{6}$/i.test(textStyle.color)?textStyle.color:'#ffffff'}"></label>${pick('align',esc(dt('align')),dt('aligns'))}${pick('direction',esc(dt('direction')),dt('directions'))}${range('panel',esc(dt('panel')),0,95,textStyle.panel??20)}${range('textWidth',esc(dt('textWidth')),20,95,textStyle.textWidth??72)}${range('textX',esc(dt('textX')),8,92,textStyle.textX??50)}${range('textY',esc(dt('textY')),8,92,textStyle.textY??55)}${range('zoom',esc(dt('zoom')),1,3,frame.zoom??1,.05)}${range('photoX',esc(dt('photoX')),0,100,frame.x??50)}${range('photoY',esc(dt('photoY')),0,100,frame.y??50)}${range('opacity',esc(dt('opacity')),15,100,photoDesign.opacity)}${pick('transition',esc(dt('transition')),dt('transitions'))}</div></div>`;
     const stylePanelHtml=designPanel;
-    const groupPanel=design.grouped?`<div class="op-group-actions"><button type="button" class="btn-chip" data-add-text-group>＋ 新增文字組</button></div>${design.groups.map((g,i)=>`<div class="op-group-row"><div class="op-group-actions"><strong>文字組 ${i+1}</strong><button type="button" class="btn-chip" data-edit-text-group="${esc(g.id)}">調整此組字型／位置</button>${design.groups.length>1?`<button type="button" class="btn-chip" data-delete-text-group="${esc(g.id)}">移除此組</button>`:''}</div><div class="op-group-photos">${d.photos.map((p,idx)=>`<label><input type="checkbox" data-assign-photo="${idx}" data-group="${esc(g.id)}" ${design.assignments[idx]===g.id?'checked':''}>照片 ${idx+1}</label>`).join('')}</div><textarea class="textarea" data-group-text="${esc(g.id)}" placeholder="三個字，或一段故事都可以">${esc(g.text||'')}</textarea></div>`).join('')}`:'';
+    const groupPanel=design.grouped?`<div class="op-group-actions"><button type="button" class="btn-chip" data-add-text-group>${esc(dt('addGroup'))}</button></div>${design.groups.map((g,i)=>`<div class="op-group-row"><div class="op-group-actions"><strong>${esc(dt('groupN',{n:i+1}))}</strong><button type="button" class="btn-chip" data-edit-text-group="${esc(g.id)}">${esc(dt('editGroup'))}</button>${design.groups.length>1?`<button type="button" class="btn-chip" data-delete-text-group="${esc(g.id)}">${esc(dt('removeGroup'))}</button>`:''}</div><div class="op-group-photos">${d.photos.map((p,idx)=>`<label><input type="checkbox" data-assign-photo="${idx}" data-group="${esc(g.id)}" ${design.assignments[idx]===g.id?'checked':''}>${esc(dt('photoN',{n:idx+1}))}</label>`).join('')}</div><textarea class="textarea" data-group-text="${esc(g.id)}" placeholder="${esc(dt('groupPh'))}">${esc(g.text||'')}</textarea></div>`).join('')}`:'';
 
     const textPanelHtml = `
       ${d.mode === 'intro' ? `
@@ -10803,11 +10819,11 @@ window.createDemoState = function () {
         </div>
       ` : ''}
 
-      ${design.grouped?`<button type="button" class="btn-chip" data-exit-grouped>返回共用／逐張文字</button>${groupPanel}`:`      ${d.photos.length >= 2 ? `
+      ${design.grouped?`<button type="button" class="btn-chip" data-exit-grouped>${esc(dt('exitGrouped'))}</button>${groupPanel}`:`      ${d.photos.length >= 2 ? `
         <div class="studio-text-mode-tabs" role="group" style="margin-top:0">
           <button type="button" class="text-mode-btn ${!isPerPhoto && !design.grouped ? 'on' : ''}" data-studio-textmode="shared">${esc(t('textModeShared'))}</button>
           <button type="button" class="text-mode-btn ${isPerPhoto && !design.grouped ? 'on' : ''}" data-studio-textmode="per_photo">${esc(t('textModePerPhoto'))}</button>
-          <button type="button" class="text-mode-btn" data-studio-grouped>自訂照片分組</button>
+          <button type="button" class="text-mode-btn" data-studio-grouped>${esc(dt('customGroups'))}</button>
         </div>
       ` : ''}
 
@@ -10818,7 +10834,7 @@ window.createDemoState = function () {
 `}
       <div id="studioWordCount" style="font-size:12px;font-weight:800;margin-top:5px;color:var(--muted)">${esc(t('wordCountLabel', { n: totalWords }))}</div>
 
-      <p class="section-sub">文字固定呈現，不隨照片轉場移動。Text stays steady while photos change.</p>
+      <p class="section-sub">${esc(dt('steadyNote'))}</p>
       ${d.mode === 'intro' ? `
         <label class="field-lbl">${esc(t('interestsLabel'))} <span id="studioIntCount" style="color:var(--accent)">(${d.interests.length}/5)</span></label>
         <div id="studioPickedInterests" class="picked-tags-row">
@@ -10841,8 +10857,8 @@ window.createDemoState = function () {
     `;
 
     const animPanelHtml = `
-      ${pick('transition','照片轉場 · Transition',{fade:'淡入淡出 Fade',slide:'滑動 Slide',zoom:'推近 Zoom',wipe:'揭幕 Wipe',mixed:'混合 Mixed'})}
-      <p class="section-sub">共用文字保持固定。選擇「選排版 → 中央固定文字」將照片作為背景。</p>
+      ${pick('transition',esc(dt('transitionAnim')),dt('transitions'))}
+      <p class="section-sub">${esc(dt('animNote'))}</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
         <div>
           <label class="field-lbl" style="margin-top:0">${esc(t('speedLabel'))}</label>
@@ -10872,7 +10888,7 @@ window.createDemoState = function () {
             <span id="draftSaveBadge" class="draft-saved-pill" ${d.restoredFromDraft ? '' : 'hidden'}>${esc(t('draftSavedStatus'))}</span>
           </div>
           <label class="studio-upload-pill">
-            <span>${d.mode==='intro'?'📷 收集自己的片段':esc(t('addPhotosShort'))} (${d.photos.length}/10)</span>
+            <span>${d.mode==='intro'?esc(dt('collectOwn')):esc(t('addPhotosShort'))} (${d.photos.length}/10)</span>
             <input id="studioFileInput" type="file" accept="image/*,video/*" multiple hidden>
           </label>
         </div>
@@ -10896,9 +10912,9 @@ window.createDemoState = function () {
         <div class="studio-stage-row">
           <div class="studio-live-stage">
             <div id="studioPreviewBox"></div>
-            <div class="op-photo-strip">${d.photos.map((p,i)=>`<button type="button" class="op-photo-select ${i===(design.editPhoto||0)?'on':''}" data-design-photo="${i}" aria-label="編輯照片 ${i+1}">${window.Studio.isVideoItem(p)?'<span>▶</span>':`<img src="${esc(window.Studio.photoSrc(p))}" alt="">`}<span>${i+1}</span><small>${esc(window.PalDesign.shapes[window.PalDesign.photoStyle(design,i).shape])}</small></button>`).join('')}</div>
-            <div class="op-quickbar">${pick('template','此張模板',window.PalDesign.templates)}${pick('shape','此張造型',window.PalDesign.shapes)}${pick('font','字型',{serif:'典雅襯線',rounded:'圓潤手帳',sans:'簡約',mono:'打字機',hand:'手寫感'})}<label>字級<input type="number" min="12" max="120" value="${textStyle.size}" data-design-key="size" style="width:65px"></label><button type="button" class="btn-chip" data-center-text>文字置中</button></div>
-            <p class="op-editor-note">${d.mode==='intro'?'解鎖第一步：一次完成 10 個照片或 5 秒內影片片段並發布自我介紹，開啟照片日記。':'照片或 5 秒內影片，可混合，合計最多 10 個。'} 拖文字調位置；拖照片調取景。先點縮圖，每張可選不同模板與造型；「套用全部」才會統一。按 ▶ 預覽轉場。</p>
+            <div class="op-photo-strip">${d.photos.map((p,i)=>`<button type="button" class="op-photo-select ${i===(design.editPhoto||0)?'on':''}" data-design-photo="${i}" aria-label="${esc(dt('editPhotoAria',{n:i+1}))}">${window.Studio.isVideoItem(p)?'<span>▶</span>':`<img src="${esc(window.Studio.photoSrc(p))}" alt="">`}<span>${i+1}</span><small>${esc(dt('shapes')[window.PalDesign.photoStyle(design,i).shape])}</small></button>`).join('')}</div>
+            <div class="op-quickbar">${pick('template',esc(dt('thisTemplate')),dt('templates'))}${pick('shape',esc(dt('thisShape')),dt('shapes'))}${pick('font',esc(dt('font')),dt('fonts'))}<label>${esc(dt('fontSize'))}<input type="number" min="12" max="120" value="${textStyle.size}" data-design-key="size" style="width:65px"></label><button type="button" class="btn-chip" data-center-text>${esc(dt('centerText'))}</button></div>
+            <p class="op-editor-note">${esc(dt(d.mode==='intro'?'introNote':'dailyNote'))} ${esc(dt('editorHelp'))}</p>
             ${!d.photos.length ? `
               <label class="upload-drop" style="padding:10px">
                 <strong style="font-size:13px">${esc(t('uploadBtnText'))}</strong>
@@ -11014,7 +11030,7 @@ window.createDemoState = function () {
       const style={...studioDraft.design,...currentDesignGroup()?.style},framing=studioDraft.design.framing[index]||{x:50,y:50,zoom:1};
       const pd=window.PalDesign.photoStyle(studioDraft.design,index);
       const values={...style,...pd,shape:studioDraft.design.photoStyles?.[index]?.shape||studioDraft.design.shape||'original',zoom:framing.zoom,photoX:framing.x,photoY:framing.y};
-      const scopeLabel=$('photoScopeLabel');if(scopeLabel)scopeLabel.textContent='正在設計照片 '+(index+1);
+      const scopeLabel=$('photoScopeLabel');if(scopeLabel)scopeLabel.textContent=dt('designingPhoto',{n:index+1});
       $('modalBody').querySelectorAll('[data-photo-shape]').forEach(btn=>btn.classList.toggle('on',btn.dataset.photoShape===pd.shape));
       for(const key of ['template','shape','mode','opacity','transition','font','size','align','direction','color','panel','textWidth','textX','textY','zoom','photoX','photoY'])$('modalBody').querySelectorAll('[data-design-key="'+key+'"]').forEach(input=>input.value=values[key]);
     };
@@ -11077,7 +11093,7 @@ window.createDemoState = function () {
     });
     body.querySelectorAll('[data-edit-text-group]').forEach(btn=>btn.onclick=()=>{
       const index=studioDraft.design.assignments.indexOf(btn.dataset.editTextGroup);
-      if(index<0){toast('請先勾選這組要使用的照片');return;}
+      if(index<0){toast(dt('pickGroupPhotos'));return;}
       studioDraft.design.editPhoto=index;studioDraft.activeTool='style';saveCurrentStudioDraft();renderStudioModal();
     });
     body.querySelectorAll('[data-delete-text-group]').forEach(btn=>btn.onclick=()=>{
@@ -11130,7 +11146,7 @@ window.createDemoState = function () {
       const eligible=files;
       const picked = eligible.slice(0, Math.max(0,remain));
       if (files.length > remain) toast(t('toastMax10'));
-      setLoading(true, '處理照片／檢查 5 秒影片中…');
+      setLoading(true, dt('processing'));
       try {
         for (const f of picked) {
           if (f.type.startsWith('video/')) {
@@ -11143,17 +11159,17 @@ window.createDemoState = function () {
               } else if (err && err.code === 'TOO_BIG') {
                 toast(t('videoTooBig'), 4200);
               } else {
-                toast('這支影片無法讀取，請改用手機一般 MP4/MOV（5秒內）', 3600);
+                toast(dt('videoUnreadable'), 3600);
               }
             }
           } else if (f.type.startsWith('image/')) {
             const c = await window.Studio.compressPhoto(f);
             studioDraft.photos.push({ mediaType: 'photo', url: c.url, base64: c.base64, mime: c.mime, caption: '' });
           } else {
-            toast('只收照片和 5 秒內短影片喔！');
+            toast(dt('onlyMedia'));
           }
         }
-      } catch (e) { toast('檔案讀取失敗，請改用 JPG / PNG 或 5 秒內 MP4'); }
+      } catch (e) { toast(dt('readFail')); }
       finally { setLoading(false); }
       saveCurrentStudioDraft(true);
       renderStudioModal();
@@ -11302,9 +11318,9 @@ window.createDemoState = function () {
     if(d.mode==='daily'&&me.role==='student'&&!hasCompletedIntro(me)){toast(t('diaryLockedToast',{n:getIntroPhotoCount(me)}),4200);return;}
     if (d.mode === 'intro' && !d.displayName.trim()) { toast(t('toastNeedName')); return; }
     if (!d.photos.length) { toast(t('toastNeedPhoto')); return; }
-    if(d.photos.length>10){toast('每篇照片＋影片合計最多 10 個');return;}
-    if(d.mode==='intro'&&d.photos.length!==10){toast('請集齊 10 個照片或 5 秒內影片片段並發布自我介紹，才能解鎖照片日記。',4200);return;}
-    if(d.photos.some(p=>window.Studio.isVideoItem(p)&&p.duration!=null&&(!Number.isFinite(Number(p.duration))||Number(p.duration)<=0||Number(p.duration)>5))){toast('每支影片必須在 5 秒以內');return;}
+    if(d.photos.length>10){toast(dt('max10'));return;}
+    if(d.mode==='intro'&&d.photos.length!==10){toast(dt('introNeed10'),4200);return;}
+    if(d.photos.some(p=>window.Studio.isVideoItem(p)&&p.duration!=null&&(!Number.isFinite(Number(p.duration))||Number(p.duration)<=0||Number(p.duration)>5))){toast(dt('videoTooLong'));return;}
 
 
     const isPerPhoto = d.textMode === 'per_photo' && d.photos.length >= 2;
@@ -11352,7 +11368,7 @@ window.createDemoState = function () {
       try {
         await apiCall(d.mode === 'intro' ? 'saveIntro' : 'savePost', { item: itemPayload });
         await syncFromServer(true);
-      } catch (e) { toast('上傳失敗：' + e.message); setLoading(false); return; }
+      } catch (e) { toast(dt('uploadFail') + e.message); setLoading(false); return; }
       setLoading(false);
     } else {
       itemPayload.photos = itemPayload.photos.map((p) => ({
@@ -11864,7 +11880,7 @@ window.createDemoState = function () {
         localStorage.setItem(AUTH_KEY, JSON.stringify({ id: me.id, pin }));
         await syncFromServer(true);
       } catch (e) {
-        $('loginErr').textContent = t('loginWrongPin');
+        $('loginErr').textContent = /LOCKED/.test(String(e && e.message)) ? t('loginLocked') : t('loginWrongPin');
         setLoading(false);
         return;
       }
