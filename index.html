@@ -101,14 +101,15 @@ img { max-width: 100%; display: block; }
 .demo-select option { color: #161618; background: #fff; }
 .demo-bar .btn-chip { background: transparent; color: #EAE7E1; border-color: rgba(255,255,255,0.28); }
 
-/* ===== 老師雙人測試區專屬頂部列 ===== */
+/* ===== 老師測試區專屬頂部列 ===== */
 .sandbox-bar {
   background: #161618;
   color: #FFE9B0;
   border-bottom: 2px solid #D6B26B;
-  padding: 6px clamp(12px, 3vw, 32px);
+  padding: 7px clamp(14px, 3vw, 32px);
   flex-shrink: 0;
   z-index: 35;
+  max-width: 100%;
 }
 .sandbox-bar-in {
   max-width: 1200px;
@@ -122,8 +123,11 @@ img { max-width: 100%; display: block; }
 .sandbox-bar-title {
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: #FFE9B0;
+  white-space: normal;
+  word-break: break-word;
+  min-width: 0;
 }
 .sandbox-bar-acts {
   display: flex;
@@ -171,24 +175,53 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 22px;
+  gap: 10px;
+  min-height: 24px;
   padding-top: 2px;
   padding-bottom: 2px;
   font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--ink-soft);
-  white-space: nowrap;
-  overflow: hidden;
+  flex-wrap: wrap;
 }
-.topbar-meta-in span:first-child { overflow: hidden; text-overflow: ellipsis; }
-.topbar-meta-in span:last-child { color: var(--muted); flex-shrink: 0; }
+.meta-schools {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.meta-issue { color: var(--muted); white-space: nowrap; }
+.build-ver-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgba(22, 22, 24, 0.08);
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.login-build-tag {
+  margin-top: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
 .topbar-in {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   min-height: 44px;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -200,21 +233,19 @@ img { max-width: 100%; display: block; }
   text-align: left;
   display: flex;
   align-items: center;
-  min-width: 0;
+  flex-shrink: 0;
 }
 .brand-main-row {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  min-width: 0;
+  align-items: center;
+  gap: 7px;
   white-space: nowrap;
-  overflow: hidden;
 }
 .brand strong {
   font-family: var(--font-serif);
-  font-size: clamp(20px, 2.1vw, 26px);
+  font-size: clamp(19px, 2vw, 25px);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   line-height: 1.05;
   color: var(--ink);
   flex-shrink: 0;
@@ -222,34 +253,37 @@ img { max-width: 100%; display: block; }
 .sandbox-brand-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 10px;
+  gap: 3px;
+  padding: 2px 9px;
   border-radius: 99px;
   background: #B45309;
   color: #FFFBEB;
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.05em;
-  vertical-align: middle;
+  letter-spacing: 0.04em;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 .brand-tagline {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(12.5px, 1.15vw, 15.5px);
+  font-size: clamp(12px, 1.1vw, 15px);
   font-weight: 500;
   color: var(--ink-soft);
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 240px;
 }
-@media (max-width: 1180px) {
+@media (max-width: 1220px) {
   .brand-tagline { display: none; }
 }
 @media (max-width: 767px) {
-  .topbar-meta-in { font-size: 9.5px; letter-spacing: 0.03em; }
-  .topbar-meta-in span:last-child { display: none; }
-  .brand strong { font-size: 19px; }
+  .topbar-meta-in { font-size: 9.5px; letter-spacing: 0.02em; gap: 6px; }
+  .meta-issue { display: none; }
+  .build-ver-tag { font-size: 9.5px; padding: 1px 6px; }
+  .brand strong { font-size: 17px; }
+  .sandbox-brand-badge { font-size: 10px; padding: 1.5px 7px; }
 }
 
 /* ===== 老師測試區專屬視覺主題（暖琥珀橘色框線，一眼區分正式站！） ===== */
@@ -274,7 +308,6 @@ body.is-sandbox .reminder-bar {
 }
 body.is-sandbox .mag-tile,
 body.is-sandbox .card,
-body.is-sandbox .postcard,
 body.is-sandbox .mission-card,
 body.is-sandbox .talk-box-shell,
 body.is-sandbox .badges-bar,
@@ -318,18 +351,23 @@ body.is-sandbox .nav-tab.on {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.desktop-nav::-webkit-scrollbar { display: none; }
 .nav-tab {
   border: 0;
   background: transparent;
-  padding: 8px 14px;
+  padding: 8px 11px;
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
   border-bottom: 2px solid transparent;
   transition: color 0.18s, border-color 0.18s;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .nav-tab:hover { color: var(--ink); }
 .nav-tab.on {
@@ -411,15 +449,19 @@ body.is-sandbox .nav-tab.on {
   flex-shrink: 0;
 }
 @media (max-width: 1120px) {
-  .topbar-in { gap: 10px; }
-  .nav-tab { padding: 8px 9px; font-size: 12.5px; }
+  .topbar-in { gap: 8px; }
+  .nav-tab { padding: 8px 8px; font-size: 12px; }
+}
+@media (max-width: 900px) {
+  .desktop-nav { display: none; }
+  .mobile-nav { display: flex; }
 }
 @media (max-width: 767px) {
-  .topbar-in { gap: 8px; }
-  .topbar-actions { gap: 6px; }
-  .lang-btn { padding: 4px 7px; font-size: 11px; }
-  .user-pill { padding: 3px 9px 3px 4px; font-size: 12px; gap: 5px; }
-  .user-name { max-width: 84px; }
+  .topbar-in { gap: 6px; flex-wrap: wrap; row-gap: 4px; }
+  .topbar-actions { gap: 5px; margin-left: auto; }
+  .lang-btn { padding: 3.5px 6.5px; font-size: 10.5px; }
+  .user-pill { padding: 2.5px 8px 2.5px 4px; font-size: 11.5px; gap: 4px; }
+  .user-name { max-width: 88px; }
 }
 
 /* ===== 常駐未看／未留言／待辦提醒列（關掉彈窗後持續顯示）===== */
@@ -2960,15 +3002,41 @@ body.is-cover #tab-cover.on {
 .circle-thumb.on { border-color: var(--pc-accent); transform: scale(1.06); }
 .circle-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Studio 24 款「視覺迷你明信片」單列橫向滑動條（精簡不佔整頁，手指一滑挑全部 24 款！） */
+/* Studio 24 款「視覺迷你明信片」單列橫向滑動條（精簡不佔整頁，只在條內滑動！） */
 .style-picker-grid {
   display: flex;
   flex-wrap: nowrap;
   gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding: 4px 2px 10px;
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) var(--surface-alt);
+}
+.style-picker-grid::-webkit-scrollbar,
+.h-scroll-bar::-webkit-scrollbar,
+.roster-grid::-webkit-scrollbar,
+.member-quick-strip::-webkit-scrollbar {
+  height: 7px;
+}
+.style-picker-grid::-webkit-scrollbar-track,
+.h-scroll-bar::-webkit-scrollbar-track,
+.roster-grid::-webkit-scrollbar-track,
+.member-quick-strip::-webkit-scrollbar-track {
+  background: var(--surface-alt);
+  border-radius: 99px;
+}
+.style-picker-grid::-webkit-scrollbar-thumb,
+.h-scroll-bar::-webkit-scrollbar-thumb,
+.roster-grid::-webkit-scrollbar-thumb,
+.member-quick-strip::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: 99px;
 }
 .tpl-card {
   flex: 0 0 116px;
@@ -2985,15 +3053,21 @@ body.is-cover #tab-cover.on {
   transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
 }
 
-/* 單列橫向滑動工具條（興趣標籤、版面切法、文字特效、GIF 轉場皆精簡收納成一行！） */
+/* 單列橫向滑動工具條（只在條內左右滑動，整個畫面完全固定不動！） */
 .h-scroll-bar {
   display: flex;
   flex-wrap: nowrap;
   gap: 7px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding: 3px 2px 9px;
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) var(--surface-alt);
 }
 .h-scroll-bar > .btn-chip {
   flex: 0 0 auto;
@@ -3094,12 +3168,11 @@ body.is-cover #tab-cover.on {
 .tpl-mini-lines i:first-child { width: 70%; height: 4px; opacity: 0.85; }
 .tpl-mini-lines i:last-child { width: 55%; }
 .tpl-name {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: break-word;
 }
 @media (max-width: 600px) {
   .tpl-card { flex: 0 0 108px; }
@@ -3480,9 +3553,129 @@ body.is-cover #tab-cover.on {
 .chain-thumb { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--surface-alt); margin-bottom: 8px; }
 .chain-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ===== 創作器 Studio（手機版即時預覽釘選在最上方，點任何風格／特效秒看效果！） ===== */
-.studio-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
-.studio-step { background: var(--surface); border: 2px solid var(--ink); border-radius: 18px; padding: 15px; margin-bottom: 12px; }
+/* ===== 創作器 Studio（照片即時大預覽固定中央 ＋ 右側三鍵：選排版／選字／選動畫！） ===== */
+.studio-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.studio-stage-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.studio-live-stage {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.studio-live-stage #studioPreviewBox {
+  width: 100%;
+  min-width: 0;
+}
+.studio-live-stage #studioPreviewBox .postcard {
+  margin: 0 auto;
+}
+.studio-live-stage #studioPreviewBox .media-stage {
+  max-height: 270px;
+}
+.studio-tool-rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  width: 68px;
+  flex-shrink: 0;
+}
+.studio-rail-btn {
+  width: 100%;
+  min-height: 62px;
+  border: 2px solid var(--ink);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  transition: transform 0.14s, background 0.14s, color 0.14s;
+}
+.studio-rail-btn .sr-ico { font-size: 20px; line-height: 1; }
+.studio-rail-btn:hover { transform: translateY(-1px); }
+.studio-rail-btn.on {
+  background: var(--ink);
+  color: #FFE49E;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.studio-active-panel {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: 12px 14px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.studio-top-media-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.studio-upload-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px dashed var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.studio-upload-pill:hover { background: var(--surface-alt); }
+.studio-bottom-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .studio-stage-row { gap: 7px; }
+  .studio-live-stage { padding: 8px; border-radius: 14px; }
+  .studio-live-stage #studioPreviewBox .media-stage { max-height: 195px; }
+  .studio-tool-rail { width: 54px; gap: 6px; }
+  .studio-rail-btn { min-height: 54px; border-radius: 12px; font-size: 10.5px; padding: 4px 2px; }
+  .studio-rail-btn .sr-ico { font-size: 17px; }
+  .studio-active-panel { padding: 10px 11px; border-radius: 14px; }
+}
+.studio-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; align-items: start; width: 100%; max-width: 100%; }
+.studio-grid > * { min-width: 0; max-width: 100%; }
+.studio-step { background: var(--surface); border: 2px solid var(--ink); border-radius: 18px; padding: 15px; margin-bottom: 12px; min-width: 0; max-width: 100%; overflow: hidden; }
 .studio-step-title { display: flex; align-items: center; gap: 9px; font-family: var(--font-serif); font-weight: 700; font-size: 17px; margin: 0 0 10px; }
 .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 11.5px; font-family: var(--font-sans); font-weight: 700; flex-shrink: 0; }
 .upload-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 2px dashed var(--ink); border-radius: 14px; background: var(--bg); padding: 14px 12px; text-align: center; cursor: pointer; }
@@ -3666,7 +3859,7 @@ body.is-cover #tab-cover.on {
 
 /* ===== 彈窗與登入 ===== */
 .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(16,16,18,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; }
-.modal-card { position: relative; width: min(920px, 100%); max-height: 92vh; overflow-y: auto; background: var(--bg); border: 2.5px solid var(--ink); border-radius: 24px; padding: 26px; box-shadow: 0 24px 64px rgba(0,0,0,0.34); }
+.modal-card { position: relative; width: min(920px, 100%); max-height: 92vh; overflow-y: auto; overflow-x: hidden; background: var(--bg); border: 2.5px solid var(--ink); border-radius: 24px; padding: 26px; box-shadow: 0 24px 64px rgba(0,0,0,0.34); }
 .modal-close { position: sticky; top: 0; float: right; z-index: 30; border: 2px solid var(--ink); background: var(--surface); width: 34px; height: 34px; border-radius: 50%; font-size: 14px; font-weight: 700; }
 
 .login-card { width: min(540px, 100%); text-align: center; }
@@ -3877,8 +4070,11 @@ body.is-cover #tab-cover.on {
   <header class="topbar">
     <div class="topbar-meta">
       <div class="container topbar-meta-in">
-        <span id="brandSchoolsText">日本岩ヶ崎高校 × 基隆市立中山高中</span>
-        <span id="brandIssueText">ISSUE 01 · 2026.12.14 — 2027.03.17</span>
+        <span id="brandSchoolsText" class="meta-schools">日本岩ヶ崎高校 × 基隆市立中山高中</span>
+        <span class="meta-right">
+          <span id="brandIssueText" class="meta-issue">ISSUE 01 · 2026.12.14 — 2027.03.17</span>
+          <span id="buildVersionTag" class="build-ver-tag"></span>
+        </span>
       </div>
     </div>
     <div class="container topbar-in">
@@ -4008,6 +4204,7 @@ body.is-cover #tab-cover.on {
           <button type="button" id="loginSubmitBtn" class="btn btn-dark" data-i18n="loginGo">登入</button>
         </div>
       </div>
+      <div id="loginBuildTag" class="login-build-tag"></div>
     </div>
   </div>
 
@@ -4074,7 +4271,10 @@ window.APP_CONFIG = {
   SCHEDULE_MODE: 'mon_thu',
 
   // 預設語言：'zh' | 'en' | 'ja'
-  DEFAULT_LANG: 'zh'
+  DEFAULT_LANG: 'zh',
+
+  // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
+  BUILD_TIME: '2026/12/10 21:50'
 };
 
 </script>
@@ -4429,6 +4629,22 @@ window.I18N = {
     draftClearBtn: '🗑️ 清空草稿重寫',
     draftClearedToast: '已清空草稿，重新開始編輯！',
     draftSavedStatus: '💾 已自動暫存',
+    relayEditLockedBadge: '🔒 對方已拆信，此篇已鎖定',
+    relayEditLockedToast: '🔒 這篇友伴信札已被對方同學點開準備回覆，為避免影響對方作答已鎖定無法修改（照片日記仍可隨時編輯喔！）',
+    deleteStep1Badge: '第 1 / 3 關 · 核對對象與作品',
+    deleteStep2Badge: '第 2 / 3 關 · 關鍵字驗證',
+    deleteStep3Badge: '第 3 / 3 關 · 最終不可逆確認',
+    deleteCheckAuthor: '我已核對作者是「{name}」，確認這確實是要移除的檔案',
+    deleteRelayOpenedWarn: '⚠️ 特別警示：這篇友伴信札已經被對方同學點開或回覆，移除可能會影響接龍配對！',
+    deleteNextBtn: '下一步確認 →',
+    deleteBackBtn: '← 返回',
+    deleteStep3Warn: '🚨 最後一次確認！按下後「{name}」的這篇作品將從雲端永久移除且無法復原，確定嗎？',
+    deleteWaitBtn: '冷靜確認中（{s} 秒後解鎖）',
+    buildUpdatedLabel: '🕒 更新：{time}',
+    toolStyle: '選排版',
+    toolText: '選字',
+    toolAnim: '選動畫',
+    addPhotosShort: '📷 加照片／5秒片',
     briefingKicker: 'YOUR ACTIVITY BRIEFING',
     briefingTitle: '嗨 {name}，歡迎回來！',
     briefingSub: '以下是你目前還沒看、還沒留言的作品與待辦任務（關掉後上方提醒列會一直保留喔）',
@@ -4948,6 +5164,22 @@ window.I18N = {
     draftClearBtn: '🗑️ Discard Draft',
     draftClearedToast: 'Draft cleared — starting fresh!',
     draftSavedStatus: '💾 Draft auto-saved',
+    relayEditLockedBadge: '🔒 Opened by partner · Locked',
+    relayEditLockedToast: '🔒 A classmate has already opened this Dear Pal letter to reply, so it is locked from editing (you can still edit your Photo Diary anytime!).',
+    deleteStep1Badge: 'STEP 1 OF 3 · VERIFY POST & AUTHOR',
+    deleteStep2Badge: 'STEP 2 OF 3 · KEYWORD CHECK',
+    deleteStep3Badge: 'STEP 3 OF 3 · FINAL PERMANENT DELETE',
+    deleteCheckAuthor: 'I have verified this post belongs to “{name}” and really needs to be removed',
+    deleteRelayOpenedWarn: '⚠️ Caution: A partner has already opened or replied to this Dear Pal post. Deleting it may affect the relay chain!',
+    deleteNextBtn: 'Continue to Next Check →',
+    deleteBackBtn: '← Back',
+    deleteStep3Warn: '🚨 FINAL WARNING! This will permanently erase “{name}”’s post and cannot be undone. Are you 100% sure?',
+    deleteWaitBtn: 'Safety lock ({s}s)…',
+    buildUpdatedLabel: '🕒 Updated: {time}',
+    toolStyle: 'Layout',
+    toolText: 'Text',
+    toolAnim: 'Motion',
+    addPhotosShort: '📷 Add Media',
     briefingKicker: 'YOUR ACTIVITY BRIEFING',
     briefingTitle: 'Welcome back, {name}!',
     briefingSub: 'Here is what you haven’t viewed or commented on yet (stays pinned in the top bar after you close this).',
@@ -5136,7 +5368,7 @@ window.I18N = {
     demoHint: 'API_URLを設定するとそのまま本番稼働します。今は各アカウントを体験できます：',
     demoReset: 'リセット',
     navCover: '表紙',
-    navHighlights: '特集・カウントダウン',
+    navHighlights: '特集・話題',
     navDiaries: 'フォト日記',
     navRelay: 'ともだち便り',
     navAdmin: '先生用',
@@ -5466,6 +5698,22 @@ window.I18N = {
     draftClearBtn: '🗑️ 下書きを消す',
     draftClearedToast: '下書きを消去して新しく始めます！',
     draftSavedStatus: '💾 自動保存済み',
+    relayEditLockedBadge: '🔒 相手が開封済み・編集ロック',
+    relayEditLockedToast: '🔒 このともだち便りは相手が返信のため開封済みなので編集できません（フォト日記はいつでも編集できます！）',
+    deleteStep1Badge: 'ステップ 1 / 3 · 投稿者と内容の確認',
+    deleteStep2Badge: 'ステップ 2 / 3 · キーワード確認',
+    deleteStep3Badge: 'ステップ 3 / 3 · 最終確認（復元不可）',
+    deleteCheckAuthor: '「{name}」さんの投稿であることを確認し、本当に削除が必要だと確認しました',
+    deleteRelayOpenedWarn: '⚠️ 注意：このともだち便りはすでに相手が開封または返信済みです。削除すると流れに影響する可能性があります！',
+    deleteNextBtn: '次の確認へ →',
+    deleteBackBtn: '← 戻る',
+    deleteStep3Warn: '🚨 最終確認！「{name}」さんのこの投稿を完全に削除します。元に戻せません。本当によろしいですか？',
+    deleteWaitBtn: '確認待機中（あと {s} 秒）',
+    buildUpdatedLabel: '🕒 更新：{time}',
+    toolStyle: 'デザイン',
+    toolText: '文字',
+    toolAnim: 'アニメ',
+    addPhotosShort: '📷 写真を追加',
     briefingKicker: 'YOUR ACTIVITY BRIEFING',
     briefingTitle: 'おかえりなさい、{name}さん！',
     briefingSub: 'まだ見ていない投稿・まだコメントしていない投稿の確認リストです（閉じても上のバーにずっと表示されます）',
@@ -7154,7 +7402,10 @@ window.createDemoState = function () {
 
     // 輪次／類型小標籤（精巧印在明信片信箋上）
     const isSameSchoolTeacher = !!(me && me.role === 'teacher' && author && me.team === author.team);
-    const canManage = !isPreview && !!me && (me.id === item.userId || isSameSchoolTeacher);
+    const defaultManage = !isPreview && !!me && (me.id === item.userId || isSameSchoolTeacher);
+    const canEdit = opts.canEdit !== undefined ? !!opts.canEdit : defaultManage;
+    const canDelete = opts.canDelete !== undefined ? !!opts.canDelete : defaultManage;
+    const isEditLocked = !isPreview && !!opts.editLocked;
     const badgeText = item.kind === 'relay'
       ? `R${item.roundNo || 1} · #${item.threadNo || 1}`
       : item.kind === 'daily'
@@ -7289,10 +7540,16 @@ window.createDemoState = function () {
           <span class="r-ico">★</span>
         </button>
 
-        ${canManage ? `
+        ${canEdit ? `
           <button type="button" class="rail-btn rail-mini" data-action="edit-item" data-target="${esc(itemId)}" data-mode="${esc(item.kind || 'intro')}" data-uid="${esc(item.userId)}" title="Edit">
             <span class="r-ico">✏️</span>
           </button>
+        ` : (isEditLocked ? `
+          <button type="button" class="rail-btn rail-mini locked-star" data-action="relay-edit-locked-info" title="${esc(t('relayEditLockedBadge'))}">
+            <span class="r-ico">🔒</span>
+          </button>
+        ` : '')}
+        ${canDelete ? `
           <button type="button" class="rail-btn rail-mini" data-action="delete-post" data-target="${esc(itemId)}" title="${esc(t('deletePost'))}">
             <span class="r-ico">🗑️</span>
           </button>
@@ -8010,6 +8267,14 @@ window.createDemoState = function () {
     return false;
   }
 
+  // 檢查一篇「友伴信札 (Dear Pal)」是否已被對方點開（打算回覆）或已回覆
+  function isRelayPostOpenedByPartner(post) {
+    if (!post || post.kind !== 'relay') return false;
+    if ((state?.posts || []).some((p) => p.kind === 'relay' && p.replyToPostId === post.id)) return true;
+    if ((state?.rounds || []).some((r) => (r.assignments || []).some((a) => a.targetPostId === post.id && a.revealed !== false))) return true;
+    return false;
+  }
+
   // 老師權限檢查：Ms Chen 只能修正／刪除台灣學生，Mr. Morishita 只能修正／刪除日本學生
   function canManageUser(targetUid) {
     if (!me || !targetUid) return false;
@@ -8017,6 +8282,23 @@ window.createDemoState = function () {
     if (me.role !== 'teacher') return false;
     const target = getUser(targetUid);
     return !!(target && target.team === me.team);
+  }
+
+  // 編輯權限：日記隨時可編；友伴信札學生僅在「對方點開打算回覆前」可編（老師隨時可編本校學生作品）
+  function canEditItem(item) {
+    if (!me || !item) return false;
+    if (me.role === 'teacher') {
+      const author = getUser(item.userId);
+      return !!(author && author.team === me.team);
+    }
+    if (me.id !== item.userId) return false;
+    if (item.kind === 'relay' && isRelayPostOpenedByPartner(item)) return false;
+    return true;
+  }
+
+  // 刪除權限：本校老師隨時可刪（需三關再三再三再三確認）；學生本人日記隨時可刪，友伴信札僅在被對方點開前可刪
+  function canDeleteItem(item) {
+    return canEditItem(item);
   }
 
   function findItemById(id) {
@@ -8272,6 +8554,12 @@ window.createDemoState = function () {
         tagEl.textContent = t('coverTagline');
         tagEl.hidden = sandboxMode;
       }
+      const buildTime = window.APP_CONFIG?.BUILD_TIME || '';
+      const buildText = buildTime ? t('buildUpdatedLabel', { time: buildTime }) : '';
+      const buildTop = $('buildVersionTag');
+      if (buildTop) { buildTop.textContent = buildText; buildTop.hidden = !buildText; }
+      const buildLogin = $('loginBuildTag');
+      if (buildLogin) { buildLogin.textContent = buildText; buildLogin.hidden = !buildText; }
     }
   }
 
@@ -9126,10 +9414,13 @@ window.createDemoState = function () {
       const batchBadge = me.team === 'JP'
         ? t('batchLabelJP')
         : (info?.twGroup === 'A' ? t('batchLabelA') : t('batchLabelB'));
+      const lastPostEditable = info?.lastPost ? canEditItem(info.lastPost) : false;
       const lastDoneBar = info?.lastPost ? `
         <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-strong);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
           <span style="font-size:12.5px;color:var(--sage);font-weight:700">${esc(t('autoLastDoneHint', { r: info.lastPost.roundNo }))}</span>
-          <button type="button" class="btn btn-soft btn-sm" data-action="open-studio" data-mode="relay" data-edit-id="${esc(info.lastPost.id)}">${esc(t('editMyReply'))}</button>
+          ${lastPostEditable
+            ? `<button type="button" class="btn btn-soft btn-sm" data-action="open-studio" data-mode="relay" data-edit-id="${esc(info.lastPost.id)}">${esc(t('editMyReply'))}</button>`
+            : `<span class="pill pill-lav">${esc(t('relayEditLockedBadge'))}</span>`}
         </div>
       ` : '';
 
@@ -9995,6 +10286,18 @@ window.createDemoState = function () {
     if (mode === 'intro') existing = (state.intros || []).find((i) => i.userId === ownerUid) || null;
     else if (editId) existing = findItemById(editId);
 
+    // 學生編輯「友伴信札」前先同步一次最新雲端狀態，確保對方若剛拆信就立即鎖定！
+    if (LIVE && me?.role === 'student' && mode === 'relay' && existing) {
+      try { await syncFromServer(true); } catch (_) {}
+      existing = findItemById(editId) || existing;
+    }
+
+    // 友伴信札已被對方同學點開準備回覆 → 鎖定學生端不可再編輯（照片日記與老師權限不受限制！）
+    if (existing && !canEditItem(existing)) {
+      toast(t('relayEditLockedToast'), 4500);
+      return;
+    }
+
     let replyInfo = { replyToPostId: null, replyToUserId: null, replyToQuestion: '', roundNo: null, threadNo: null };
     if (mode === 'relay') {
       if (existing) {
@@ -10056,6 +10359,7 @@ window.createDemoState = function () {
       speed: Number(savedDraft?.speed || existing?.speed) || 2200,
       bgm: savedDraft?.bgm || existing?.bgm || 'off',
       textMode: savedDraft?.textMode || initTextMode,
+      activeTool: 'style', // 'style' (選排版) | 'text' (選字) | 'anim' (選動畫)
       previewCollapsed: false,
       comment: savedDraft?.comment ?? (existing?.comment || ''),
       question: savedDraft?.question ?? (existing?.question || ''),
@@ -10087,183 +10391,191 @@ window.createDemoState = function () {
     const isPerPhoto = d.textMode === 'per_photo' && d.photos.length >= 2;
     const totalWords = countStudioTotalWords(d);
 
-    const html = `
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding-right:36px">
-        <h2 style="margin:0;font-family:var(--font-serif);font-size:24px">${esc(t(titleKey))}</h2>
-        <span id="draftSaveBadge" class="draft-saved-pill" ${d.restoredFromDraft ? '' : 'hidden'}>${esc(t('draftSavedStatus'))}</span>
+    const activeTool = d.activeTool || 'style';
+    const samplePhoto = (d.photos[0] && !window.Studio.isVideoItem(d.photos[0]))
+      ? window.Studio.photoSrc(d.photos[0])
+      : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23CBE5F6'/%3E%3Cstop offset='100%25' stop-color='%23F7DFD0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='120' fill='url(%23g)'/%3E%3Ccircle cx='120' cy='32' r='16' fill='%23FFF5C2'/%3E%3Cpath d='M0 92 Q45 64 90 86 T160 76 L160 120 L0 120 Z' fill='%2378A284' fill-opacity='0.7'/%3E%3C/svg%3E";
+
+    const stylePanelHtml = `
+      <label class="field-lbl" style="margin-top:0">${esc(t('cardStyleLabel'))}</label>
+      <div class="style-picker-grid">
+        ${Object.keys(stylesDict).map((k) => `
+          <button type="button" class="tpl-card ${d.style === k ? 'on' : ''}" data-studio-set="style" data-val="${k}">
+            <span class="tpl-mini-pc postcard pc-style-${k}">
+              <span class="tpl-mini-inner">
+                <span class="tpl-mini-photo"><img src="${esc(samplePhoto)}" alt=""></span>
+                <span class="tpl-mini-lines"><i></i><i></i><i></i><i></i></span>
+              </span>
+            </span>
+            <span class="tpl-name">${esc(stylesDict[k])}</span>
+          </button>
+        `).join('')}
       </div>
-      ${d.restoredFromDraft ? `
-        <div class="draft-restored-bar">
-          <span>${esc(t('draftRestoredBanner'))}</span>
-          <button type="button" class="btn-chip" id="studioClearDraftBtn">${esc(t('draftClearBtn'))}</button>
-        </div>
-      ` : ''}
-      ${d.mode === 'relay' && d.replyToQuestion ? `
-        <div class="target-prompt-box" style="margin-top:0;margin-bottom:12px">
-          <small style="font-weight:700;color:var(--muted)">${esc(t('questionToAnswer'))}</small>
-          <div class="q-big">“${esc(d.replyToQuestion)}”</div>
+
+      <label class="field-lbl">${esc(t('textPosLabel'))}</label>
+      <div class="h-scroll-bar">
+        <button type="button" class="opt-btn ${d.layout === 'right' ? 'on' : ''}" data-studio-set="layout" data-val="right"><span class="ico">◧</span>${esc(t('posRight'))}</button>
+        <button type="button" class="opt-btn ${d.layout === 'left' ? 'on' : ''}" data-studio-set="layout" data-val="left"><span class="ico">◨</span>${esc(t('posLeft'))}</button>
+        <button type="button" class="opt-btn ${d.layout === 'diag_r' ? 'on' : ''}" data-studio-set="layout" data-val="diag_r"><span class="ico">⟋</span>${esc(t('posDiagR'))}</button>
+        <button type="button" class="opt-btn ${d.layout === 'diag_l' ? 'on' : ''}" data-studio-set="layout" data-val="diag_l"><span class="ico">⟍</span>${esc(t('posDiagL'))}</button>
+        <button type="button" class="opt-btn ${d.layout === 'wave_r' ? 'on' : ''}" data-studio-set="layout" data-val="wave_r"><span class="ico">〰</span>${esc(t('posWaveR'))}</button>
+        <button type="button" class="opt-btn ${d.layout === 'wave_l' ? 'on' : ''}" data-studio-set="layout" data-val="wave_l"><span class="ico">∿</span>${esc(t('posWaveL'))}</button>
+        <button type="button" class="opt-btn ${d.layout === 'bottom' ? 'on' : ''}" data-studio-set="layout" data-val="bottom"><span class="ico">⬓</span>${esc(t('posBottom'))}</button>
+        <button type="button" class="opt-btn ${d.layout === 'overlay' ? 'on' : ''}" data-studio-set="layout" data-val="overlay"><span class="ico">🪟</span>${esc(t('posOverlay'))}</button>
+        <button type="button" class="opt-btn ${d.layout === 'photo_bottom' ? 'on' : ''}" data-studio-set="layout" data-val="photo_bottom"><span class="ico">🎞️</span>${esc(t('posPhotoBottom'))}</button>
+        <button type="button" class="opt-btn ${d.layout === 'photo_top' ? 'on' : ''}" data-studio-set="layout" data-val="photo_top"><span class="ico">📰</span>${esc(t('posPhotoTop'))}</button>
+        <button type="button" class="opt-btn ${d.layout === 'photo_side' ? 'on' : ''}" data-studio-set="layout" data-val="photo_side"><span class="ico">◪</span>${esc(t('posPhotoSide'))}</button>
+        <button type="button" class="opt-btn ${d.layout === 'photo_center' ? 'on' : ''}" data-studio-set="layout" data-val="photo_center"><span class="ico">✦</span>${esc(t('posPhotoCenter'))}</button>
+      </div>
+    `;
+
+    const textPanelHtml = `
+      ${d.mode === 'intro' ? `
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <input id="studioDisplayName" class="input" style="flex:1;min-width:160px;padding:7px 10px" maxlength="32" value="${esc(d.displayName)}" placeholder="${esc(t('claimYourNamePh'))}">
+          <span class="pill pill-lav">${esc(t('introPhotoProgress', { n: d.photos.length }))}</span>
         </div>
       ` : ''}
 
-      <div class="studio-grid">
+      ${d.photos.length >= 2 ? `
+        <div class="studio-text-mode-tabs" role="group" style="margin-top:0">
+          <button type="button" class="text-mode-btn ${!isPerPhoto ? 'on' : ''}" data-studio-textmode="shared">${esc(t('textModeShared'))}</button>
+          <button type="button" class="text-mode-btn ${isPerPhoto ? 'on' : ''}" data-studio-textmode="per_photo">${esc(t('textModePerPhoto'))}</button>
+        </div>
+      ` : ''}
+
+      ${isPerPhoto ? `<div id="studioTray" class="photo-tray mode-per-photo"></div>` : `
+        <div id="studioTray" class="photo-tray mode-shared"></div>
+        <textarea id="studioComment" class="textarea studio-main-textarea" style="margin-top:8px" placeholder="${esc(t(d.mode === 'intro' ? 'commentPhIntro' : d.mode === 'relay' ? 'commentPhRelay' : 'commentPhDaily'))}">${esc(d.comment)}</textarea>
+      `}
+      <div id="studioWordCount" style="font-size:12px;font-weight:800;margin-top:5px;color:var(--muted)">${esc(t('wordCountLabel', { n: totalWords }))}</div>
+
+      <label class="field-lbl">${esc(t('textAnimLabel'))}</label>
+      <div class="h-scroll-bar">
+        ${Object.keys(taDict).map((k) => `
+          <button type="button" class="opt-btn ${d.textAnim === k ? 'on' : ''}" data-studio-set="textAnim" data-val="${k}">
+            <span class="ico">${taIcons[k]}</span>
+            <span>${esc(taDict[k])}</span>
+          </button>
+        `).join('')}
+      </div>
+
+      ${d.mode === 'intro' ? `
+        <label class="field-lbl">${esc(t('interestsLabel'))} <span id="studioIntCount" style="color:var(--accent)">(${d.interests.length}/5)</span></label>
+        <div id="studioPickedInterests" class="picked-tags-row">
+          ${d.interests.map((k) => `<button type="button" class="picked-tag-pill" data-studio-interest="${k}">${esc(intDict[k] || k)} ✕</button>`).join('')}
+        </div>
+        <div class="h-scroll-bar" role="listbox">
+          ${Object.keys(intDict).map((k) => `
+            <button type="button" class="btn-chip ${d.interests.includes(k) ? 'on' : ''}" data-studio-interest="${k}">${esc(intDict[k])}</button>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      ${d.mode === 'relay' ? `
+        <label class="field-lbl" for="studioQuestion">${esc(t('questionLabel'))}</label>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input id="studioQuestion" class="input" style="flex:1" value="${esc(d.question)}" placeholder="${esc(t('questionPh'))}">
+          <button type="button" class="btn-chip" id="inspireQBtn" style="white-space:nowrap">${esc(t('inspireBtn'))}</button>
+        </div>
+      ` : ''}
+    `;
+
+    const animPanelHtml = `
+      <label class="field-lbl" style="margin-top:0">${esc(t('fxLabel'))}</label>
+      <div class="h-scroll-bar">
+        ${Object.keys(fxDict).map((k) => `
+          <button type="button" class="opt-btn ${d.effect === k ? 'on' : ''}" data-studio-set="effect" data-val="${k}">
+            <span class="ico">${fxIcons[k]}</span>
+            <span>${esc(fxDict[k])}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
         <div>
-          ${d.mode === 'intro' ? `
-            <!-- 第一個任務：你夠了解自己嗎？親手 key 上名字＋興趣標籤 -->
-            <div class="studio-step" style="border-left:4px solid var(--accent)">
-              <div style="font-size:11px;letter-spacing:0.14em;color:var(--accent);font-weight:700;margin-bottom:4px">${esc(t('diaryMissionBadge'))}</div>
-              <p class="section-sub" style="margin:0 0 10px">${esc(t('diaryMissionBody'))} <b>${esc(t('diaryMissionHook'))}</b></p>
-              <label class="field-lbl" style="margin-top:0">${esc(t('claimYourNameTitle'))}</label>
-              <input id="studioDisplayName" class="input" maxlength="32" value="${esc(d.displayName)}" placeholder="${esc(t('claimYourNamePh'))}">
-              <div style="font-size:12px;font-weight:700;color:var(--ink-soft);margin-top:8px">${esc(t('introPhotoProgress', { n: d.photos.length }))}</div>
-            </div>
-          ` : ''}
+          <label class="field-lbl" style="margin-top:0">${esc(t('speedLabel'))}</label>
+          <select id="studioSpeed" class="select">
+            <option value="3500" ${d.speed === 3500 ? 'selected' : ''}>${esc(t('speedSlow'))}</option>
+            <option value="2200" ${d.speed === 2200 ? 'selected' : ''}>${esc(t('speedMed'))}</option>
+            <option value="1300" ${d.speed === 1300 ? 'selected' : ''}>${esc(t('speedFast'))}</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-lbl" style="margin-top:0">${esc(t('bgmLabel'))}</label>
+          <select id="studioBgm" class="select">
+            <option value="off" ${d.bgm === 'off' ? 'selected' : ''}>${esc(t('bgmOff'))}</option>
+            <option value="musicbox" ${d.bgm === 'musicbox' ? 'selected' : ''}>${esc(t('bgmMusicbox'))}</option>
+            <option value="lofi" ${d.bgm === 'lofi' ? 'selected' : ''}>${esc(t('bgmLofi'))}</option>
+            <option value="acoustic" ${d.bgm === 'acoustic' ? 'selected' : ''}>${esc(t('bgmAcoustic'))}</option>
+          </select>
+        </div>
+      </div>
+    `;
 
-          <!-- 步驟 1：上傳照片／短片 ＋ 正下方寬大英文編輯區（限 100 英文字）＋ 興趣標籤／下一題 -->
-          <div class="studio-step">
-            <h4 class="studio-step-title"><span class="step-num">1</span> ${esc(t('step1Photos'))}</h4>
-            <label class="upload-drop">
-              <strong style="font-size:14px">${esc(t('uploadBtnText'))}</strong>
-              <span style="font-size:12px;color:var(--muted)">${esc(t('uploadSubText'))} (${d.photos.length}/10)</span>
-              <input id="studioFileInput" type="file" accept="image/*,video/*" multiple hidden>
-            </label>
-
-            ${d.photos.length >= 2 ? `
-              <div class="studio-text-mode-tabs" role="group">
-                <button type="button" class="text-mode-btn ${!isPerPhoto ? 'on' : ''}" data-studio-textmode="shared">${esc(t('textModeShared'))}</button>
-                <button type="button" class="text-mode-btn ${isPerPhoto ? 'on' : ''}" data-studio-textmode="per_photo">${esc(t('textModePerPhoto'))}</button>
-              </div>
-            ` : ''}
-
-            <div id="studioTray" class="photo-tray ${isPerPhoto ? 'mode-per-photo' : 'mode-shared'}"></div>
-
-            ${!isPerPhoto ? `
-              <label class="field-lbl" for="studioComment" style="margin-top:12px">${esc(t('commentLabel'))}</label>
-              <textarea id="studioComment" class="textarea studio-main-textarea" placeholder="${esc(t(d.mode === 'intro' ? 'commentPhIntro' : d.mode === 'relay' ? 'commentPhRelay' : 'commentPhDaily'))}">${esc(d.comment)}</textarea>
-            ` : ''}
-            <div id="studioWordCount" style="font-size:12.5px;font-weight:800;margin-top:6px;color:var(--muted)">${esc(t('wordCountLabel', { n: totalWords }))}</div>
-
-            ${d.mode === 'intro' ? `
-              <label class="field-lbl" style="margin-top:14px">${esc(t('interestsLabel'))} <span id="studioIntCount" style="color:var(--accent)">(${d.interests.length}/5)</span></label>
-              <div id="studioPickedInterests" class="picked-tags-row">
-                ${d.interests.map((k) => `<button type="button" class="picked-tag-pill" data-studio-interest="${k}">${esc(intDict[k] || k)} ✕</button>`).join('')}
-              </div>
-              <div class="h-scroll-bar" role="listbox">
-                ${Object.keys(intDict).map((k) => `
-                  <button type="button" class="btn-chip ${d.interests.includes(k) ? 'on' : ''}" data-studio-interest="${k}">${esc(intDict[k])}</button>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            ${d.mode === 'relay' ? `
-              <label class="field-lbl" for="studioQuestion" style="margin-top:14px">${esc(t('questionLabel'))}</label>
-              <input id="studioQuestion" class="input" value="${esc(d.question)}" placeholder="${esc(t('questionPh'))}">
-              <button type="button" class="btn-chip" style="margin-top:7px" id="inspireQBtn">${esc(t('inspireBtn'))}</button>
-            ` : ''}
+    const html = `
+      <div class="studio-shell">
+        <div class="studio-top-media-bar" style="padding-right:38px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <h2 style="margin:0;font-family:var(--font-serif);font-size:20px">${esc(t(titleKey))}</h2>
+            <span id="draftSaveBadge" class="draft-saved-pill" ${d.restoredFromDraft ? '' : 'hidden'}>${esc(t('draftSavedStatus'))}</span>
           </div>
-
-          <!-- 步驟 2：挑選明信片風格 & 文字位置（24 款真實迷你明信片範本牆，點下去上方即時預覽立刻變！） -->
-          <div class="studio-step">
-            <h4 class="studio-step-title"><span class="step-num">2</span> ${esc(t('step2Style'))}</h4>
-            <label class="field-lbl" style="margin-top:0">${esc(t('cardStyleLabel'))}</label>
-            <div class="style-picker-grid">
-              ${(() => {
-                const samplePhoto = (d.photos[0] && !window.Studio.isVideoItem(d.photos[0]))
-                  ? window.Studio.photoSrc(d.photos[0])
-                  : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23CBE5F6'/%3E%3Cstop offset='100%25' stop-color='%23F7DFD0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='120' fill='url(%23g)'/%3E%3Ccircle cx='120' cy='32' r='16' fill='%23FFF5C2'/%3E%3Cpath d='M0 92 Q45 64 90 86 T160 76 L160 120 L0 120 Z' fill='%2378A284' fill-opacity='0.7'/%3E%3C/svg%3E";
-                return Object.keys(stylesDict).map((k) => `
-                  <button type="button" class="tpl-card ${d.style === k ? 'on' : ''}" data-studio-set="style" data-val="${k}">
-                    <span class="tpl-mini-pc postcard pc-style-${k}">
-                      <span class="tpl-mini-inner">
-                        <span class="tpl-mini-photo"><img src="${esc(samplePhoto)}" alt=""></span>
-                        <span class="tpl-mini-lines"><i></i><i></i><i></i><i></i></span>
-                      </span>
-                    </span>
-                    <span class="tpl-name">${esc(stylesDict[k])}</span>
-                  </button>
-                `).join('');
-              })()}
-            </div>
-
-            <label class="field-lbl">${esc(t('textPosLabel'))}</label>
-            <div class="h-scroll-bar">
-              <button type="button" class="opt-btn ${d.layout === 'right' ? 'on' : ''}" data-studio-set="layout" data-val="right"><span class="ico">◧</span>${esc(t('posRight'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'left' ? 'on' : ''}" data-studio-set="layout" data-val="left"><span class="ico">◨</span>${esc(t('posLeft'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'diag_r' ? 'on' : ''}" data-studio-set="layout" data-val="diag_r"><span class="ico">⟋</span>${esc(t('posDiagR'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'diag_l' ? 'on' : ''}" data-studio-set="layout" data-val="diag_l"><span class="ico">⟍</span>${esc(t('posDiagL'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'wave_r' ? 'on' : ''}" data-studio-set="layout" data-val="wave_r"><span class="ico">〰</span>${esc(t('posWaveR'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'wave_l' ? 'on' : ''}" data-studio-set="layout" data-val="wave_l"><span class="ico">∿</span>${esc(t('posWaveL'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'bottom' ? 'on' : ''}" data-studio-set="layout" data-val="bottom"><span class="ico">⬓</span>${esc(t('posBottom'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'overlay' ? 'on' : ''}" data-studio-set="layout" data-val="overlay"><span class="ico">🪟</span>${esc(t('posOverlay'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'photo_bottom' ? 'on' : ''}" data-studio-set="layout" data-val="photo_bottom"><span class="ico">🎞️</span>${esc(t('posPhotoBottom'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'photo_top' ? 'on' : ''}" data-studio-set="layout" data-val="photo_top"><span class="ico">📰</span>${esc(t('posPhotoTop'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'photo_side' ? 'on' : ''}" data-studio-set="layout" data-val="photo_side"><span class="ico">◪</span>${esc(t('posPhotoSide'))}</button>
-              <button type="button" class="opt-btn ${d.layout === 'photo_center' ? 'on' : ''}" data-studio-set="layout" data-val="photo_center"><span class="ico">✦</span>${esc(t('posPhotoCenter'))}</button>
-            </div>
-
-            <label class="field-lbl">${esc(t('textAnimLabel'))}</label>
-            <div class="h-scroll-bar">
-              ${Object.keys(taDict).map((k) => `
-                <button type="button" class="opt-btn ${d.textAnim === k ? 'on' : ''}" data-studio-set="textAnim" data-val="${k}">
-                  <span class="ico">${taIcons[k]}</span>
-                  <span>${esc(taDict[k])}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- 步驟 3：多張照片輪播特效（點下去立即播放轉場示範！） -->
-          <div class="studio-step">
-            <h4 class="studio-step-title"><span class="step-num">3</span> ${esc(t('step3Movie'))}</h4>
-            <label class="field-lbl" style="margin-top:0">${esc(t('fxLabel'))}</label>
-            <div class="h-scroll-bar">
-              ${Object.keys(fxDict).map((k) => `
-                <button type="button" class="opt-btn ${d.effect === k ? 'on' : ''}" data-studio-set="effect" data-val="${k}">
-                  <span class="ico">${fxIcons[k]}</span>
-                  <span>${esc(fxDict[k])}</span>
-                </button>
-              `).join('')}
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
-              <div>
-                <label class="field-lbl" style="margin-top:0">${esc(t('speedLabel'))}</label>
-                <select id="studioSpeed" class="select">
-                  <option value="3500" ${d.speed === 3500 ? 'selected' : ''}>${esc(t('speedSlow'))}</option>
-                  <option value="2200" ${d.speed === 2200 ? 'selected' : ''}>${esc(t('speedMed'))}</option>
-                  <option value="1300" ${d.speed === 1300 ? 'selected' : ''}>${esc(t('speedFast'))}</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-lbl" style="margin-top:0">${esc(t('bgmLabel'))}</label>
-                <select id="studioBgm" class="select">
-                  <option value="off" ${d.bgm === 'off' ? 'selected' : ''}>${esc(t('bgmOff'))}</option>
-                  <option value="musicbox" ${d.bgm === 'musicbox' ? 'selected' : ''}>${esc(t('bgmMusicbox'))}</option>
-                  <option value="lofi" ${d.bgm === 'lofi' ? 'selected' : ''}>${esc(t('bgmLofi'))}</option>
-                  <option value="acoustic" ${d.bgm === 'acoustic' ? 'selected' : ''}>${esc(t('bgmAcoustic'))}</option>
-                </select>
-              </div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
-              <button type="button" class="btn btn-dark" style="flex:1" data-studio-publish="1">${esc(t('publishBtn'))}</button>
-              ${d.photos.length >= 1 ? `<button type="button" class="btn btn-soft btn-sm" data-studio-export="1">${esc(t('downloadVideoBtn'))}</button>` : ''}
-            </div>
-          </div>
+          <label class="studio-upload-pill">
+            <span>${esc(t('addPhotosShort'))} (${d.photos.length}/10)</span>
+            <input id="studioFileInput" type="file" accept="image/*,video/*" multiple hidden>
+          </label>
         </div>
 
-        <!-- 即時預覽區：手機版自動釘選在最上方，點任何風格、切法、特效當場秒看！ -->
-        <div class="preview-sticky ${d.previewCollapsed ? 'is-collapsed' : ''}" id="studioPreviewSticky">
-          <div class="card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
-              <strong style="font-size:12.5px;letter-spacing:0.04em">${esc(t('previewTitle'))}</strong>
-              <button type="button" class="preview-toggle-btn" id="studioPreviewToggleBtn">
-                ${esc(d.previewCollapsed ? t('previewToggleShow') : t('previewToggleHide'))}
-              </button>
-            </div>
-            <div id="studioPreviewBox"></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-              <button type="button" class="btn btn-dark btn-sm" style="flex:1" id="studioPublishBtn" data-studio-publish="1">${esc(t('publishBtn'))}</button>
-              ${d.photos.length >= 1 ? `<button type="button" class="btn btn-soft btn-sm" id="studioExportBtn" data-studio-export="1">${esc(t('downloadVideoBtn'))}</button>` : ''}
-            </div>
+        ${d.restoredFromDraft ? `
+          <div class="draft-restored-bar" style="margin-bottom:0">
+            <span>${esc(t('draftRestoredBanner'))}</span>
+            <button type="button" class="btn-chip" id="studioClearDraftBtn">${esc(t('draftClearBtn'))}</button>
           </div>
+        ` : ''}
+
+        ${d.mode === 'relay' && d.replyToQuestion ? `
+          <div class="target-prompt-box" style="margin:0;padding:8px 12px">
+            <small style="font-weight:700;color:var(--muted)">${esc(t('questionToAnswer'))}</small>
+            <div class="q-big" style="font-size:16px">“${esc(d.replyToQuestion)}”</div>
+          </div>
+        ` : ''}
+
+        <!-- 主舞台：左側大明信片即時顯示 ＋ 右側三顆直向工具鍵（選排版／選字／選動畫！） -->
+        <div class="studio-stage-row">
+          <div class="studio-live-stage">
+            <div id="studioPreviewBox"></div>
+            ${!d.photos.length ? `
+              <label class="upload-drop" style="padding:10px">
+                <strong style="font-size:13px">${esc(t('uploadBtnText'))}</strong>
+                <span style="font-size:11.5px;color:var(--muted)">${esc(t('uploadSubText'))}</span>
+                <input type="file" accept="image/*,video/*" multiple hidden data-extra-upload="1">
+              </label>
+            ` : ''}
+          </div>
+
+          <aside class="studio-tool-rail" role="tablist">
+            <button type="button" class="studio-rail-btn ${activeTool === 'style' ? 'on' : ''}" data-studio-tool="style">
+              <span class="sr-ico">🎨</span>
+              <span>${esc(t('toolStyle'))}</span>
+            </button>
+            <button type="button" class="studio-rail-btn ${activeTool === 'text' ? 'on' : ''}" data-studio-tool="text">
+              <span class="sr-ico">✏️</span>
+              <span>${esc(t('toolText'))}</span>
+            </button>
+            <button type="button" class="studio-rail-btn ${activeTool === 'anim' ? 'on' : ''}" data-studio-tool="anim">
+              <span class="sr-ico">✨</span>
+              <span>${esc(t('toolAnim'))}</span>
+            </button>
+          </aside>
+        </div>
+
+        <!-- 對應右側選中工具的精簡操作面板（點任何按鈕上方大明信片立刻變！） -->
+        <div class="studio-active-panel">
+          ${activeTool === 'style' ? stylePanelHtml : activeTool === 'text' ? textPanelHtml : animPanelHtml}
+        </div>
+
+        <div class="studio-bottom-bar">
+          <button type="button" class="btn btn-dark" style="flex:1" id="studioPublishBtn" data-studio-publish="1">${esc(t('publishBtn'))}</button>
+          ${d.photos.length >= 1 ? `<button type="button" class="btn btn-soft btn-sm" id="studioExportBtn" data-studio-export="1">${esc(t('downloadVideoBtn'))}</button>` : ''}
         </div>
       </div>
     `;
@@ -10370,43 +10682,53 @@ window.createDemoState = function () {
       };
     }
 
-    const fileInput = $('studioFileInput');
-    if (fileInput) {
-      fileInput.onchange = async () => {
-        const files = Array.from(fileInput.files || []);
-        if (!files.length) return;
-        const remain = 10 - studioDraft.photos.length;
-        const picked = files.slice(0, remain);
-        if (files.length > remain) toast(t('toastMax10'));
-        setLoading(true, '處理照片／檢查 5 秒影片中…');
-        try {
-          for (const f of picked) {
-            if (f.type.startsWith('video/')) {
-              try {
-                const v = await window.Studio.readShortVideo(f);
-                studioDraft.photos.push({ ...v, caption: '' });
-              } catch (err) {
-                if (err && err.code === 'TOO_LONG') {
-                  toast(t('videoTooLong', { sec: err.duration }), 4200);
-                } else if (err && err.code === 'TOO_BIG') {
-                  toast(t('videoTooBig'), 4200);
-                } else {
-                  toast('這支影片無法讀取，請改用手機一般 MP4/MOV（5秒內）', 3600);
-                }
-              }
-            } else if (f.type.startsWith('image/')) {
-              const c = await window.Studio.compressPhoto(f);
-              studioDraft.photos.push({ mediaType: 'photo', url: c.url, base64: c.base64, mime: c.mime, caption: '' });
-            } else {
-              toast('只收照片和 5 秒內短影片喔！');
-            }
-          }
-        } catch (e) { toast('檔案讀取失敗，請改用 JPG / PNG 或 5 秒內 MP4'); }
-        finally { setLoading(false); }
-        saveCurrentStudioDraft(true);
+    // 右側三顆工具鍵切換：🎨 選排版 / ✏️ 選字 / ✨ 選動畫（上方大明信片隨時固定顯示！）
+    body.querySelectorAll('[data-studio-tool]').forEach((btn) => {
+      btn.onclick = () => {
+        studioDraft.activeTool = btn.dataset.studioTool || 'style';
         renderStudioModal();
       };
-    }
+    });
+
+    const handleFilesSelected = async (fileList) => {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const remain = 10 - studioDraft.photos.length;
+      const picked = files.slice(0, remain);
+      if (files.length > remain) toast(t('toastMax10'));
+      setLoading(true, '處理照片／檢查 5 秒影片中…');
+      try {
+        for (const f of picked) {
+          if (f.type.startsWith('video/')) {
+            try {
+              const v = await window.Studio.readShortVideo(f);
+              studioDraft.photos.push({ ...v, caption: '' });
+            } catch (err) {
+              if (err && err.code === 'TOO_LONG') {
+                toast(t('videoTooLong', { sec: err.duration }), 4200);
+              } else if (err && err.code === 'TOO_BIG') {
+                toast(t('videoTooBig'), 4200);
+              } else {
+                toast('這支影片無法讀取，請改用手機一般 MP4/MOV（5秒內）', 3600);
+              }
+            }
+          } else if (f.type.startsWith('image/')) {
+            const c = await window.Studio.compressPhoto(f);
+            studioDraft.photos.push({ mediaType: 'photo', url: c.url, base64: c.base64, mime: c.mime, caption: '' });
+          } else {
+            toast('只收照片和 5 秒內短影片喔！');
+          }
+        }
+      } catch (e) { toast('檔案讀取失敗，請改用 JPG / PNG 或 5 秒內 MP4'); }
+      finally { setLoading(false); }
+      saveCurrentStudioDraft(true);
+      renderStudioModal();
+    };
+
+    const fileInput = $('studioFileInput');
+    if (fileInput) fileInput.onchange = () => handleFilesSelected(fileInput.files);
+    const extraUpload = body.querySelector('[data-extra-upload]');
+    if (extraUpload) extraUpload.onchange = () => handleFilesSelected(extraUpload.files);
 
     body.querySelectorAll('[data-studio-textmode]').forEach((btn) => {
       btn.onclick = () => {
@@ -10457,9 +10779,9 @@ window.createDemoState = function () {
       });
     };
 
-    const studioGrid = body.querySelector('.studio-grid');
-    if (studioGrid) {
-      studioGrid.addEventListener('click', (ev) => {
+    const studioShell = body.querySelector('.studio-shell');
+    if (studioShell) {
+      studioShell.addEventListener('click', (ev) => {
         const intBtn = ev.target.closest('[data-studio-interest]');
         if (!intBtn || !studioDraft) return;
         const k = intBtn.dataset.studioInterest;
@@ -10716,6 +11038,9 @@ window.createDemoState = function () {
       }
       if (!st.hasCommented) needComment = true;
     }
+    const allowEdit = canEditItem(post);
+    const allowDelete = canDeleteItem(post);
+    const editLocked = !!(me && me.role === 'student' && me.id === post.userId && post.kind === 'relay' && !allowEdit);
     return window.Studio.renderPostcardHTML(post, {
       t,
       getUser: getDisplayUser,
@@ -10726,6 +11051,9 @@ window.createDemoState = function () {
       reactOpen: !!reactPopoverState[post.id],
       needComment,
       canFeature,
+      canEdit: allowEdit,
+      canDelete: allowDelete,
+      editLocked,
       unreadBadgeHtml
     });
   }
@@ -10858,77 +11186,163 @@ window.createDemoState = function () {
     $('modalBody').innerHTML = '';
   }
 
-  // 再三確認刪文視窗（嚴格依學校隔離：台灣老師只能刪台灣學生、日本老師只能刪日本學生！）
+  // 三關「再三再三再三確認」防誤刪保護視窗（第1關雙勾選核對 → 第2關手打 DELETE → 第3關3秒冷靜倒數最終確認！）
+  let deleteCountdownTimer = null;
   function openDeleteConfirmModal(postId) {
     const p = findItemById(postId);
     if (!p) return;
-    if (!canManageUser(p.userId)) {
-      toast(t('toastOnlyOwnSchoolDelete'));
+    if (!canDeleteItem(p)) {
+      toast(me?.role === 'student' && p.kind === 'relay' ? t('relayEditLockedToast') : t('toastOnlyOwnSchoolDelete'), 4500);
       return;
     }
     const author = getUser(p.userId);
+    const authorName = displayName(author);
     const dt = p.createdAt ? new Date(p.createdAt).toLocaleString() : '';
+    const snippet = p.comment || p.photos?.find((x) => x.caption)?.caption || '';
+    const thumb = p.photos?.[0] ? window.Studio.photoSrc(p.photos[0]) : '';
+    const openedRelayWarn = (p.kind === 'relay' && isRelayPostOpenedByPartner(p));
 
-    openModal(`
-      <div style="max-width:520px;margin:0 auto">
-        <div style="font-size:11px;letter-spacing:0.16em;color:var(--accent);font-weight:700">FINAL CONFIRMATION</div>
-        <h2 style="margin:6px 0 8px;font-family:var(--font-serif);font-size:26px">${esc(t('deleteModalTitle'))}</h2>
-        <p class="section-sub" style="margin-bottom:14px">${esc(t('deleteStep1Warn'))}</p>
-
-        <div class="card" style="background:var(--bg);padding:14px;margin-bottom:16px">
-          <div style="font-weight:700;font-size:13px">${esc(displayName(author))} · ${esc(dt)}</div>
-          <p style="margin:6px 0 0;font-size:13px;color:var(--ink-soft)">${esc((p.comment || '').slice(0, 140))}${(p.comment || '').length > 140 ? '…' : ''}</p>
-        </div>
-
-        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;cursor:pointer;margin-bottom:12px">
-          <input type="checkbox" id="delCheck1" style="width:18px;height:18px">
-          <span>${esc(t('deleteCheckLabel'))}</span>
-        </label>
-
-        <label class="field-lbl" for="delTypeInput">${esc(t('deleteTypePrompt'))}</label>
-        <input id="delTypeInput" class="input" placeholder="DELETE" autocomplete="off">
-
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px">
-          <button type="button" class="btn btn-soft" id="delCancelBtn">${esc(t('cancel'))}</button>
-          <button type="button" class="btn btn-accent" id="delFinalBtn" disabled>${esc(t('deleteFinalBtn'))}</button>
+    const previewCardHtml = `
+      <div class="cm-post-ref" style="margin-bottom:14px">
+        ${thumb ? `<div class="cm-post-thumb"><img src="${esc(thumb)}" alt=""></div>` : ''}
+        <div style="min-width:0;flex:1">
+          <div style="font-weight:800;font-size:13.5px">${esc(authorName)} · <small style="color:var(--muted)">${esc(dt)}</small></div>
+          <div style="font-size:12.5px;color:var(--ink-soft);margin-top:3px">${esc(snippet.slice(0, 110))}${snippet.length > 110 ? '…' : ''}</div>
         </div>
       </div>
-    `);
+      ${openedRelayWarn ? `<div style="background:#FFF1EE;border:1.5px solid var(--accent);color:var(--accent);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;margin-bottom:14px">${esc(t('deleteRelayOpenedWarn'))}</div>` : ''}
+    `;
 
-    const chk = $('delCheck1');
-    const inp = $('delTypeInput');
-    const finalBtn = $('delFinalBtn');
-    const syncGate = () => {
-      finalBtn.disabled = !(chk.checked && inp.value.trim().toUpperCase() === 'DELETE');
+    const clearTimer = () => {
+      if (deleteCountdownTimer) { clearInterval(deleteCountdownTimer); deleteCountdownTimer = null; }
     };
-    chk.onchange = syncGate;
-    inp.oninput = syncGate;
-    $('delCancelBtn').onclick = closeModal;
-    finalBtn.onclick = async () => {
-      if (finalBtn.disabled) return;
-      if (LIVE) {
-        setLoading(true, '正在永久刪除…');
-        try {
-          await apiCall('deletePost', { postId });
-          await syncFromServer(true);
-        } catch (err) {
-          toast('刪除失敗：' + err.message);
-          setLoading(false);
-          return;
-        }
-        setLoading(false);
-      } else {
-        if (String(postId).startsWith('intro_')) {
-          state.intros = state.intros.filter((x) => x.id !== postId);
+
+    const renderStep1 = () => {
+      clearTimer();
+      openModal(`
+        <div style="max-width:520px;margin:0 auto">
+          <div style="font-size:11px;letter-spacing:0.14em;color:var(--accent);font-weight:800">${esc(t('deleteStep1Badge'))}</div>
+          <h2 style="margin:6px 0 8px;font-family:var(--font-serif);font-size:24px">${esc(t('deleteModalTitle'))}</h2>
+          <p class="section-sub" style="margin-bottom:14px">${esc(t('deleteStep1Warn'))}</p>
+          ${previewCardHtml}
+
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:10px">
+            <input type="checkbox" id="delCheckAuthor" style="width:18px;height:18px;margin-top:2px;flex-shrink:0">
+            <span>${esc(t('deleteCheckAuthor', { name: authorName }))}</span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:16px">
+            <input type="checkbox" id="delCheck1" style="width:18px;height:18px;margin-top:2px;flex-shrink:0">
+            <span>${esc(t('deleteCheckLabel'))}</span>
+          </label>
+
+          <div style="display:flex;justify-content:flex-end;gap:10px">
+            <button type="button" class="btn btn-soft" id="delCancelBtn">${esc(t('cancel'))}</button>
+            <button type="button" class="btn btn-accent" id="delStep1NextBtn" disabled>${esc(t('deleteNextBtn'))}</button>
+          </div>
+        </div>
+      `);
+      const cA = $('delCheckAuthor');
+      const c1 = $('delCheck1');
+      const nextBtn = $('delStep1NextBtn');
+      const sync1 = () => { nextBtn.disabled = !(cA.checked && c1.checked); };
+      cA.onchange = sync1;
+      c1.onchange = sync1;
+      $('delCancelBtn').onclick = () => { clearTimer(); closeModal(); };
+      nextBtn.onclick = renderStep2;
+    };
+
+    const renderStep2 = () => {
+      clearTimer();
+      openModal(`
+        <div style="max-width:520px;margin:0 auto">
+          <div style="font-size:11px;letter-spacing:0.14em;color:var(--accent);font-weight:800">${esc(t('deleteStep2Badge'))}</div>
+          <h2 style="margin:6px 0 8px;font-family:var(--font-serif);font-size:24px">${esc(t('deleteModalTitle'))}</h2>
+          ${previewCardHtml}
+
+          <label class="field-lbl" for="delTypeInput">${esc(t('deleteTypePrompt'))}</label>
+          <input id="delTypeInput" class="input" placeholder="DELETE" autocomplete="off">
+
+          <div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px">
+            <button type="button" class="btn btn-soft" id="delBack1Btn">${esc(t('deleteBackBtn'))}</button>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btn btn-soft" id="delCancelBtn">${esc(t('cancel'))}</button>
+              <button type="button" class="btn btn-accent" id="delStep2NextBtn" disabled>${esc(t('deleteNextBtn'))}</button>
+            </div>
+          </div>
+        </div>
+      `);
+      const inp = $('delTypeInput');
+      const nextBtn = $('delStep2NextBtn');
+      inp.oninput = () => { nextBtn.disabled = inp.value.trim().toUpperCase() !== 'DELETE'; };
+      inp.focus();
+      $('delBack1Btn').onclick = renderStep1;
+      $('delCancelBtn').onclick = () => { clearTimer(); closeModal(); };
+      nextBtn.onclick = renderStep3;
+    };
+
+    const renderStep3 = () => {
+      clearTimer();
+      let leftSec = 3;
+      openModal(`
+        <div style="max-width:520px;margin:0 auto;text-align:center">
+          <div style="font-size:11px;letter-spacing:0.14em;color:var(--accent);font-weight:800">${esc(t('deleteStep3Badge'))}</div>
+          <h2 style="margin:8px 0 10px;font-family:var(--font-serif);font-size:24px;color:var(--accent)">${esc(t('deleteFinalBtn'))}</h2>
+          <p style="font-size:14px;font-weight:700;line-height:1.65;color:var(--ink);margin:0 0 16px">${esc(t('deleteStep3Warn', { name: authorName }))}</p>
+          <div style="text-align:left">${previewCardHtml}</div>
+
+          <div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap">
+            <button type="button" class="btn btn-soft" id="delBack2Btn">${esc(t('deleteBackBtn'))}</button>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btn btn-soft" id="delCancelBtn">${esc(t('cancel'))}</button>
+              <button type="button" class="btn btn-accent" id="delFinalBtn" disabled>${esc(t('deleteWaitBtn', { s: leftSec }))}</button>
+            </div>
+          </div>
+        </div>
+      `);
+      const finalBtn = $('delFinalBtn');
+      deleteCountdownTimer = setInterval(() => {
+        if (!document.body.contains(finalBtn)) { clearTimer(); return; }
+        leftSec--;
+        if (leftSec <= 0) {
+          clearTimer();
+          finalBtn.disabled = false;
+          finalBtn.textContent = `🗑️ ${t('deleteFinalBtn')}`;
         } else {
-          state.posts = state.posts.filter((x) => x.id !== postId);
+          finalBtn.textContent = t('deleteWaitBtn', { s: leftSec });
         }
-        saveDemo();
-      }
-      closeModal();
-      renderAll();
-      toast(t('toastDeletedPost'));
+      }, 1000);
+
+      $('delBack2Btn').onclick = renderStep2;
+      $('delCancelBtn').onclick = () => { clearTimer(); closeModal(); };
+      finalBtn.onclick = async () => {
+        if (finalBtn.disabled) return;
+        clearTimer();
+        if (LIVE) {
+          setLoading(true, '正在永久刪除…');
+          try {
+            await apiCall('deletePost', { postId });
+            await syncFromServer(true);
+          } catch (err) {
+            toast('刪除失敗：' + err.message);
+            setLoading(false);
+            return;
+          }
+          setLoading(false);
+        } else {
+          if (String(postId).startsWith('intro_')) {
+            state.intros = state.intros.filter((x) => x.id !== postId);
+          } else {
+            state.posts = state.posts.filter((x) => x.id !== postId);
+          }
+          saveDemo();
+        }
+        closeModal();
+        renderAll();
+        toast(t('toastDeletedPost'));
+      };
     };
+
+    renderStep1();
   }
 
   function openTopicSpinner() {
@@ -11312,6 +11726,10 @@ window.createDemoState = function () {
       }
       if (act === 'delete-post') {
         openDeleteConfirmModal(btn.dataset.target);
+        return;
+      }
+      if (act === 'relay-edit-locked-info') {
+        toast(t('relayEditLockedToast'), 4500);
         return;
       }
       if (act === 'toggle-pin-eye') {
