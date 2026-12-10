@@ -1,16 +1,8 @@
 /**
  * =====================================================================
- *  SkyMail Exchange — Google Apps Script 後端 (Code.gs)
- *  基隆市立中山高中 × 日本岩崎高校 非同步交流專用
- *
- *  使用方式：
- *  1. 在你的 Google 雲端硬碟新增一份「Google 試算表」。
- *  2. 點選上方選單「擴充功能 → Apps Script」。
- *  3. 把這整份程式碼貼上去並儲存。
- *  4. 點選「部署 → 新增部署作業 → 網頁應用程式」：
- *     - 執行身分：我 (Me)
- *     - 誰可以存取：所有人 (Anyone)
- *  5. 複製「網頁應用程式網址」，貼到網站的 config.js 裡的 API_URL 即可！
+ *  ONLINE PAL — Google Apps Script 後端 (Code.gs)
+ *  日本岩ヶ崎高校 × 基隆市立中山高中 非同步交流專用
+ *  支援：正式 15 人交流區 (OP_*) ＋ 兩位老師獨立雙人測試區 (SB_*)
  * =====================================================================
  */
 
@@ -122,6 +114,9 @@ function doPost(e) {
           requireTeacher(realMe);
           saveSettingsObj(body.settings);
           return jsonOut({ ok: true });
+        case 'unlockStudents':
+          requireTeacher(realMe);
+          return jsonOut({ ok: true, unlocked: handleUnlockSchoolLogins(realMe) });
         case 'saveRoster':
           requireTeacher(realMe);
           handleSaveRoster(me, body.users, body.settings);
@@ -183,7 +178,7 @@ function setupDatabase() {
       dates: {
         WARMUP_START: '2026-12-14',
         PASSPORT_START: '2026-12-17',
-        RELAY_START: '2026-12-21',
+        RELAY_START: '2026-12-14',
         MEETUP_JAN: '2027-01-22',
         MEETUP_FEB: '2027-02-19',
         MEETUP_FINAL: '2027-03-17'
@@ -434,10 +429,74 @@ function stripPin(u, keepPin) {
   };
 }
 
+/* ==================== 防止亂猜 PIN：連續輸錯就暫時鎖住該帳號 ====================
+ * 同一個帳號連續輸錯 5 次 → 鎖 15 分鐘；之後每再被鎖一次，時間加倍（30 分、1 小時…最長 24 小時）。
+ * 輸入正確一次就全部歸零。PIN 本身完全不變。
+ * 若學生被鎖住急著要用：到 Apps Script 編輯器選函式「unlockAllLogins」按「執行」即可立刻解鎖全部帳號。
+ */
+const LOGIN_MAX_FAILS = 5;
+const LOGIN_BASE_LOCK_MS = 15 * 60 * 1000;
+const LOGIN_MAX_LOCK_MS = 24 * 60 * 60 * 1000;
+const LOGIN_LOCK_PREFIX = 'loginlock_';
+
 function authenticate(uid, pin) {
   if (!uid || !pin) return null;
   const users = readUsers();
-  return users.find((u) => u.id === String(uid) && String(u.pin) === String(pin)) || null;
+  const target = users.find((u) => u.id === String(uid));
+  if (!target) return null;
+
+  const props = PropertiesService.getScriptProperties();
+  const key = LOGIN_LOCK_PREFIX + target.id;
+  let rec = null;
+  try { rec = JSON.parse(props.getProperty(key) || 'null'); } catch (_) { rec = null; }
+  const now = Date.now();
+  if (rec && rec.until && now < rec.until) {
+    const mins = Math.ceil((rec.until - now) / 60000);
+    throw new Error('LOCKED: 輸入錯誤太多次，請 ' + mins + ' 分鐘後再試 / Too many wrong PINs. Try again in ' + mins + ' min.');
+  }
+
+  if (String(target.pin) === String(pin)) {
+    if (rec) props.deleteProperty(key);
+    return target;
+  }
+
+  rec = rec || { fails: 0, level: 0, until: 0 };
+  rec.fails = Number(rec.fails || 0) + 1;
+  if (rec.fails >= LOGIN_MAX_FAILS) {
+    rec.level = Number(rec.level || 0) + 1;
+    rec.until = now + Math.min(LOGIN_BASE_LOCK_MS * Math.pow(2, rec.level - 1), LOGIN_MAX_LOCK_MS);
+    rec.fails = 0;
+  }
+  props.setProperty(key, JSON.stringify(rec));
+  return null;
+}
+
+/** 老師在網頁後台按「解除本校學生登入鎖定」：只解除自己學校的帳號，回傳被解鎖的帳號 ID */
+function handleUnlockSchoolLogins(teacher) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEETS.USERS);
+  const vals = sh.getDataRange().getValues();
+  const props = PropertiesService.getScriptProperties();
+  const all = props.getProperties();
+  const unlocked = [];
+  for (let i = 1; i < vals.length; i++) {
+    const id = String(vals[i][0] || '');
+    if (!id || String(vals[i][2]) !== teacher.team) continue;
+    const key = LOGIN_LOCK_PREFIX + id;
+    if (!Object.prototype.hasOwnProperty.call(all, key)) continue;
+    let rec = null;
+    try { rec = JSON.parse(all[key]); } catch (_) {}
+    if (rec && rec.until && Date.now() < rec.until) unlocked.push(id);
+    props.deleteProperty(key);
+  }
+  return unlocked;
+}
+
+/** 老師手動用：在 Apps Script 編輯器執行，立即解除所有帳號的輸錯鎖定 */
+function unlockAllLogins() {
+  const props = PropertiesService.getScriptProperties();
+  Object.keys(props.getProperties()).forEach((k) => {
+    if (k.indexOf(LOGIN_LOCK_PREFIX) === 0) props.deleteProperty(k);
+  });
 }
 
 function buildPublicState() {

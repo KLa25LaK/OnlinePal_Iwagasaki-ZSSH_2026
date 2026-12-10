@@ -4632,7 +4632,7 @@ window.I18N = {
     back: '返回',
     loginGo: '登入出發！',
     loginWrongPin: 'PIN 碼不對喔，再試一次！',
-    loginLocked: '輸入錯誤太多次，這個帳號暫時鎖住了，請稍後再試，或請老師協助。',
+    loginLocked: '輸入錯誤太多次，這個帳號暫時鎖住了。請稍後再試，或請老師在後台按「解除登入鎖定」。',
     logout: '切換／登出',
 
     countdownLabel: '距離 3/17 相見歡',
@@ -4987,6 +4987,10 @@ window.I18N = {
     matrixJpToTw: '日本岩ヶ崎（{jp}人）看台灣中山（{tw}人）',
     randomizeSchoolPinsBtn: '🎲 重抽本校學生 4 位數亂數 PIN',
     copySchoolPinsBtn: '📋 複製本校學生帳密發放表',
+    unlockStudentsBtn: '🔓 解除本校學生登入鎖定',
+    toastUnlocked: '已解鎖：{names}，現在可以重新登入了！',
+    toastNoneLocked: '目前沒有本校學生被鎖住 👍',
+    toastUnlockDemo: '預覽模式沒有登入鎖定，正式版才會用到這個按鈕。',
     teacherScopeNote: '🔒 權限隔離中：目前登入為 {name}，你只能修正／刪除 {school} 學生的檔案、名字與密碼（對方學校僅可檢視進度）。',
     schoolTWShort: '台灣中山 (TW)',
     schoolJPShort: '日本岩ヶ崎 (JP)',
@@ -5525,6 +5529,10 @@ window.I18N = {
     matrixJpToTw: 'Japan Iwagasaki ({jp}) viewing Taiwan Zhongshan ({tw})',
     randomizeSchoolPinsBtn: '🎲 Randomize My School’s 4-Digit PINs',
     copySchoolPinsBtn: '📋 Copy My Students’ Login Sheet',
+    unlockStudentsBtn: '🔓 Unlock My Students’ Logins',
+    toastUnlocked: 'Unlocked: {names}. They can log in again now!',
+    toastNoneLocked: 'None of your students are locked 👍',
+    toastUnlockDemo: 'Preview mode has no login locks — this button works on the live site.',
     teacherScopeNote: '🔒 School Scope Active: Signed in as {name}. You can edit or delete only {school} students’ posts, names, and PINs (other school is view-only).',
     schoolTWShort: 'Taiwan Zhongshan (TW)',
     schoolJPShort: 'Japan Iwagasaki (JP)',
@@ -6062,6 +6070,10 @@ window.I18N = {
     matrixJpToTw: '日本岩ヶ崎（{jp}名）→ 台湾中山（{tw}名）',
     randomizeSchoolPinsBtn: '🎲 自校生徒の4桁ランダムPINを再生成',
     copySchoolPinsBtn: '📋 自校生徒のログイン一覧をコピー',
+    unlockStudentsBtn: '🔓 自校生徒のログインロックを解除',
+    toastUnlocked: 'ロックを解除しました：{names}。もう一度ログインできます！',
+    toastNoneLocked: '現在ロックされている自校の生徒はいません 👍',
+    toastUnlockDemo: 'プレビューモードにはログインロックがありません。本番サイトで使うボタンです。',
     teacherScopeNote: '🔒 権限分離中：{name} としてログイン中。{school} の生徒の投稿・名前・PINのみ編集・削除できます（相手校は閲覧のみ）。',
     schoolTWShort: '台湾中山高校 (TW)',
     schoolJPShort: '日本岩ヶ崎高校 (JP)',
@@ -10259,6 +10271,7 @@ window.createDemoState = function () {
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="btn btn-soft btn-sm" data-action="randomize-all-pins">${esc(t('randomizeSchoolPinsBtn'))}</button>
             <button type="button" class="btn btn-soft btn-sm" data-action="copy-student-pins">${esc(t('copySchoolPinsBtn'))}</button>
+            <button type="button" class="btn btn-soft btn-sm" data-action="unlock-students">${esc(t('unlockStudentsBtn'))}</button>
           </div>
         </div>
         <p class="section-sub" style="margin-bottom:12px">
@@ -12187,6 +12200,21 @@ window.createDemoState = function () {
       }
       if (act === 'relay-edit-locked-info') {
         toast(t('relayEditLockedToast'), 4500);
+        return;
+      }
+      if (act === 'unlock-students') {
+        if (!me || me.role !== 'teacher') return;
+        if (!LIVE) { toast(t('toastUnlockDemo')); return; }
+        setLoading(true);
+        try {
+          const res = await apiCall('unlockStudents');
+          const ids = (res && res.unlocked) || [];
+          const names = ids.map((id) => { const u = getUser(id); return (u && u.name) ? u.name : id; });
+          toast(ids.length ? t('toastUnlocked', { names: names.join('、') }) : t('toastNoneLocked'), 4200);
+        } catch (err) {
+          toast(err.message);
+        }
+        setLoading(false);
         return;
       }
       if (act === 'toggle-pin-eye') {
