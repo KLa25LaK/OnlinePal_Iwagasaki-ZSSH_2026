@@ -2288,6 +2288,17 @@ body.is-sandbox .roster-row-6x1 {
   border-radius: 14px;
   padding: 8px 10px 10px;
 }
+.diary-film-strip.horizontal.mini { padding: 36px 16px; gap: 10px; scroll-snap-type: x proximity; }
+.film-mini { flex: 0 0 auto; width: 200px; display: flex; flex-direction: column; gap: 5px; background: #121216; border: 1.5px solid #35353F; border-radius: 10px; padding: 6px 7px 7px; cursor: pointer; scroll-snap-align: start; color: #E2BE74; font: 700 10.5px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-align: left; }
+.film-mini:hover { border-color: #E2BE74; }
+.film-mini-date { font-size: 11.5px; }
+.film-mini-no { color: #8A8578; text-align: right; }
+.film-mini-img { display: flex; align-items: center; justify-content: center; height: 150px; background: #222; border-radius: 6px; overflow: hidden; container-type: size; }
+.film-mini-img > img { width: 100%; height: 100%; object-fit: cover; }
+.film-mini-fit { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; pointer-events: none; }
+.film-mini-fit .pmg { width: min(100cqw, calc(100cqh * var(--ar))); flex: none; }
+.film-mini-vid { color: #fff; font-size: 30px; }
+@media (max-width: 767px) { .film-mini { width: 150px; } .film-mini-img { height: 112px; } }
 .diary-film-strip.horizontal .film-frame-slot {
   flex: 0 0 min(680px, 86vw);
   scroll-snap-align: center;
@@ -5851,7 +5862,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/11 · clearer hint'
+  BUILD_TIME: '2026/12/11 · film strip'
 };
 
 </script>
@@ -9485,7 +9496,7 @@ window.createDemoState = function () {
   let relayView = 'round';
   let relayRoundFilter = 'all';
   let adminFilter = 'all';
-  let diaryFilmDir = 'vertical';  // 'vertical' | 'horizontal'
+  let diaryFilmDir = 'horizontal';  // 'vertical' | 'horizontal'
   const bubblesState = {};
   const stampsDrawerState = {};
   const emojiTrayState = {};
@@ -10878,6 +10889,19 @@ window.createDemoState = function () {
     return frames;
   }
 
+  // 膠卷小圖：取這一篇的第一張（明信片／照片／影片）
+  function filmThumb(it) {
+    const fr = window.PalMag && window.PalMag.isMag(it) ? window.PalMag.reelFrames(it, window.Studio.photoSrc) : null;
+    if (fr && fr[0]) {
+      if (fr[0].pageHtml) return `<span class="film-mini-fit">${fr[0].pageHtml}</span>`;
+      return `<span class="film-mini-vid">▶</span>`;
+    }
+    const p = (it.photos || [])[0];
+    if (!p) return '';
+    if (p.mediaType === 'video' || window.Studio.isVideoItem(p)) return `<span class="film-mini-vid">▶</span>`;
+    return `<img loading="lazy" decoding="async" src="${esc(window.Studio.photoSrc(p, 480))}" alt="">`;
+  }
+
   function openMemberFilmReel(uid) {
     const u = getUser(uid);
     const frames = collectMemberFilmFrames(uid);
@@ -10950,7 +10974,7 @@ window.createDemoState = function () {
       const intro = (state.intros || []).find((i) => i.userId === u.id);
       const diaries = (state.posts || [])
         .filter((p) => p.userId === u.id && p.kind === 'daily')
-        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
       const allFrames = collectMemberFilmFrames(u.id);
 
       const isMe = me && me.id === u.id;
@@ -10994,10 +11018,11 @@ window.createDemoState = function () {
       const allStudentsList = [...getStudents('JP'), ...getStudents('TW')];
       const myStampedSet = new Set((state.passports || []).filter((p) => p.viewerId === me?.id).map((p) => p.targetUserId));
       const filmItems = [
-        ...(intro ? [{ item: intro, label: '01A · MISSION 01 INTRO' }] : []),
+        ...(intro ? [{ item: intro, label: `INTRO${intro.createdAt ? ' · ' + new Date(intro.createdAt).toLocaleDateString() : ''}`, date: intro.createdAt ? new Date(intro.createdAt).toLocaleDateString() : 'INTRO' }] : []),
         ...diaries.map((d, idx) => ({
           item: d,
-          label: `${String(idx + (intro ? 2 : 1)).padStart(2, '0')}A · DIARY · ${d.createdAt ? new Date(d.createdAt).toLocaleDateString() : ''}`
+          label: `${String(idx + (intro ? 2 : 1)).padStart(2, '0')}A · DIARY · ${d.createdAt ? new Date(d.createdAt).toLocaleDateString() : ''}`,
+          date: d.createdAt ? new Date(d.createdAt).toLocaleDateString() : ''
         }))
       ];
 
@@ -11083,6 +11108,17 @@ window.createDemoState = function () {
             </div>
           </div>
 
+          ${diaryFilmDir === 'horizontal' ? `
+          <div class="diary-film-strip horizontal mini">
+            ${filmItems.map((entry, fi) => `
+              <button type="button" class="film-mini" data-action="open-post-modal" data-target="${esc(entry.item.id)}">
+                <span class="film-mini-date">${esc(entry.date)}</span>
+                <span class="film-mini-img">${filmThumb(entry.item)}</span>
+                <span class="film-mini-no">▸ ${String(fi + 1).padStart(2, '0')}</span>
+              </button>
+            `).join('')}
+          </div>
+          ` : `
           <div class="diary-film-strip ${diaryFilmDir}">
             ${filmItems.map((entry, fi) => `
               <div class="film-frame-slot">
@@ -11095,6 +11131,7 @@ window.createDemoState = function () {
               </div>
             `).join('')}
           </div>
+          `}
         ` : `
           <!-- 統整為單一乾淨空狀態卡片（不再重複出現三個提醒區塊！） -->
           <div class="diary-empty-unified">
@@ -13384,6 +13421,12 @@ window.createDemoState = function () {
     renderReminderBar();
     if (d.mode === 'intro' || d.mode === 'daily') {
       switchTab('diaries', targetOwnerId);
+      const strip = document.querySelector('.diary-film-strip.horizontal');
+      if (strip) strip.scrollLeft = strip.scrollWidth;
+      const newItem = d.mode === 'intro'
+        ? (state.intros || []).find((i) => i.userId === targetOwnerId)
+        : (findItemById(itemPayload.id) || null);
+      if (newItem) openModal(renderPostCard(newItem));
     } else {
       renderAll();
     }
