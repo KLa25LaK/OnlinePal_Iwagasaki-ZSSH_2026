@@ -4246,6 +4246,79 @@ body.is-sandbox .roster-row-6x1 {
 .op-controls{padding:14px;background:#f7f4ef;border:1px solid #e1dbd0;border-radius:12px;margin-bottom:18px}.op-controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.op-controls label{display:grid;gap:5px;font-size:12px}.op-controls select,.op-controls input{width:100%;min-width:0}.op-templates{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}.op-template{border:1px solid #d5cfc3;border-radius:8px;background:#fff;padding:6px;cursor:pointer}.op-template[aria-pressed=true]{outline:3px solid #42795d}.op-template .op-design{pointer-events:none;height:105px;padding:8px!important}.op-template .op-canvas{min-height:75px;gap:6px}.op-template .media-stage{height:75px!important}.op-template .op-copy{font-size:9px!important;padding:4px!important}.op-template .op-meta,.op-template .op-footer{display:none}.op-template small{display:block;padding:6px}
 @media(max-width:600px){.op-design{padding:15px!important}.op-design .op-canvas{gap:14px;grid-template-columns:42% 1fr;min-height:280px}.op-design .media-stage{height:280px!important}.op-design .op-copy{font-size:min(var(--op-size),16px)!important}.op-design.mode-backdrop .op-copy{padding:16px;width:90%}.op-design.tpl-tea .op-message{column-count:1}}
 @media(prefers-reduced-motion:reduce){.op-design .slide-layer{transition:opacity .1s!important;transform:none!important}}
+
+/* ===== 友伴信札：五疊明信片 ===== */
+.rl-stacks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:6px}
+@media(max-width:1000px){.rl-stacks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.rl-stacks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rl-stack{border:0;background:none;padding:0 12px 0 0;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.rl-stack.is-empty{cursor:default}
+.rl-pile{position:relative;aspect-ratio:4/5;margin-bottom:12px}
+.rl-lay{position:absolute;inset:0;background:var(--surface);border:1px solid var(--line-strong);border-radius:4px}
+.rl-top{position:absolute;inset:0;border-radius:4px;overflow:hidden;background:#26262B;border:1px solid var(--line-strong);box-shadow:0 10px 24px -14px #0006;transition:transform .25s ease}
+.rl-stack:not(.is-empty):hover .rl-top{transform:translate(-3px,-4px) rotate(-1deg)}
+.rl-top img{width:100%;height:100%;object-fit:cover;display:block}
+.rl-top-video{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:30px}
+.rl-top-empty{display:grid;place-items:center;text-align:center;padding:14px;background:var(--surface-alt);border-style:dashed;color:var(--muted);font-size:12.5px;box-shadow:none}
+.rl-tag{position:absolute;left:8px;right:8px;bottom:8px;background:color-mix(in srgb,var(--surface) 92%,transparent);border-radius:3px;padding:5px 8px;font:600 11.5px/1.3 "Courier New",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.rl-dot{position:absolute;right:-6px;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.rl-scap{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.rl-scap span{color:var(--muted)}
+.rl-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 18px}
+.rl-bar-l{display:flex;align-items:center;gap:10px;margin-right:auto;flex-wrap:wrap}
+.rl-bar h3{margin:0;font-family:var(--font-serif);font-size:22px}
+.rl-cnt{color:var(--muted);font-size:13.5px}
+.rl-seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--surface)}
+.rl-seg button{border:0;background:none;min-height:38px;padding:0 14px;font:inherit;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer}
+.rl-seg button.on{background:var(--ink);color:#fff}
+.rl-one{max-width:1080px;margin:0 auto}
+.rl-cardbox{position:relative;margin:0 auto;width:100%}
+@media(min-width:901px){.rl-cardbox{width:min(calc(100% - 90px),980px)}.rl-cardbox>.rl-fabhold{position:absolute;left:calc(100% + 16px);bottom:0}}
+.rl-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.rl-pips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.rl-pips i{width:24px;height:5px;border-radius:3px;background:var(--line-strong)}
+.rl-pips i.on{background:var(--ink)}
+.rl-hint{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 0}
+.rl-all{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1080px;margin:0 auto}
+@media(min-width:901px){.rl-all{grid-template-columns:minmax(0,1fr) 64px}.rl-side>.rl-fabhold{position:sticky;top:calc(100vh - 92px)}}
+.rl-spread{display:grid;gap:6px;min-width:0}
+.rl-end{text-align:center;color:var(--muted);font:600 12.5px "Courier New",monospace;padding:16px 0 0;margin:0}
+/* 明信片本身：學生的版型＋郵戳＋P.S. */
+.rl-art{position:relative;min-width:0}
+.rl-art.is-tap{cursor:pointer}
+.rl-art .pc-row,.rl-art .postcard{margin:0!important}
+.rl-art.rl-in{animation:rlIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rlIn{from{opacity:0;transform:translateY(12px) scale(.988)}to{opacity:1;transform:none}}
+.rl-art .op-question{font-family:"Zen Maru Gothic","Klee One",cursive!important;font-style:italic;border-top:1px dashed currentColor!important}
+.rl-art .op-question::before{content:"P.S.";font:700 .78em/1 "Courier New",monospace;font-style:normal;letter-spacing:.06em;color:var(--accent);margin-right:.55em;vertical-align:.08em}
+.rl-postmark{position:absolute;top:10px;right:10px;z-index:9;width:94px;height:94px;border-radius:50%;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;transform:rotate(-9deg);background:color-mix(in srgb,#fffdf6 84%,transparent);pointer-events:none;font-family:"Courier New",monospace;line-height:1.15}
+.rl-postmark.tw{color:var(--tw)}.rl-postmark.jp{color:var(--jp)}
+.rl-postmark .pm-ring{font-size:7.5px;letter-spacing:.08em;font-weight:700;opacity:.85}
+.rl-postmark .pm-name{font:700 12.5px/1.1 var(--font-serif);max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0}
+.rl-postmark .pm-date{font-size:11px;font-weight:700}
+.rl-postmark .pm-time{font-size:10.5px}
+@media(max-width:600px){.rl-postmark{width:76px;height:76px;top:6px;right:6px;outline-offset:2px}.rl-postmark .pm-ring{font-size:6.5px}.rl-postmark .pm-name{font-size:11px;max-width:62px}.rl-postmark .pm-date{font-size:9.5px}.rl-postmark .pm-time{font-size:9px}}
+/* 浮動按鈕 */
+.rl-fab{position:relative;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.rl-fab:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.rl-fab svg{width:25px;height:25px}
+.rl-fab-dot{position:absolute;right:-4px;top:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:#d4152c;color:#fff;font:800 11px/17px system-ui,sans-serif;border:2px solid var(--bg);display:grid;place-items:center}
+.rl-mbar{display:none}
+@media(max-width:900px){
+  .rl-dfab,.rl-side{display:none!important}
+  .rl-mbar{display:flex;align-items:center;gap:10px;position:sticky;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:30;margin:14px auto 0;max-width:720px;background:color-mix(in srgb,var(--surface) 96%,transparent);border:1px solid var(--ink);border-radius:999px;padding:7px 8px 7px 10px;box-shadow:0 8px 20px -12px #0005}
+  .rl-mbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:var(--surface);font-size:20px;line-height:1;color:var(--ink);cursor:pointer}
+  .rl-mbtn:disabled{opacity:.3}
+  .rl-msp{font:600 12.5px "Courier New",monospace;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .rl-mgrow{flex:1}
+  .rl-fab{width:46px;height:46px;box-shadow:0 3px 0 var(--ink)}
+  .rl-nav{display:none}
+}
+.cm-quick-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.cm-quick{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);background:var(--surface);font:inherit;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer}
+.cm-quick.on{background:var(--ink);color:#fff}
+.cm-quick b{font-size:12px;opacity:.8}
+@media(prefers-reduced-motion:reduce){.rl-art.rl-in{animation:none}.rl-top{transition:none}}
 </style>
 <script>
 window.PalDesign = {
@@ -4760,6 +4833,23 @@ window.I18N = {
     commentsModalTitle: '💬 留言與互動',
     noCommentsYet: '目前還沒有留言，快來搶頭香跟對方打招呼吧！',
     reactionsSummary: '大家按的表情貼',
+    rlStack: '第 {n} 疊',
+    rlCount: '{n} 封',
+    rlOne: '一張一張',
+    rlAll: '全部攤開',
+    rlFromOld: '從最早',
+    rlFromNew: '從最新',
+    rlOlder: '‹ 較早',
+    rlNewer: '較新 ›',
+    rlTap: '點明信片，看下一封回信',
+    rlLast: '這是最新的一封，正在等下一位回信',
+    rlEnd: '目前就到這裡',
+    rlBack: '← 回到五疊',
+    rlOpenResp: '留言、按讚、表情貼',
+    rlUnread: '{n} 則新留言',
+    rlNew: '有新的信或留言',
+    rlLike: '讚',
+    rlTalk: '視訊時聊這個',
     step3Movie: '多張照片輪播特效（像 GIF 自動播放，點圖可暫停）',
     textModeShared: '📝 共寫一段英文（適合 1～4 張圖配一段話）',
     textModePerPhoto: '🖼️ 每張圖各寫一句話（適合自介／連拍）',
@@ -4880,6 +4970,7 @@ window.I18N = {
     },
     // 喜怒哀樂傻眼好笑笑翻「一句話情緒貼紙」＋ 純表情貼
     stamps: {
+      like: { ico: '👍', label: '讚' },
       feelyou: { ico: '🫶', label: '我懂你的感覺！' },
       ohno: { ico: '😅', label: '哎呀！真是糟糕！' },
       lmao: { ico: '🤣', label: '笑翻了！太好笑！' },
@@ -5309,6 +5400,23 @@ window.I18N = {
     commentsModalTitle: '💬 Comments & Reactions',
     noCommentsYet: 'No comments yet — be the first to say hi!',
     reactionsSummary: 'Reactions from friends',
+    rlStack: 'Stack {n}',
+    rlCount: '{n} letters',
+    rlOne: 'One by one',
+    rlAll: 'Spread out',
+    rlFromOld: 'From the first',
+    rlFromNew: 'From the newest',
+    rlOlder: '‹ Earlier',
+    rlNewer: 'Later ›',
+    rlTap: 'Tap the card to see the reply',
+    rlLast: 'This is the newest — waiting for the next reply',
+    rlEnd: "That's all for now",
+    rlBack: '← All stacks',
+    rlOpenResp: 'Comments, likes and reactions',
+    rlUnread: '{n} new comments',
+    rlNew: 'New letters or comments',
+    rlLike: 'Like',
+    rlTalk: 'Talk about it on video',
     step3Movie: 'Auto-Play Transition (GIF-style loop · tap photo to pause)',
     textModeShared: '📝 One Story for All Photos',
     textModePerPhoto: '🖼️ Caption Each Photo',
@@ -5423,6 +5531,7 @@ window.I18N = {
       wipe: 'Cute Wipe'
     },
     stamps: {
+      like: { ico: '👍', label: 'Like' },
       feelyou: { ico: '🫶', label: 'I totally feel you!' },
       ohno: { ico: '😅', label: 'Oh no! That’s rough!' },
       lmao: { ico: '🤣', label: 'LMAO! Too funny!' },
@@ -5851,6 +5960,23 @@ window.I18N = {
     commentsModalTitle: '💬 コメント＆リアクション',
     noCommentsYet: 'まだコメントがありません。最初のひとことを送ってみよう！',
     reactionsSummary: 'みんなのリアクション',
+    rlStack: '束 {n}',
+    rlCount: '{n} 通',
+    rlOne: '一枚ずつ',
+    rlAll: '全部ひろげる',
+    rlFromOld: '最初から',
+    rlFromNew: '最新から',
+    rlOlder: '‹ 前へ',
+    rlNewer: '次へ ›',
+    rlTap: 'カードをタップすると返信が出ます',
+    rlLast: 'これが最新。次の返信を待っています',
+    rlEnd: '今はここまで',
+    rlBack: '← 束にもどる',
+    rlOpenResp: 'コメント・いいね・リアクション',
+    rlUnread: '新しいコメント {n} 件',
+    rlNew: '新しい手紙やコメント',
+    rlLike: 'いいね',
+    rlTalk: 'ビデオ通話で話したい',
     step3Movie: '自動スライド演出（GIF風に再生・タップで一時停止）',
     textModeShared: '📝 全写真にひとつの英文を書く',
     textModePerPhoto: '🖼️ 写真ごとにひとこと書く',
@@ -5965,6 +6091,7 @@ window.I18N = {
       wipe: '斜めワイプ'
     },
     stamps: {
+      like: { ico: '👍', label: 'いいね' },
       feelyou: { ico: '🫶', label: 'その気持ちわかる！' },
       ohno: { ico: '😅', label: 'あちゃ〜大変！' },
       lmao: { ico: '🤣', label: '爆笑！ウケる！' },
@@ -9791,6 +9918,201 @@ window.createDemoState = function () {
   }
 
   // ===== 3. 友伴信札 · Dear Pal（自動拆信箱：現在開放第 1 輪，免老師手動開輪！）=====
+  // ===== 友伴信札：五疊明信片（一張一張看／全部攤開；留言等收在浮動按鈕）=====
+  let relayStack = null;      // 目前打開的是第幾疊（1–5），null＝五疊首頁
+  let relayMode = 'one';      // 'one' 一張一張 ／ 'all' 全部攤開
+  let relayOrder = 'old';     // 'old' 從最早 ／ 'new' 從最新
+  let relayIdx = 0;           // 一張一張：目前第幾封（依時間由早到晚）
+  let relayCur = 0;           // 全部攤開：畫面中間是第幾封
+  let relayHint = '';
+  const RL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>';
+
+  function relayChain(th) {
+    return (state.posts || [])
+      .filter((p) => p.kind === 'relay' && Number(p.threadNo) === Number(th))
+      .sort((a, b) => (Number(a.roundNo) - Number(b.roundNo)) || (new Date(a.createdAt || 0) - new Date(b.createdAt || 0)));
+  }
+  function rlSeenKey() { return 'onlinepal_cmtseen_' + (me?.id || ''); }
+  function rlCommentSeenMap() {
+    if (!me) return {};
+    let m = null;
+    try { m = JSON.parse(localStorage.getItem(rlSeenKey()) || 'null'); } catch (_) {}
+    if (!m || typeof m !== 'object') {
+      // 第一次使用：舊留言都算看過，只提醒之後的新留言
+      m = {};
+      (state.comments || []).forEach((c) => { if (c.userId !== me.id) m[c.targetId] = (m[c.targetId] || 0) + 1; });
+      try { localStorage.setItem(rlSeenKey(), JSON.stringify(m)); } catch (_) {}
+    }
+    return m;
+  }
+  function rlOthersComments(postId) {
+    return (state.comments || []).filter((c) => c.targetId === postId && (!me || c.userId !== me.id)).length;
+  }
+  function relayUnreadComments(post) {
+    if (!me || !post) return 0;
+    return Math.max(0, rlOthersComments(post.id) - (rlCommentSeenMap()[post.id] || 0));
+  }
+  function markCommentsRead(postId) {
+    if (!me) return;
+    const m = rlCommentSeenMap();
+    m[postId] = rlOthersComments(postId);
+    try { localStorage.setItem(rlSeenKey(), JSON.stringify(m)); } catch (_) {}
+  }
+  function relayStampParts(post) {
+    const d = post?.createdAt ? new Date(post.createdAt) : null;
+    if (!d || isNaN(d)) return { date: '', time: '' };
+    const p = (n) => String(n).padStart(2, '0');
+    return { date: `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`, time: `${p(d.getHours())}:${p(d.getMinutes())}` };
+  }
+  function rlIsVideo(m) { return !!m && (m.mediaType === 'video' || String(m.mime || '').startsWith('video/')); }
+
+  // 一張明信片：學生自己排的版型＋郵戳（名字、學校、日期時間）＋ P.S. 問題，全部在卡片裡
+  function relayArtHTML(post, extraClass = '', tappable = false) {
+    const u = getDisplayUser(post.userId) || { name: post.userId, team: 'TW' };
+    const s = relayStampParts(post);
+    const card = window.Studio.renderPostcardHTML(post, { t, getUser: getDisplayUser, me, preview: true });
+    return `
+      <div class="rl-art ${extraClass}" data-rl-id="${esc(post.id)}"${tappable ? ' data-action="relay-tap"' : ''}>
+        ${card}
+        <div class="rl-postmark ${u.team === 'JP' ? 'jp' : 'tw'}" aria-label="${esc(u.name)} · ${esc(s.date)} ${esc(s.time)}">
+          <span class="pm-ring">${u.team === 'JP' ? 'IWAGASAKI · JAPAN' : 'KEELUNG · TAIWAN'}</span>
+          <b class="pm-name">${esc(u.name)}</b>
+          <span class="pm-date">${esc(s.date)}</span>
+          <span class="pm-time">${esc(s.time)}</span>
+        </div>
+      </div>`;
+  }
+
+  function relayFabHTML(post) {
+    if (!post) return '';
+    const u = relayUnreadComments(post);
+    return `<button type="button" class="rl-fab" data-action="open-comments-modal" data-target="${esc(post.id)}"
+      aria-label="${esc(t('rlOpenResp'))}${u ? ' · ' + esc(t('rlUnread', { n: u })) : ''}" title="${esc(t('rlOpenResp'))}">${RL_ICON}${u ? `<span class="rl-fab-dot">${u}</span>` : ''}</button>`;
+  }
+
+  function relayStacksHTML() {
+    return `
+      <div class="rl-stacks">
+        ${[1, 2, 3, 4, 5].map((th) => {
+          const ch = relayChain(th);
+          const n = ch.length;
+          if (!n) {
+            return `<div class="rl-stack is-empty"><div class="rl-pile"><div class="rl-top rl-top-empty">${esc(t('relayEmptyWaiting'))}</div></div>
+              <div class="rl-scap"><b>${esc(t('rlStack', { n: th }))}</b><span>${esc(t('rlCount', { n: 0 }))}</span></div></div>`;
+          }
+          const top = ch[n - 1];
+          const media = (top.photos || []).find((m) => !rlIsVideo(m)) || null;
+          const src = media ? window.Studio.photoSrc(media) : '';
+          const tu = getDisplayUser(top.userId) || { name: '' };
+          const unread = ch.some((p) => me && p.userId !== me.id && (!getItemStatusForMe(p).hasViewed || relayUnreadComments(p) > 0));
+          let layers = '';
+          for (let k = Math.min(n - 1, 3); k >= 1; k--) layers += `<div class="rl-lay" style="transform:translate(${k * 5}px,${k * 5}px) rotate(${(k % 2 ? 1 : -1) * k * 1.2}deg)"></div>`;
+          return `
+            <button type="button" class="rl-stack" data-action="relay-open-stack" data-th="${th}" aria-label="${esc(t('rlStack', { n: th }))} · ${esc(t('rlCount', { n }))}">
+              <div class="rl-pile">${layers}
+                <div class="rl-top">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : '<span class="rl-top-video">▶</span>'}
+                  <div class="rl-tag">${esc(tu.name)} · ${esc(relayStampParts(top).date.slice(5))}</div></div>
+                ${unread ? `<span class="rl-dot" aria-label="${esc(t('rlNew'))}"></span>` : ''}
+              </div>
+              <div class="rl-scap"><b>${esc(t('rlStack', { n: th }))}</b><span>${esc(t('rlCount', { n }))}</span></div>
+            </button>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function relayRoomHTML() {
+    const ch = relayChain(relayStack);
+    const n = ch.length;
+    if (!n) { relayStack = null; return relayStacksHTML(); }
+    relayIdx = Math.max(0, Math.min(relayIdx, n - 1));
+    relayCur = Math.max(0, Math.min(relayCur, n - 1));
+    const bar = `
+      <div class="rl-bar">
+        <div class="rl-bar-l">
+          <button type="button" class="btn btn-soft btn-sm" data-action="relay-close-stack">${esc(t('rlBack'))}</button>
+          <h3>${esc(t('rlStack', { n: relayStack }))}</h3><span class="rl-cnt">${esc(t('rlCount', { n }))}</span>
+        </div>
+        <div class="rl-seg">
+          <button type="button" class="${relayMode === 'one' ? 'on' : ''}" data-action="relay-mode" data-val="one">${esc(t('rlOne'))}</button>
+          <button type="button" class="${relayMode === 'all' ? 'on' : ''}" data-action="relay-mode" data-val="all">${esc(t('rlAll'))}</button>
+        </div>
+        <div class="rl-seg">
+          <button type="button" class="${relayOrder === 'old' ? 'on' : ''}" data-action="relay-order" data-val="old">${esc(t('rlFromOld'))}</button>
+          <button type="button" class="${relayOrder === 'new' ? 'on' : ''}" data-action="relay-order" data-val="new">${esc(t('rlFromNew'))}</button>
+        </div>
+      </div>`;
+    if (relayMode === 'one') {
+      const post = ch[relayIdx];
+      const hint = relayHint || (relayIdx < n - 1 ? t('rlTap') : t('rlLast'));
+      return `${bar}
+        <div class="rl-one">
+          <div class="rl-cardbox">
+            ${relayArtHTML(post, (relayIdx < n - 1 ? 'is-tap ' : '') + 'rl-in', true)}
+            <div class="rl-fabhold rl-dfab">${relayFabHTML(post)}</div>
+          </div>
+          <div class="rl-nav">
+            <button type="button" class="btn btn-soft btn-sm" data-action="relay-step" data-val="-1" ${relayIdx ? '' : 'disabled'}>${esc(t('rlOlder'))}</button>
+            <div class="rl-pips">${ch.map((_, i) => `<i class="${i === relayIdx ? 'on' : ''}"></i>`).join('')}</div>
+            <button type="button" class="btn btn-soft btn-sm" data-action="relay-step" data-val="1" ${relayIdx < n - 1 ? '' : 'disabled'}>${esc(t('rlNewer'))}</button>
+          </div>
+          <p class="rl-hint" id="rlHint">${esc(hint)}</p>
+        </div>
+        ${relayMobileBarHTML(ch)}`;
+    }
+    const order = ch.map((_, i) => i);
+    if (relayOrder === 'new') order.reverse();
+    return `${bar}
+      <div class="rl-all">
+        <div class="rl-spread">${order.map((i) => relayArtHTML(ch[i])).join('')}<p class="rl-end">— ${esc(t('rlEnd'))} —</p></div>
+        <div class="rl-side"><div class="rl-fabhold rl-dfab">${relayFabHTML(ch[relayCur])}</div></div>
+      </div>
+      ${relayMobileBarHTML(ch)}`;
+  }
+
+  function relayMobileBarHTML(ch) {
+    const n = ch.length;
+    if (relayMode === 'one') {
+      return `<div class="rl-mbar" id="rlMbar">
+        <button type="button" class="rl-mbtn" data-action="relay-step" data-val="-1" ${relayIdx ? '' : 'disabled'} aria-label="${esc(t('rlOlder'))}">‹</button>
+        <span class="rl-msp">${relayIdx + 1} / ${n}</span>
+        <button type="button" class="rl-mbtn" data-action="relay-step" data-val="1" ${relayIdx < n - 1 ? '' : 'disabled'} aria-label="${esc(t('rlNewer'))}">›</button>
+        <span class="rl-mgrow"></span>
+        <div class="rl-fabhold">${relayFabHTML(ch[relayIdx])}</div>
+      </div>`;
+    }
+    const cu = getDisplayUser(ch[relayCur]?.userId) || { name: '' };
+    return `<div class="rl-mbar" id="rlMbar"><span class="rl-msp">${relayCur + 1} / ${n} · ${esc(cu.name)}</span><span class="rl-mgrow"></span><div class="rl-fabhold">${relayFabHTML(ch[relayCur])}</div></div>`;
+  }
+
+  // 全部攤開：螢幕中間那一張，就是浮動按鈕對應的那一封
+  function relayPickCurrent() {
+    if (currentTab !== 'relay' || relayStack == null || relayMode !== 'all') return;
+    const cards = Array.from(document.querySelectorAll('#tab-relay .rl-spread .rl-art'));
+    if (!cards.length) return;
+    const mid = window.innerHeight * 0.45;
+    let best = null, bd = Infinity;
+    cards.forEach((c) => { const r = c.getBoundingClientRect(); const d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = c; } });
+    const ch = relayChain(relayStack);
+    const i = best ? ch.findIndex((p) => p.id === best.dataset.rlId) : -1;
+    if (i < 0 || i === relayCur) return;
+    relayCur = i;
+    markSeen([ch[i].id], true);
+    document.querySelectorAll('#tab-relay .rl-fabhold.rl-dfab').forEach((h) => { h.innerHTML = relayFabHTML(ch[i]); });
+    const mb = document.getElementById('rlMbar');
+    if (mb) mb.outerHTML = relayMobileBarHTML(ch);
+  }
+  window.addEventListener('scroll', relayPickCurrent, { passive: true });
+
+  function relayGo(i) {
+    const n = relayChain(relayStack).length;
+    if (i < 0 || i >= n) return;
+    relayIdx = i;
+    relayHint = '';
+    renderCurrentTab();
+    const box = document.querySelector('#tab-relay .rl-cardbox');
+    if (box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function renderRelayTab() {
     const el = $('tab-relay');
     const relayPosts = (state.posts || []).filter((p) => p.kind === 'relay');
@@ -9920,61 +10242,8 @@ window.createDemoState = function () {
           </p>
         </div>
       `;
-    } else if (relayView === 'round') {
-      const filtered = relayPosts
-        .filter((p) => relayRoundFilter === 'all' || String(p.roundNo) === String(relayRoundFilter))
-        .sort((a, b) => (Number(b.roundNo) - Number(a.roundNo)) || (Number(a.threadNo) - Number(b.threadNo)));
-
-      listHtml = `
-        <div class="view-tabs" style="margin-bottom:16px">
-          <button type="button" class="btn-chip ${relayRoundFilter === 'all' ? 'on' : ''}" data-action="relay-round-filter" data-val="all">${esc(t('filterAll'))}</button>
-          ${roundNums.map((rn) => `
-            <button type="button" class="btn-chip ${String(relayRoundFilter) === String(rn) ? 'on' : ''}" data-action="relay-round-filter" data-val="${rn}">
-              ${esc(t('roundLabel', { n: rn }))}
-            </button>
-          `).join('')}
-        </div>
-        ${filtered.length
-          ? `<div class="postcard-strip">${filtered.map((p) => renderPostCard(p)).join('')}</div>`
-          : `<div class="card" style="text-align:center;padding:34px;color:var(--muted)">${esc(t('relayEmptyWaiting'))}</div>`}
-      `;
     } else {
-      listHtml = `
-        <div class="chain-wrap">
-          ${[1, 2, 3, 4, 5].map((th) => {
-            const chain = relayPosts
-              .filter((p) => Number(p.threadNo) === th)
-              .sort((a, b) => Number(a.roundNo) - Number(b.roundNo));
-            return `
-              <div class="chain-card">
-                <div class="section-head" style="margin-bottom:8px">
-                  <h3>${esc(t('chainTitle', { n: th }))}</h3>
-                  <span class="pill pill-lav">${chain.length} posts</span>
-                </div>
-                ${chain.length ? `
-                  <div class="chain-steps">
-                    ${chain.map((p) => {
-                      const u = getUser(p.userId);
-                      const thumb = p.photos?.[0] ? window.Studio.photoSrc(p.photos[0]) : '';
-                      return `
-                        <div class="chain-node" data-action="open-post-modal" data-target="${esc(p.id)}">
-                          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;font-weight:700">
-                            <span>${u?.team === 'JP' ? 'JP' : 'TW'} · ${esc(displayName(u))}</span>
-                            <span class="pill ${u?.team === 'JP' ? 'pill-jp' : 'pill-tw'}">R${p.roundNo}</span>
-                          </div>
-                          <div class="chain-thumb">${thumb ? `<img src="${esc(thumb)}" alt="">` : ''}</div>
-                          <p style="margin:0;font-size:12.5px">${esc((p.comment || '').slice(0, 72))}${(p.comment || '').length > 72 ? '…' : ''}</p>
-                          ${p.question ? `<div style="margin-top:6px;font-size:12px;font-weight:700;color:var(--gold)">Q: ${esc(p.question)}</div>` : ''}
-                        </div>
-                      `;
-                    }).join('')}
-                  </div>
-                ` : `<p class="section-sub">${esc(t('relayEmptyWaiting'))}</p>`}
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
+      listHtml = relayStack == null ? relayStacksHTML() : relayRoomHTML();
     }
 
     el.innerHTML = `
@@ -9984,16 +10253,15 @@ window.createDemoState = function () {
           <h2>${esc(t('coverBlock3Title'))}</h2>
           <p class="section-sub">${esc(t('relaySub'))}</p>
         </div>
-        ${!relayLocked ? `
-          <div class="view-tabs">
-            <button type="button" class="btn-chip ${relayView === 'round' ? 'on' : ''}" data-action="relay-view" data-val="round">${esc(t('viewByRound'))}</button>
-            <button type="button" class="btn-chip ${relayView === 'chain' ? 'on' : ''}" data-action="relay-view" data-val="chain">${esc(t('viewByChain'))}</button>
-          </div>
-        ` : ''}
       </div>
-      ${missionHtml}
+      ${(relayLocked || relayStack == null) ? missionHtml : ''}
       ${listHtml}
     `;
+    // 一張一張看時，看到的那一封就算「看過」
+    if (!relayLocked && relayStack != null && relayMode === 'one') {
+      const cur = relayChain(relayStack)[relayIdx];
+      if (cur) markSeen([cur.id], true);
+    }
   }
 
   // ===== 4. 老師後台（誰完成了什麼總覽）=====
@@ -11590,6 +11858,8 @@ window.createDemoState = function () {
     }
     activeCommentsPostId = targetId;
     markSeen([targetId]);
+    markCommentsRead(targetId);
+    document.querySelectorAll('.rl-fab .rl-fab-dot').forEach((d) => { if (d.closest('.rl-fab')?.dataset.target === targetId) d.remove(); });
     renderReminderBar();
 
     const author = getDisplayUser(item.userId);
@@ -11598,8 +11868,14 @@ window.createDemoState = function () {
     const itemComments = (state.comments || []).filter((c) => c.targetId === targetId);
     const itemStamps = (state.stamps || []).filter((s) => s.targetId === targetId);
     const stampDefs = window.I18N[lang]?.stamps || window.I18N.zh.stamps;
-    const moodKeys = Object.keys(stampDefs).filter((k) => k !== 'talk' && k !== 'meetup');
+    const moodKeys = Object.keys(stampDefs).filter((k) => k !== 'talk' && k !== 'meetup' && k !== 'like');
     const emojiOpen = !!emojiTrayState[targetId];
+    const quickBtn = (key) => {
+      const def = stampDefs[key] || { ico: key === 'like' ? '👍' : '🎙️', label: '' };
+      const list = itemStamps.filter((s) => s.stamp === key);
+      const mine = me && list.some((s) => s.userId === me.id);
+      return `<button type="button" class="cm-quick ${mine ? 'on' : ''}" data-action="stamp" data-target="${esc(targetId)}" data-stamp="${key}"><span>${def.ico}</span><span>${esc(key === 'like' ? t('rlLike') : t('rlTalk'))}</span>${list.length ? `<b>${list.length}</b>` : ''}</button>`;
+    };
     const bubblesOn = !!bubblesState[targetId];
     const pickerEmojis = ['😄','🤣','😆','😅','😲','🤯','🥺','😭','😤','🫶','❤️','🔥','👏','🙌','✨','🧋','🍜','🐱','🐶','🌸','✈️','📷','🎉','💯'];
 
@@ -11660,6 +11936,7 @@ window.createDemoState = function () {
           </div>
         </div>
 
+        ${me ? `<div class="cm-quick-row">${quickBtn('like')}${quickBtn('talk')}</div>` : ''}
         <div class="cm-reactions-bar">
           ${reactionSummaryHtml}
         </div>
@@ -12053,6 +12330,30 @@ window.createDemoState = function () {
       const act = btn.dataset.action;
 
       if (act === 'go-tab') { switchTab(btn.dataset.tab); return; }
+      if (act === 'relay-open-stack') {
+        relayStack = Number(btn.dataset.th);
+        const n = relayChain(relayStack).length;
+        relayIdx = relayOrder === 'new' ? n - 1 : 0; relayCur = relayIdx; relayHint = '';
+        renderCurrentTab(); window.scrollTo(0, 0); return;
+      }
+      if (act === 'relay-close-stack') { relayStack = null; renderCurrentTab(); window.scrollTo(0, 0); return; }
+      if (act === 'relay-mode') { relayMode = btn.dataset.val === 'all' ? 'all' : 'one'; relayCur = relayIdx; relayHint = ''; renderCurrentTab(); return; }
+      if (act === 'relay-order') {
+        relayOrder = btn.dataset.val === 'new' ? 'new' : 'old';
+        const n = relayChain(relayStack).length;
+        relayIdx = relayOrder === 'new' ? n - 1 : 0; relayCur = relayIdx; relayHint = '';
+        renderCurrentTab();
+        if (relayMode === 'all') { const sp = document.querySelector('#tab-relay .rl-bar'); if (sp) sp.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        return;
+      }
+      if (act === 'relay-step') { relayGo(relayIdx + Number(btn.dataset.val || 0)); return; }
+      if (act === 'relay-tap') {
+        if (e.target.closest('[data-mc], video, iframe')) return;
+        const n = relayChain(relayStack).length;
+        if (relayIdx < n - 1) relayGo(relayIdx + 1);
+        else { relayHint = t('rlLast'); const hEl = $('rlHint'); if (hEl) hEl.textContent = relayHint; }
+        return;
+      }
       if (act === 'enter-sandbox') { await enterSandbox(); return; }
       if (act === 'sandbox-exit') { await exitSandbox(); return; }
       if (act === 'sandbox-reset') { await resetSandboxData(); return; }
