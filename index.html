@@ -4357,6 +4357,11 @@ window.PalDesign = {
 .pmsh-round{border-radius:3.5cqw}.pmsh-circle{border-radius:50%}.pmsh-arch{border-radius:50% 50% 0 0/32% 32% 0 0}.pmsh-blob{border-radius:43% 57% 61% 39%/45% 39% 61% 55%}
 .pmsh-torn{clip-path:polygon(0 3%,6% 0,13% 2%,21% 0,30% 3%,38% 0,47% 2%,56% 0,65% 3%,74% 0,83% 2%,92% 0,100% 3%,98% 20%,100% 38%,98% 56%,100% 74%,98% 90%,100% 100%,88% 97%,76% 100%,63% 97%,50% 100%,37% 97%,24% 100%,12% 97%,0 100%,2% 82%,0 64%,2% 46%,0 28%,2% 12%)}
 .pmsh-slant{clip-path:polygon(0 7%,100% 0,100% 93%,0 100%)}
+.pmsh-pill{border-radius:999px}.pmsh-leaf{border-radius:0 70%}.pmsh-quarter{border-radius:100% 0 0 0}
+.pmsh-hex{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}.pmsh-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.pmsh-oct{clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}.pmsh-para{clip-path:polygon(16% 0,100% 0,84% 100%,0 100%)}
+.pmsh-star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.pmsh-heart{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 95C22 74 2 56 2 31 2 13 16 3 30 3 40 3 46 9 50 17 54 9 60 3 70 3 84 3 98 13 98 31 98 56 78 74 50 95Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 95C22 74 2 56 2 31 2 13 16 3 30 3 40 3 46 9 50 17 54 9 60 3 70 3 84 3 98 13 98 31 98 56 78 74 50 95Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}.pmsh-flower{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Ccircle cx='79.0' cy='50.0' r='21'/%3E%3Ccircle cx='70.5' cy='70.5' r='21'/%3E%3Ccircle cx='50.0' cy='79.0' r='21'/%3E%3Ccircle cx='29.5' cy='70.5' r='21'/%3E%3Ccircle cx='21.0' cy='50.0' r='21'/%3E%3Ccircle cx='29.5' cy='29.5' r='21'/%3E%3Ccircle cx='50.0' cy='21.0' r='21'/%3E%3Ccircle cx='70.5' cy='29.5' r='21'/%3E%3Ccircle cx='50' cy='50' r='32'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Ccircle cx='79.0' cy='50.0' r='21'/%3E%3Ccircle cx='70.5' cy='70.5' r='21'/%3E%3Ccircle cx='50.0' cy='79.0' r='21'/%3E%3Ccircle cx='29.5' cy='70.5' r='21'/%3E%3Ccircle cx='21.0' cy='50.0' r='21'/%3E%3Ccircle cx='29.5' cy='29.5' r='21'/%3E%3Ccircle cx='50.0' cy='21.0' r='21'/%3E%3Ccircle cx='70.5' cy='29.5' r='21'/%3E%3Ccircle cx='50' cy='50' r='32'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .pmtx{white-space:pre-wrap;overflow-wrap:break-word;margin:0}
 .pmtx .pmhl{padding:.04em .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .pmtx[contenteditable=true],.pmtx[contenteditable=plaintext-only]{outline:none;cursor:text;user-select:text;-webkit-user-select:text}
@@ -4505,6 +4510,35 @@ html.pmd-lock,html.pmd-lock body{overflow:hidden}
 .pmd-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--d-line)}
 .pmd-help{background:#2a2a30;border-radius:12px;padding:14px;color:#d4d4d8;font-size:14px}
 .pmd-help b{color:#fff}
+.pmd-tabbar{display:none}
+.pmd-palbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;padding:2px 0}
+.pmd-pal{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:99px;border:1px solid var(--d-line);background:var(--d-panel);color:var(--d-mute);font-size:12.5px;font-weight:700;cursor:pointer}
+.pmd-pal.on{background:#fff;color:#111;border-color:#fff}
+.pmd-pal i{width:24px;height:10px;border-radius:3px;display:block;box-shadow:inset 0 0 0 1px #0002}
+@media(max-width:999px){
+ #pmDesk[data-v=edit]{overflow:hidden;display:flex;flex-direction:column}
+ #pmDesk[data-v=edit] .pmd-edit{flex:1;min-height:0;overflow:auto;display:block;overscroll-behavior:contain}
+ #pmDesk[data-v=edit] .pmd-stagecol{position:sticky;top:0;z-index:6;background:var(--d-desk);padding:0 10px 6px;box-shadow:0 8px 14px -10px #000}
+ .pmd-desk{padding:24px 0 2px}
+ #pmdPw{width:min(100%,calc((100svh - 330px)*.8))}
+ #pmdPw.l{width:min(100%,calc((100svh - 330px)*1.5))}
+ .pmd-insp{padding:0 12px 12px!important;background:#121214;border-top:1px solid var(--d-line)}
+ .pmd-ttl,.pmd-sech{display:none}
+ .pmd-tabbar{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -12px 10px;padding:0 8px;border-bottom:1px solid var(--d-line);position:sticky;top:0;background:#121214;z-index:2}
+ .pmd-tabbar::-webkit-scrollbar,.pmd-fonts::-webkit-scrollbar,.pmd-sws::-webkit-scrollbar,.pmd-chips::-webkit-scrollbar,.pmd-palbar::-webkit-scrollbar{display:none}
+ .pmd-tab{flex:none;min-height:44px;padding:0 13px;border:0;border-bottom:3px solid transparent;background:none;color:var(--d-mute);font-weight:800;font-size:14.5px;cursor:pointer}
+ .pmd-tab.on{color:#fff;border-bottom-color:var(--d-acc)}
+ .pmd-sec{display:none}.pmd-sec.on{display:block}
+ .pmd-fonts{display:flex;overflow-x:auto;gap:6px;padding-bottom:2px;scroll-snap-type:x proximity}
+ .pmd-fonts button{flex:none;width:98px;min-height:58px;font-size:17px;scroll-snap-align:start}
+ .pmd-sws{flex-wrap:nowrap;overflow-x:auto;padding:3px 2px 4px}
+ .pmd-sw{flex:none;width:38px;height:38px}
+ .pmd-sws input[type=color]{flex:none}
+ .pmd-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.pmd-chips>*{flex:none}
+ .pmd-acts{margin-top:0;padding-top:0;border-top:0}
+ #pmDesk .pmd-insp textarea{min-height:60px}
+ .pmd-gal{border-top:1px solid var(--d-line)}
+}
 </style>
 <script>
 window.PalMag=(()=>{
@@ -4524,11 +4558,12 @@ zh:{cancel:'取消',back:'← 回到作品',done:'完成這一份 ✓',undo:'復
  pageBg:'底色',add:'加入',addText:'＋文字',addSticker:'＋貼紙',text:'文字內容',font:'字體',size:'大小',color:'顏色',style:'樣式',align:'對齊',ls:'字距',lh:'行距',hl:'文字底色',rot:'旋轉',
  vertical:'直排',upper:'大寫',outline:'空心',front:'移到最上',back2:'移到最下',dup:'複製',del2:'刪除',shape:'形狀',filter:'濾鏡',frame:'相框',zoom:'照片縮放',crop:'調整取景',cropOn:'取景中：拖動照片，完成請按這裡',resetCrop:'重設取景',replace:'換一張照片',sticker:'貼紙種類',badgeText:'徽章文字',
  selText:'文字',selPhoto:'照片',selDeco:'貼紙',newText:'在這裡打字',
- shapes:{rect:'方形',round:'圓角',circle:'圓形',arch:'拱門',blob:'有機',torn:'撕紙',slant:'斜切'},
+ shapes:{rect:'方形',round:'圓角',circle:'圓形',arch:'拱門',blob:'有機',torn:'撕紙',slant:'斜切',heart:'愛心',star:'星形',hex:'六角形',diamond:'菱形',pill:'膠囊',leaf:'葉子',flower:'花朵',oct:'八角形',para:'平行四邊形',quarter:'扇形'},
  filters:{none:'原色',bw:'黑白',warm:'暖調',cool:'冷調',fade:'淡雅',pop:'鮮豔'},
  frames:{none:'無',white:'白邊',line:'黑框',polaroid:'拍立得'},
- decos:{star:'星星',heart:'愛心',tape:'紙膠帶',circle:'手繪圈',badge:'徽章',barcode:'條碼',rule:'細線',block:'色塊',arrow:'箭頭',holes:'底片孔'},
- cats:{fashion:'時尚',japan:'日系',minimal:'文青',cute:'可愛',avant:'前衛',cool:'帥氣',collage:'拼貼'},
+ decos:{star:'星星',heart:'愛心',tape:'紙膠帶',circle:'手繪圈',badge:'徽章',barcode:'條碼',rule:'細線',block:'色塊',arrow:'箭頭',holes:'底片孔',dot:'圓點',box:'方框',cloud:'雲朵框',rainbow:'彩虹',bolt:'閃電',sparkle:'閃亮',wave:'山丘',flower:'小花',dashes:'虛線'},
+ tText:'文字',tMore:'排列',tHelp:'說明',pals:{basic:'基本',morandi:'莫蘭迪',cute:'可愛馬卡龍',formal:'莊重經典',vivid:'鮮豔活力',earth:'大地自然'},
+ cats:{fashion:'時尚',japan:'日系',minimal:'文青',school:'校刊',cute:'可愛',avant:'前衛',cool:'帥氣',collage:'拼貼'},
  piecesHead:'我的作品',piecesLead:'一份 = 一張排好版的明信片，或一段影片。先選一張或幾張照片做成一份，編輯好、寫上字，再做下一份。播放時是一份一份播。',
  stats:'{n} 份 · 照片和影片 {p} / 10',itemN:'第 {n} 份',photosIn:'{n} 張照片',videoLbl:'影片',edit:'編輯',del:'刪除',
  empty:'還沒有作品。按「選照片做一份」開始。',addCard:'＋ 選照片做一份',reuse:'用已上傳的照片做一份',addVideo:'＋ 加一段影片（10 秒內）',
@@ -4544,11 +4579,12 @@ en:{cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',un
  pageBg:'Background',add:'Add',addText:'＋ Text',addSticker:'＋ Sticker',text:'Text',font:'Font',size:'Size',color:'Colour',style:'Style',align:'Align',ls:'Spacing',lh:'Line height',hl:'Highlight',rot:'Rotate',
  vertical:'Vertical',upper:'Caps',outline:'Outline',front:'Bring to front',back2:'Send to back',dup:'Duplicate',del2:'Delete',shape:'Shape',filter:'Filter',frame:'Frame',zoom:'Photo zoom',crop:'Reframe',cropOn:'Reframing: drag the photo, tap here when done',resetCrop:'Reset framing',replace:'Replace photo',sticker:'Sticker',badgeText:'Badge text',
  selText:'Text',selPhoto:'Photo',selDeco:'Sticker',newText:'Type here',
- shapes:{rect:'Square',round:'Rounded',circle:'Circle',arch:'Arch',blob:'Organic',torn:'Torn',slant:'Slant'},
+ shapes:{rect:'Square',round:'Rounded',circle:'Circle',arch:'Arch',blob:'Organic',torn:'Torn',slant:'Slant',heart:'Heart',star:'Star',hex:'Hexagon',diamond:'Diamond',pill:'Capsule',leaf:'Leaf',flower:'Flower',oct:'Octagon',para:'Parallelogram',quarter:'Quarter'},
  filters:{none:'Original',bw:'B&W',warm:'Warm',cool:'Cool',fade:'Faded',pop:'Vivid'},
  frames:{none:'None',white:'White edge',line:'Black line',polaroid:'Instant'},
- decos:{star:'Star',heart:'Heart',tape:'Tape',circle:'Marker ring',badge:'Badge',barcode:'Barcode',rule:'Rule',block:'Colour block',arrow:'Arrow',holes:'Film holes'},
- cats:{fashion:'Fashion',japan:'Japanese',minimal:'Minimal',cute:'Cute',avant:'Avant-garde',cool:'Cool',collage:'Collage'},
+ decos:{star:'Star',heart:'Heart',tape:'Tape',circle:'Marker ring',badge:'Badge',barcode:'Barcode',rule:'Rule',block:'Colour block',arrow:'Arrow',holes:'Film holes',dot:'Dot',box:'Box',cloud:'Cloud',rainbow:'Rainbow',bolt:'Lightning',sparkle:'Sparkle',wave:'Hill',flower:'Flower',dashes:'Dashed line'},
+ tText:'Text',tMore:'Arrange',tHelp:'Help',pals:{basic:'Basic',morandi:'Morandi',cute:'Cute pastel',formal:'Classic',vivid:'Vivid',earth:'Earthy'},
+ cats:{fashion:'Fashion',japan:'Japanese',minimal:'Minimal',school:'School',cute:'Cute',avant:'Avant-garde',cool:'Cool',collage:'Collage'},
  piecesHead:'My pieces',piecesLead:'One piece = one designed postcard, or one video. Pick one or a few photos, make them into a piece, add your words, then make the next one. It plays piece by piece.',
  stats:'{n} pieces · photos and videos {p} / 10',itemN:'Piece {n}',photosIn:'{n} photos',videoLbl:'Video',edit:'Edit',del:'Delete',
  empty:'Nothing yet. Tap “Make a piece from photos” to start.',addCard:'＋ Make a piece from photos',reuse:'Use photos already uploaded',addVideo:'＋ Add a video (up to 10 s)',
@@ -4564,11 +4600,12 @@ ja:{cancel:'キャンセル',back:'← 作品一覧へ',done:'この1つを完�
  pageBg:'背景色',add:'追加',addText:'＋文字',addSticker:'＋ステッカー',text:'テキスト',font:'フォント',size:'サイズ',color:'色',style:'スタイル',align:'揃え',ls:'字間',lh:'行間',hl:'文字の背景',rot:'回転',
  vertical:'縦書き',upper:'大文字',outline:'袋文字',front:'最前面へ',back2:'最背面へ',dup:'複製',del2:'削除',shape:'形',filter:'フィルター',frame:'フレーム',zoom:'写真の拡大',crop:'構図調整',cropOn:'構図調整中：写真をドラッグ、終わったらここ',resetCrop:'構図をリセット',replace:'写真を差し替え',sticker:'ステッカー',badgeText:'バッジの文字',
  selText:'文字',selPhoto:'写真',selDeco:'ステッカー',newText:'ここに入力',
- shapes:{rect:'四角',round:'角丸',circle:'丸',arch:'アーチ',blob:'ゆる形',torn:'ちぎり',slant:'ななめ'},
+ shapes:{rect:'四角',round:'角丸',circle:'丸',arch:'アーチ',blob:'ゆる形',torn:'ちぎり',slant:'ななめ',heart:'ハート',star:'星',hex:'六角形',diamond:'ひし形',pill:'カプセル',leaf:'リーフ',flower:'お花',oct:'八角形',para:'平行四辺形',quarter:'おうぎ形'},
  filters:{none:'オリジナル',bw:'モノクロ',warm:'あたたか',cool:'クール',fade:'やわらか',pop:'ビビッド'},
  frames:{none:'なし',white:'白ふち',line:'黒ふち',polaroid:'チェキ'},
- decos:{star:'星',heart:'ハート',tape:'マステ',circle:'手描き丸',badge:'バッジ',barcode:'バーコード',rule:'ライン',block:'色ブロック',arrow:'矢印',holes:'フィルム穴'},
- cats:{fashion:'ファッション',japan:'日本の雑誌',minimal:'ミニマル',cute:'かわいい',avant:'アバンギャルド',cool:'クール',collage:'コラージュ'},
+ decos:{star:'星',heart:'ハート',tape:'マステ',circle:'手描き丸',badge:'バッジ',barcode:'バーコード',rule:'ライン',block:'色ブロック',arrow:'矢印',holes:'フィルム穴',dot:'まる',box:'枠線',cloud:'くもフレーム',rainbow:'にじ',bolt:'いなずま',sparkle:'キラキラ',wave:'おか',flower:'お花',dashes:'点線'},
+ tText:'文字',tMore:'並べ替え',tHelp:'使い方',pals:{basic:'基本',morandi:'くすみ(モランディ)',cute:'パステル',formal:'クラシック',vivid:'ビビッド',earth:'アース'},
+ cats:{fashion:'ファッション',japan:'日本の雑誌',minimal:'ミニマル',cute:'かわいい',avant:'アバンギャルド',cool:'クール',collage:'コラージュ',school:'学校'},
  piecesHead:'わたしの作品',piecesLead:'1つ = レイアウトしたポストカード1枚、または動画1本。写真を1枚か数枚選んで1つ作り、文字を入れて仕上げたら次の1つへ。再生は1つずつ流れます。',
  stats:'{n} 個 · 写真と動画 {p} / 10',itemN:'{n} 個目',photosIn:'写真 {n} 枚',videoLbl:'動画',edit:'編集',del:'削除',
  empty:'まだ何もありません。「写真を選んで1つ作る」から始めましょう。',addCard:'＋ 写真を選んで1つ作る',reuse:'アップ済みの写真で作る',addVideo:'＋ 動画を入れる（10秒以内）',
@@ -4835,7 +4872,144 @@ const TPLS=[
  P(0,14,28,20,30,{shape:'circle',frame:'white'}),P(1,38,28,20,30,{shape:'circle',frame:'white'}),P(2,62,28,20,30,{shape:'circle',frame:'white'}),P(3,86,28,20,30,{shape:'circle',frame:'white'}),P(4,16,74,20,30,{shape:'circle',frame:'white'}),P(5,84,74,20,30,{shape:'circle',frame:'white'}),
  T('headline','my 6 faves',50,68,50,5,'pacifico',{color:'#ff4d8d'}),
  T('body','snacks · cats · rain · music · sea · you',50,84,48,1.7,'hachi',{color:'#1d3fbb'}),
- D('star',50,50,5,7.5,{color:'#1d3fbb',rot:10})]}];
+ D('star',50,50,5,7.5,{color:'#1d3fbb',rot:10})]},
+/* ---- bold shaped photos: the photo stays big, the shape only cuts its edge ---- */
+{id:'s-archhero',o:'p',cat:'fashion',bg:'#efe6da',n:['大拱門封面','Grand Arch','大アーチ表紙'],L:[
+ P(0,50,58,96,84,{shape:'arch'}),
+ T('masthead','ONLINE PAL',50,8,96,11,'didone',{weight:800,lh:.9,ls:-.02,color:'#2e2117'}),
+ T('issue','ISSUE 02 · THE ARCH ISSUE',50,14.3,80,1.8,'mono',{color:'#7a5c3e',ls:.2}),
+ T('headline','Through\nthe Window',30,78,52,7,'didone',{color:W,italic:true,align:'left',lh:.95}),
+ T('lines','Keelung × Iwagasaki',30,92,52,2.2,'grotesk',{color:W,align:'left',weight:700,upper:true,ls:.1})]},
+{id:'s-moon',o:'p',cat:'fashion',bg:'#0d0d0d',n:['滿月大圓','Full Moon','満月'],L:[
+ P(0,50,58,118,94.4,{shape:'circle'}),
+ T('masthead','MOON',50,8,90,13,'didone',{color:W,ls:.3,lh:.9}),
+ T('headline','Night\nWalk',26,72,48,9,'didone',{color:W,italic:true,align:'left',lh:.9}),
+ T('lines','After dinner · by the harbour',26,88,48,2.2,'mono',{color:W,align:'left'})]},
+{id:'s-heartbig',o:'p',cat:'cute',bg:'#f3c6cf',n:['大愛心','Big Heart','ビッグハート'],L:[
+ P(0,50,50,104,83.2,{shape:'heart'}),
+ T('masthead','pal',50,10,40,10,'playfair',{italic:true,weight:800,color:'#8c1d40',lh:.9}),
+ T('headline','Love\nthis town',13,87,24,4.6,'playfair',{italic:true,align:'left',color:'#5a1830',lh:1}),
+ T('body','A love letter\nto my harbour.',86,88,24,2,'grotesk',{align:'right',color:'#5a1830',lh:1.4})]},
+{id:'s-slice',o:'p',cat:'cool',bg:'#ff3b30',n:['斜切滿版','Slice','スライス'],L:[
+ P(0,50,50,100,100,{shape:'para'}),
+ T('masthead','RUSH',50,11,96,22,'anton',{color:W,lh:.85}),
+ T('headline','After-school\nsprint',32,80,58,7,'anton',{color:W,align:'left',lh:.9,upper:true}),
+ T('lines','4:30 pm · Keelung',86,96.5,26,1.8,'mono',{color:W,align:'right'})]},
+{id:'s-hexbig',o:'p',cat:'avant',bg:'#c6ff3d',n:['大六角','Big Hexagon','ビッグ六角'],L:[
+ P(0,50,52,120,83.1,{shape:'hex'}),
+ T('masthead','THE HEX ISSUE',50,5,90,4.2,'syne',{weight:800,lh:1}),
+ T('headline','NOW\nHERE',50,52,100,22,'syne',{weight:800,lh:.82,stroke:true,color:W}),
+ T('issue','PAL / 06 — KEELUNG × IWAGASAKI',50,97,90,1.8,'mono',{ls:.15})]},
+{id:'s-pillbig',o:'p',cat:'fashion',bg:'#1336ff',n:['大膠囊','Capsule','カプセル'],L:[
+ P(0,50,55,80,92,{shape:'pill'}),
+ T('masthead','BLUE',50,9,96,17,'archivo',{color:W,lh:.85}),
+ T('headline','Blue\nHour',50,72,70,9,'didone',{color:W,italic:true,lh:.9}),
+ T('lines','THE COLOUR ISSUE',50,88,60,2,'grotesk',{color:W,weight:700,ls:.3})]},
+{id:'s-diamondbig',o:'p',cat:'avant',bg:'#ffd400',n:['大菱形','Big Diamond','ビッグダイヤ'],L:[
+ P(0,50,50,150,120,{shape:'diamond'}),
+ T('masthead','PAL',14,8,24,10,'anton',{align:'left',lh:.85}),
+ T('issue','No.05',88,5.5,20,2.2,'mono',{align:'right'}),
+ T('headline','Look\nUp!',13,89,24,6,'anton',{align:'left',lh:.9}),
+ T('body','The sky\nthis week.',88,91,22,1.9,'grotesk',{align:'right',lh:1.3,weight:700})]},
+{id:'s-quarterbig',o:'p',cat:'cool',bg:'#ff5a36',n:['大扇形','Big Curve','ビッグカーブ'],L:[
+ P(0,56,59,88,82,{shape:'quarter'}),
+ T('masthead','HELLO\nWORLD',32,13,60,12,'anton',{color:W,align:'left',lh:.85}),
+ T('body','A new friend,\na new city.',20,33,34,2.2,'grotesk',{color:W,align:'left',lh:1.4,weight:700}),
+ T('side','2026 · TW × JP',6,82,34,1.7,'mono',{vertical:true,rot:180,color:W,ls:.2})]},
+{id:'s-leafbig',o:'p',cat:'minimal',bg:'#f4efe6',n:['大葉片','Big Leaf','ビッグリーフ'],L:[
+ P(0,50,50,96,88,{shape:'leaf'}),
+ T('masthead','Green\nNotes',84,11,28,5,'playfair',{italic:true,align:'right',color:'#2f3d28',lh:.95}),
+ T('headline','After the\nRain',14,88,26,3.8,'playfair',{align:'left',color:'#2f3d28',lh:1}),
+ T('issue','No.04',94,96,12,1.6,'mono',{align:'right',color:'#5b7a4a'})]},
+{id:'s-duo-inset',o:'p',cat:'fashion',bg:'#111111',n:['封面＋小圓','Cover + Circle','表紙＋丸'],L:[
+ P(0,50,50,100,100),
+ P(1,74,70,44,35.2,{shape:'circle',frame:'white'}),
+ T('masthead','ONLINE PAL',50,9,96,12,'didone',{color:W,weight:800,lh:.9}),
+ T('issue','ISSUE 03 · TWO OF US',50,17,70,2,'mono',{color:W,ls:.2}),
+ T('headline','You &\nMe',24,76,44,10,'didone',{color:W,italic:true,align:'left',lh:.9}),
+ T('lines','Keelung × Iwagasaki',30,94,56,2,'grotesk',{color:W,align:'left',weight:700,upper:true})]},
+{id:'s-duo-arches',o:'p',cat:'minimal',bg:'#e9dccb',n:['雙大拱門','Twin Arches','ツインアーチ'],L:[
+ P(0,25.5,58,47,84,{shape:'arch'}),P(1,74.5,58,47,84,{shape:'arch'}),
+ T('masthead','Side by Side',50,8,92,7,'didone',{italic:true,color:'#2e2117'}),
+ T('c1','KEELUNG',25.5,93,40,2.2,'grotesk',{color:W,weight:700,ls:.3}),
+ T('c2','IWAGASAKI',74.5,93,40,2.2,'grotesk',{color:W,weight:700,ls:.3})]},
+{id:'s-duo-slash',o:'p',cat:'cool',bg:'#111111',n:['斜切雙拼','Day / Night','昼と夜'],L:[
+ P(0,22,50,68,100,{shape:'para'}),P(1,80.6,50,68,100,{shape:'para',filter:'bw'}),
+ T('masthead','DAY / NIGHT',50,8,96,9,'anton',{color:W,lh:.9}),
+ T('headline','Same street,\n12 hours apart.',50,88,90,4.4,'grotesk',{color:W,weight:700,lh:1.1})]},
+{id:'s-tri-inset',o:'p',cat:'fashion',bg:'#f2ede4',n:['主照＋雙圓','Hero + Two Circles','メイン＋丸2'],L:[
+ P(0,50,38,100,76),
+ P(1,30,78,40,32,{shape:'circle',frame:'white'}),P(2,74,84,30,24,{shape:'circle',frame:'white'}),
+ T('masthead','ONLINE PAL',50,8,96,12,'didone',{color:W,weight:800,lh:.9}),
+ T('issue','THE COLLAGE ISSUE',50,15.5,60,1.9,'mono',{color:W,ls:.2}),
+ T('headline','Weekend\nMix',78,54,40,7,'didone',{color:W,italic:true,align:'right',lh:.9})]},
+{id:'s-tri-arches',o:'p',cat:'cool',bg:'#111111',n:['三扇大門','Three Doors','3つのドア'],L:[
+ P(0,17,59,31.6,82,{shape:'arch'}),P(1,50,57,31.6,86,{shape:'arch'}),P(2,83,59,31.6,82,{shape:'arch'}),
+ T('masthead','THREE DOORS',50,7,92,7,'anton',{color:W,lh:.9,ls:.05}),
+ T('lines','home · school · station',50,95,80,2.2,'mono',{color:W})]},
+{id:'s-tri-column',o:'p',cat:'minimal',bg:'#ffffff',n:['主照＋直欄','Hero Column','メイン＋縦列'],L:[
+ P(0,33.5,50,67,100),P(1,84,24.5,32,49),P(2,84,75.5,32,49,{shape:'arch'}),
+ T('issue','VOL. 01',10,5,16,1.8,'mono',{color:W,align:'left'}),
+ T('headline','Notes from\na Harbour\nTown',30,80,52,6.4,'didone',{color:W,align:'left',lh:.95})]},
+{id:'s-four-hero',o:'p',cat:'fashion',bg:'#111111',n:['主照＋三圓','Hero + Three','メイン＋丸3'],L:[
+ P(0,50,33,100,66),
+ P(1,18,77,28,22.4,{shape:'circle',frame:'white'}),P(2,50,77,28,22.4,{shape:'circle',frame:'white'}),P(3,82,77,28,22.4,{shape:'circle',frame:'white'}),
+ T('masthead','ONLINE PAL',50,8,96,12,'didone',{color:W,weight:800,lh:.9}),
+ T('headline','Four Small Things',50,57,90,5,'didone',{color:W,italic:true}),
+ T('lines','pencil case · bus ticket · shell · letter',50,95,90,1.9,'mono',{color:'#bbbbbb'})]},
+{id:'s-four-quad',o:'p',cat:'cool',bg:'#ffffff',n:['四格滿版','Four Corners','4分割'],L:[
+ P(0,25,25,49.4,49.4),P(1,75,25,49.4,49.4),P(2,25,75,49.4,49.4),P(3,75,75,49.4,49.4),
+ D('dot',50,50,34,27.2,{color:'#111111'}),
+ T('masthead','PAL',50,47.5,30,9,'didone',{color:W,weight:800,lh:.9}),
+ T('issue','FOUR\nCORNERS',50,55.5,26,1.9,'mono',{color:W,lh:1.3,ls:.2})]},
+{id:'s-five-hero',o:'p',cat:'collage',bg:'#111111',n:['主照＋四格','Hero + Four','メイン＋4'],L:[
+ P(0,50,37,100,74),
+ P(1,12.5,86.4,24,19.2),P(2,37.5,86.4,24,19.2),P(3,62.5,86.4,24,19.2),P(4,87.5,86.4,24,19.2),
+ T('masthead','ONLINE PAL',50,8,96,12,'didone',{color:W,weight:800,lh:.9}),
+ T('headline','Five Moments of Us',50,66,90,5,'didone',{color:W,italic:true})]},
+{id:'s-five-mosaic',o:'p',cat:'fashion',bg:'#ffffff',n:['五格無縫','Five Mosaic','モザイク5'],L:[
+ P(0,30,32,59,63),P(1,80,16,39,31),P(2,80,48,39,31),P(3,25,82,49,35),P(4,75,82,49,35),
+ T('masthead','PAL',14,7,24,7,'didone',{color:W,weight:800,align:'left',lh:.9}),
+ T('headline','Ten\nMoments',18,52,32,7,'didone',{color:W,italic:true,align:'left',lh:.9})]},
+{id:'s-six-mosaic',o:'p',cat:'fashion',bg:'#ffffff',n:['六格主照','Six Mosaic','モザイク6'],L:[
+ P(0,35,35,69,69),P(1,85,17.5,29,34),P(2,85,52.5,29,34),
+ P(3,16.75,85,32.5,29),P(4,50,85,32,29),P(5,83.25,85,32.5,29),
+ T('masthead','ONLINE PAL',35,7,66,7,'didone',{color:W,weight:800,lh:.9}),
+ T('headline','Six Days in\nDecember',23,58,42,6,'didone',{color:W,italic:true,align:'left',lh:.95})]},
+{id:'s-six-grid',o:'p',cat:'cool',bg:'#ffffff',n:['六格滿版','Six Grid','6分割'],L:[
+ P(0,25,16.67,49.4,32.8),P(1,75,16.67,49.4,32.8),P(2,25,50,49.4,32.8),P(3,75,50,49.4,32.8),P(4,25,83.33,49.4,32.8),P(5,75,83.33,49.4,32.8),
+ T('masthead','SIX FRIENDS',50,50,90,7,'anton',{color:W,bg:'#111111',lh:1.1})]},
+/* landscape */
+{id:'s-l-arch',o:'l',cat:'fashion',bg:'#efe6da',n:['橫式大拱門','Arch Spread','アーチ見開き'],L:[
+ P(0,72,55,50,90,{shape:'arch'}),
+ T('issue','VOL. 02 / ESSAY',24,14,40,1.3,'mono',{color:'#7a5c3e',align:'left'}),
+ T('masthead','Through\nthe Window',24,40,40,5.4,'didone',{italic:true,color:'#2e2117',align:'left',lh:.95}),
+ T('body','Every evening at five, the light comes in sideways.',24,66,40,1.5,'grotesk',{align:'left',lh:1.6,color:'#5a4535'}),
+ D('rule',24,80,40,.4,{color:'#2e2117'})]},
+{id:'s-l-moon',o:'l',cat:'cool',bg:'#0d0d0d',n:['橫式滿月','Moon Spread','満月見開き'],L:[
+ P(0,68,50,74,111,{shape:'circle'}),
+ T('masthead','MOON',18,28,32,6,'didone',{color:W,ls:.3,align:'left'}),
+ T('headline','Night\nWalk',18,56,32,5,'didone',{color:W,italic:true,align:'left',lh:.9}),
+ T('lines','After dinner · by the harbour',18,80,32,1.2,'mono',{color:'#bbbbbb',align:'left'})]},
+{id:'s-l-slash2',o:'l',cat:'cool',bg:'#111111',n:['橫式斜切','Slash Spread','ななめ見開き'],L:[
+ P(0,21,50,66,100,{shape:'para'}),P(1,77.6,50,66,100,{shape:'para',filter:'bw'}),
+ T('masthead','DAY / NIGHT',50,10,60,4,'anton',{color:W}),
+ T('headline','Same street, 12 hours apart.',50,90,70,2.2,'grotesk',{color:W,weight:700})]},
+{id:'s-l-hero3',o:'l',cat:'fashion',bg:'#f2ede4',n:['橫式主照＋雙圓','Hero + Circles','メイン＋丸 横'],L:[
+ P(0,34,50,68,100),
+ P(1,78,30,24,36,{shape:'circle',frame:'white'}),P(2,86,72,20,30,{shape:'circle',frame:'white'}),
+ T('masthead','ONLINE PAL',24,12,44,4.4,'didone',{color:W,weight:800,align:'left'}),
+ T('headline','Weekend\nMix',18,76,30,5,'didone',{color:W,italic:true,align:'left',lh:.9})]},
+{id:'s-l-arches4',o:'l',cat:'minimal',bg:'#111111',n:['四扇大門','Four Doors Wide','4つのドア 横'],L:[
+ P(0,12.8,60,23.6,80,{shape:'arch'}),P(1,37.6,60,23.6,80,{shape:'arch'}),P(2,62.4,60,23.6,80,{shape:'arch'}),P(3,87.2,60,23.6,80,{shape:'arch'}),
+ T('masthead','FOUR DOORS',50,9,60,4,'anton',{color:W,ls:.05})]},
+{id:'s-l-mosaic5',o:'l',cat:'collage',bg:'#ffffff',n:['橫式五格','Five Mosaic Wide','モザイク5 横'],L:[
+ P(0,30,50,59.5,99),P(1,70,24.75,19,48.5),P(2,90,24.75,19,48.5),P(3,70,75.25,19,48.5),P(4,90,75.25,19,48.5),
+ T('masthead','PAL',9,12,14,4,'didone',{color:W,weight:800,align:'left'}),
+ T('headline','Five\nMoments',18,78,30,4.6,'didone',{color:W,italic:true,align:'left',lh:.95})]},
+{id:'s-l-grid6',o:'l',cat:'cool',bg:'#ffffff',n:['橫式六格','Six Grid Wide','6分割 横'],L:[
+ P(0,16.67,25,33,49.4),P(1,50,25,33,49.4),P(2,83.33,25,33,49.4),P(3,16.67,75,33,49.4),P(4,50,75,33,49.4),P(5,83.33,75,33,49.4),
+ T('masthead','SIX FRIENDS',50,50,60,4.4,'anton',{color:W,bg:'#111111',lh:1.1})]}];
 const CATS=['fashion','japan','minimal','cute','avant','cool','collage'];
 const tplCount=tp=>new Set(tp.L.filter(l=>l.type==='photo').map(l=>l.slot)).size;
 
@@ -4905,6 +5079,16 @@ function decoSVG(L){
     case 'circle':return sv(`<path fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" d="M52 6C80 5 97 23 96 50 95 78 73 96 47 95 20 94 4 76 5 49 6 25 25 9 60 10"/>`);
     case 'arrow':return sv(`<path fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M6 70C30 40 58 32 88 34M72 20 90 34 74 50"/>`);
     case 'holes':{let b='';for(let i=0;i<25;i++)b+=`<rect x="${i*4+1}" y="22" width="2.2" height="56" rx=".6" fill="${c}"/>`;return sv(b)}
+    case 'dot':return sv(`<ellipse cx="50" cy="50" rx="50" ry="50" fill="${c}"/>`);
+    case 'box':return sv(`<rect x="1" y="1" width="98" height="98" fill="none" stroke="${c}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`);
+    case 'cloud':{let d='';const n=16;for(let i=0;i<n;i++){const a0=i/n*Math.PI*2,a1=(i+1)/n*Math.PI*2,am=(a0+a1)/2,p=(a,r)=>(50+r*45*Math.cos(a)).toFixed(1)+' '+(50+r*44*Math.sin(a)).toFixed(1);d+=(i?'':'M'+p(a0,.9))+' Q'+p(am,1.08)+' '+p(a1,.9)}
+      return sv(`<path d="${d}Z" fill="#fff" stroke="${c}" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`);}
+    case 'rainbow':return sv(['#ff6b6b','#ffa94d','#ffe066','#69db7c','#4dabf7','#9775fa'].map((k,i)=>`<path d="M${4+i*6.5} 100 A${46-i*6.5} ${92-i*13} 0 0 1 ${96-i*6.5} 100" fill="none" stroke="${k}" stroke-width="6.6"/>`).join(''));
+    case 'bolt':return sv(`<path fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round" d="M58 3 18 56 44 56 32 97 84 38 56 38 70 3Z"/>`);
+    case 'sparkle':return sv(`<path fill="${c}" d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/>`);
+    case 'wave':return sv(`<path fill="${c}" d="M0 30C18 2 38 2 54 26 70 50 86 6 100 18L100 100 0 100Z"/>`);
+    case 'flower':return sv([0,1,2,3,4].map(i=>{const a=i/5*Math.PI*2-Math.PI/2;return `<circle cx="${(50+27*Math.cos(a)).toFixed(1)}" cy="${(50+27*Math.sin(a)).toFixed(1)}" r="23" fill="${c}"/>`}).join('')+`<circle cx="50" cy="50" r="16" fill="#fff3b0"/>`);
+    case 'dashes':return sv(`<path fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M2 50C20 5 35 95 52 50S84 5 98 50"/>`);
     case 'badge':{const pts=[];for(let i=0;i<32;i++){const r=i%2?42:50,a=i/32*Math.PI*2;pts.push((50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1))}
       return sv(`<polygon fill="${c}" points="${pts.join(' ')}"/><text x="50" y="56" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="15" fill="#111">${esc(L.text||'NEW')}</text>`);}
     case 'barcode':{let b='',x=8,s=11;while(x<92){s=s*16807%2147483647;const w=1+s%4;b+=`<rect x="${x}" y="8" width="${w*.9}" height="66" fill="#111"/>`;x+=w+1+s%3}
@@ -4942,7 +5126,7 @@ function reelFrames(item,photoSrc){
 
 /* ---------- the editing desk (full-screen, above the site's editor window) ---------- */
 let ctx=null,root=null;
-const S={view:'pick',draft:[],ori:'all',cat:'all',eori:'all',pg:null,sel:null,crop:null};
+const S={view:'pick',draft:[],ori:'all',cat:'all',eori:'all',pg:null,sel:null,crop:null,tab:{},pal:'basic'};
 const q=s=>root.querySelector(s);
 const aspect=id=>Number(ctx?.media().find(m=>m.mid===id)?.a)||1;
 const purl=id=>ctx?.resolve(id)||'';
@@ -5015,7 +5199,7 @@ function renderPick(){
 let guide={v:false,h:false};
 function renderPage(){const pg=S.pg;if(!pg)return;const el=q('#pmdPage'),pw=q('#pmdPw'),vid=pg.kind==='video';
   root.toggleAttribute('data-vid',vid);
-  if(vid){const ar=arOf(pg);el.className='pmg pmvid';el.style.aspectRatio=ar;pw.className=ar>=1?'l':'';pw.style.aspectRatio=ar;pw.style.width=`min(100%, ${ar>=1?900:560}px, calc((100svh - 240px) * ${ar}))`;el.style.background='transparent';ensureVid(pg)}
+  if(vid){const ar=arOf(pg);el.className='pmg pmvid';el.style.aspectRatio=ar;pw.className=ar>=1?'l':'';pw.style.aspectRatio=ar;pw.style.width=`min(100%, ${ar>=1?900:560}px, calc((100svh - ${innerWidth<1000?330:240}px) * ${ar}))`;el.style.background='transparent';ensureVid(pg)}
   else{el.className='pmg'+(pg.o==='l'?' l':'');el.style.aspectRatio='';pw.className=pg.o==='l'?'l':'';pw.style.aspectRatio='';pw.style.width='';el.style.background=safeBg(pg.bg);q('#pmdVid')?.remove()}
   el.innerHTML=pageHTML(pg,purl,S.crop);renderOverlay()}
 function ensureVid(pg){
@@ -5042,41 +5226,58 @@ function renderEditGal(){
   q('#pmdEGrid').innerHTML=list.map(tp=>tcard(tp,instantiate(tp,ids,aspect,pageTexts(pg)),pg.tpl===tp.id)).join('');
 }
 const chip=(on,attrs,label)=>`<button type="button" class="pmd-chip${on?' on':''}" ${attrs}>${esc(label)}</button>`;
-const sws=(k,val,none)=>`<div class="pmd-sws">${none?`<button type="button" class="pmd-sw none${!val?' on':''}" data-set="${k}" data-v="" aria-label="none"></button>`:''}${SWATCH.map(c=>`<button type="button" class="pmd-sw${val===c?' on':''}" style="background:${c}" data-set="${k}" data-v="${c}" aria-label="${c}"></button>`).join('')}<input type="color" data-k="${k}" value="${/^#[0-9a-f]{6}$/i.test(val)?val:'#111111'}" aria-label="${esc(t('color'))}"></div>`;
+const PALS={basic:SWATCH,
+ morandi:['#b5a89e','#c9b8a8','#d4c3c3','#e3d5ca','#a8b5a2','#9aa6a0','#8e9aaf','#7d8a8f','#b7a5b9','#c2b6a3','#a3a19b','#6e6259'],
+ cute:['#ffb3c6','#ffc8dd','#f1c0e8','#cdb4db','#bde0fe','#a2d2ff','#9bf6ff','#caffbf','#fdffb6','#fff1a8','#ffd6a5','#ffadad'],
+ formal:['#0b1f3a','#1c2b4a','#3a0f1e','#5c1a2b','#1f3b2d','#2e2e2e','#4a3b2a','#6b5b3e','#8c7b55','#b39b5e','#d9d2c5','#f5f1e8'],
+ vivid:['#ff006e','#ef476f','#fb5607','#ffbe0b','#fee440','#06d6a0','#00f5d4','#118ab2','#3a86ff','#8338ec','#9b5de5','#f15bb5'],
+ earth:['#6f4e37','#a47148','#c19a6b','#d4a373','#dda15e','#bc6c25','#ede0d4','#e9edc9','#ccd5ae','#606c38','#283618','#8d99ae']};
+const palBar=()=>`<div class="pmd-palbar" data-strip="pal">${Object.keys(PALS).map(k=>`<button type="button" class="pmd-pal${S.pal===k?' on':''}" data-pal="${k}"><i style="background:linear-gradient(90deg,${PALS[k].slice(0,4).join(',')})"></i>${esc(t('pals')[k])}</button>`).join('')}</div>`;
+const sws=(k,val,none)=>`${palBar()}<div class="pmd-sws" data-strip="sw-${k}">${none?`<button type="button" class="pmd-sw none${!val?' on':''}" data-set="${k}" data-v="" aria-label="none"></button>`:''}${(PALS[S.pal]||SWATCH).map(c=>`<button type="button" class="pmd-sw${val===c?' on':''}" style="background:${c}" data-set="${k}" data-v="${c}" aria-label="${c}"></button>`).join('')}<input type="color" data-k="${k}" value="${/^#[0-9a-f]{6}$/i.test(val)?val:'#111111'}" aria-label="${esc(t('color'))}"></div>`;
+const bgSws=pg=>`${palBar()}<div class="pmd-sws" data-strip="sw-bg">${(S.pal==='basic'?BGS:PALS[S.pal]).map(b=>`<button type="button" class="pmd-sw${pg.bg===b?' on':''}" style="background:${b}" data-bg="${esc(b)}" aria-label="bg"></button>`).join('')}<input type="color" data-k="pagebg" value="${/^#[0-9a-f]{6}$/i.test(pg.bg)?pg.bg:'#ffffff'}" aria-label="${esc(t('pageBg'))}"></div>`;
+/* inspector: on a phone the groups become tabs under the photo, so the photo never moves away */
+const tabbed=(key,title,secs)=>{if(!secs.some(x=>x.id===S.tab[key]))S.tab[key]=secs[0].id;const cur=S.tab[key];
+ return `${title?`<h2 class="pmd-ttl">${esc(title)}</h2>`:''}<div class="pmd-tabbar" role="tablist" data-strip="tabs-${key}">${secs.map(x=>`<button type="button" role="tab" class="pmd-tab${x.id===cur?' on':''}" data-tab="${x.id}" data-tkey="${key}" aria-selected="${x.id===cur}">${esc(x.label)}</button>`).join('')}</div>${secs.map(x=>`<div class="pmd-sec${x.id===cur?' on':''}" data-sec="${x.id}">${x.head===false?'':`<h3 class="pmd-sech">${esc(x.label)}</h3>`}${x.body}</div>`).join('')}`};
 const rng=(k,label,min,max,step,val)=>`<div class="pmd-row"><label for="pmr-${k}">${esc(label)}</label><input type="range" id="pmr-${k}" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
 const actsHTML=()=>`<div class="pmd-acts"><button type="button" class="pmd-mini" data-act="front">${esc(t('front'))}</button><button type="button" class="pmd-mini" data-act="back">${esc(t('back2'))}</button><button type="button" class="pmd-mini" data-act="dup">${esc(t('dup'))}</button><button type="button" class="pmd-mini" data-act="del">${esc(t('del2'))}</button></div>`;
 function renderInspector(){
   const L=selL(),el=q('#pmdInsp'),pg=S.pg;if(!pg)return;let h='';
+  const addBtns=`<div class="pmd-chips"><button type="button" class="pmd-mini" data-act="addText">${esc(t('addText'))}</button><button type="button" class="pmd-mini" data-act="addSticker">${esc(t('addSticker'))}</button></div>`;
+  const rot=L?rng('rot',t('rot'),-180,180,1,Math.round(L.rot||0)):'';
   if(!L&&pg.kind==='video'){
-    h=`<div class="pmd-help">${esc(t('vidHelp'))}</div>
-    <h3>${esc(t('add'))}</h3><div class="pmd-chips"><button type="button" class="pmd-mini" data-act="addText">${esc(t('addText'))}</button><button type="button" class="pmd-mini" data-act="addSticker">${esc(t('addSticker'))}</button></div>`;
+    h=tabbed('vnone','',[{id:'add',label:t('add'),body:addBtns},{id:'help',label:t('tHelp'),head:false,body:`<div class="pmd-help">${esc(t('vidHelp'))}</div>`}]);
   }else if(!L){
-    h=`<div class="pmd-help">${t('help')}</div>
-    <h3>${esc(t('add'))}</h3><div class="pmd-chips"><button type="button" class="pmd-mini" data-act="addText">${esc(t('addText'))}</button><button type="button" class="pmd-mini" data-act="addSticker">${esc(t('addSticker'))}</button></div>
-    <h3>${esc(t('pageBg'))}</h3><div class="pmd-sws">${BGS.map(b=>`<button type="button" class="pmd-sw${pg.bg===b?' on':''}" style="background:${b}" data-bg="${esc(b)}" aria-label="bg"></button>`).join('')}<input type="color" data-k="pagebg" value="${/^#[0-9a-f]{6}$/i.test(pg.bg)?pg.bg:'#ffffff'}" aria-label="${esc(t('pageBg'))}"></div>`;
+    h=tabbed('none','',[{id:'add',label:t('add'),body:addBtns},{id:'bg',label:t('pageBg'),body:bgSws(pg)},{id:'help',label:t('tHelp'),head:false,body:`<div class="pmd-help">${t('help')}</div>`}]);
   }else if(L.type==='text'){
-    h=`<h2>${esc(t('selText'))}</h2><label class="pmd-note" for="pmd-text">${esc(t('text'))}</label><textarea id="pmd-text" data-k="text">${esc(L.text)}</textarea>
-    <h3>${esc(t('font'))}</h3><div class="pmd-fonts">${Object.entries(FONTS).map(([k,f])=>`<button type="button" class="${L.font===k?'on':''}" data-set="font" data-v="${k}" style="font-family:${f.css}">Aa あ 字<small>${esc(f.n)}</small></button>`).join('')}</div>
-    <h3>${esc(t('size'))}</h3><div class="pmd-row"><button type="button" class="pmd-mini" data-act="size-">−</button><input type="range" data-k="size" min="0.6" max="40" step="0.1" value="${L.size}" aria-label="${esc(t('size'))}"><button type="button" class="pmd-mini" data-act="size+">＋</button></div>
-    <h3>${esc(t('color'))}</h3>${sws('color',L.color)}
-    <h3>${esc(t('style'))}</h3><div class="pmd-chips"><button type="button" class="pmd-mini${L.weight>=700?' on':''}" data-act="bold"><b>B</b></button><button type="button" class="pmd-mini${L.italic?' on':''}" data-act="italic"><i>I</i></button><button type="button" class="pmd-mini${L.upper?' on':''}" data-act="upper">${esc(t('upper'))}</button><button type="button" class="pmd-mini${L.vertical?' on':''}" data-act="vertical">${esc(t('vertical'))}</button><button type="button" class="pmd-mini${L.stroke?' on':''}" data-act="stroke">${esc(t('outline'))}</button></div>
-    <h3>${esc(t('align'))}</h3><div class="pmd-chips">${['left','center','right'].map(a=>`<button type="button" class="pmd-mini${L.align===a?' on':''}" data-set="align" data-v="${a}">${a==='left'?'⟸':a==='right'?'⟹':'⟺'}</button>`).join('')}</div>
-    ${rng('ls',t('ls'),-0.1,0.6,0.01,L.ls)}${rng('lh',t('lh'),0.7,2.2,0.05,L.lh)}${rng('rot',t('rot'),-180,180,1,Math.round(L.rot||0))}
-    <h3>${esc(t('hl'))}</h3>${sws('bg',L.bg,true)}${actsHTML()}`;
+    h=tabbed('text',t('selText'),[
+     {id:'txt',label:t('tText'),body:`<label class="pmd-note" for="pmd-text">${esc(t('text'))}</label><textarea id="pmd-text" data-k="text">${esc(L.text)}</textarea>`},
+     {id:'font',label:t('font'),body:`<div class="pmd-fonts" data-strip="fonts">${Object.entries(FONTS).map(([k,f])=>`<button type="button" class="${L.font===k?'on':''}" data-set="font" data-v="${k}" style="font-family:${f.css}">Aa あ 字<small>${esc(f.n)}</small></button>`).join('')}</div>`},
+     {id:'size',label:t('size'),body:`<div class="pmd-row"><button type="button" class="pmd-mini" data-act="size-">−</button><input type="range" data-k="size" min="0.6" max="40" step="0.1" value="${L.size}" aria-label="${esc(t('size'))}"><button type="button" class="pmd-mini" data-act="size+">＋</button></div>`},
+     {id:'color',label:t('color'),body:sws('color',L.color)},
+     {id:'hl',label:t('hl'),body:sws('bg',L.bg,true)},
+     {id:'style',label:t('style'),body:`<div class="pmd-chips" data-strip="sty"><button type="button" class="pmd-mini${L.weight>=700?' on':''}" data-act="bold"><b>B</b></button><button type="button" class="pmd-mini${L.italic?' on':''}" data-act="italic"><i>I</i></button><button type="button" class="pmd-mini${L.upper?' on':''}" data-act="upper">${esc(t('upper'))}</button><button type="button" class="pmd-mini${L.vertical?' on':''}" data-act="vertical">${esc(t('vertical'))}</button><button type="button" class="pmd-mini${L.stroke?' on':''}" data-act="stroke">${esc(t('outline'))}</button>${['left','center','right'].map(a=>`<button type="button" class="pmd-mini${L.align===a?' on':''}" data-set="align" data-v="${a}" aria-label="${esc(t('align'))} ${a}">${a==='left'?'⟸':a==='right'?'⟹':'⟺'}</button>`).join('')}</div>
+     ${rng('ls',t('ls'),-0.1,0.6,0.01,L.ls)}${rng('lh',t('lh'),0.7,2.2,0.05,L.lh)}${rot}`},
+     {id:'more',label:t('tMore'),head:false,body:actsHTML()}]);
   }else if(L.type==='photo'){
-    h=`<h2>${esc(t('selPhoto'))}</h2><button type="button" class="pmd-btn${S.crop===L.id?' pri':''}" data-act="crop" style="width:100%">${esc(S.crop===L.id?t('cropOn'):t('crop'))}</button>
-    ${rng('z',t('zoom'),0.2,5,0.01,L.z)}<div class="pmd-chips" style="margin-top:6px"><button type="button" class="pmd-mini" data-act="resetCrop">${esc(t('resetCrop'))}</button><button type="button" class="pmd-mini" data-act="replace">${esc(t('replace'))}</button></div>
-    ${rng('rot',t('rot'),-180,180,1,Math.round(L.rot||0))}
-    <h3>${esc(t('shape'))}</h3><div class="pmd-chips">${Object.entries(t('shapes')).map(([k,v])=>chip(L.shape===k,`data-set="shape" data-v="${k}"`,v)).join('')}</div>
-    <h3>${esc(t('filter'))}</h3><div class="pmd-chips">${Object.entries(t('filters')).map(([k,v])=>chip(L.filter===k,`data-set="filter" data-v="${k}"`,v)).join('')}</div>
-    <h3>${esc(t('frame'))}</h3><div class="pmd-chips">${Object.entries(t('frames')).map(([k,v])=>chip(L.frame===k,`data-set="frame" data-v="${k}"`,v)).join('')}</div>${actsHTML()}`;
+    h=tabbed('photo',t('selPhoto'),[
+     {id:'shape',label:t('shape'),body:`<div class="pmd-chips" data-strip="shapes">${Object.entries(t('shapes')).map(([k,v])=>chip(L.shape===k,`data-set="shape" data-v="${k}"`,v)).join('')}</div>`},
+     {id:'crop',label:t('crop'),body:`<button type="button" class="pmd-btn${S.crop===L.id?' pri':''}" data-act="crop" style="width:100%">${esc(S.crop===L.id?t('cropOn'):t('crop'))}</button>
+      ${rng('z',t('zoom'),0.2,5,0.01,L.z)}<div class="pmd-chips" style="margin-top:6px"><button type="button" class="pmd-mini" data-act="resetCrop">${esc(t('resetCrop'))}</button><button type="button" class="pmd-mini" data-act="replace">${esc(t('replace'))}</button></div>${rot}`},
+     {id:'filter',label:t('filter'),body:`<div class="pmd-chips" data-strip="filters">${Object.entries(t('filters')).map(([k,v])=>chip(L.filter===k,`data-set="filter" data-v="${k}"`,v)).join('')}</div>`},
+     {id:'frame',label:t('frame'),body:`<div class="pmd-chips">${Object.entries(t('frames')).map(([k,v])=>chip(L.frame===k,`data-set="frame" data-v="${k}"`,v)).join('')}</div>`},
+     {id:'more',label:t('tMore'),head:false,body:actsHTML()}]);
   }else{
-    h=`<h2>${esc(t('selDeco'))}</h2><h3>${esc(t('sticker'))}</h3><div class="pmd-chips">${Object.entries(t('decos')).map(([k,v])=>chip(L.kind===k,`data-set="kind" data-v="${k}"`,v)).join('')}</div>
-    <h3>${esc(t('color'))}</h3>${sws('color',L.color)}${L.kind==='badge'?`<h3><label for="pmd-badge">${esc(t('badgeText'))}</label></h3><textarea id="pmd-badge" data-k="text" style="min-height:44px">${esc(L.text)}</textarea>`:''}
-    ${rng('rot',t('rot'),-180,180,1,Math.round(L.rot||0))}${actsHTML()}`;
+    h=tabbed('deco',t('selDeco'),[
+     {id:'kind',label:t('sticker'),body:`<div class="pmd-chips" data-strip="decos">${Object.entries(t('decos')).map(([k,v])=>chip(L.kind===k,`data-set="kind" data-v="${k}"`,v)).join('')}</div>`},
+     {id:'color',label:t('color'),body:sws('color',L.color)+(L.kind==='badge'?`<h3><label for="pmd-badge">${esc(t('badgeText'))}</label></h3><textarea id="pmd-badge" data-k="text" style="min-height:44px">${esc(L.text)}</textarea>`:'')},
+     {id:'rot',label:t('rot'),head:false,body:rot},
+     {id:'more',label:t('tMore'),head:false,body:actsHTML()}]);
   }
+  const keep={};el.querySelectorAll('[data-strip]').forEach(x=>keep[x.dataset.strip]=x.scrollLeft);const top=el.scrollTop;
   el.innerHTML=h;
+  el.querySelectorAll('[data-strip]').forEach(x=>{if(keep[x.dataset.strip])x.scrollLeft=keep[x.dataset.strip]});el.scrollTop=top;showOn(el);
 }
+function showOn(el){el.querySelectorAll('.pmd-tabbar,.pmd-sec.on [data-strip]').forEach(x=>{if(x.scrollLeft||x.scrollWidth<=x.clientWidth)return;const on=x.querySelector('.on');if(on&&on.offsetLeft+on.offsetWidth>x.clientWidth)x.scrollLeft=on.offsetLeft-12})}
 function deskWords(){const el=q('#pmdTitle');if(!el||!S.pg)return;const n=pieceWords(S.pg);el.innerHTML=`${esc(t('editing',{n:ctx.indexOf(S.pg)+1}))}<span class="pmd-wc${n>100?' over':''}">${esc(t('deskWords',{n}))}</span>`}
 function renderEdit(){renderPage();renderInspector();renderEditGal();chrome()}
 function go(v){S.view=v;S.sel=null;S.crop=null;renderDesk();root.scrollTop=0}
@@ -5167,6 +5368,8 @@ function bindDesk(){
   insp.addEventListener('change',e=>{if(e.target.dataset.k){commit();if(e.target.dataset.k==='pagebg')renderInspector()}});
   insp.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;const L=selL(),pg=S.pg;
+    if(b.dataset.tab){S.tab[b.dataset.tkey]=b.dataset.tab;insp.querySelectorAll('.pmd-tab').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});insp.querySelectorAll('.pmd-sec').forEach(x=>x.classList.toggle('on',x.dataset.sec===b.dataset.tab));showOn(insp);return}
+    if(b.dataset.pal){S.pal=b.dataset.pal;renderInspector();return}
     if(b.dataset.bg!==undefined){pg.bg=b.dataset.bg;renderPage();commit();renderInspector();return}
     if(b.dataset.set&&L){L[b.dataset.set]=b.dataset.v;if(b.dataset.set==='kind'&&b.dataset.v==='badge'&&!L.text)L.text='NEW';updateLayer(L);commit();renderInspector();return}
     const a=b.dataset.act;if(!a)return;
@@ -5568,7 +5771,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/11 · 100 words each'
+  BUILD_TIME: '2026/12/11 · shapes + phone editor'
 };
 
 </script>
