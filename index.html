@@ -4130,6 +4130,24 @@ body.is-sandbox .roster-row-6x1 {
   .relay-mini-pair { display: none; }
 }
 
+/* 平板直拿（螢幕比較高）：卡片高度跟著內容走，不再硬撐滿整個螢幕，避免大塊空白 */
+@media (min-width: 768px) and (orientation: portrait) {
+  body.is-cover { height: auto; min-height: 100dvh; overflow: visible; }
+  body.is-cover .main-content { flex: none; overflow: visible; padding-bottom: 32px; }
+  body.is-cover #tab-cover.on { flex: none; display: block; }
+  body.is-cover .mag-grid { flex: none; grid-template-rows: auto auto; gap: 16px; }
+  body.is-cover .mag-tile { justify-content: flex-start; gap: 14px; padding: 20px 22px; }
+  body.is-cover .tile-desc { -webkit-line-clamp: 3; font-size: 13px; }
+  body.is-cover .featured-strip { flex: 0 0 auto; }
+  body.is-cover .feat-mini-img { flex: none; aspect-ratio: 4 / 3; }
+  body.is-cover .film-preview-bar { flex: 0 0 auto; max-height: none; }
+  body.is-cover .film-preview-bar .fp-cell { aspect-ratio: 3 / 4; height: auto; }
+  body.is-cover .relay-mini-pair { max-height: none; height: auto; }
+  body.is-cover .member-chips-mini { max-height: none; }
+  body.is-cover .tile-admin-split { height: auto; grid-template-rows: auto; }
+  body.is-cover .tile-admin-split .mag-tile { height: auto; }
+}
+
 /* 手機版（< 768px）：依內容自然貼合大小，不留大塊空白、上下流暢滑動！ */
 @media (max-width: 767px) {
   .desktop-nav { display: none; }
@@ -5041,6 +5059,7 @@ window.I18N = {
     autoWaitingSubTW_B: '你是台灣第二批（B組 · 第 {r} 輪）。目前由第一批（A組）先與日本交流，等日本完成第 {prev} 輪信札就會自動輪到你喔！',
     autoWaitingSubJP: '你已完成上一輪！等台灣同學寄出第 {prev} 輪回信後，這裡就會自動亮起讓你拆開第 {r} 輪信札！',
     autoRound1ReadySub: '第 1 輪現已開放！拍下想分享的照片、寫一段英文近況，並問台灣朋友一個好奇的問題吧！',
+    autoRound1ReadySubSandbox: '測試區：誰先寄都可以！你寄出後就換對方回信，一天可以來回很多次。',
     autoLastDoneHint: '✅ 你上次已完成第 {r} 輪信札',
     autoAdminModeNote: '✨ 已啟用「自動拆信箱」模式：第 1 輪現已開放，之後每批學生只要上一批有人寄信即可自動拆信配對，老師不需每次手動按下一輪！（寒假／段考只需按「☕ 休兵模式」即可暫停）',
     autoPausedNotice: '☕ 目前你的友伴信札配對已暫停，可隨時到「照片日記」分享日常喔！',
@@ -5583,6 +5602,7 @@ window.I18N = {
     autoWaitingSubTW_B: 'You are in Taiwan Batch 2 (Group B · Round {r}). Batch 1 goes first — once Japan posts Round {prev}, your letter will unlock here automatically!',
     autoWaitingSubJP: 'Great job finishing your last round! Once a Taiwanese classmate replies in Round {prev}, your Round {r} letter will unlock here automatically!',
     autoRound1ReadySub: 'Round 1 is open now! Share a photo, write a short life update in English, and ask your Taiwanese pen pal a question!',
+    autoRound1ReadySubSandbox: 'Sandbox: either side can start! After you send, it’s the other side’s turn — go back and forth as many times as you like.',
     autoLastDoneHint: '✅ Last completed: Round {r}',
     autoAdminModeNote: '✨ Auto-Mailbox Mode is ON: Round 1 is open now, and each batch automatically unlocks as soon as letters arrive — no manual “Next Round” clicks needed! (Use Break Mode anytime for holidays.)',
     autoPausedNotice: '☕ Your Dear Pal matching is currently paused. Feel free to post in Photo Diary anytime!',
@@ -6124,6 +6144,7 @@ window.I18N = {
     autoWaitingSubTW_B: 'あなたは台湾 第2グループ（B組・第 {r} 回）です。日本の第 {prev} 回が届くと自動でアンロックされます！',
     autoWaitingSubJP: '前回の投稿ありがとう！台湾から第 {prev} 回のお返事が届くと、第 {r} 回のお便りが自動でひらけるようになります！',
     autoRound1ReadySub: '第1回は今すぐ投稿できます！写真と近況の英語メッセージ、台湾の友だちへの質問を送ってみよう！',
+    autoRound1ReadySubSandbox: 'テスト区：どちらから始めてもOK！送ったら相手の番です。1日に何回でもやり取りできます。',
     autoLastDoneHint: '✅ 前回完了：第 {r} 回',
     autoAdminModeNote: '✨ 自動ペアリング稼働中：第1回は受付中で、お便りが届き次第つぎのグループが自動でひらけます（毎回手動で「次の回」を押す必要はありません）。',
     autoPausedNotice: '☕ 現在ペアリングを一時停止中です。「フォト日記」はいつでも投稿できます！',
@@ -8463,6 +8484,17 @@ window.createDemoState = function () {
     return history;
   }
 
+  // 老師測試區：誰先發第 1 輪都可以，之後兩邊一來一往輪流（不限星期、一天可以來回很多次）
+  function sandboxRoundTeam(roundNo) {
+    const r1 = (state?.posts || [])
+      .filter((p) => p.kind === 'relay' && Number(p.roundNo) === 1)
+      .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')))[0];
+    if (!r1) return null;
+    const starter = getUser(r1.userId)?.team || (String(r1.userId).indexOf('JP') >= 0 ? 'JP' : 'TW');
+    const other = starter === 'JP' ? 'TW' : 'JP';
+    return Number(roundNo) % 2 === 1 ? starter : other;
+  }
+
   function getActiveRoundNumber() {
     const relayPosts = (state?.posts || []).filter((p) => p.kind === 'relay');
     const maxPostR = relayPosts.reduce((m, p) => Math.max(m, Number(p.roundNo) || 0), 0);
@@ -8485,9 +8517,20 @@ window.createDemoState = function () {
     const isJP = u.team === 'JP';
     const twGroup = isJP ? '' : (sandboxMode ? 'A' : getTwGroup(u));
     let nextRoundNo = 1;
-    for (let k = 0; k < 40; k++) {
-      const r = isJP ? (1 + 2 * k) : (sandboxMode ? (2 + 2 * k) : (twGroup === 'A' ? (2 + 4 * k) : (4 + 4 * k)));
-      if (!doneRounds.has(r)) { nextRoundNo = r; break; }
+    if (sandboxMode) {
+      const starterTeam = sandboxRoundTeam(1);
+      if (starterTeam) {
+        const first = starterTeam === u.team ? 1 : 2;
+        for (let k = 0; k < 400; k++) {
+          const r = first + 2 * k;
+          if (!doneRounds.has(r)) { nextRoundNo = r; break; }
+        }
+      }
+    } else {
+      for (let k = 0; k < 40; k++) {
+        const r = isJP ? (1 + 2 * k) : (twGroup === 'A' ? (2 + 4 * k) : (4 + 4 * k));
+        if (!doneRounds.has(r)) { nextRoundNo = r; break; }
+      }
     }
 
     if (nextRoundNo === 1) {
@@ -9786,9 +9829,9 @@ window.createDemoState = function () {
           <div class="mission-card">
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
               <span class="pill pill-butter">${esc(t('yourTurnBadge'))}</span>
-              <span class="pill pill-jp">${esc(batchBadge)} · ${esc(t('roundLabel', { n: 1 }))}</span>
+              <span class="pill ${me.team === 'JP' ? 'pill-jp' : 'pill-tw'}">${esc(batchBadge)} · ${esc(t('roundLabel', { n: 1 }))}</span>
             </div>
-            <p class="section-sub" style="margin:10px 0 14px">${esc(t('autoRound1ReadySub'))}</p>
+            <p class="section-sub" style="margin:10px 0 14px">${esc(t(sandboxMode ? 'autoRound1ReadySubSandbox' : 'autoRound1ReadySub'))}</p>
             <button type="button" class="btn btn-dark" data-action="open-studio" data-mode="relay">${esc(t('replyNowBtn'))}</button>
           </div>
         `;
@@ -10236,9 +10279,12 @@ window.createDemoState = function () {
           ${(() => {
             const activeR = getActiveRoundNumber();
             const rPosts = (state.posts || []).filter((p) => p.kind === 'relay' && Number(p.roundNo) === activeR);
-            const expected = activeR % 2 === 1
+            const sbTeam = sandboxMode ? sandboxRoundTeam(activeR) : null;
+            const expected = sandboxMode
+              ? getStudents().filter((u) => !sbTeam || u.team === sbTeam)
+              : activeR % 2 === 1
               ? getStudents('JP')
-              : getStudents('TW').filter((u) => sandboxMode || getTwGroup(u) === (activeR % 4 === 2 ? 'A' : 'B'));
+              : getStudents('TW').filter((u) => getTwGroup(u) === (activeR % 4 === 2 ? 'A' : 'B'));
             return `
               <table class="nice-table" style="margin-top:10px">
                 <thead><tr><th>${esc(t('colStudent'))}</th><th>${esc(t('colStatus'))}</th></tr></thead>
@@ -12282,9 +12328,12 @@ window.createDemoState = function () {
       if (act === 'copy-missing') {
         const activeR = getActiveRoundNumber();
         const rPosts = state.posts.filter((p) => p.kind === 'relay' && Number(p.roundNo) === activeR);
-        const expected = activeR % 2 === 1
+        const sbTeam = sandboxMode ? sandboxRoundTeam(activeR) : null;
+        const expected = sandboxMode
+          ? getStudents().filter((u) => !sbTeam || u.team === sbTeam)
+          : activeR % 2 === 1
           ? getStudents('JP')
-          : getStudents('TW').filter((u) => sandboxMode || getTwGroup(u) === (activeR % 4 === 2 ? 'A' : 'B'));
+          : getStudents('TW').filter((u) => getTwGroup(u) === (activeR % 4 === 2 ? 'A' : 'B'));
         const missing = expected
           .filter((u) => !rPosts.some((p) => p.userId === u.id))
           .map((u) => displayName(u));
