@@ -271,12 +271,14 @@ img { max-width: 100%; display: block; }
   font-size: clamp(12px, 1.1vw, 15px);
   font-weight: 500;
   color: var(--ink-soft);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 240px;
 }
-@media (max-width: 1220px) {
-  .brand-tagline { display: none; }
+@media (max-width: 1499px) {
+  .brand-main-row { flex-wrap: wrap; row-gap: 0; max-width: 300px; }
+  .brand-tagline { flex-basis: 100%; font-size: 12.5px; line-height: 1.25; }
+}
+@media (max-width: 767px) {
+  .brand-main-row { max-width: 210px; }
+  .brand-tagline { font-size: 10.5px; white-space: normal; }
 }
 @media (max-width: 767px) {
   .topbar-meta-in { font-size: 9.5px; letter-spacing: 0.02em; gap: 6px; }
@@ -479,7 +481,7 @@ body.is-sandbox .nav-tab.on {
   padding: 6px clamp(14px, 3vw, 32px);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -5771,7 +5773,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/11 · shapes + phone editor'
+  BUILD_TIME: '2026/12/11 · header fix'
 };
 
 </script>
