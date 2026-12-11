@@ -8289,6 +8289,8 @@ window.createDemoState = function () {
   function hasCompletedIntro(u) {
     if (!u) return false;
     if (u.role === 'teacher') return true;
+    // 老師測試區：自我介紹有 1 張以上就算完成，可以直接測日記
+    if (sandboxMode) return getIntroPhotoCount(u) >= 1;
     const minNeeded = 10;
     const intro=(state.intros||[]).find(i=>i.userId===u.id);
     return isClaimed(u) && getIntroPhotoCount(u) === minNeeded && intro?.photos?.length===10;
@@ -8645,14 +8647,9 @@ window.createDemoState = function () {
     const twGroup = isJP ? '' : (sandboxMode ? 'A' : getTwGroup(u));
     let nextRoundNo = 1;
     if (sandboxMode) {
-      const starterTeam = sandboxRoundTeam(1);
-      if (starterTeam) {
-        const first = starterTeam === u.team ? 1 : 2;
-        for (let k = 0; k < 400; k++) {
-          const r = first + 2 * k;
-          if (!doneRounds.has(r)) { nextRoundNo = r; break; }
-        }
-      }
+      // 老師測試區：不用等另一邊，誰都可以接下一輪（也可以自己回自己）
+      const maxR = relayPosts.reduce((m, p) => Math.max(m, Number(p.roundNo) || 0), 0);
+      nextRoundNo = maxR + 1;
     } else {
       for (let k = 0; k < 40; k++) {
         const r = isJP ? (1 + 2 * k) : (twGroup === 'A' ? (2 + 4 * k) : (4 + 4 * k));
@@ -8688,7 +8685,7 @@ window.createDemoState = function () {
     }
 
     // 2) 檢查上一輪有哪些「已發文且尚未被其他同學領走」的信札
-    const prevPosts = relayPosts.filter((p) => Number(p.roundNo) === prevRoundNo && p.userId !== u.id);
+    const prevPosts = relayPosts.filter((p) => Number(p.roundNo) === prevRoundNo && (sandboxMode || p.userId !== u.id));
     const takenIds = new Set();
     relayPosts.filter((p) => Number(p.roundNo) === nextRoundNo && p.replyToPostId).forEach((p) => takenIds.add(p.replyToPostId));
     (roundRec?.assignments || []).forEach((a) => {
@@ -8765,6 +8762,8 @@ window.createDemoState = function () {
   function isRelayLockedForMe() {
     if (!me || me.role !== 'student' || !state || state.settings?.paused) return false;
     const info = getStudentAutoRelayInfo(me);
+    // 老師測試區隨時都能接下一輪，所以只在「已翻開要回的那封信」時才鎖，平常可以自由看五疊
+    if (sandboxMode) return !!(info && info.status === 'claimed');
     return !!(info && ['ready_round1', 'can_claim', 'claimed'].includes(info.status));
   }
 
@@ -10549,7 +10548,7 @@ window.createDemoState = function () {
             const rPosts = (state.posts || []).filter((p) => p.kind === 'relay' && Number(p.roundNo) === activeR);
             const sbTeam = sandboxMode ? sandboxRoundTeam(activeR) : null;
             const expected = sandboxMode
-              ? getStudents().filter((u) => !sbTeam || u.team === sbTeam)
+              ? getStudents().filter((u) => rPosts.some((p) => p.userId === u.id) || !rPosts.length)
               : activeR % 2 === 1
               ? getStudents('JP')
               : getStudents('TW').filter((u) => getTwGroup(u) === (activeR % 4 === 2 ? 'A' : 'B'));
@@ -11652,7 +11651,8 @@ window.createDemoState = function () {
     if (d.mode === 'intro' && !d.displayName.trim()) { toast(t('toastNeedName')); return; }
     if (!d.photos.length) { toast(t('toastNeedPhoto')); return; }
     if(d.photos.length>10){toast(dt('max10'));return;}
-    if(d.mode==='intro'&&d.photos.length!==10){toast(dt('introNeed10'),4200);return;}
+    // 老師（含測試區）測試用：自我介紹不必湊滿 10 張，1 張以上即可；學生維持 10 張
+    if(d.mode==='intro'&&!(sandboxMode||me.role==='teacher')&&d.photos.length!==10){toast(dt('introNeed10'),4200);return;}
     if(d.photos.some(p=>window.Studio.isVideoItem(p)&&p.duration!=null&&(!Number.isFinite(Number(p.duration))||Number(p.duration)<=0||Number(p.duration)>5))){toast(dt('videoTooLong'));return;}
 
 
@@ -12631,7 +12631,7 @@ window.createDemoState = function () {
         const rPosts = state.posts.filter((p) => p.kind === 'relay' && Number(p.roundNo) === activeR);
         const sbTeam = sandboxMode ? sandboxRoundTeam(activeR) : null;
         const expected = sandboxMode
-          ? getStudents().filter((u) => !sbTeam || u.team === sbTeam)
+          ? getStudents().filter((u) => rPosts.some((p) => p.userId === u.id) || !rPosts.length)
           : activeR % 2 === 1
           ? getStudents('JP')
           : getStudents('TW').filter((u) => getTwGroup(u) === (activeR % 4 === 2 ? 'A' : 'B'));
