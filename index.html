@@ -4361,6 +4361,20 @@ window.PalDesign = {
 .pmtx .pmhl{padding:.04em .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .pmtx[contenteditable=true],.pmtx[contenteditable=plaintext-only]{outline:none;cursor:text;user-select:text;-webkit-user-select:text}
 .pml.deco svg,.pml.deco .pmfill{display:block;width:100%;height:100%}
+.pmg.pmvid{background:#000}
+#pmdTitle .pmd-wc{margin-left:8px;font-size:.85em;font-weight:700;opacity:.75;white-space:nowrap}
+#pmdTitle .pmd-wc.over{color:#ff6b5e;opacity:1}
+.pms-wc{font-size:12px;font-weight:800;color:var(--muted);margin:4px 2px 0}
+.pms-wc.over{color:var(--accent,#d33)}
+.pmv-fsov{position:fixed;inset:0;z-index:90;background:#000;display:flex}
+.pmv-fsov .pmv-stage.pmv-full{flex:1;width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0;margin:0}
+.pmv-full .gif-corner-pills{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+.pmv-full .gif-mini-btn{font-size:18px;min-width:40px;min-height:40px}
+.pmv-full .gif-corner-pills{gap:10px}
+.pmg .pmbgv{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;display:block;background:#000;pointer-events:none}
+#pmdVid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none}
+#pmDesk[data-vid] .pmd-addph{display:none}
+@media(min-width:1000px){#pmDesk[data-vid][data-v=edit] .pmd-edit{grid-template-columns:minmax(0,1fr) 320px}}
 
 /* 播放：一份一份 */
 .pmv-card{background:#fff;border-radius:18px;padding:12px;box-shadow:0 14px 34px -18px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
@@ -4384,7 +4398,7 @@ window.PalDesign = {
 .pms-sec h3{margin:0 0 4px;font-size:16px}
 .pms-lead{margin:0 0 8px;font-size:13px;color:var(--muted,#666);line-height:1.6}
 .pms-items{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
-.pms-item{flex:none;width:170px;background:#fff;border:1px solid var(--line,#e4e4e7);border-radius:12px;padding:8px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.pms-item{flex:none;width:188px;background:#fff;border:1px solid var(--line,#e4e4e7);border-radius:12px;padding:8px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 .pms-item .pms-tv{height:150px;display:flex;align-items:center;justify-content:center;background:#2b2b31;border-radius:8px;padding:8px;overflow:hidden;container-type:size}
 .pms-item .pms-tv .pmg{width:min(100cqw,calc(100cqh * var(--ar)));flex:none;pointer-events:none}
 .pms-item .pms-tv video{width:100%;height:100%;object-fit:contain;background:#000;border-radius:4px}
@@ -4437,6 +4451,7 @@ html.pmd-lock,html.pmd-lock body{overflow:hidden}
 .pmd-ptile.prev.on{opacity:1;border-color:var(--d-acc)}
 .pmd-num{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:var(--d-acc);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
 .pmd-old{margin:10px 0 4px}
+.pmd-old:not([open])>.pmd-picked{display:none}
 .pmd-old summary{cursor:pointer;color:#d4d4d8;font-weight:700;min-height:40px;display:flex;align-items:center}
 .pmd-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .pmd-chip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--d-line);background:var(--d-panel);font-size:13px;font-weight:700;color:var(--d-mute);cursor:pointer}
@@ -4516,9 +4531,10 @@ zh:{cancel:'取消',back:'← 回到作品',done:'完成這一份 ✓',undo:'復
  cats:{fashion:'時尚',japan:'日系',minimal:'文青',cute:'可愛',avant:'前衛',cool:'帥氣',collage:'拼貼'},
  piecesHead:'我的作品',piecesLead:'一份 = 一張排好版的明信片，或一段影片。先選一張或幾張照片做成一份，編輯好、寫上字，再做下一份。播放時是一份一份播。',
  stats:'{n} 份 · 照片和影片 {p} / 10',itemN:'第 {n} 份',photosIn:'{n} 張照片',videoLbl:'影片',edit:'編輯',del:'刪除',
- empty:'還沒有作品。按「選照片做一份」開始。',addCard:'＋ 選照片做一份',reuse:'用已上傳的照片做一份',addVideo:'＋ 加一段影片（5 秒內）',
+ empty:'還沒有作品。按「選照片做一份」開始。',addCard:'＋ 選照片做一份',reuse:'用已上傳的照片做一份',addVideo:'＋ 加一段影片（10 秒內）',
  preview:'預覽（一份一份播）',myWords:'你自己寫的英文：{n} 字',needWords:'請在明信片上寫下你自己的英文（點版型裡的字就能改）。',full:'已經 10 張了，不能再加。',tooBig:'內容太多了，請刪掉一些文字或貼紙。',
- introNeed:'自我介紹需要剛好 10 張照片或影片（現在 {n} 張）。',introProg:'自我介紹：{n} / 10'},
+ introNeed:'自我介紹需要剛好 10 張照片或影片（現在 {n} 張）。',introProg:'自我介紹：{n} / 10',
+ pieceWords:'{n} / 100 字',pieceOver:'第 {i} 份超過 100 個英文字（現在 {n} 字），請精簡後再發布。',deskWords:'這一份 {n} / 100 字',vidPh:'在這裡寫影片的英文',vidNeed:'第 {n} 份影片還沒寫英文。請按這一份的「編輯」，把影片上的字改成你自己的英文。',vidTrim:'影片超過 10 秒，已自動保留前 10 秒。',vidWork:'正在處理影片（超過 10 秒會自動剪成 10 秒）…',vidHelp:'影片會照常播放。點影片上的字就能改成你的英文；文字可以拖到影片上的任何地方，也可以按「＋文字」再加一段。'},
 en:{cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',undo:'Undo',redo:'Redo',all:'All',
  pickTitle:'Which photos go on this piece?',pickLead:'Use 1 to 6 photos; one is fine too. Layouts that fit appear below with your photos in them. Tap one to start editing.',
  morePhotos:'＋ More photos',fromOld:'Pick from photos already uploaded',tplFor:'Layouts for these {n} photos',pickEmpty:'Choose at least one photo and layouts appear here.',pickOver:'A piece holds up to 6 photos. Remove a few.',
@@ -4535,9 +4551,10 @@ en:{cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',un
  cats:{fashion:'Fashion',japan:'Japanese',minimal:'Minimal',cute:'Cute',avant:'Avant-garde',cool:'Cool',collage:'Collage'},
  piecesHead:'My pieces',piecesLead:'One piece = one designed postcard, or one video. Pick one or a few photos, make them into a piece, add your words, then make the next one. It plays piece by piece.',
  stats:'{n} pieces · photos and videos {p} / 10',itemN:'Piece {n}',photosIn:'{n} photos',videoLbl:'Video',edit:'Edit',del:'Delete',
- empty:'Nothing yet. Tap “Make a piece from photos” to start.',addCard:'＋ Make a piece from photos',reuse:'Use photos already uploaded',addVideo:'＋ Add a video (up to 5 s)',
+ empty:'Nothing yet. Tap “Make a piece from photos” to start.',addCard:'＋ Make a piece from photos',reuse:'Use photos already uploaded',addVideo:'＋ Add a video (up to 10 s)',
  preview:'Preview (piece by piece)',myWords:'Your own English: {n} words',needWords:'Write your own English on the card (tap any text in the layout to change it).',full:'You already have 10. No more can be added.',tooBig:'Too much on the cards. Please remove some text or stickers.',
- introNeed:'Your self-introduction needs exactly 10 photos or videos (now {n}).',introProg:'Self-introduction: {n} / 10'},
+ introNeed:'Your self-introduction needs exactly 10 photos or videos (now {n}).',introProg:'Self-introduction: {n} / 10',
+ pieceWords:'{n} / 100 words',pieceOver:'Piece {i} has more than 100 English words (now {n}). Please shorten it before publishing.',deskWords:'This piece {n} / 100 words',vidPh:'Write about this video here',vidNeed:'Piece {n} is a video with no English yet. Tap “Edit” on it and change the words on the video to your own English.',vidTrim:'The video was longer than 10 seconds, so only the first 10 seconds were kept.',vidWork:'Preparing the video (longer ones are cut to 10 seconds)…',vidHelp:'The video plays as normal. Tap the words on the video to change them to your English. Text can go anywhere on the video; tap “＋ Text” to add more.'},
 ja:{cancel:'キャンセル',back:'← 作品一覧へ',done:'この1つを完成 ✓',undo:'元に戻す',redo:'やり直す',all:'すべて',
  pickTitle:'この1つに入れる写真は？',pickLead:'1〜6枚。1枚だけでもOK。下にその写真で合うレイアウトが出るので、選ぶと編集が始まります。',
  morePhotos:'＋ 写真を追加',fromOld:'アップ済みの写真から選ぶ',tplFor:'この写真 {n} 枚に合うレイアウト',pickEmpty:'写真を1枚以上選ぶと、ここにレイアウトが出ます。',pickOver:'1つに入る写真は6枚までです。',
@@ -4554,9 +4571,10 @@ ja:{cancel:'キャンセル',back:'← 作品一覧へ',done:'この1つを完�
  cats:{fashion:'ファッション',japan:'日本の雑誌',minimal:'ミニマル',cute:'かわいい',avant:'アバンギャルド',cool:'クール',collage:'コラージュ'},
  piecesHead:'わたしの作品',piecesLead:'1つ = レイアウトしたポストカード1枚、または動画1本。写真を1枚か数枚選んで1つ作り、文字を入れて仕上げたら次の1つへ。再生は1つずつ流れます。',
  stats:'{n} 個 · 写真と動画 {p} / 10',itemN:'{n} 個目',photosIn:'写真 {n} 枚',videoLbl:'動画',edit:'編集',del:'削除',
- empty:'まだ何もありません。「写真を選んで1つ作る」から始めましょう。',addCard:'＋ 写真を選んで1つ作る',reuse:'アップ済みの写真で作る',addVideo:'＋ 動画を入れる（5秒以内）',
+ empty:'まだ何もありません。「写真を選んで1つ作る」から始めましょう。',addCard:'＋ 写真を選んで1つ作る',reuse:'アップ済みの写真で作る',addVideo:'＋ 動画を入れる（10秒以内）',
  preview:'プレビュー（1つずつ再生）',myWords:'自分で書いた英語：{n} 語',needWords:'カードに自分の英語を書いてください（レイアウトの文字をタップすると変えられます）。',full:'もう10あります。これ以上は入れられません。',tooBig:'内容が多すぎます。文字やステッカーを少し減らしてください。',
- introNeed:'自己紹介は写真・動画がちょうど10必要です（いま {n}）。',introProg:'自己紹介：{n} / 10'}};
+ introNeed:'自己紹介は写真・動画がちょうど10必要です（いま {n}）。',introProg:'自己紹介：{n} / 10',
+ pieceWords:'{n} / 100 語',pieceOver:'{i} 個目が英語100語を超えています（いま {n} 語）。短くしてから投稿してください。',deskWords:'この1つ {n} / 100 語',vidPh:'ここに動画の英語を書こう',vidNeed:'{n} 個目の動画にまだ英語がありません。その1つの「編集」を押して、動画の上の文字を自分の英語に変えてください。',vidTrim:'動画が10秒より長かったので、最初の10秒だけを使います。',vidWork:'動画を準備中（10秒より長い動画は10秒にカット）…',vidHelp:'動画はそのまま再生されます。動画の上の文字をタップして自分の英語に。文字は動画のどこへでも動かせます。「＋文字」で追加もできます。'}};
 const lang=()=>{const l=window.AppUI?.lang;return I18N[l]?l:'zh'};
 const t=(k,v)=>{let s=(I18N[lang()][k]??I18N.zh[k]??k);if(v&&typeof s==='string')for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const tn=tp=>tp.n[{zh:0,en:1,ja:2}[lang()]];
@@ -4835,12 +4853,12 @@ const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(e
 const isMag=item=>String(item?.effect||'').includes('|mag=');
 /* items: [{kind:'page',tpl,o,bg,layers}|{kind:'video',src}] ; srcOf maps the draft's media id to a stored index */
 function pack(items,srcOf){
-  const i=items.map(it=>it.kind==='video'?{v:srcOf(it.src)}:{t:it.tpl,o:it.o,bg:it.bg,L:it.layers.map(l=>{const s=slim(l);if(l.type==='photo')s.src=srcOf(l.src);return s})});
+  const i=items.map(it=>it.kind==='video'?{v:srcOf(it.src),ar:+(Number(it.ar)||0).toFixed(4),L:(it.layers||[]).map(slim)}:{t:it.tpl,o:it.o,bg:it.bg,L:it.layers.map(l=>{const s=slim(l);if(l.type==='photo')s.src=srcOf(l.src);return s})});
   return '|mag='+b64e(JSON.stringify({v:1,i}));
 }
 function read(effect){
   const raw=String(effect||'').split('|mag=')[1];if(!raw)return null;
-  try{const o=JSON.parse(b64d(raw.split('|')[0]));return (o.i||[]).map(x=>x.v!==undefined?{kind:'video',id:uid(),src:x.v}:{kind:'page',id:uid(),tpl:x.t,o:x.o==='l'?'l':'p',bg:x.bg||'#ffffff',layers:(x.L||[]).map(fat)})}catch(_){return null}
+  try{const o=JSON.parse(b64d(raw.split('|')[0]));return (o.i||[]).map(x=>x.v!==undefined?{kind:'video',id:uid(),src:x.v,ar:Number(x.ar)||0,layers:(x.L||[]).map(fat)}:{kind:'page',id:uid(),tpl:x.t,o:x.o==='l'?'l':'p',bg:x.bg||'#ffffff',layers:(x.L||[]).map(fat)})}catch(_){return null}
 }
 function instantiate(tp,ids,aspect,texts={}){
   const L=JSON.parse(JSON.stringify(tp.L));
@@ -4856,7 +4874,9 @@ function instantiate(tp,ids,aspect,texts={}){
 }
 const pageTexts=pg=>{const o={};(pg?.layers||[]).forEach(l=>{if(l.type==='text'&&l._edited)o[l.role]=l.text});return o};
 const pageIds=pg=>{const a=[];(pg?.layers||[]).forEach(l=>{if(l.type==='photo'&&l.src!==''&&l.src!=null&&!a.includes(l.src))a.push(l.src)});return a};
-const ownTexts=items=>{const a=[];items.forEach(it=>{if(it.kind==='page')it.layers.forEach(l=>{if(l.type==='text'&&l._edited&&String(l.text||'').trim())a.push(String(l.text).trim())})});return a};
+const wcount=x=>{x=String(x||'').trim();return x?x.split(/\s+/).length:0};
+const pieceWords=it=>wcount(ownTexts([it]).join(' '));
+const ownTexts=items=>{const a=[];items.forEach(it=>{(it.layers||[]).forEach(l=>{if(l.type==='text'&&l._edited&&String(l.text||'').trim())a.push(String(l.text).trim())})});return a};
 
 /* ---------- drawing ---------- */
 function layerHTML(L,i,resolve,cropId){
@@ -4892,28 +4912,32 @@ function decoSVG(L){
     default:return `<div class="pmfill" style="background:${c}"></div>`;
   }
 }
-const pageHTML=(pg,resolve,cropId)=>pg.layers.map((l,i)=>layerHTML(l,i,resolve,cropId)).join('');
-const pageBox=(pg,resolve,extra='')=>`<div class="pmg${pg.o==='l'?' l':''}${extra}" style="background:${safeBg(pg.bg)};--ar:${AR[pg.o]||.8}">${pageHTML(pg,resolve)}</div>`;
+const pageHTML=(pg,resolve,cropId)=>(pg.layers||[]).map((l,i)=>layerHTML(l,i,resolve,cropId)).join('');
+const arOf=pg=>pg.kind==='video'?(Number(pg.ar)||16/9):(AR[pg.o]||.8);
+const vidTag=(v,cls)=>!v?'':v.url?`<video class="${cls}" src="${esc(v.url)}" muted playsinline loop autoplay preload="metadata"></video>`:v.fileId?`<video class="${cls}" data-drive-video="${esc(v.fileId)}" muted playsinline loop autoplay></video>`:'';
+const pageBox=(pg,resolve,extra='')=>pg.kind==='video'
+ ?`<div class="pmg pmvid${extra}" style="aspect-ratio:${arOf(pg)};--ar:${arOf(pg)}">${vidTag(resolve(pg.src,true),'pmbgv')}${pageHTML(pg,resolve)}</div>`
+ :`<div class="pmg${pg.o==='l'?' l':''}${extra}" style="background:${safeBg(pg.bg)};--ar:${AR[pg.o]||.8}">${pageHTML(pg,resolve)}</div>`;
+const newVideoPiece=(src,ar)=>({kind:'video',id:uid(),src,ar:Number(ar)||16/9,layers:[Object.assign(T('cap',t('vidPh'),50,84,84,(Number(ar)||16/9)>=1?3.6:5.4,'sans',{color:'#ffffff',bg:'#111111',weight:700}),{id:uid()})]});
 
 /* ---------- a finished post: plays piece by piece through the site's movie player ---------- */
 function pieceMs(speed){return ({3500:6000,2200:4500,1300:3000})[Number(speed)]||4500}
 function renderCard(item,opts,photoSrc){
   const items=read(item.effect);if(!items)return null;ensureFonts();
-  const ph=item.photos||[];const resolve=i=>{const p=ph[i];return p?photoSrc(p):''};
+  const ph=item.photos||[];const resolve=(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)};
   const shown=items.filter(it=>it.kind==='page'||ph[it.src]);
-  const allL=shown.length&&shown.every(it=>it.kind==='video'||it.o==='l');
+  const allL=shown.length&&shown.every(it=>it.kind==='video'?arOf(it)>=1:it.o==='l');
   const slides=shown.map((it,i)=>{
-    if(it.kind==='video'){const p=ph[it.src];const v=p.fileId&&!p.url?`<video data-drive-video="${esc(p.fileId)}" muted playsinline loop autoplay></video>`:`<video src="${esc(photoSrc(p))}" muted playsinline loop autoplay></video>`;return `<div class="slide-layer pmv-slide pmv-vid${i?'':' active'}">${v}</div>`}
     return `<div class="slide-layer pmv-slide${i?'':' active'}">${pageBox(it,resolve)}</div>`}).join('');
   const author=opts.getUser?.(item.userId)||{name:item.userId};const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';
   const many=shown.length>1||shown.some(it=>it.kind==='video');
-  return `<article class="postcard pmv-card" data-post-id="${esc(item.id||'preview')}"><div class="media-stage pmv-stage" data-movie="1" data-speed="${pieceMs(item.speed)}" style="--pmv-ar:${allL?1.5:.8}">${slides||'<div class="pmv-empty">＋</div>'}<div class="gif-corner-pills">${many?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}</div><div class="gif-dots">${shown.length>1?shown.map((_,i)=>`<span class="gif-dot${i?'':' on'}"></span>`).join(''):''}</div></div>${item.question?`<div class="pmv-foot"><div class="op-question pmv-q">${esc(item.question)}</div></div>`:''}<div class="pmv-sig"><span>${esc(author.name||'')}</span><span>${esc(school)}</span></div></article>`;
+  return `<article class="postcard pmv-card" data-post-id="${esc(item.id||'preview')}"><div class="media-stage pmv-stage" data-movie="1" data-speed="${pieceMs(item.speed)}" style="--pmv-ar:${allL?1.5:.8}">${slides||'<div class="pmv-empty">＋</div>'}<div class="gif-corner-pills">${many?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}${shown.some(it=>it.kind==='video')?'<button type="button" class="gif-mini-btn pmv-fsbtn" data-pmfs aria-label="Full screen">⛶</button>':''}</div><div class="gif-dots">${shown.length>1?shown.map((_,i)=>`<span class="gif-dot${i?'':' on'}"></span>`).join(''):''}</div></div>${item.question?`<div class="pmv-foot"><div class="op-question pmv-q">${esc(item.question)}</div></div>`:''}<div class="pmv-sig"><span>${esc(author.name||'')}</span><span>${esc(school)}</span></div></article>`;
 }
-function cover(item,photoSrc){const items=read(item.effect);const pg=items&&items.find(it=>it.kind==='page');if(!pg)return '';const ph=item.photos||[];return pageBox(pg,i=>{const p=ph[i];return p?photoSrc(p):''})}
+function cover(item,photoSrc){const items=read(item.effect);const ph=item.photos||[];const pg=items&&(items.find(it=>it.kind==='page')||items.find(it=>it.kind==='video'&&ph[it.src]));if(!pg)return '';return pageBox(pg,(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)})}
 /* film reel: one frame per piece */
 function reelFrames(item,photoSrc){
-  const items=read(item.effect);if(!items)return null;const ph=item.photos||[];const resolve=i=>{const p=ph[i];return p?photoSrc(p):''};
-  return items.map(it=>{if(it.kind==='video'){const p=ph[it.src];return p?{video:p}:null}const f=pageIds(it)[0];return {pageHtml:pageBox(it,resolve),src:f!==undefined?resolve(f):''}}).filter(Boolean);
+  const items=read(item.effect);if(!items)return null;const ph=item.photos||[];const resolve=(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)};
+  return items.map(it=>{if(it.kind==='video'){return ph[it.src]?{pageHtml:pageBox(it,resolve),src:''}:null}const f=pageIds(it)[0];return {pageHtml:pageBox(it,resolve),src:f!==undefined?resolve(f):''}}).filter(Boolean);
 }
 
 /* ---------- the editing desk (full-screen, above the site's editor window) ---------- */
@@ -4929,7 +4953,7 @@ function build(){
   root=document.createElement('div');root.id='pmDesk';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
   root.innerHTML=`<header class="pmd-head"><button type="button" class="pmd-btn" data-d="back"></button><b class="pmd-title" id="pmdTitle"></b>
   <button type="button" class="pmd-btn pmd-e" data-d="undo"></button><button type="button" class="pmd-btn pmd-e" data-d="redo"></button>
-  <label class="pmd-btn pmd-e"><span data-l="addPhotoHere"></span><input type="file" id="pmdAdd" accept="image/*" multiple hidden></label>
+  <label class="pmd-btn pmd-e pmd-addph"><span data-l="addPhotoHere"></span><input type="file" id="pmdAdd" accept="image/*" multiple hidden></label>
   <button type="button" class="pmd-btn pri pmd-e" data-d="done"></button></header>
   <div class="pmd-pick"><div class="pmd-wrap"><h1 data-l="pickTitle"></h1><p class="pmd-lead" data-l="pickLead"></p>
    <div class="pmd-picked" id="pmdPicked"></div>
@@ -4951,7 +4975,7 @@ function open(o){
   if(o.showOld)q('#pmdOldBox').open=true;else q('#pmdOldBox').open=false;
   loadAspects();
 }
-function close(){if(!root||root.hidden)return;const c=ctx;root.hidden=true;document.documentElement.classList.remove('pmd-lock');S.pg=null;S.sel=null;S.crop=null;ctx=null;c?.onClose?.()}
+function close(){if(!root||root.hidden)return;const c=ctx;q('#pmdVid')?.remove();root.hidden=true;document.documentElement.classList.remove('pmd-lock');S.pg=null;S.sel=null;S.crop=null;ctx=null;c?.onClose?.()}
 function loadAspects(){
   const todo=ctx.media().filter(m=>!m.isVideo&&!m.a);if(!todo.length)return;
   let left=todo.length;todo.forEach(m=>{const im=new Image();im.onload=()=>{m.a=im.naturalWidth/im.naturalHeight||1;if(--left===0&&ctx&&S.view==='pick')renderPick()};im.onerror=()=>{m.a=1;--left};im.src=purl(m.mid)});
@@ -4963,7 +4987,7 @@ function renderDesk(){
   q('[data-d="undo"]').textContent=t('undo');q('[data-d="redo"]').textContent=t('redo');q('[data-d="done"]').textContent=t('done');
   if(S.view==='pick'){q('#pmdTitle').textContent='';renderPick()}else renderEdit();
 }
-function chrome(){if(S.view!=='edit')return;q('[data-d="undo"]').disabled=hi<=0;q('[data-d="redo"]').disabled=hi>=hist.length-1}
+function chrome(){if(S.view!=='edit')return;deskWords();q('[data-d="undo"]').disabled=hi<=0;q('[data-d="redo"]').disabled=hi>=hist.length-1}
 
 /* pick */
 const oriChips=v=>['all','p','l'].map(o=>`<button type="button" class="pmd-chip${v===o?' on':''}" data-ori="${o}">${esc(o==='all'?t('all'):o==='p'?'▯ '+t('portrait'):'▭ '+t('landscape'))}</button>`).join('');
@@ -4989,7 +5013,18 @@ function renderPick(){
 
 /* edit */
 let guide={v:false,h:false};
-function renderPage(){const pg=S.pg;if(!pg)return;const el=q('#pmdPage');el.className='pmg'+(pg.o==='l'?' l':'');q('#pmdPw').className=pg.o==='l'?'l':'';el.style.background=safeBg(pg.bg);el.innerHTML=pageHTML(pg,purl,S.crop);renderOverlay()}
+function renderPage(){const pg=S.pg;if(!pg)return;const el=q('#pmdPage'),pw=q('#pmdPw'),vid=pg.kind==='video';
+  root.toggleAttribute('data-vid',vid);
+  if(vid){const ar=arOf(pg);el.className='pmg pmvid';el.style.aspectRatio=ar;pw.className=ar>=1?'l':'';pw.style.aspectRatio=ar;pw.style.width=`min(100%, ${ar>=1?900:560}px, calc((100svh - 240px) * ${ar}))`;el.style.background='transparent';ensureVid(pg)}
+  else{el.className='pmg'+(pg.o==='l'?' l':'');el.style.aspectRatio='';pw.className=pg.o==='l'?'l':'';pw.style.aspectRatio='';pw.style.width='';el.style.background=safeBg(pg.bg);q('#pmdVid')?.remove()}
+  el.innerHTML=pageHTML(pg,purl,S.crop);renderOverlay()}
+function ensureVid(pg){
+  let v=q('#pmdVid');if(v&&v.dataset.src===String(pg.src))return;v?.remove();
+  const info=ctx.resolve(pg.src,true)||{};v=document.createElement('video');v.id='pmdVid';v.dataset.src=String(pg.src);v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');
+  if(info.url)v.src=info.url;else if(info.fileId){v.dataset.driveVideo=info.fileId;window.PalDesign?.resolveVideo?.(v)}
+  v.onloadedmetadata=()=>{const r=v.videoWidth/v.videoHeight;if(r&&S.pg===pg&&Math.abs((Number(pg.ar)||0)-r)>.01){pg.ar=+r.toFixed(4);renderPage();ctx.onChange()}v.play()?.catch(()=>{})};
+  q('#pmdPw').insertBefore(v,q('#pmdPage'));
+}
 function renderOverlay(){
   const ov=q('#pmdOv'),L=selL();let h='';
   if(guide.v)h+='<div class="pmd-gd v"></div>';if(guide.h)h+='<div class="pmd-gd hz"></div>';
@@ -5000,7 +5035,7 @@ function renderOverlay(){
 }
 function updateLayer(L){const el=q('#pmdPage').querySelector(`[data-id="${L.id}"]`);if(!el)return renderPage();el.outerHTML=layerHTML(L,S.pg.layers.indexOf(L),purl,S.crop);renderOverlay()}
 function renderEditGal(){
-  const pg=S.pg;if(!pg)return;const ids=pageIds(pg),n=Math.max(1,ids.length);
+  const pg=S.pg;if(!pg)return;q('.pmd-gal').hidden=pg.kind==='video';if(pg.kind==='video')return;const ids=pageIds(pg),n=Math.max(1,ids.length);
   q('#pmdGalHead').textContent=t('changeTpl',{n:ids.length});
   q('#pmdEOri').innerHTML=oriChips(S.eori);
   const list=n<=MAXPER?TPLS.filter(tp=>tplCount(tp)===n&&(S.eori==='all'||tp.o===S.eori)):[];
@@ -5012,7 +5047,10 @@ const rng=(k,label,min,max,step,val)=>`<div class="pmd-row"><label for="pmr-${k}
 const actsHTML=()=>`<div class="pmd-acts"><button type="button" class="pmd-mini" data-act="front">${esc(t('front'))}</button><button type="button" class="pmd-mini" data-act="back">${esc(t('back2'))}</button><button type="button" class="pmd-mini" data-act="dup">${esc(t('dup'))}</button><button type="button" class="pmd-mini" data-act="del">${esc(t('del2'))}</button></div>`;
 function renderInspector(){
   const L=selL(),el=q('#pmdInsp'),pg=S.pg;if(!pg)return;let h='';
-  if(!L){
+  if(!L&&pg.kind==='video'){
+    h=`<div class="pmd-help">${esc(t('vidHelp'))}</div>
+    <h3>${esc(t('add'))}</h3><div class="pmd-chips"><button type="button" class="pmd-mini" data-act="addText">${esc(t('addText'))}</button><button type="button" class="pmd-mini" data-act="addSticker">${esc(t('addSticker'))}</button></div>`;
+  }else if(!L){
     h=`<div class="pmd-help">${t('help')}</div>
     <h3>${esc(t('add'))}</h3><div class="pmd-chips"><button type="button" class="pmd-mini" data-act="addText">${esc(t('addText'))}</button><button type="button" class="pmd-mini" data-act="addSticker">${esc(t('addSticker'))}</button></div>
     <h3>${esc(t('pageBg'))}</h3><div class="pmd-sws">${BGS.map(b=>`<button type="button" class="pmd-sw${pg.bg===b?' on':''}" style="background:${b}" data-bg="${esc(b)}" aria-label="bg"></button>`).join('')}<input type="color" data-k="pagebg" value="${/^#[0-9a-f]{6}$/i.test(pg.bg)?pg.bg:'#ffffff'}" aria-label="${esc(t('pageBg'))}"></div>`;
@@ -5039,7 +5077,8 @@ function renderInspector(){
   }
   el.innerHTML=h;
 }
-function renderEdit(){q('#pmdTitle').textContent=t('editing',{n:ctx.indexOf(S.pg)+1});renderPage();renderInspector();renderEditGal();chrome()}
+function deskWords(){const el=q('#pmdTitle');if(!el||!S.pg)return;const n=pieceWords(S.pg);el.innerHTML=`${esc(t('editing',{n:ctx.indexOf(S.pg)+1}))}<span class="pmd-wc${n>100?' over':''}">${esc(t('deskWords',{n}))}</span>`}
+function renderEdit(){renderPage();renderInspector();renderEditGal();chrome()}
 function go(v){S.view=v;S.sel=null;S.crop=null;renderDesk();root.scrollTop=0}
 
 /* history: the page being edited is changed in place, so the site's draft always holds the latest version */
@@ -5116,7 +5155,7 @@ function bindDesk(){
     const tx=pageEl.querySelector(`[data-id="${L.id}"] .pmtx`);if(!tx)return;tx.textContent=L.text;
     try{tx.contentEditable='plaintext-only'}catch(_){}if(tx.contentEditable!=='plaintext-only')tx.contentEditable='true';
     tx.focus();const r=document.createRange();r.selectNodeContents(tx);const s=getSelection();s.removeAllRanges();s.addRange(r);
-    tx.oninput=()=>{L.text=tx.innerText.replace(/\n$/,'');L._edited=true;renderOverlay();const ta=q('#pmd-text');if(ta)ta.value=L.text};
+    tx.oninput=()=>{L.text=tx.innerText.replace(/\n$/,'');L._edited=true;renderOverlay();deskWords();const ta=q('#pmd-text');if(ta)ta.value=L.text};
     tx.onblur=()=>{tx.contentEditable='false';commit();if(S.pg)updateLayer(L)};
     tx.onkeydown=ev=>{if(ev.key==='Escape'){ev.stopPropagation();tx.blur()}};
   }
@@ -5124,15 +5163,15 @@ function bindDesk(){
   insp.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;let v=e.target.value;
     if(k==='pagebg'){S.pg.bg=v;renderPage();return}
     const L=selL();if(!L)return;if(e.target.type==='range')v=+v;
-    if(k==='text'){L.text=v;L._edited=true}else L[k]=v;updateLayer(L)});
+    if(k==='text'){L.text=v;L._edited=true;deskWords()}else L[k]=v;updateLayer(L)});
   insp.addEventListener('change',e=>{if(e.target.dataset.k){commit();if(e.target.dataset.k==='pagebg')renderInspector()}});
   insp.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;const L=selL(),pg=S.pg;
     if(b.dataset.bg!==undefined){pg.bg=b.dataset.bg;renderPage();commit();renderInspector();return}
     if(b.dataset.set&&L){L[b.dataset.set]=b.dataset.v;if(b.dataset.set==='kind'&&b.dataset.v==='badge'&&!L.text)L.text='NEW';updateLayer(L);commit();renderInspector();return}
     const a=b.dataset.act;if(!a)return;
-    if(a==='addText'){const dark=/^#(1|0)/.test(pg.bg)||pg.bg==='#1336ff'||pg.bg==='#e60012';const n=T('free',t('newText'),50,50,60,5,'didone',{color:dark?'#ffffff':'#111111',_edited:true});n.id=uid();pg.layers.push(n);S.sel=n.id}
-    else if(a==='addSticker'){const n=D('star',50,50,14,14*AR[pg.o],{color:'#ffd400'});n.id=uid();pg.layers.push(n);S.sel=n.id}
+    if(a==='addText'){const dark=pg.kind==='video'||/^#(1|0)/.test(pg.bg)||pg.bg==='#1336ff'||pg.bg==='#e60012';const n=T('free',t('newText'),50,50,60,5,pg.kind==='video'?'sans':'didone',{color:dark?'#ffffff':'#111111',bg:pg.kind==='video'?'#111111':'',weight:pg.kind==='video'?700:400,_edited:true});n.id=uid();pg.layers.push(n);S.sel=n.id}
+    else if(a==='addSticker'){const n=D('star',50,50,14,14*arOf(pg),{color:'#ffd400'});n.id=uid();pg.layers.push(n);S.sel=n.id}
     else if(!L)return;
     else if(a==='size-'||a==='size+'){L.size=+clamp(L.size*(a==='size+'?1.12:1/1.12),.6,60).toFixed(2)}
     else if(a==='bold')L.weight=L.weight>=700?400:800;
@@ -5158,7 +5197,7 @@ function bindDesk(){
   q('#pmdMore').addEventListener('change',async e=>{const f=[...e.target.files];e.target.value='';const ids=await addFiles(f,room());S.draft.push(...ids);renderPick()});
   q('#pmdAdd').addEventListener('change',async e=>{const f=[...e.target.files];e.target.value='';const pg=S.pg;if(!pg)return;
     const ids=await addFiles(f,room());
-    ids.forEach(id=>{const a=aspect(id),w=pg.o==='l'?40:56;const n=P(0,50,50,w,w*AR[pg.o]/a);delete n.slot;n.src=id;n.id=uid();pg.layers.push(n);S.sel=n.id});
+    ids.forEach(id=>{const a=aspect(id),w=pg.o==='l'?40:56;const n=P(0,50,50,w,w*arOf(pg)/a);delete n.slot;n.src=id;n.id=uid();pg.layers.push(n);S.sel=n.id});
     if(ids.length){commit();renderEdit()}});
   q('#pmdRep').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';const L=selL();if(!f||!L||L.type!=='photo')return;
     const old=L.src,still=S.pg.layers.some(l=>l!==L&&l.src===old)||ctx.usedMids(S.pg).includes(old);
@@ -5205,7 +5244,7 @@ function bindDesk(){
 function fromPhotos(photos,comment){
   const items=[];let first=true;
   photos.forEach(p=>{
-    if(p.isVideo){items.push({kind:'video',id:uid(),src:p.mid});return}
+    if(p.isVideo){const it=newVideoPiece(p.mid,0);const cap=first&&String(comment||'').trim()?String(comment).trim():String(p.caption||'').trim();first=false;if(cap){it.layers[0].text=cap;it.layers[0]._edited=true;if(cap.length>60)it.layers[0].size=2.6}items.push(it);return}
     const words=first&&String(comment||'').trim()?String(comment).trim():String(p.caption||'').trim();first=false;
     const L=[Object.assign(P(0,50,words?40:50,words?84:92,words?64:86),{id:uid(),src:p.mid})];delete L[0].slot;
     if(words)L.push(Object.assign(T('body',words,50,83,84,words.length>140?2.4:3.2,'serif',{align:'left',lh:1.5,color:'#222222',_edited:true}),{id:uid()}));
@@ -5214,12 +5253,21 @@ function fromPhotos(photos,comment){
   return items;
 }
 const thumb=(pg,resolve)=>pageBox(pg,resolve);
-return {isMag,read,pack,renderCard,reelFrames,cover,open,close,t,pageIds,ownTexts,fromPhotos,thumb,ensureFonts,pieceMs,MAXP};
+/* full screen for posts with a video: the whole piece (video + words) fills the screen */
+let fs=null;
+function fsPlay(st){st.querySelectorAll('video').forEach(v=>{if(v.closest('.slide-layer.active')||!v.closest('.slide-layer'))v.play()?.catch(()=>{})})}
+function fsExit(){if(!fs)return;const f=fs;fs=null;f.stage.classList.remove('pmv-full');f.mark.replaceWith(f.stage);f.ov.remove();if(!document.querySelector('#pmDesk:not([hidden])'))document.documentElement.classList.remove('pmd-lock');const b=f.stage.querySelector('[data-pmfs]');if(b)b.textContent='⛶';if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else if(document.webkitFullscreenElement)document.webkitExitFullscreen?.();fsPlay(f.stage)}
+function fsEnter(stage){fsExit();const mark=document.createComment('pmfs');stage.before(mark);const ov=document.createElement('div');ov.className='pmv-fsov';ov.appendChild(stage);document.body.appendChild(ov);stage.classList.add('pmv-full');document.documentElement.classList.add('pmd-lock');const b=stage.querySelector('[data-pmfs]');if(b)b.textContent='✕';fs={stage,mark,ov};try{const r=ov.requestFullscreen?ov.requestFullscreen():ov.webkitRequestFullscreen?.();r?.catch?.(()=>{})}catch(_){}fsPlay(stage)}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-pmfs]');if(!b)return;e.preventDefault();e.stopPropagation();const st=b.closest('.pmv-stage');if(!st)return;if(fs&&fs.stage===st)fsExit();else fsEnter(st)},true);
+const fsChange=()=>{if(fs&&!document.fullscreenElement&&!document.webkitFullscreenElement&&fs.real)fsExit();else if(fs&&(document.fullscreenElement||document.webkitFullscreenElement))fs.real=true};
+document.addEventListener('fullscreenchange',fsChange);document.addEventListener('webkitfullscreenchange',fsChange);
+document.addEventListener('keydown',e=>{if(fs&&e.key==='Escape')fsExit()});
+return {isMag,read,pack,renderCard,reelFrames,cover,open,close,t,pageIds,ownTexts,pieceWords,fromPhotos,thumb,ensureFonts,pieceMs,newVideoPiece,MAXP};
 })();
 </script>
 <script>
 /* 創作器（選模板／造型／字型等）三語文字：依目前介面語言顯示 */
-window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書頁", "hello": "Hello! · 可愛手帳", "cafe": "Café Break · 咖啡剪貼", "sea": "By the Sea · 海岸微風", "city": "City Lines · 黑白建築", "tea": "Tea Time · 和風茶帖", "dusk": "After Dusk · 暮色花園", "sport": "Off We Go · 活力海報", "street": "Old Streets · 台灣花磚", "ballet": "A Soft Pause · 柔光舞步"}, "shapes": {"original": "依模板", "full": "滿版", "half_left": "左側半版", "half_right": "右側半版", "half_top": "上方大圖", "wave": "雙邊波浪", "wave_left": "左圖波浪", "wave_right": "右圖波浪", "heart": "愛心", "arch": "拱形", "circle": "橢圓", "scallop": "花邊", "torn": "撕紙", "blob": "有機形", "diagonal": "斜切", "ticket": "票券", "round": "圓角"}, "fonts": {"serif": "典雅襯線", "rounded": "圓潤手帳", "sans": "簡約", "mono": "打字機", "hand": "手寫感"}, "aligns": {"left": "靠左", "center": "置中", "right": "靠右"}, "directions": {"horizontal": "橫排", "vertical": "直排"}, "transitions": {"fade": "淡入淡出", "slide": "滑動", "zoom": "推近", "wipe": "揭幕", "mixed": "混合"}, "designingPhoto": "正在設計照片 {n}", "applyAll": "將此張設計套用全部", "template": "模板", "currentShape": "目前照片造型", "font": "字型", "size": "文字大小 · 12–120", "color": "文字顏色", "align": "對齊", "direction": "方向", "panel": "文字底色深度", "textWidth": "文字區寬度", "textX": "文字左右位置", "textY": "文字上下位置", "zoom": "目前照片放大", "photoX": "目前照片左右取景", "photoY": "目前照片上下取景", "opacity": "此照片濃度", "transition": "照片轉場", "transitionAnim": "照片轉場 · Transition", "addGroup": "＋ 新增文字組", "groupN": "文字組 {n}", "editGroup": "調整此組字型／位置", "removeGroup": "移除此組", "photoN": "照片 {n}", "groupPh": "三個字，或一段故事都可以", "exitGrouped": "返回共用／逐張文字", "customGroups": "自訂照片分組", "steadyNote": "文字固定呈現，不隨照片轉場移動。Text stays steady while photos change.", "animNote": "共用文字保持固定。選擇「選排版 → 中央固定文字」將照片作為背景。", "thisTemplate": "此張模板", "thisShape": "此張造型", "fontSize": "字級", "centerText": "文字置中", "introNote": "解鎖第一步：一次完成 10 個照片或 5 秒內影片片段並發布自我介紹，開啟照片日記。", "dailyNote": "照片或 5 秒內影片，可混合，合計最多 10 個。", "editorHelp": "拖文字調位置；拖照片調取景。先點縮圖，每張可選不同模板與造型；「套用全部」才會統一。按 ▶ 預覽轉場。", "collectOwn": "📷 收集自己的片段", "editPhotoAria": "編輯照片 {n}", "pickGroupPhotos": "請先勾選這組要使用的照片", "processing": "處理照片／檢查 5 秒影片中…", "videoUnreadable": "這支影片無法讀取，請改用手機一般 MP4/MOV（5秒內）", "onlyMedia": "只收照片和 5 秒內短影片喔！", "readFail": "檔案讀取失敗，請改用 JPG / PNG 或 5 秒內 MP4", "max10": "每篇照片＋影片合計最多 10 個", "introNeed10": "請集齊 10 個照片或 5 秒內影片片段並發布自我介紹，才能解鎖照片日記。", "videoTooLong": "每支影片必須在 5 秒以內", "uploadFail": "上傳失敗："}, "en": {"templates": {"quiet": "Quiet Days · Classic Book Page", "hello": "Hello! · Cute Planner", "cafe": "Café Break · Café Scrapbook", "sea": "By the Sea · Seaside Breeze", "city": "City Lines · Monochrome Architecture", "tea": "Tea Time · Japanese Tea Note", "dusk": "After Dusk · Twilight Garden", "sport": "Off We Go · Energetic Poster", "street": "Old Streets · Taiwanese Tiles", "ballet": "A Soft Pause · Soft-Light Dance"}, "shapes": {"original": "Template default", "full": "Full bleed", "half_left": "Left half", "half_right": "Right half", "half_top": "Large top photo", "wave": "Double wave", "wave_left": "Wave (photo left)", "wave_right": "Wave (photo right)", "heart": "Heart", "arch": "Arch", "circle": "Oval", "scallop": "Scalloped", "torn": "Torn paper", "blob": "Organic", "diagonal": "Diagonal cut", "ticket": "Ticket", "round": "Rounded"}, "fonts": {"serif": "Classic serif", "rounded": "Rounded planner", "sans": "Simple", "mono": "Typewriter", "hand": "Handwritten"}, "aligns": {"left": "Left", "center": "Center", "right": "Right"}, "directions": {"horizontal": "Horizontal", "vertical": "Vertical"}, "transitions": {"fade": "Fade", "slide": "Slide", "zoom": "Zoom in", "wipe": "Reveal", "mixed": "Mixed"}, "designingPhoto": "Designing photo {n}", "applyAll": "Apply this design to all", "template": "Template", "currentShape": "Shape of this photo", "font": "Font", "size": "Text size · 12–120", "color": "Text color", "align": "Alignment", "direction": "Direction", "panel": "Text background strength", "textWidth": "Text box width", "textX": "Text position (left–right)", "textY": "Text position (up–down)", "zoom": "Zoom this photo", "photoX": "Photo framing (left–right)", "photoY": "Photo framing (up–down)", "opacity": "Photo opacity", "transition": "Photo transition", "transitionAnim": "Photo transition", "addGroup": "＋ Add text group", "groupN": "Text group {n}", "editGroup": "Edit this group’s font / position", "removeGroup": "Remove this group", "photoN": "Photo {n}", "groupPh": "A few words or a whole story — both are fine", "exitGrouped": "Back to shared / per-photo text", "customGroups": "Custom photo groups", "steadyNote": "Text stays steady while photos change.", "animNote": "Shared text stays in place. Choose “Layout → centered fixed text” to use the photo as a background.", "thisTemplate": "Template (this photo)", "thisShape": "Shape (this photo)", "fontSize": "Size", "centerText": "Center text", "introNote": "First step to unlock: collect 10 photos or video clips (5 sec or shorter) and publish your self-introduction to open Photo Diary.", "dailyNote": "Photos or videos up to 5 sec — mix freely, up to 10 in total.", "editorHelp": "Drag the text to move it; drag the photo to adjust the framing. Tap a thumbnail first — each photo can have its own template and shape; only “Apply to all” makes them the same. Press ▶ to preview transitions.", "collectOwn": "📷 Collect your moments", "editPhotoAria": "Edit photo {n}", "pickGroupPhotos": "Please tick the photos for this group first", "processing": "Processing photos / checking 5-sec videos…", "videoUnreadable": "This video can’t be read. Please use a regular phone MP4/MOV (5 sec or shorter).", "onlyMedia": "Only photos and videos of 5 seconds or less!", "readFail": "Couldn’t read the file. Please use JPG / PNG or an MP4 of 5 sec or less.", "max10": "Up to 10 photos + videos per post", "introNeed10": "Collect 10 photos or video clips (5 sec or shorter) and publish your introduction to unlock Photo Diary.", "videoTooLong": "Each video must be 5 seconds or shorter", "uploadFail": "Upload failed: "}, "ja": {"templates": {"quiet": "Quiet Days · 上品なブックページ", "hello": "Hello! · かわいい手帳", "cafe": "Café Break · カフェのスクラップ", "sea": "By the Sea · 海辺のそよ風", "city": "City Lines · モノクロ建築", "tea": "Tea Time · 和風の茶帖", "dusk": "After Dusk · 夕暮れの庭", "sport": "Off We Go · 元気なポスター", "street": "Old Streets · 台湾の花タイル", "ballet": "A Soft Pause · やわらかな光のステップ"}, "shapes": {"original": "テンプレート通り", "full": "全面", "half_left": "左半分", "half_right": "右半分", "half_top": "上に大きく", "wave": "両側ウェーブ", "wave_left": "左ウェーブ", "wave_right": "右ウェーブ", "heart": "ハート", "arch": "アーチ", "circle": "だ円", "scallop": "スカラップ", "torn": "ちぎり紙", "blob": "オーガニック", "diagonal": "ななめカット", "ticket": "チケット", "round": "角丸"}, "fonts": {"serif": "エレガント", "rounded": "まるもじ手帳", "sans": "シンプル", "mono": "タイプライター", "hand": "手書き風"}, "aligns": {"left": "左寄せ", "center": "中央", "right": "右寄せ"}, "directions": {"horizontal": "横書き", "vertical": "縦書き"}, "transitions": {"fade": "フェード", "slide": "スライド", "zoom": "ズーム", "wipe": "ワイプ", "mixed": "ミックス"}, "designingPhoto": "写真 {n} をデザイン中", "applyAll": "このデザインを全部に適用", "template": "テンプレート", "currentShape": "この写真の形", "font": "フォント", "size": "文字サイズ · 12–120", "color": "文字の色", "align": "そろえ", "direction": "向き", "panel": "文字の背景の濃さ", "textWidth": "文字エリアの幅", "textX": "文字の左右位置", "textY": "文字の上下位置", "zoom": "この写真を拡大", "photoX": "写真の左右の位置", "photoY": "写真の上下の位置", "opacity": "写真の濃さ", "transition": "写真の切り替え", "transitionAnim": "写真の切り替え", "addGroup": "＋ 文字グループを追加", "groupN": "文字グループ {n}", "editGroup": "このグループのフォント／位置を調整", "removeGroup": "このグループを削除", "photoN": "写真 {n}", "groupPh": "ひとことでも、長いストーリーでもOK", "exitGrouped": "共通／1枚ずつの文字に戻る", "customGroups": "写真をグループ分け", "steadyNote": "写真が切り替わっても、文字は動かずに表示されます。", "animNote": "共通の文字は固定されます。「デザイン → 中央固定テキスト」を選ぶと、写真を背景にできます。", "thisTemplate": "この写真のテンプレート", "thisShape": "この写真の形", "fontSize": "サイズ", "centerText": "文字を中央に", "introNote": "解除の第一歩：写真または5秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが使えるようになります。", "dailyNote": "写真と5秒以内の動画を自由に組み合わせて、合計10個まで。", "editorHelp": "文字をドラッグして位置を調整、写真をドラッグして構図を調整できます。まずサムネイルをタップすると、写真ごとに違うテンプレートと形を選べます（「全部に適用」で統一）。▶ で切り替えをプレビュー。", "collectOwn": "📷 自分のシーンを集める", "editPhotoAria": "写真 {n} を編集", "pickGroupPhotos": "まずこのグループで使う写真にチェックを入れてください", "processing": "写真を処理中／5秒動画を確認中…", "videoUnreadable": "この動画は読み込めません。スマホの通常のMP4/MOV（5秒以内）を使ってください。", "onlyMedia": "写真と5秒以内の動画だけアップできます！", "readFail": "ファイルを読み込めませんでした。JPG / PNG または5秒以内のMP4を使ってください。", "max10": "1投稿につき写真＋動画は合計10個まで", "introNeed10": "写真または5秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが解除されます。", "videoTooLong": "動画は1本5秒以内にしてください", "uploadFail": "アップロード失敗："}};
+window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書頁", "hello": "Hello! · 可愛手帳", "cafe": "Café Break · 咖啡剪貼", "sea": "By the Sea · 海岸微風", "city": "City Lines · 黑白建築", "tea": "Tea Time · 和風茶帖", "dusk": "After Dusk · 暮色花園", "sport": "Off We Go · 活力海報", "street": "Old Streets · 台灣花磚", "ballet": "A Soft Pause · 柔光舞步"}, "shapes": {"original": "依模板", "full": "滿版", "half_left": "左側半版", "half_right": "右側半版", "half_top": "上方大圖", "wave": "雙邊波浪", "wave_left": "左圖波浪", "wave_right": "右圖波浪", "heart": "愛心", "arch": "拱形", "circle": "橢圓", "scallop": "花邊", "torn": "撕紙", "blob": "有機形", "diagonal": "斜切", "ticket": "票券", "round": "圓角"}, "fonts": {"serif": "典雅襯線", "rounded": "圓潤手帳", "sans": "簡約", "mono": "打字機", "hand": "手寫感"}, "aligns": {"left": "靠左", "center": "置中", "right": "靠右"}, "directions": {"horizontal": "橫排", "vertical": "直排"}, "transitions": {"fade": "淡入淡出", "slide": "滑動", "zoom": "推近", "wipe": "揭幕", "mixed": "混合"}, "designingPhoto": "正在設計照片 {n}", "applyAll": "將此張設計套用全部", "template": "模板", "currentShape": "目前照片造型", "font": "字型", "size": "文字大小 · 12–120", "color": "文字顏色", "align": "對齊", "direction": "方向", "panel": "文字底色深度", "textWidth": "文字區寬度", "textX": "文字左右位置", "textY": "文字上下位置", "zoom": "目前照片放大", "photoX": "目前照片左右取景", "photoY": "目前照片上下取景", "opacity": "此照片濃度", "transition": "照片轉場", "transitionAnim": "照片轉場 · Transition", "addGroup": "＋ 新增文字組", "groupN": "文字組 {n}", "editGroup": "調整此組字型／位置", "removeGroup": "移除此組", "photoN": "照片 {n}", "groupPh": "三個字，或一段故事都可以", "exitGrouped": "返回共用／逐張文字", "customGroups": "自訂照片分組", "steadyNote": "文字固定呈現，不隨照片轉場移動。Text stays steady while photos change.", "animNote": "共用文字保持固定。選擇「選排版 → 中央固定文字」將照片作為背景。", "thisTemplate": "此張模板", "thisShape": "此張造型", "fontSize": "字級", "centerText": "文字置中", "introNote": "解鎖第一步：一次完成 10 個照片或 10 秒內影片片段並發布自我介紹，開啟照片日記。", "dailyNote": "照片或 10 秒內影片，可混合，合計最多 10 個。", "editorHelp": "拖文字調位置；拖照片調取景。先點縮圖，每張可選不同模板與造型；「套用全部」才會統一。按 ▶ 預覽轉場。", "collectOwn": "📷 收集自己的片段", "editPhotoAria": "編輯照片 {n}", "pickGroupPhotos": "請先勾選這組要使用的照片", "processing": "處理照片／檢查 10 秒影片中…", "videoUnreadable": "這支影片無法讀取，請改用手機一般 MP4/MOV（10秒內）", "onlyMedia": "只收照片和 10 秒內短影片喔！", "readFail": "檔案讀取失敗，請改用 JPG / PNG 或 10 秒內 MP4", "max10": "每篇照片＋影片合計最多 10 個", "introNeed10": "請集齊 10 個照片或 10 秒內影片片段並發布自我介紹，才能解鎖照片日記。", "videoTooLong": "每支影片必須在 10 秒以內", "uploadFail": "上傳失敗："}, "en": {"templates": {"quiet": "Quiet Days · Classic Book Page", "hello": "Hello! · Cute Planner", "cafe": "Café Break · Café Scrapbook", "sea": "By the Sea · Seaside Breeze", "city": "City Lines · Monochrome Architecture", "tea": "Tea Time · Japanese Tea Note", "dusk": "After Dusk · Twilight Garden", "sport": "Off We Go · Energetic Poster", "street": "Old Streets · Taiwanese Tiles", "ballet": "A Soft Pause · Soft-Light Dance"}, "shapes": {"original": "Template default", "full": "Full bleed", "half_left": "Left half", "half_right": "Right half", "half_top": "Large top photo", "wave": "Double wave", "wave_left": "Wave (photo left)", "wave_right": "Wave (photo right)", "heart": "Heart", "arch": "Arch", "circle": "Oval", "scallop": "Scalloped", "torn": "Torn paper", "blob": "Organic", "diagonal": "Diagonal cut", "ticket": "Ticket", "round": "Rounded"}, "fonts": {"serif": "Classic serif", "rounded": "Rounded planner", "sans": "Simple", "mono": "Typewriter", "hand": "Handwritten"}, "aligns": {"left": "Left", "center": "Center", "right": "Right"}, "directions": {"horizontal": "Horizontal", "vertical": "Vertical"}, "transitions": {"fade": "Fade", "slide": "Slide", "zoom": "Zoom in", "wipe": "Reveal", "mixed": "Mixed"}, "designingPhoto": "Designing photo {n}", "applyAll": "Apply this design to all", "template": "Template", "currentShape": "Shape of this photo", "font": "Font", "size": "Text size · 12–120", "color": "Text color", "align": "Alignment", "direction": "Direction", "panel": "Text background strength", "textWidth": "Text box width", "textX": "Text position (left–right)", "textY": "Text position (up–down)", "zoom": "Zoom this photo", "photoX": "Photo framing (left–right)", "photoY": "Photo framing (up–down)", "opacity": "Photo opacity", "transition": "Photo transition", "transitionAnim": "Photo transition", "addGroup": "＋ Add text group", "groupN": "Text group {n}", "editGroup": "Edit this group’s font / position", "removeGroup": "Remove this group", "photoN": "Photo {n}", "groupPh": "A few words or a whole story — both are fine", "exitGrouped": "Back to shared / per-photo text", "customGroups": "Custom photo groups", "steadyNote": "Text stays steady while photos change.", "animNote": "Shared text stays in place. Choose “Layout → centered fixed text” to use the photo as a background.", "thisTemplate": "Template (this photo)", "thisShape": "Shape (this photo)", "fontSize": "Size", "centerText": "Center text", "introNote": "First step to unlock: collect 10 photos or video clips (10 sec or shorter) and publish your self-introduction to open Photo Diary.", "dailyNote": "Photos or videos up to 10 sec — mix freely, up to 10 in total.", "editorHelp": "Drag the text to move it; drag the photo to adjust the framing. Tap a thumbnail first — each photo can have its own template and shape; only “Apply to all” makes them the same. Press ▶ to preview transitions.", "collectOwn": "📷 Collect your moments", "editPhotoAria": "Edit photo {n}", "pickGroupPhotos": "Please tick the photos for this group first", "processing": "Processing photos / checking 5-sec videos…", "videoUnreadable": "This video can’t be read. Please use a regular phone MP4/MOV (10 sec or shorter).", "onlyMedia": "Only photos and videos of 10 seconds or less!", "readFail": "Couldn’t read the file. Please use JPG / PNG or an MP4 of 10 sec or less.", "max10": "Up to 10 photos + videos per post", "introNeed10": "Collect 10 photos or video clips (10 sec or shorter) and publish your introduction to unlock Photo Diary.", "videoTooLong": "Each video must be 10 seconds or shorter", "uploadFail": "Upload failed: "}, "ja": {"templates": {"quiet": "Quiet Days · 上品なブックページ", "hello": "Hello! · かわいい手帳", "cafe": "Café Break · カフェのスクラップ", "sea": "By the Sea · 海辺のそよ風", "city": "City Lines · モノクロ建築", "tea": "Tea Time · 和風の茶帖", "dusk": "After Dusk · 夕暮れの庭", "sport": "Off We Go · 元気なポスター", "street": "Old Streets · 台湾の花タイル", "ballet": "A Soft Pause · やわらかな光のステップ"}, "shapes": {"original": "テンプレート通り", "full": "全面", "half_left": "左半分", "half_right": "右半分", "half_top": "上に大きく", "wave": "両側ウェーブ", "wave_left": "左ウェーブ", "wave_right": "右ウェーブ", "heart": "ハート", "arch": "アーチ", "circle": "だ円", "scallop": "スカラップ", "torn": "ちぎり紙", "blob": "オーガニック", "diagonal": "ななめカット", "ticket": "チケット", "round": "角丸"}, "fonts": {"serif": "エレガント", "rounded": "まるもじ手帳", "sans": "シンプル", "mono": "タイプライター", "hand": "手書き風"}, "aligns": {"left": "左寄せ", "center": "中央", "right": "右寄せ"}, "directions": {"horizontal": "横書き", "vertical": "縦書き"}, "transitions": {"fade": "フェード", "slide": "スライド", "zoom": "ズーム", "wipe": "ワイプ", "mixed": "ミックス"}, "designingPhoto": "写真 {n} をデザイン中", "applyAll": "このデザインを全部に適用", "template": "テンプレート", "currentShape": "この写真の形", "font": "フォント", "size": "文字サイズ · 12–120", "color": "文字の色", "align": "そろえ", "direction": "向き", "panel": "文字の背景の濃さ", "textWidth": "文字エリアの幅", "textX": "文字の左右位置", "textY": "文字の上下位置", "zoom": "この写真を拡大", "photoX": "写真の左右の位置", "photoY": "写真の上下の位置", "opacity": "写真の濃さ", "transition": "写真の切り替え", "transitionAnim": "写真の切り替え", "addGroup": "＋ 文字グループを追加", "groupN": "文字グループ {n}", "editGroup": "このグループのフォント／位置を調整", "removeGroup": "このグループを削除", "photoN": "写真 {n}", "groupPh": "ひとことでも、長いストーリーでもOK", "exitGrouped": "共通／1枚ずつの文字に戻る", "customGroups": "写真をグループ分け", "steadyNote": "写真が切り替わっても、文字は動かずに表示されます。", "animNote": "共通の文字は固定されます。「デザイン → 中央固定テキスト」を選ぶと、写真を背景にできます。", "thisTemplate": "この写真のテンプレート", "thisShape": "この写真の形", "fontSize": "サイズ", "centerText": "文字を中央に", "introNote": "解除の第一歩：写真または10秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが使えるようになります。", "dailyNote": "写真と10秒以内の動画を自由に組み合わせて、合計10個まで。", "editorHelp": "文字をドラッグして位置を調整、写真をドラッグして構図を調整できます。まずサムネイルをタップすると、写真ごとに違うテンプレートと形を選べます（「全部に適用」で統一）。▶ で切り替えをプレビュー。", "collectOwn": "📷 自分のシーンを集める", "editPhotoAria": "写真 {n} を編集", "pickGroupPhotos": "まずこのグループで使う写真にチェックを入れてください", "processing": "写真を処理中／10秒動画を確認中…", "videoUnreadable": "この動画は読み込めません。スマホの通常のMP4/MOV（10秒以内）を使ってください。", "onlyMedia": "写真と10秒以内の動画だけアップできます！", "readFail": "ファイルを読み込めませんでした。JPG / PNG または10秒以内のMP4を使ってください。", "max10": "1投稿につき写真＋動画は合計10個まで", "introNeed10": "写真または10秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが解除されます。", "videoTooLong": "動画は1本10秒以内にしてください", "uploadFail": "アップロード失敗："}};
 </script>
 
 <style>
@@ -5520,7 +5568,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/11 · Magazine Editor'
+  BUILD_TIME: '2026/12/11 · 100 words each'
 };
 
 </script>
@@ -5581,7 +5629,7 @@ window.I18N = {
     },
     introPhotoCapPh: '寫一句關於這張照片與自己的話（簡短即可）',
     introPhotoProgress: '自己的拼圖：已收集 {n} / 10 個片段',
-    introReflection: '你有多了解自己？從喜歡的事物、日常習慣，到讓你心動的小小瞬間，挑選十個照片或 5 秒內的影片片段，拼出屬於你的樣子。\n\n不必刻意精彩，平凡的日常也藏著獨一無二的你。讓新朋友認識你，也在挑選之間，重新認識自己。\n\n集齊十個片段並發布自我介紹，就能解鎖照片日記，開始分享往後的生活。',
+    introReflection: '你有多了解自己？從喜歡的事物、日常習慣，到讓你心動的小小瞬間，挑選十個照片或 10 秒內的影片片段，拼出屬於你的樣子。\n\n不必刻意精彩，平凡的日常也藏著獨一無二的你。讓新朋友認識你，也在挑選之間，重新認識自己。\n\n集齊十個片段並發布自我介紹，就能解鎖照片日記，開始分享往後的生活。',
     writeDiaryToday: '＋ 寫今天的日記',
     diaryEntriesCount: '{n} 篇日記 · {p} 張照片',
     diaryEmptyMine: '你的日記本還是空的！每天看到有趣的事都能拍一張傳上來，累積成你的專屬膠卷。',
@@ -5668,13 +5716,13 @@ window.I18N = {
     studioIntroTitle: '🎬 十個片段，拼成我的樣子',
     studioRelayTitle: '📮 寫下本輪友伴信札',
     studioDailyTitle: '📸 隨手拍分享',
-    step1Photos: '上傳照片／5 秒短片 ＋ 寫下英文內容（限 100 英文字）',
-    uploadBtnText: '選擇照片或 5 秒內影片（最多 10 個）',
-    uploadSubText: '只收照片與 5 秒以內短影片，自動壓縮秒傳',
-    videoTooLong: '影片長度為 {sec} 秒，超過 5 秒上限！請剪短至 5 秒內再上傳。',
-    videoTooBig: '影片檔案太大（超過 15MB），請使用一般畫質錄製 5 秒內短片。',
+    step1Photos: '上傳照片／10 秒短片 ＋ 寫下英文內容（每一份限 100 英文字）',
+    uploadBtnText: '選擇照片或 10 秒內影片（最多 10 個）',
+    uploadSubText: '照片與影片皆可；影片超過 10 秒會自動剪成 10 秒',
+    videoTooLong: '影片長度為 {sec} 秒，超過 10 秒上限！請剪短至 10 秒內再上傳。',
+    videoTooBig: '影片檔案太大，無法處理。請用手機一般畫質重新錄一段。',
     wordCountLabel: '{n} / 100 words',
-    wordLimitOver: '超過 100 個英文單字上限，請精簡後再發布！',
+    wordLimitOver: '有一份超過 100 個英文單字，請精簡後再發布！',
     deleteModalTitle: '再三確認：永久刪除貼文',
     deleteStep1Warn: '刪除後將無法復原，台灣與日本學生都將不再看到這則內容。',
     deleteCheckLabel: '我已再次確認，要永久刪除這則貼文',
@@ -5910,7 +5958,7 @@ window.I18N = {
     toolStyle: '選排版',
     toolText: '選字',
     toolAnim: '選動畫',
-    addPhotosShort: '📷 加照片／5秒片',
+    addPhotosShort: '📷 加照片／10秒片',
     briefingKicker: 'YOUR ACTIVITY BRIEFING',
     briefingTitle: '嗨 {name}，歡迎回來！',
     briefingSub: '以下是你目前還沒看、還沒留言的作品與待辦任務（關掉後上方提醒列會一直保留喔）',
@@ -6058,10 +6106,10 @@ window.I18N = {
     toastOnlyOwnSchoolDelete: '你只能刪除自己學校學生的檔案！',
     toastOnlyOwnSchoolPin: '只能重抽本校學生的密碼！',
     toastNeedName: '請先輸入你的名字！',
-    toastNeedPhoto: '請至少選 1 張照片或 5 秒內影片！',
+    toastNeedPhoto: '請至少選 1 張照片或 10 秒內影片！',
     toastNeedComment: '請用英文寫一段內容！',
     toastNeedQuestion: '請寫下要問下一位同學的問題！',
-    toastMax10: '最多上傳 10 個照片或 5 秒內影片（Max 10）',
+    toastMax10: '最多上傳 10 個照片或 10 秒內影片（Max 10）',
     toastMax3Interests: '最多選 5 個興趣標籤（Max 5）',
     toastPinRandomizedOne: '已為 {uid} 產生新亂數 PIN（請記得按下方儲存！）',
     toastPinRandomizedAll: '已為本校學生重新產生不連續 4 位數亂數 PIN！請按下方「儲存」生效。',
@@ -6235,13 +6283,13 @@ window.I18N = {
     studioIntroTitle: '🎬 Ten moments, a portrait of me',
     studioRelayTitle: '📮 Write My Dear Pal Card',
     studioDailyTitle: '📸 Share a Daily Snap',
-    step1Photos: 'Upload Photos / ≤5s Videos & Write in English (max 100 words)',
-    uploadBtnText: 'Choose Photos or ≤5s Short Videos (max 10)',
-    uploadSubText: 'Photos & videos up to 5 seconds only · auto-compressed',
-    videoTooLong: 'Video is {sec}s — max 5 seconds allowed! Please trim it to 5s or less.',
-    videoTooBig: 'Video is over 15MB. Please record in standard quality (≤5s).',
+    step1Photos: 'Upload Photos / ≤10s Videos & Write in English (max 100 words each)',
+    uploadBtnText: 'Choose Photos or ≤10s Short Videos (max 10)',
+    uploadSubText: 'Photos & videos · videos longer than 10 s are cut to 10 s automatically',
+    videoTooLong: 'Video is {sec}s — max 10 seconds allowed! Please trim it to 10s or less.',
+    videoTooBig: 'This video is too large to process. Please record again in normal quality.',
     wordCountLabel: '{n} / 100 words',
-    wordLimitOver: 'Over the 100-word limit! Please shorten before publishing.',
+    wordLimitOver: 'One piece is over 100 words! Please shorten it before publishing.',
     deleteModalTitle: 'Double-Check: Permanently Delete Post',
     deleteStep1Warn: 'This cannot be undone. Both Taiwan and Japan students will no longer see it.',
     deleteCheckLabel: 'I have double-checked and want to permanently delete this post',
@@ -6619,10 +6667,10 @@ window.I18N = {
     toastOnlyOwnSchoolDelete: 'You can only delete your own school’s students!',
     toastOnlyOwnSchoolPin: 'You can only change your own school’s PINs!',
     toastNeedName: 'Please enter your name first!',
-    toastNeedPhoto: 'Please select at least 1 photo or ≤5s video!',
+    toastNeedPhoto: 'Please select at least 1 photo or ≤10s video!',
     toastNeedComment: 'Please write a short message in English!',
     toastNeedQuestion: 'Please write a question for the next classmate!',
-    toastMax10: 'Up to 10 photos or ≤5s videos max!',
+    toastMax10: 'Up to 10 photos or ≤10s videos max!',
     toastMax3Interests: 'Up to 5 interest tags max!',
     toastPinRandomizedOne: 'New random PIN generated for {uid} (click Save below!)',
     toastPinRandomizedAll: 'New random 4-digit PINs generated for your students! Click Save below.',
@@ -6712,7 +6760,7 @@ window.I18N = {
     },
     introPhotoCapPh: 'この写真と自分についての短いひとこと',
     introPhotoProgress: 'わたしのかけら：{n} / 10 個',
-    introReflection: '自分のことを、どれくらい知っていますか。好きなもの、毎日の習慣、心が動く小さな瞬間から、写真や5秒以内の動画を十個選び、あなたらしい姿を描いてみましょう。\n\n特別な場面でなくても大丈夫。何気ない日常にも、あなたらしさが隠れています。新しい友だちに自分を伝えながら、自分自身にも出会い直してみませんか。\n\n十個の場面をそろえて自己紹介を公開すると、写真日記が使えるようになります。',
+    introReflection: '自分のことを、どれくらい知っていますか。好きなもの、毎日の習慣、心が動く小さな瞬間から、写真や10秒以内の動画を十個選び、あなたらしい姿を描いてみましょう。\n\n特別な場面でなくても大丈夫。何気ない日常にも、あなたらしさが隠れています。新しい友だちに自分を伝えながら、自分自身にも出会い直してみませんか。\n\n十個の場面をそろえて自己紹介を公開すると、写真日記が使えるようになります。',
     writeDiaryToday: '＋ 今日の日記を書く',
     diaryEntriesCount: '日記 {n}件 · 写真 {p}枚',
     diaryEmptyMine: 'まだ日記がありません。毎日のちょっとした写真を投稿してフィルムを作ろう！',
@@ -6795,13 +6843,13 @@ window.I18N = {
     studioIntroTitle: '🎬 十の場面で、わたしを描く',
     studioRelayTitle: '📮 ともだち便りを書く',
     studioDailyTitle: '📸 まいにち写真をシェア',
-    step1Photos: '写真・5秒以内の動画 ＆ 英語メッセージ（100語以内）',
-    uploadBtnText: '写真・5秒以内の動画をえらぶ（最大10個）',
-    uploadSubText: '写真と5秒以内の動画のみ対応・自動圧縮でサクサク',
-    videoTooLong: '動画が {sec} 秒あります（上限5秒）。5秒以内にしてから選んでください。',
-    videoTooBig: '動画ファイルが15MBを超えています。通常画質（5秒以内）で録画してください。',
+    step1Photos: '写真・10秒以内の動画 ＆ 英語メッセージ（1つにつき100語以内）',
+    uploadBtnText: '写真・10秒以内の動画をえらぶ（最大10個）',
+    uploadSubText: '写真と動画OK・10秒より長い動画は自動で10秒にカット',
+    videoTooLong: '動画が {sec} 秒あります（上限10秒）。10秒以内にしてから選んでください。',
+    videoTooBig: '動画が大きすぎて処理できません。通常画質で撮り直してください。',
     wordCountLabel: '{n} / 100 words',
-    wordLimitOver: '英語100語の上限を超えています。短くしてから投稿してください。',
+    wordLimitOver: '100語を超えているものがあります。短くしてから投稿してください。',
     deleteModalTitle: '最終確認：投稿を完全に削除しますか？',
     deleteStep1Warn: '削除すると元に戻せません。台湾・日本の両方の生徒から見えなくなります。',
     deleteCheckLabel: '内容を確認し、この投稿を完全に削除することに同意します',
@@ -7179,10 +7227,10 @@ window.I18N = {
     toastOnlyOwnSchoolDelete: '自校の生徒のファイルのみ削除できます！',
     toastOnlyOwnSchoolPin: '自校の生徒のPINのみ変更できます！',
     toastNeedName: '先に名前を入力してください！',
-    toastNeedPhoto: '写真または5秒以内の動画を1つ以上選んでください！',
+    toastNeedPhoto: '写真または10秒以内の動画を1つ以上選んでください！',
     toastNeedComment: '英語でメッセージを書いてください！',
     toastNeedQuestion: '次の人への質問を書いてください！',
-    toastMax10: '写真・5秒以内動画は最大10個までです！',
+    toastMax10: '写真・10秒以内動画は最大10個までです！',
     toastMax3Interests: '興味タグは最大5つまで選べます！',
     toastPinRandomizedOne: '{uid} のランダムPINを生成しました（下の保存を押してください）',
     toastPinRandomizedAll: '自校生徒の4桁ランダムPINを再生成しました！下の「保存」を押してください。',
@@ -7789,7 +7837,7 @@ window.createDemoState = function () {
     });
   }
 
-  // ===== 1B. 5 秒內短影片驗證與讀取（只收 5 秒內影片！）=====
+  // ===== 1B. 10 秒內短影片驗證與讀取（只收 10 秒內影片！）=====
   function isVideoItem(p) {
     if (!p) return false;
     return p.mediaType === 'video' || String(p.mime || '').startsWith('video/');
@@ -7797,7 +7845,7 @@ window.createDemoState = function () {
 
   function readShortVideo(file) {
     return new Promise((resolve, reject) => {
-      if (file.size > 15 * 1024 * 1024) {
+      if (file.size > 500 * 1024 * 1024) {
         reject({ code: 'TOO_BIG' });
         return;
       }
@@ -7807,10 +7855,42 @@ window.createDemoState = function () {
       vid.muted = true;
       vid.playsInline = true;
       vid.onloadedmetadata = () => {
+        // 有些錄影檔（如 WebM）一開始不知道長度，先跳到最後量出真正長度
+        if (vid.duration === Infinity) {
+          vid.ontimeupdate = () => { vid.ontimeupdate = null; vid.currentTime = 0; measured(); };
+          vid.currentTime = 1e9;
+          return;
+        }
+        measured();
+      };
+      const measured = () => {
         const dur = vid.duration;
-        if (!Number.isFinite(dur) || dur <= 0 || dur > 5) {
+        const vw = vid.videoWidth, vh = vid.videoHeight;
+        if (!Number.isFinite(dur) || dur <= 0) {
           URL.revokeObjectURL(objUrl);
-          reject({ code: 'TOO_LONG', duration: dur.toFixed(1) });
+          reject({ code: 'READ_ERR' });
+          return;
+        }
+        // 超過 10 秒（或檔案太大）→ 自動只保留前 10 秒，重新壓成較小的影片
+        if (dur > 10 || file.size > 12 * 1024 * 1024) {
+          cutVideoClip(vid, Math.min(dur, 10)).then((blob) => {
+            const r2 = new FileReader();
+            r2.onload = () => {
+              const dataUrl = String(r2.result || '');
+              URL.revokeObjectURL(objUrl);
+              resolve({
+                mediaType: 'video',
+                url: dataUrl,
+                base64: dataUrl.split(',')[1] || '',
+                mime: blob.type || 'video/webm',
+                duration: Math.min(dur, 10),
+                width: vw, height: vh,
+                trimmed: dur > 10
+              });
+            };
+            r2.onerror = () => { URL.revokeObjectURL(objUrl); reject({ code: 'READ_ERR' }); };
+            r2.readAsDataURL(blob);
+          }).catch(() => { URL.revokeObjectURL(objUrl); reject(dur > 10 ? { code: 'TOO_LONG', duration: dur.toFixed(1) } : { code: 'TOO_BIG' }); });
           return;
         }
         // 讀取 base64 供正式版上傳到 Google Drive
@@ -7823,7 +7903,8 @@ window.createDemoState = function () {
             url: dataUrl,
             base64: dataUrl.split(',')[1] || '',
             mime: file.type || 'video/mp4',
-            duration: dur
+            duration: dur,
+            width: vw, height: vh
           });
         };
         reader.onerror = () => {
@@ -7837,6 +7918,46 @@ window.createDemoState = function () {
         reject({ code: 'READ_ERR' });
       };
       vid.src = objUrl;
+    });
+  }
+
+  // 把影片的前 N 秒重新錄成一段新影片（最長邊 720px，檔案小、上傳快）
+  function cutVideoClip(vid, seconds) {
+    return new Promise((resolve, reject) => {
+      try {
+        const w0 = vid.videoWidth || 640, h0 = vid.videoHeight || 360;
+        const sc = Math.min(1, 720 / Math.max(w0, h0));
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(2, Math.round(w0 * sc / 2) * 2);
+        cv.height = Math.max(2, Math.round(h0 * sc / 2) * 2);
+        const c = cv.getContext('2d');
+        const types = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+        const type = window.MediaRecorder && types.find((x) => MediaRecorder.isTypeSupported(x));
+        if (!type || !cv.captureStream) { reject(new Error('no recorder')); return; }
+        const rec = new MediaRecorder(cv.captureStream(30), { mimeType: type, videoBitsPerSecond: 2500000 });
+        const chunks = [];
+        rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = () => { vid.remove(); chunks.length ? resolve(new Blob(chunks, { type: type.split(';')[0] })) : reject(new Error('empty')); };
+        vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', '');
+        vid.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+        document.body.appendChild(vid);
+        let done = false;
+        const finish = () => { if (done) return; done = true; vid.pause(); try { rec.stop(); } catch (_) { reject(new Error('stop')); } };
+        const draw = () => {
+          if (done) return;
+          c.drawImage(vid, 0, 0, cv.width, cv.height);
+          if (vid.currentTime >= seconds || vid.ended) { finish(); return; }
+          requestAnimationFrame(draw);
+        };
+        vid.onended = finish;
+        const begin = () => {
+          rec.start(250);
+          vid.play().then(() => requestAnimationFrame(draw)).catch(() => { done = true; try { rec.stop(); } catch (_) {} reject(new Error('play')); });
+        };
+        if (vid.currentTime > 0.01) { vid.onseeked = () => { vid.onseeked = null; begin(); }; vid.currentTime = 0; }
+        else begin();
+        setTimeout(finish, (seconds + 4) * 1000);
+      } catch (e) { reject(e); }
     });
   }
 
@@ -7991,7 +8112,7 @@ window.createDemoState = function () {
     return '';
   }
 
-  // ===== 5. 匯出 1~10 張照片/5秒短片成為正式版 100% 可下載影片檔 (.mp4 / .webm) =====
+  // ===== 5. 匯出 1~10 張照片/10秒短片成為正式版 100% 可下載影片檔 (.mp4 / .webm) =====
   async function exportPhotoMovie(item, titleLabel) {
     const rawItems = (item.photos || []).filter((p) => photoSrc(p) || p.fileId);
     if (!rawItems.length) return false;
@@ -8027,7 +8148,7 @@ window.createDemoState = function () {
           v.muted = true;
           v.playsInline = true;
           v.crossOrigin = 'anonymous';
-          v.onloadeddata = () => res({ kind: 'video', el: v, dur: Math.min(5, Math.max(1.5, v.duration || 3)), caption: p.caption || '' });
+          v.onloadeddata = () => res({ kind: 'video', el: v, dur: Math.min(10, Math.max(1.5, v.duration || 3)), caption: p.caption || '' });
           v.onerror = () => res(null);
           v.src = p.resolvedSrc;
           return;
@@ -8467,7 +8588,7 @@ window.createDemoState = function () {
         if (slides.length <= 1) return;
         const current=slides[idx];
         const clip=current?.tagName==='VIDEO'?current:current?.querySelector('video');
-        const delay=clip?Math.max(speed,Math.min(5,Number(clip.duration)||5)*1000):speed;
+        const delay=clip?Math.max(speed,Math.min(10,Number(clip.duration)||10)*1000):speed;
         timer = setTimeout(() => {
           if (!document.body.contains(stage)) {
             clearInterval(timer);
@@ -8691,7 +8812,7 @@ window.createDemoState = function () {
       answerHtml = `<div class="pc-answer-tag">${esc(t('answeringPrefix').replace('{name}', targetName))}${esc(item.replyToQuestion)}</div>`;
     }
 
-    // 媒體區塊（支援照片與 5 秒內短影片，單個或多個自動變影片）
+    // 媒體區塊（支援照片與 10 秒內短影片，單個或多個自動變影片）
     const slidesHtml = photos.length
       ? photos.map((p, i) => {
           if (isVideoItem(p)) {
@@ -8933,6 +9054,7 @@ window.createDemoState = function () {
   function mountFilmReel(container, frames, memberName) {
     stopFilmReel();
     if (!frames || !frames.length) return;
+    container.querySelectorAll('video[data-drive-video]').forEach((v) => window.PalDesign?.resolveVideo?.(v));
 
     const track = container.querySelector('.reel-track');
     const frameEls = Array.from(container.querySelectorAll('.reel-frame'));
@@ -11142,6 +11264,7 @@ window.createDemoState = function () {
       ${(relayLocked || relayStack == null) ? missionHtml : ''}
       ${listHtml}
     `;
+    el.querySelectorAll('.rl-top-mag video[data-drive-video]').forEach((v) => window.PalDesign?.resolveVideo?.(v));
     // 一張一張看時，看到的那一封就算「看過」
     if (!relayLocked && relayStack != null && relayMode === 'one') {
       const cur = relayChain(relayStack)[relayIdx];
@@ -12010,7 +12133,7 @@ window.createDemoState = function () {
 
   function countStudioTotalWords(d) {
     if (!d) return 0;
-    if (d.mag) return countWords(window.PalMag.ownTexts(d.mag).join(' '));
+    if (d.mag) return Math.max(0, ...d.mag.map((it) => window.PalMag.pieceWords(it)));
     if (d.design?.grouped) { ensureDesignGroups(d); const used=new Set(d.design.assignments.slice(0,d.photos.length)); return d.design.groups.filter(g=>used.has(g.id)).reduce((n,g)=>n+countWords(g.text||''),0); }
     if (d.textMode === 'per_photo' && d.photos.length >= 2) {
       return d.photos.reduce((sum, p) => sum + countWords(p.caption || ''), 0);
@@ -12202,7 +12325,7 @@ window.createDemoState = function () {
   // ===== 雜誌編輯器（自我介紹／日記／友伴信札共用）：先選照片 → 選版型 → 自由拖拉，一份一份組成 =====
   const newMid = () => 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   function magPhoto(mid) { return studioDraft ? studioDraft.photos.find((p) => p.mid === mid) : null; }
-  function magResolve(mid) { const p = magPhoto(mid); return p ? window.Studio.photoSrc(p) : ''; }
+  function magResolve(mid, asVideo) { const p = magPhoto(mid); if (asVideo) return p ? { url: p.url || '', fileId: p.fileId || '' } : null; return p ? window.Studio.photoSrc(p) : ''; }
   function magUsedMids(exclude) {
     const s = new Set();
     (studioDraft?.mag || []).forEach((it) => {
@@ -12277,19 +12400,13 @@ window.createDemoState = function () {
     const n = d.mag.length;
     const hasPhotos = d.photos.some((p) => !p.isVideo);
     const itemsHtml = n ? d.mag.map((it, i) => {
-      let vis = '';
-      if (it.kind === 'page') vis = M.thumb(it, magResolve);
-      else {
-        const p = magPhoto(it.src);
-        if (p) vis = p.fileId && !p.url
-          ? `<video data-drive-video="${esc(p.fileId)}" muted playsinline loop preload="metadata"></video>`
-          : `<video src="${esc(window.Studio.photoSrc(p))}" muted playsinline loop preload="metadata"></video>`;
-      }
+      const vis = it.kind === 'page' || magPhoto(it.src) ? M.thumb(it, magResolve) : '';
       const meta = it.kind === 'page' ? T('photosIn', { n: M.pageIds(it).length }) : T('videoLbl');
       return `${i ? '<span class="pms-arrow" aria-hidden="true">→</span>' : ''}<div class="pms-item">
         <div class="pms-meta"><b>${esc(T('itemN', { n: i + 1 }))}</b><span>${esc(meta)}</span></div>
         <div class="pms-tv">${vis}</div>
-        <div class="pms-acts">${it.kind === 'page' ? `<button type="button" class="pms-edit" data-mag="edit" data-i="${i}">${esc(T('edit'))}</button>` : ''}<button type="button" data-mag="left" data-i="${i}" ${i ? '' : 'disabled'} aria-label="‹">‹</button><button type="button" data-mag="right" data-i="${i}" ${i < n - 1 ? '' : 'disabled'} aria-label="›">›</button><button type="button" data-mag="del" data-i="${i}">${esc(T('del'))}</button></div>
+        <div class="pms-wc${window.PalMag.pieceWords(it) > 100 ? ' over' : ''}">${esc(T('pieceWords', { n: window.PalMag.pieceWords(it) }))}</div>
+        <div class="pms-acts"><button type="button" class="pms-edit" data-mag="edit" data-i="${i}">${esc(T('edit'))}</button><button type="button" data-mag="left" data-i="${i}" ${i ? '' : 'disabled'} aria-label="‹">‹</button><button type="button" data-mag="right" data-i="${i}" ${i < n - 1 ? '' : 'disabled'} aria-label="›">›</button><button type="button" data-mag="del" data-i="${i}">${esc(T('del'))}</button></div>
       </div>`;
     }).join('') : `<div class="pms-empty">${esc(T('empty'))}</div>`;
 
@@ -12424,19 +12541,23 @@ window.createDemoState = function () {
       const f = vf.files && vf.files[0]; vf.value = '';
       if (!f) return;
       if (room() <= 0) { toast(T('full'), 3600); return; }
-      setLoading(true, dt('processing'));
+      setLoading(true, T('vidWork'));
+      let piece = null;
       try {
         const v = await window.Studio.readShortVideo(f);
         const p = { ...v, caption: '', mid: newMid(), isVideo: true };
+        delete p.width; delete p.height; delete p.trimmed;
         d.photos.push(p);
-        d.mag.push({ kind: 'video', id: newMid(), src: p.mid });
+        piece = window.PalMag.newVideoPiece(p.mid, v.width && v.height ? v.width / v.height : 16 / 9);
+        d.mag.push(piece);
+        if (v.trimmed) toast(T('vidTrim'), 4200);
       } catch (err) {
         if (err && err.code === 'TOO_LONG') toast(t('videoTooLong', { sec: err.duration }), 4200);
         else if (err && err.code === 'TOO_BIG') toast(t('videoTooBig'), 4200);
         else toast(dt('videoUnreadable'), 3600);
       } finally { setLoading(false); }
       saveCurrentStudioDraft(true);
-      if (studioDraft === d) renderStudioModal();
+      if (studioDraft === d) { renderStudioModal(); if (piece) openMagDesk({ page: piece }); }
     };
     body.querySelectorAll('[data-mag]').forEach((b) => b.onclick = () => {
       const i = Number(b.dataset.i), act = b.dataset.mag, it = d.mag[i];
@@ -12458,9 +12579,12 @@ window.createDemoState = function () {
     if (built.photos.length > 10) { toast(dt('max10')); return; }
     // 老師（含測試區）測試用：自我介紹不必湊滿 10 張；學生維持 10 張
     if (d.mode === 'intro' && !(sandboxMode || me.role === 'teacher') && built.photos.length !== 10) { toast(T('introNeed', { n: built.photos.length }), 4200); return; }
-    if (built.photos.some((p) => window.Studio.isVideoItem(p) && p.duration != null && (!Number.isFinite(Number(p.duration)) || Number(p.duration) <= 0 || Number(p.duration) > 5))) { toast(dt('videoTooLong')); return; }
+    if (built.photos.some((p) => window.Studio.isVideoItem(p) && p.duration != null && (!Number.isFinite(Number(p.duration)) || Number(p.duration) <= 0 || Number(p.duration) > 10))) { toast(dt('videoTooLong')); return; }
+    const silentVideo = d.mag.findIndex((it) => it.kind === 'video' && magPhoto(it.src) && !(it.layers || []).some((l) => l.type === 'text' && l._edited && String(l.text || '').trim()));
+    if (silentVideo >= 0) { toast(T('vidNeed', { n: silentVideo + 1 }), 5200); return; }
     if (!built.comment.trim()) { toast(T('needWords'), 4200); return; }
-    if (countWords(built.comment) > 100) { toast(t('wordLimitOver'), 3600); return; }
+    const longPiece = d.mag.findIndex((it) => window.PalMag.pieceWords(it) > 100);
+    if (longPiece >= 0) { toast(T('pieceOver', { i: longPiece + 1, n: window.PalMag.pieceWords(d.mag[longPiece]) }), 5200); return; }
     if (d.mode === 'relay' && !d.question.trim()) { toast(t('toastNeedQuestion')); return; }
     if (built.effect.length > 40000) { toast(T('tooBig'), 4200); return; }
     const targetOwnerId = d.userId || me.id;
@@ -12792,7 +12916,11 @@ window.createDemoState = function () {
       const over = wc > 100;
       const wcEl = $('studioWordCount');
       const pubBtns = body.querySelectorAll('[data-studio-publish]');
-      if (wcEl) {
+      if (wcEl && studioDraft.mag) {
+        const li = studioDraft.mag.findIndex((it) => window.PalMag.pieceWords(it) > 100);
+        wcEl.textContent = li >= 0 ? window.PalMag.t('pieceOver', { i: li + 1, n: window.PalMag.pieceWords(studioDraft.mag[li]) }) : '';
+        wcEl.style.color = over ? 'var(--accent)' : 'var(--muted)';
+      } else if (wcEl) {
         wcEl.textContent = over ? `${t('wordCountLabel', { n: wc })} · ${t('wordLimitOver')}` : t('wordCountLabel', { n: wc });
         wcEl.style.color = over ? 'var(--accent)' : 'var(--muted)';
       }
@@ -12860,7 +12988,7 @@ window.createDemoState = function () {
     if(d.photos.length>10){toast(dt('max10'));return;}
     // 老師（含測試區）測試用：自我介紹不必湊滿 10 張，1 張以上即可；學生維持 10 張
     if(d.mode==='intro'&&!(sandboxMode||me.role==='teacher')&&d.photos.length!==10){toast(dt('introNeed10'),4200);return;}
-    if(d.photos.some(p=>window.Studio.isVideoItem(p)&&p.duration!=null&&(!Number.isFinite(Number(p.duration))||Number(p.duration)<=0||Number(p.duration)>5))){toast(dt('videoTooLong'));return;}
+    if(d.photos.some(p=>window.Studio.isVideoItem(p)&&p.duration!=null&&(!Number.isFinite(Number(p.duration))||Number(p.duration)<=0||Number(p.duration)>10))){toast(dt('videoTooLong'));return;}
 
 
     const isPerPhoto = d.textMode === 'per_photo' && d.photos.length >= 2;
