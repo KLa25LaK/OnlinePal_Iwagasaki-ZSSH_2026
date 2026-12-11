@@ -6,7 +6,7 @@
   <title>ONLINE PAL — You, Me, and Every Moment Between · 岩ヶ崎 × 中山</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
 /* =====================================================================
    ONLINEPAL — 時尚極簡雜誌風（Modular Editorial Magazine Cover Grid）
@@ -4337,10 +4337,12 @@ window.PalDesign = {
  maskStyle(shape){if(!this.masks[shape])return '';const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="black" d="'+this.masks[shape]+'"/></svg>';return 'mask-image:url("data:image/svg+xml,'+encodeURIComponent(svg)+'")'},
  applyPhoto(card,style){const templates=Object.keys(this.templates);templates.forEach(key=>card.classList.remove('tpl-'+key));card.classList.add('tpl-'+style.template);const transition=style.transition==='mixed'?['fade','slide','zoom','wipe'][(style.index||0)%4]:style.transition;['fade','slide','zoom','wipe','mixed'].forEach(key=>card.classList.remove('transition-'+key));card.classList.add('transition-'+(['fade','slide','zoom','wipe'].includes(transition)?transition:'fade'));const title=card.querySelector('.op-editorial');if(title)title.textContent=this.templates[style.template].split(' · ')[0];card.style.setProperty('--op-photo-opacity',this.clamp(style.opacity,15,100,100)/100)},
  videoCache:new Map(),
- resolveVideo(video){const id=video.dataset.driveVideo;if(!id||!window.AppUI?.fetchDriveMedia)return;let pending=this.videoCache.get(id);if(!pending){pending=window.AppUI.fetchDriveMedia([id]).then(map=>map[id]||'');this.videoCache.set(id,pending);}pending.then(src=>{if(src&&document.body.contains(video)){video.src=src;if(video.closest('.slide-layer')?.classList.contains('active'))video.play()?.catch(()=>{});}}).catch(()=>this.videoCache.delete(id));},
+ videoIO:null,
+ /* speed: a Drive video is fetched only when it scrolls near the screen (now=true loads at once, e.g. in the editor) */
+ resolveVideo(video,now){const id=video.dataset.driveVideo;if(!id||!window.AppUI?.fetchDriveMedia)return;if(!now&&window.IntersectionObserver){if(video.dataset.vwait)return;video.dataset.vwait='1';if(!this.videoIO)this.videoIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){this.videoIO.unobserve(e.target);this.resolveVideo(e.target,true)}}),{rootMargin:'300px'});this.videoIO.observe(video);return}let pending=this.videoCache.get(id);if(!pending){pending=window.AppUI.fetchDriveMedia([id]).then(map=>map[id]||'');this.videoCache.set(id,pending);}pending.then(src=>{if(src&&document.body.contains(video)){video.src=src;if(video.closest('.slide-layer')?.classList.contains('active'))video.play()?.catch(()=>{});}}).catch(()=>this.videoCache.delete(id));},
  textFor(item,d,index){if(d.grouped){const group=(d.groups||[]).find(g=>g.id===(d.assignments||[])[index]);return {text:group?.text||'',style:{...d,...group?.style},id:group?.id||''}}return {text:String(item.comment||'').trim()?item.comment:(item.photos?.[index]?.caption||''),style:d,id:String(item.comment||'').trim()?'shared':String(index)}},
  applyText(card,payload){const copy=card.querySelector('.op-copy');if(!copy)return;const d=payload.style||this.defaults;const message=copy.querySelector('.op-message');if(message&&message.textContent!==payload.text)message.textContent=payload.text;copy.dataset.textGroup=payload.id;copy.style.setProperty('--op-font',this.fonts[d.font]||this.fonts.serif);copy.style.setProperty('--op-size',this.clamp(d.size,12,120,28)+'px');copy.style.setProperty('--op-size-number',this.clamp(d.size,12,120,28));copy.style.setProperty('--op-align',['left','center','right'].includes(d.align)?d.align:'center');copy.style.setProperty('--op-text-color',/^#[a-f\d]{6}$/i.test(d.color)?d.color:'#ffffff');copy.style.setProperty('--op-panel',this.clamp(d.panel,0,95,20)/100);copy.style.left=this.clamp(d.textX,5,95,50)+'%';copy.style.top=this.clamp(d.textY,5,95,55)+'%';copy.style.width=this.clamp(d.textWidth,20,95,72)+'%';copy.classList.toggle('vertical-text',d.direction==='vertical')},
- render(item,opts,photoSrc,esc){const d=this.read(item.effect);const safe=(key,values,fallback)=>values.includes(d[key])?d[key]:fallback;const template=safe('template',Object.keys(this.templates),'quiet');const shape=safe('shape',['original','round','circle','arch','torn','wave'],'original');const tr=safe('transition',['fade','slide','zoom','wipe','mixed'],'fade');const mode=safe('mode',['split','backdrop'],'backdrop');const author=opts.getUser?.(item.userId)||{name:item.userId};const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';const photos=(item.photos||[]).slice(0,10);const firstStyle=this.photoStyle(d,0);const initial=this.textFor(item,d,0);const td=initial.style;const sz=this.clamp(td.size,12,120,28);const media=photos.map((p,i)=>{const frame=d.framing?.[i]||{};const payload=this.textFor(item,d,i);const photoDesign=this.photoStyle(d,i);const attrs=`style="object-position:${this.clamp(frame.x,0,100,50)}% ${this.clamp(frame.y,0,100,50)}%;transform:translate(${(50-this.clamp(frame.x,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%,${(50-this.clamp(frame.y,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%) scale(${this.clamp(frame.zoom,1,3,1)})"`;let element;if(p.mediaType==='video'||String(p.mime||'').startsWith('video/')){element=p.fileId&&!p.url?`<video data-drive-video="${esc(p.fileId)}" muted autoplay loop playsinline ${attrs}></video>`:`<video src="${esc(photoSrc(p))}" muted autoplay loop playsinline ${attrs}></video>`}else element=`<img src="${esc(photoSrc(p))}" alt="Photo ${i+1}" draggable="false" ${attrs}>`;return `<div class="slide-layer ${i===0?'active':''}" data-design-text="${esc(JSON.stringify(payload))}" data-photo-design="${esc(JSON.stringify(photoDesign))}"><div class="op-photo-window window-${photoDesign.shape}" style="${esc(this.maskStyle(photoDesign.shape))}">${element}</div></div>`}).join('');return `<article class="postcard op-design op-v2 op-v3 tpl-${firstStyle.template} mode-${mode} transition-${tr}" data-post-id="${esc(item.id||'preview')}" style="--op-photo-opacity:${this.clamp(firstStyle.opacity,15,100,100)/100}"><div class="op-canvas"><div class="media-col"><div class="media-stage" data-movie="1" data-speed="${this.clamp(item.speed,1300,15000,3500)}" data-design-transition="${tr}">${media}${!photos.length?'<div class="op-empty">＋ 加入你的照片</div>':''}<div class="gif-corner-pills">${photos.length>1||photos.some(p=>p.mediaType==='video'||String(p.mime||'').startsWith('video/'))?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}</div><div class="gif-dots">${photos.length>1?photos.map((_,i)=>`<span class="gif-dot ${i===0?'on':''}"></span>`).join(''):''}</div></div></div><div class="op-copy ${td.direction==='vertical'?'vertical-text':''}" data-text-group="${esc(initial.id)}" style="--op-font:${esc(this.fonts[td.font]||this.fonts.serif)};--op-size:${sz}px;--op-size-number:${sz};--op-align:${['left','center','right'].includes(td.align)?td.align:'center'};--op-text-color:${/^#[a-f\d]{6}$/i.test(td.color)?td.color:'#ffffff'};--op-panel:${this.clamp(td.panel,0,95,20)/100};left:${this.clamp(td.textX,5,95,50)}%;top:${this.clamp(td.textY,5,95,55)}%;width:${this.clamp(td.textWidth,20,95,72)}%"><p class="op-message">${esc(initial.text)}</p>${item.question?`<div class="op-question">${esc(item.question)}</div>`:''}</div><div class="op-signature"><span>${esc(author.name||'Your name')}</span><span>${esc(school)}</span></div><div class="op-editorial" aria-hidden="true">${esc(this.templates[firstStyle.template].split(' · ')[0])}</div></div></article>`}
+ render(item,opts,photoSrc,esc){const d=this.read(item.effect);const safe=(key,values,fallback)=>values.includes(d[key])?d[key]:fallback;const template=safe('template',Object.keys(this.templates),'quiet');const shape=safe('shape',['original','round','circle','arch','torn','wave'],'original');const tr=safe('transition',['fade','slide','zoom','wipe','mixed'],'fade');const mode=safe('mode',['split','backdrop'],'backdrop');const author=opts.getUser?.(item.userId)||{name:item.userId};const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';const photos=(item.photos||[]).slice(0,10);const firstStyle=this.photoStyle(d,0);const initial=this.textFor(item,d,0);const td=initial.style;const sz=this.clamp(td.size,12,120,28);const media=photos.map((p,i)=>{const frame=d.framing?.[i]||{};const payload=this.textFor(item,d,i);const photoDesign=this.photoStyle(d,i);const attrs=`style="object-position:${this.clamp(frame.x,0,100,50)}% ${this.clamp(frame.y,0,100,50)}%;transform:translate(${(50-this.clamp(frame.x,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%,${(50-this.clamp(frame.y,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%) scale(${this.clamp(frame.zoom,1,3,1)})"`;let element;if(p.mediaType==='video'||String(p.mime||'').startsWith('video/')){element=p.fileId&&!p.url?`<video data-drive-video="${esc(p.fileId)}" muted autoplay loop playsinline ${attrs}></video>`:`<video src="${esc(photoSrc(p))}" muted autoplay loop playsinline ${attrs}></video>`}else element=`<img loading="lazy" decoding="async" src="${esc(photoSrc(p))}" alt="Photo ${i+1}" draggable="false" ${attrs}>`;return `<div class="slide-layer ${i===0?'active':''}" data-design-text="${esc(JSON.stringify(payload))}" data-photo-design="${esc(JSON.stringify(photoDesign))}"><div class="op-photo-window window-${photoDesign.shape}" style="${esc(this.maskStyle(photoDesign.shape))}">${element}</div></div>`}).join('');return `<article class="postcard op-design op-v2 op-v3 tpl-${firstStyle.template} mode-${mode} transition-${tr}" data-post-id="${esc(item.id||'preview')}" style="--op-photo-opacity:${this.clamp(firstStyle.opacity,15,100,100)/100}"><div class="op-canvas"><div class="media-col"><div class="media-stage" data-movie="1" data-speed="${this.clamp(item.speed,1300,15000,3500)}" data-design-transition="${tr}">${media}${!photos.length?'<div class="op-empty">＋ 加入你的照片</div>':''}<div class="gif-corner-pills">${photos.length>1||photos.some(p=>p.mediaType==='video'||String(p.mime||'').startsWith('video/'))?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}</div><div class="gif-dots">${photos.length>1?photos.map((_,i)=>`<span class="gif-dot ${i===0?'on':''}"></span>`).join(''):''}</div></div></div><div class="op-copy ${td.direction==='vertical'?'vertical-text':''}" data-text-group="${esc(initial.id)}" style="--op-font:${esc(this.fonts[td.font]||this.fonts.serif)};--op-size:${sz}px;--op-size-number:${sz};--op-align:${['left','center','right'].includes(td.align)?td.align:'center'};--op-text-color:${/^#[a-f\d]{6}$/i.test(td.color)?td.color:'#ffffff'};--op-panel:${this.clamp(td.panel,0,95,20)/100};left:${this.clamp(td.textX,5,95,50)}%;top:${this.clamp(td.textY,5,95,55)}%;width:${this.clamp(td.textWidth,20,95,72)}%"><p class="op-message">${esc(initial.text)}</p>${item.question?`<div class="op-question">${esc(item.question)}</div>`:''}</div><div class="op-signature"><span>${esc(author.name||'Your name')}</span><span>${esc(school)}</span></div><div class="op-editorial" aria-hidden="true">${esc(this.templates[firstStyle.template].split(' · ')[0])}</div></div></article>`}
 };
 </script>
 <style>
@@ -5016,9 +5018,18 @@ const CATS=['fashion','japan','minimal','cute','avant','cool','collage'];
 const tplCount=tp=>new Set(tp.L.filter(l=>l.type==='photo').map(l=>l.slot)).size;
 
 /* ---------- fonts (loaded only when a magazine card or the editor appears) ---------- */
-let fontsOn=false;
-function ensureFonts(){if(fontsOn)return;fontsOn=true;const l=document.createElement('link');l.rel='stylesheet';
- l.href='https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=Dela+Gothic+One&family=Hachi+Maru+Pop&family=Klee+One:wght@400;600&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@400;700&family=Pacifico&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@400;700&family=Syne:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@400;700&display=swap';
+/* speed: a card loads only the fonts its text uses; the editor loads them all */
+const GF={'Anton':'Anton','Archivo Black':'Archivo+Black','Bodoni Moda':'Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900','Caveat':'Caveat:wght@500;700','DM Mono':'DM+Mono:wght@400;500','Dela Gothic One':'Dela+Gothic+One','Hachi Maru Pop':'Hachi+Maru+Pop','Klee One':'Klee+One:wght@400;600','Noto Sans TC':'Noto+Sans+TC:wght@400;700;900','Noto Serif TC':'Noto+Serif+TC:wght@400;700','Pacifico':'Pacifico','Playfair Display':'Playfair+Display:ital,wght@0,400..900;1,400..900','Space Grotesk':'Space+Grotesk:wght@400;700','Syne':'Syne:wght@700;800','Zen Kaku Gothic New':'Zen+Kaku+Gothic+New:wght@400;700','Zen Old Mincho':'Zen+Old+Mincho:wght@400;700'};
+const fontsLoaded=new Set();
+function famsOf(key){const f=FONTS[key]||FONTS.sans;return f.css.split(',').map(x=>x.trim().replace(/^'|'$/g,'')).filter(x=>GF[x])}
+function ensureFonts(items){
+ let want;
+ if(Array.isArray(items)){want=new Set();items.forEach(it=>(it.layers||[]).forEach(L=>{if(L.type==='text')famsOf(L.font).forEach(x=>want.add(x))}))}
+ else want=new Set(Object.keys(GF));
+ const need=[...want].filter(x=>!fontsLoaded.has(x));if(!need.length)return;
+ need.forEach(x=>fontsLoaded.add(x));
+ const l=document.createElement('link');l.rel='stylesheet';
+ l.href='https://fonts.googleapis.com/css2?'+need.map(x=>'family='+GF[x]).join('&')+'&display=swap';
  document.head.appendChild(l)}
 
 /* ---------- saving format: compact, lossless ---------- */
@@ -5060,7 +5071,7 @@ function layerHTML(L,i,resolve,cropId){
   const box=`left:${L.x}%;top:${L.y}%;width:${isV?'auto':L.w+'%'};${L.type!=='text'?`height:${L.h}%;`:isV?`height:${L.w}cqw;`:''}transform:translate(-50%,-50%) rotate(${L.rot||0}deg);z-index:${i+1}`;
   if(L.type==='photo'){
     const pol=L.frame==='polaroid',sh=pol?'rect':L.shape,src=resolve(L.src);
-    const im=src?`<img src="${esc(src)}" alt="" draggable="false" style="transform:translate(${L.px}%,${L.py}%) scale(${L.z})">`:'';
+    const im=src?`<img loading="lazy" decoding="async" src="${esc(src)}" alt="" draggable="false" style="transform:translate(${L.px}%,${L.py}%) scale(${L.z})">`:'';
     const cls=L.frame==='white'&&!pol?' fr':L.frame==='line'?' ln':'';
     return `<div class="pml photo${pol?' pol':''}" data-id="${L.id}" style="${box}"><div class="pmphw">${cropId===L.id&&src?`<div class="pmghost">${im}</div>`:''}<div class="pmph pmsh-${esc(sh)}${cls}" style="filter:${FILTERS[L.filter]||'none'}">${im}</div></div></div>`;
   }
@@ -5109,7 +5120,7 @@ const newVideoPiece=(src,ar)=>({kind:'video',id:uid(),src,ar:Number(ar)||16/9,la
 /* ---------- a finished post: plays piece by piece through the site's movie player ---------- */
 function pieceMs(speed){return ({3500:6000,2200:4500,1300:3000})[Number(speed)]||4500}
 function renderCard(item,opts,photoSrc){
-  const items=read(item.effect);if(!items)return null;ensureFonts();
+  const items=read(item.effect);if(!items)return null;ensureFonts(items);
   const ph=item.photos||[];const resolve=(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)};
   const shown=items.filter(it=>it.kind==='page'||ph[it.src]);
   const allL=shown.length&&shown.every(it=>it.kind==='video'?arOf(it)>=1:it.o==='l');
@@ -5119,10 +5130,10 @@ function renderCard(item,opts,photoSrc){
   const many=shown.length>1||shown.some(it=>it.kind==='video');
   return `<article class="postcard pmv-card" data-post-id="${esc(item.id||'preview')}"><div class="media-stage pmv-stage" data-movie="1" data-speed="${pieceMs(item.speed)}" style="--pmv-ar:${allL?1.5:.8}">${slides||'<div class="pmv-empty">＋</div>'}<div class="gif-corner-pills">${many?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}${shown.some(it=>it.kind==='video')?'<button type="button" class="gif-mini-btn pmv-fsbtn" data-pmfs aria-label="Full screen">⛶</button>':''}</div><div class="gif-dots">${shown.length>1?shown.map((_,i)=>`<span class="gif-dot${i?'':' on'}"></span>`).join(''):''}</div></div>${item.question?`<div class="pmv-foot"><div class="op-question pmv-q">${esc(item.question)}</div></div>`:''}<div class="pmv-sig"><span>${esc(author.name||'')}</span><span>${esc(school)}</span></div></article>`;
 }
-function cover(item,photoSrc){const items=read(item.effect);const ph=item.photos||[];const pg=items&&(items.find(it=>it.kind==='page')||items.find(it=>it.kind==='video'&&ph[it.src]));if(!pg)return '';return pageBox(pg,(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)})}
+function cover(item,photoSrc){const items=read(item.effect);if(items)ensureFonts(items);const ph=item.photos||[];const pg=items&&(items.find(it=>it.kind==='page')||items.find(it=>it.kind==='video'&&ph[it.src]));if(!pg)return '';return pageBox(pg,(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)})}
 /* film reel: one frame per piece */
 function reelFrames(item,photoSrc){
-  const items=read(item.effect);if(!items)return null;const ph=item.photos||[];const resolve=(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)};
+  const items=read(item.effect);if(!items)return null;ensureFonts(items);const ph=item.photos||[];const resolve=(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)};
   return items.map(it=>{if(it.kind==='video'){return ph[it.src]?{pageHtml:pageBox(it,resolve),src:''}:null}const f=pageIds(it)[0];return {pageHtml:pageBox(it,resolve),src:f!==undefined?resolve(f):''}}).filter(Boolean);
 }
 
@@ -5180,11 +5191,11 @@ const oriChips=v=>['all','p','l'].map(o=>`<button type="button" class="pmd-chip$
 const tcard=(tp,pg,on)=>`<button type="button" class="pmd-tcard${on?' on':''}" data-tpl="${tp.id}"><div class="pmd-tv">${pageBox(pg,purl)}</div><span>${esc(tn(tp))}</span><small>${esc(t('cats')[tp.cat])} · ${esc(tp.o==='l'?t('landscape'):t('portrait'))}</small></button>`;
 function renderPick(){
   const d=S.draft,n=d.length;
-  q('#pmdPicked').innerHTML=d.map((id,i)=>`<div class="pmd-ptile"><img src="${esc(purl(id))}" alt=""><span class="pmd-num">${i+1}</span><button type="button" class="pmd-x" data-rm="${esc(id)}" aria-label="remove">×</button></div>`).join('');
+  q('#pmdPicked').innerHTML=d.map((id,i)=>`<div class="pmd-ptile"><img loading="lazy" decoding="async" src="${esc(purl(id))}" alt=""><span class="pmd-num">${i+1}</span><button type="button" class="pmd-x" data-rm="${esc(id)}" aria-label="remove">×</button></div>`).join('');
   q('#pmdStat').textContent=t('limit',{n:photoCount()});
   const old=ctx.media().filter(m=>!m.isVideo);
   q('#pmdOldBox').style.display=old.length?'':'none';
-  q('#pmdOld').innerHTML=old.map(m=>`<button type="button" class="pmd-ptile prev${d.includes(m.mid)?' on':''}" data-old="${esc(m.mid)}"><img src="${esc(purl(m.mid))}" alt=""></button>`).join('');
+  q('#pmdOld').innerHTML=old.map(m=>`<button type="button" class="pmd-ptile prev${d.includes(m.mid)?' on':''}" data-old="${esc(m.mid)}"><img loading="lazy" decoding="async" src="${esc(purl(m.mid))}" alt=""></button>`).join('');
   const ok=n>=1&&n<=MAXPER;
   q('#pmdTplHead').textContent=n>MAXPER?t('pickOver'):n?t('tplFor',{n}):t('pickEmpty');
   q('#pmdOri').innerHTML=ok?oriChips(S.ori):'';
@@ -5207,7 +5218,7 @@ function renderPage(){const pg=S.pg;if(!pg)return;const el=q('#pmdPage'),pw=q('#
 function ensureVid(pg){
   let v=q('#pmdVid');if(v&&v.dataset.src===String(pg.src))return;v?.remove();
   const info=ctx.resolve(pg.src,true)||{};v=document.createElement('video');v.id='pmdVid';v.dataset.src=String(pg.src);v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');
-  if(info.url)v.src=info.url;else if(info.fileId){v.dataset.driveVideo=info.fileId;window.PalDesign?.resolveVideo?.(v)}
+  if(info.url)v.src=info.url;else if(info.fileId){v.dataset.driveVideo=info.fileId;window.PalDesign?.resolveVideo?.(v,true)}
   v.onloadedmetadata=()=>{const r=v.videoWidth/v.videoHeight;if(r&&S.pg===pg&&Math.abs((Number(pg.ar)||0)-r)>.01){pg.ar=+r.toFixed(4);renderPage();ctx.onChange()}v.play()?.catch(()=>{})};
   q('#pmdPw').insertBefore(v,q('#pmdPage'));
 }
@@ -5773,7 +5784,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/11 · header fix'
+  BUILD_TIME: '2026/12/11 · faster login'
 };
 
 </script>
@@ -8308,11 +8319,13 @@ window.createDemoState = function () {
     };
   }
 
-  function photoSrc(photo) {
+  function photoSrc(photo, w) {
     if (!photo) return '';
     if (photo.url) return photo.url;
     if (photo.fileId) {
-      return `https://drive.google.com/thumbnail?id=${encodeURIComponent(photo.fileId)}&sz=w1400`;
+      // 速度：小格子用小圖（w 例如 480），一般和放大用 1400
+      const size = Number(w) > 0 ? Number(w) : 1400;
+      return `https://drive.google.com/thumbnail?id=${encodeURIComponent(photo.fileId)}&sz=w${size}`;
     }
     return '';
   }
@@ -9370,6 +9383,11 @@ window.createDemoState = function () {
   const DEMO_KEY = 'onlinepal_demo_v2';
   const AUTH_KEY = 'onlinepal_auth_v2';
   const LANG_KEY = 'onlinepal_lang_v1';
+  // 速度：記住上一次的內容，下次打開先立刻顯示，再在背景更新
+  const CACHE_KEY = 'onlinepal_cache_v1';
+  const PUB_CACHE_KEY = 'onlinepal_pub_cache_v1';
+  function readCache(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (_) { return null; } }
+  function writeCache(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) { try { localStorage.removeItem(key); } catch (__) {} } }
 
   const esc = (s) => String(s ?? '')
     .replaceAll('&', '&amp;')
@@ -10058,6 +10076,7 @@ window.createDemoState = function () {
       const res = await apiCall('bootstrap');
       if (res && res.state) {
         state = res.state;
+        if (!sandboxMode && me && me.id) writeCache(CACHE_KEY, { uid: me.id, state });
         if (sandboxMode && realTeacherAuth) {
           const mappedId = sandboxRole === 'teacher'
             ? realTeacherAuth.id
@@ -10336,7 +10355,7 @@ window.createDemoState = function () {
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
       .forEach((item) => {
         if (item.photos?.[0] && diaryPhotos.length < 4) {
-          diaryPhotos.push(window.Studio.photoSrc(item.photos[0]));
+          diaryPhotos.push(window.Studio.photoSrc(item.photos[0], 480));
         }
       });
 
@@ -10347,7 +10366,7 @@ window.createDemoState = function () {
     // 友伴信札狀態（自動拆信箱：第 1 輪現已開放！）
     const relayPosts = (state.posts || []).filter((p) => p.kind === 'relay' && canStudentViewRelayPost(p))
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    const relayThumbs = relayPosts.slice(0, 2).map((p) => p.photos?.[0] ? window.Studio.photoSrc(p.photos[0]) : '').filter(Boolean);
+    const relayThumbs = relayPosts.slice(0, 2).map((p) => p.photos?.[0] ? window.Studio.photoSrc(p.photos[0], 480) : '').filter(Boolean);
     const activeRoundNum = getActiveRoundNumber();
 
     let relaySummary = t('autoRelayOpenTitle');
@@ -10392,10 +10411,10 @@ window.createDemoState = function () {
           <div class="featured-strip">
             ${featured.map((p) => {
               const u = getUser(p.userId);
-              const img = p.photos?.[0] ? window.Studio.photoSrc(p.photos[0]) : '';
+              const img = p.photos?.[0] ? window.Studio.photoSrc(p.photos[0], 480) : '';
               return `
                 <div class="feat-mini">
-                  <div class="feat-mini-img">${img ? `<img src="${esc(img)}" alt="">` : ''}</div>
+                  <div class="feat-mini-img">${img ? `<img loading="lazy" decoding="async" src="${esc(img)}" alt="">` : ''}</div>
                   <div class="feat-mini-cap">★ ${esc(displayName(u))} · ${esc((p.comment || '').slice(0, 26))}</div>
                 </div>
               `;
@@ -10417,7 +10436,7 @@ window.createDemoState = function () {
 
           <div class="film-preview-bar">
             ${[0, 1, 2, 3].map((i) => `
-              <div class="fp-cell">${diaryPhotos[i] ? `<img src="${esc(diaryPhotos[i])}" alt="">` : ''}</div>
+              <div class="fp-cell">${diaryPhotos[i] ? `<img loading="lazy" decoding="async" src="${esc(diaryPhotos[i])}" alt="">` : ''}</div>
             `).join('')}
           </div>
 
@@ -10451,7 +10470,7 @@ window.createDemoState = function () {
             <div class="relay-mini-pair">
               ${[0, 1].map((i) => {
                 if (relayThumbs[i]) {
-                  return `<div class="relay-mini-photo"><img src="${esc(relayThumbs[i])}" alt=""></div>`;
+                  return `<div class="relay-mini-photo"><img loading="lazy" decoding="async" src="${esc(relayThumbs[i])}" alt=""></div>`;
                 }
                 const flag = i === 0 ? '🇯🇵' : '🇹🇼';
                 const topTxt = i === 0 ? t('relayCardSlot1Top') : t('relayCardSlot2Top');
@@ -10813,7 +10832,7 @@ window.createDemoState = function () {
                     ? (f.fileId && !f.src.startsWith('data:')
                       ? `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(f.fileId)}/preview" allow="autoplay" style="width:100%;height:100%;border:0"></iframe>`
                       : `<video src="${esc(f.src)}" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:cover"></video>`)
-                    : `<img src="${esc(f.src)}" alt="">`}
+                    : `<img loading="lazy" decoding="async" src="${esc(f.src)}" alt="">`}
                 </div>
                 <div class="reel-frame-text">
                   ${f.caption ? `<div class="reel-frame-cap">${esc(f.caption)}</div>` : ''}
@@ -10934,7 +10953,7 @@ window.createDemoState = function () {
             return `
               <button type="button" class="member-avatar-tile ${isCur ? 'active-member' : ''}" data-action="open-member" data-uid="${esc(m.id)}">
                 <span class="member-avatar-ring">
-                  <span class="member-avatar-img">${mImg ? `<img src="${esc(mImg)}" alt="">` : esc(mInit)}</span>
+                  <span class="member-avatar-img">${mImg ? `<img loading="lazy" decoding="async" src="${esc(mImg)}" alt="">` : esc(mInit)}</span>
                   ${isSt ? `<span class="member-avatar-dot is-stamped">✓</span>` : ''}
                 </span>
                 <span class="member-avatar-name">${esc(mName)}</span>
@@ -11083,7 +11102,7 @@ window.createDemoState = function () {
                 <button type="button" class="roster-person-cell ${claimed ? '' : 'unclaimed'} ${unseenCount > 0 ? 'has-unseen' : ''}" data-action="open-member" data-uid="${esc(u.id)}">
                   <span class="member-avatar-ring">
                     <span class="member-avatar-img">
-                      ${coverImg ? `<img src="${esc(coverImg)}" alt="">` : esc(shortInit)}
+                      ${coverImg ? `<img loading="lazy" decoding="async" src="${esc(coverImg)}" alt="">` : esc(shortInit)}
                     </span>
                     ${unseenCount > 0 ? `<span class="member-avatar-dot">${unseenCount}</span>` : ''}
                     ${stamped ? `<span class="member-avatar-dot is-stamped">✓</span>` : ''}
@@ -12480,7 +12499,7 @@ window.createDemoState = function () {
         <div class="studio-stage-row">
           <div class="studio-live-stage">
             <div id="studioPreviewBox"></div>
-            <div class="op-photo-strip">${d.photos.map((p,i)=>`<button type="button" class="op-photo-select ${i===(design.editPhoto||0)?'on':''}" data-design-photo="${i}" aria-label="${esc(dt('editPhotoAria',{n:i+1}))}">${window.Studio.isVideoItem(p)?'<span>▶</span>':`<img src="${esc(window.Studio.photoSrc(p))}" alt="">`}<span>${i+1}</span><small>${esc(dt('shapes')[window.PalDesign.photoStyle(design,i).shape])}</small></button>`).join('')}</div>
+            <div class="op-photo-strip">${d.photos.map((p,i)=>`<button type="button" class="op-photo-select ${i===(design.editPhoto||0)?'on':''}" data-design-photo="${i}" aria-label="${esc(dt('editPhotoAria',{n:i+1}))}">${window.Studio.isVideoItem(p)?'<span>▶</span>':`<img loading="lazy" decoding="async" src="${esc(window.Studio.photoSrc(p))}" alt="">`}<span>${i+1}</span><small>${esc(dt('shapes')[window.PalDesign.photoStyle(design,i).shape])}</small></button>`).join('')}</div>
             <div class="op-quickbar">${pick('template',esc(dt('thisTemplate')),dt('templates'))}${pick('shape',esc(dt('thisShape')),dt('shapes'))}${pick('font',esc(dt('font')),dt('fonts'))}<label>${esc(dt('fontSize'))}<input type="number" min="12" max="120" value="${textStyle.size}" data-design-key="size" style="width:65px"></label><button type="button" class="btn-chip" data-center-text>${esc(dt('centerText'))}</button></div>
             <p class="op-editor-note">${esc(dt(d.mode==='intro'?'introNote':'dailyNote'))} ${esc(dt('editorHelp'))}</p>
             ${!d.photos.length ? `
@@ -12703,7 +12722,7 @@ window.createDemoState = function () {
       </div>`;
 
     openModal(html);
-    $('modalBody').querySelectorAll('.pms-tv video[data-drive-video]').forEach((v) => window.PalDesign.resolveVideo(v));
+    $('modalBody').querySelectorAll('.pms-tv video[data-drive-video]').forEach((v) => window.PalDesign.resolveVideo(v, true));
     renderStudioPreview();
     bindStudioEvents();
     bindMagEvents();
@@ -12829,7 +12848,7 @@ window.createDemoState = function () {
         <div class="tray-img-wrap">
           ${window.Studio.isVideoItem(p)
             ? `<video src="${esc(window.Studio.photoSrc(p))}" muted playsinline style="width:100%;height:100%;object-fit:cover"></video>`
-            : `<img src="${esc(window.Studio.photoSrc(p))}" alt="">`}
+            : `<img loading="lazy" decoding="async" src="${esc(window.Studio.photoSrc(p))}" alt="">`}
           <span class="tray-idx">${window.Studio.isVideoItem(p) ? '▶' : (i + 1)}</span>
           <div class="tray-acts">
             ${i > 0 ? `<button type="button" data-tray-move="${i}" data-dir="-1">←</button>` : ''}
@@ -13408,7 +13427,7 @@ window.createDemoState = function () {
 
     const author = getDisplayUser(item.userId);
     const flag = author.team === 'JP' ? '🇯🇵' : '🇹🇼';
-    const thumb = item.photos?.[0] ? window.Studio.photoSrc(item.photos[0]) : '';
+    const thumb = item.photos?.[0] ? window.Studio.photoSrc(item.photos[0], 320) : '';
     const itemComments = (state.comments || []).filter((c) => c.targetId === targetId);
     const itemStamps = (state.stamps || []).filter((s) => s.targetId === targetId);
     const stampDefs = window.I18N[lang]?.stamps || window.I18N.zh.stamps;
@@ -13473,7 +13492,7 @@ window.createDemoState = function () {
         </div>
 
         <div class="cm-post-ref">
-          ${thumb ? `<div class="cm-post-thumb"><img src="${esc(thumb)}" alt=""></div>` : ''}
+          ${thumb ? `<div class="cm-post-thumb"><img loading="lazy" decoding="async" src="${esc(thumb)}" alt=""></div>` : ''}
           <div style="min-width:0;flex:1">
             <div style="font-weight:800;font-size:13.5px">${flag} ${esc(author.name)}</div>
             <div style="font-size:12.5px;color:var(--ink-soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.comment || item.photos?.find((p) => p.caption)?.caption || '')}</div>
@@ -13542,12 +13561,12 @@ window.createDemoState = function () {
     const authorName = displayName(author);
     const dt = p.createdAt ? new Date(p.createdAt).toLocaleString() : '';
     const snippet = p.comment || p.photos?.find((x) => x.caption)?.caption || '';
-    const thumb = p.photos?.[0] ? window.Studio.photoSrc(p.photos[0]) : '';
+    const thumb = p.photos?.[0] ? window.Studio.photoSrc(p.photos[0], 320) : '';
     const openedRelayWarn = (p.kind === 'relay' && isRelayPostOpenedByPartner(p));
 
     const previewCardHtml = `
       <div class="cm-post-ref" style="margin-bottom:14px">
-        ${thumb ? `<div class="cm-post-thumb"><img src="${esc(thumb)}" alt=""></div>` : ''}
+        ${thumb ? `<div class="cm-post-thumb"><img loading="lazy" decoding="async" src="${esc(thumb)}" alt=""></div>` : ''}
         <div style="min-width:0;flex:1">
           <div style="font-weight:800;font-size:13.5px">${esc(authorName)} · <small style="color:var(--muted)">${esc(dt)}</small></div>
           <div style="font-size:12.5px;color:var(--ink-soft);margin-top:3px">${esc(snippet.slice(0, 110))}${snippet.length > 110 ? '…' : ''}</div>
@@ -13764,7 +13783,16 @@ window.createDemoState = function () {
         if (j.error) throw new Error(j.error);
         me = { ...j.user, pin };
         localStorage.setItem(AUTH_KEY, JSON.stringify({ id: me.id, pin }));
-        await syncFromServer(true);
+        if (j.state && Array.isArray(j.state.users)) {
+          // 新版 Code.gs：登入時已帶回全部內容，不用再問第二次
+          state = j.state;
+          const fresh = getUser(me.id);
+          if (fresh) me = { ...fresh, pin };
+          writeCache(CACHE_KEY, { uid: me.id, state });
+        } else {
+          // 舊版 Code.gs：照舊再抓一次
+          await syncFromServer(true);
+        }
       } catch (e) {
         $('loginErr').textContent = /LOCKED/.test(String(e && e.message)) ? t('loginLocked') : t('loginWrongPin');
         setLoading(false);
@@ -14341,26 +14369,82 @@ window.createDemoState = function () {
 
     if (LIVE) {
       const savedAuth = (() => { try { return JSON.parse(localStorage.getItem(AUTH_KEY)); } catch (_) { return null; } })();
-      setLoading(true, 'Connecting…');
+      const hasAuth = !!(savedAuth && savedAuth.id && savedAuth.pin);
+      const isAuthErr = (e) => /Unauthorized|驗證|PIN|LOCKED/i.test(String(e && e.message));
+
+      // ① 已登入過、而且有上次的內容 → 立刻顯示上次的畫面，背景再悄悄更新
+      const cached = hasAuth ? readCache(CACHE_KEY) : null;
+      if (cached && cached.uid === savedAuth.id && cached.state && Array.isArray(cached.state.users)) {
+        state = cached.state;
+        const found = getUser(savedAuth.id);
+        if (found) {
+          me = { ...found, pin: savedAuth.pin };
+          renderAll();
+          const sessKey = 'onlinepal_briefed_' + me.id;
+          const before = JSON.stringify(state);
+          syncFromServer(true).then(() => {
+            const fresh = getUser(savedAuth.id);
+            if (!fresh) throw new Error('Unauthorized');
+            me = { ...fresh, pin: savedAuth.pin };
+            if (JSON.stringify(state) !== before) {
+              applyStaticI18n();
+              updateHeaderUser();
+              renderAllKeepingModal();
+            }
+            if (!sessionStorage.getItem(sessKey)) {
+              try { sessionStorage.setItem(sessKey, '1'); } catch (_) {}
+              openBriefingModal();
+            }
+          }).catch((e) => {
+            if (isAuthErr(e)) {
+              // 密碼已更新或舊登入失效 → 清掉記憶，回到登入視窗
+              localStorage.removeItem(AUTH_KEY);
+              localStorage.removeItem(CACHE_KEY);
+              location.reload();
+            } else {
+              toast('⚠️ 目前連不上 Google，先顯示上次的內容 / Offline — showing saved copy', 4000);
+            }
+          });
+          return;
+        }
+      }
+
+      // 沒有登入過：如果有上次的名單，先畫出頁面（登入視窗會等名單更新後才出現）
+      const pubCached = !hasAuth ? readCache(PUB_CACHE_KEY) : null;
+      const showedPub = !!(pubCached && Array.isArray(pubCached.users));
+      if (showedPub) { state = pubCached; renderAll(); }
+      else setLoading(true, 'Connecting…');
       try {
-        const res = await fetch(window.APP_CONFIG.API_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'publicRoster' })
-        });
-        const j = await res.json();
-        if (j.error) throw new Error(j.error);
-        state = j.state;
-        if (savedAuth && savedAuth.id && savedAuth.pin) {
+        let done = false;
+        // ② 已登入過 → 不先問名單，直接拿全部內容（少等一次 Google）
+        if (hasAuth) {
           try {
             me = { id: savedAuth.id, pin: savedAuth.pin };
+            state = state || { users: [] };
             await syncFromServer(true);
             const found = getUser(savedAuth.id);
             me = found ? { ...found, pin: savedAuth.pin } : null;
-          } catch (_) {
-            // 密碼已更新或舊登入失效 → 自動清除瀏覽器記憶，直接跳回乾淨的登入視窗！
-            localStorage.removeItem(AUTH_KEY);
+            done = !!me;
+          } catch (e2) {
             me = null;
+            if (isAuthErr(e2)) {
+              // 密碼已更新或舊登入失效 → 自動清除瀏覽器記憶，直接跳回乾淨的登入視窗！
+              localStorage.removeItem(AUTH_KEY);
+              localStorage.removeItem(CACHE_KEY);
+            } else {
+              throw e2;
+            }
           }
+        }
+        if (!done) {
+          const res = await fetch(window.APP_CONFIG.API_URL, {
+            method: 'POST',
+            body: JSON.stringify({ action: 'publicRoster' })
+          });
+          const j = await res.json();
+          if (j.error) throw new Error(j.error);
+          state = j.state;
+          writeCache(PUB_CACHE_KEY, j.state);
         }
       } catch (e) {
         setLoading(false);
