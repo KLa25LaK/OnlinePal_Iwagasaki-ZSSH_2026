@@ -4344,6 +4344,32 @@ body.is-sandbox .roster-row-6x1 {
 @media(prefers-reduced-motion:reduce){.rl-art.rl-in{animation:none}.rl-top{transition:none}}
 </style>
 <script>
+/* 郵戳：名字、日期、學校，蓋在每一張完成的明信片／照片／影片上 */
+window.PalStamp = (() => {
+  let n = 0;
+  const e = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return (name, team, date) => {
+    const id = 'pst' + (++n) + Math.random().toString(36).slice(2, 6);
+    const jp = team === 'JP';
+    const d = date ? new Date(date) : new Date();
+    const ds = isNaN(d) ? '' : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    const nm = String(name || '').trim() || '—';
+    const fs = /[^\x00-\x7f]/.test(nm) && nm.length <= 6 ? 16 : nm.length > 16 ? 8.5 : nm.length > 10 ? 10 : 12;
+    const school = jp ? 'IWAGASAKI HIGH · JAPAN' : 'ZSSH · KEELUNG · TAIWAN';
+    const waves = [34, 48, 62, 76, 90].map((y) => `<path d="M2 ${y} q9 -7 18 0 t18 0 t18 0 t18 0" />`).join('');
+    return `<div class="pal-stamp${jp ? ' jp' : ''}" aria-label="postmark ${e(nm)} ${e(ds)}"><svg viewBox="0 0 200 124" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">${waves}</g>
+      <circle cx="138" cy="62" r="57" fill="none" stroke="currentColor" stroke-width="3.6"/>
+      <circle cx="138" cy="62" r="41" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <defs><path id="${id}t" d="M89 62 A49 49 0 0 1 187 62"/><path id="${id}b" d="M85 62 A53 53 0 0 0 191 62"/></defs>
+      <text font-family="Archivo Black, Noto Sans TC, sans-serif" font-size="${fs}" fill="currentColor" letter-spacing="1"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">${e(nm)}</textPath></text>
+      <text font-family="DM Mono, monospace" font-size="8.6" font-weight="700" fill="currentColor" letter-spacing="1"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${e(school)}</textPath></text>
+      <text x="138" y="52" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" font-weight="700" fill="currentColor" letter-spacing="2">ONLINE PAL</text>
+      <text x="138" y="71" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="15" fill="currentColor">${e(ds)}</text>
+      <text x="138" y="85" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" font-weight="700" fill="currentColor" letter-spacing="2">${jp ? 'JP ✈ TW' : 'TW ✈ JP'}</text>
+    </svg></div>`;
+  };
+})();
 window.PalDesign = {
  templates:{quiet:'Quiet Days · 典雅書頁',hello:'Hello! · 可愛手帳',cafe:'Café Break · 咖啡剪貼',sea:'By the Sea · 海岸微風',city:'City Lines · 黑白建築',tea:'Tea Time · 和風茶帖',dusk:'After Dusk · 暮色花園',sport:'Off We Go · 活力海報',street:'Old Streets · 台灣花磚',ballet:'A Soft Pause · 柔光舞步'},
  defaults:{template:'quiet',font:'serif',size:28,align:'center',direction:'horizontal',shape:'original',mode:'backdrop',opacity:100,transition:'fade',textX:50,textY:55,textWidth:72,panel:20,color:'#ffffff',grouped:false,groups:[],assignments:[],framing:[],photoStyles:[],editPhoto:0},
@@ -4363,7 +4389,7 @@ window.PalDesign = {
  resolveVideo(video,now){const id=video.dataset.driveVideo;if(!id||!window.AppUI?.fetchDriveMedia)return;if(!now&&window.IntersectionObserver){if(video.dataset.vwait)return;video.dataset.vwait='1';if(!this.videoIO)this.videoIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){this.videoIO.unobserve(e.target);this.resolveVideo(e.target,true)}}),{rootMargin:'300px'});this.videoIO.observe(video);return}let pending=this.videoCache.get(id);if(!pending){pending=window.AppUI.fetchDriveMedia([id]).then(map=>map[id]||'');this.videoCache.set(id,pending);}pending.then(src=>{if(src&&document.body.contains(video)){video.src=src;if(video.closest('.slide-layer')?.classList.contains('active'))video.play()?.catch(()=>{});}}).catch(()=>this.videoCache.delete(id));},
  textFor(item,d,index){if(d.grouped){const group=(d.groups||[]).find(g=>g.id===(d.assignments||[])[index]);return {text:group?.text||'',style:{...d,...group?.style},id:group?.id||''}}return {text:String(item.comment||'').trim()?item.comment:(item.photos?.[index]?.caption||''),style:d,id:String(item.comment||'').trim()?'shared':String(index)}},
  applyText(card,payload){const copy=card.querySelector('.op-copy');if(!copy)return;const d=payload.style||this.defaults;const message=copy.querySelector('.op-message');if(message&&message.textContent!==payload.text)message.textContent=payload.text;copy.dataset.textGroup=payload.id;copy.style.setProperty('--op-font',this.fonts[d.font]||this.fonts.serif);copy.style.setProperty('--op-size',this.clamp(d.size,12,120,28)+'px');copy.style.setProperty('--op-size-number',this.clamp(d.size,12,120,28));copy.style.setProperty('--op-align',['left','center','right'].includes(d.align)?d.align:'center');copy.style.setProperty('--op-text-color',/^#[a-f\d]{6}$/i.test(d.color)?d.color:'#ffffff');copy.style.setProperty('--op-panel',this.clamp(d.panel,0,95,20)/100);copy.style.left=this.clamp(d.textX,5,95,50)+'%';copy.style.top=this.clamp(d.textY,5,95,55)+'%';copy.style.width=this.clamp(d.textWidth,20,95,72)+'%';copy.classList.toggle('vertical-text',d.direction==='vertical')},
- render(item,opts,photoSrc,esc){const d=this.read(item.effect);const safe=(key,values,fallback)=>values.includes(d[key])?d[key]:fallback;const template=safe('template',Object.keys(this.templates),'quiet');const shape=safe('shape',['original','round','circle','arch','torn','wave'],'original');const tr=safe('transition',['fade','slide','zoom','wipe','mixed'],'fade');const mode=safe('mode',['split','backdrop'],'backdrop');const author=opts.getUser?.(item.userId)||{name:item.userId};const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';const photos=(item.photos||[]).slice(0,10);const firstStyle=this.photoStyle(d,0);const initial=this.textFor(item,d,0);const td=initial.style;const sz=this.clamp(td.size,12,120,28);const media=photos.map((p,i)=>{const frame=d.framing?.[i]||{};const payload=this.textFor(item,d,i);const photoDesign=this.photoStyle(d,i);const attrs=`style="object-position:${this.clamp(frame.x,0,100,50)}% ${this.clamp(frame.y,0,100,50)}%;transform:translate(${(50-this.clamp(frame.x,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%,${(50-this.clamp(frame.y,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%) scale(${this.clamp(frame.zoom,1,3,1)})"`;let element;if(p.mediaType==='video'||String(p.mime||'').startsWith('video/')){element=p.fileId&&!p.url?`<video data-drive-video="${esc(p.fileId)}" muted autoplay loop playsinline ${attrs}></video>`:`<video src="${esc(photoSrc(p))}" muted autoplay loop playsinline ${attrs}></video>`}else element=`<img loading="lazy" decoding="async" src="${esc(photoSrc(p))}" alt="Photo ${i+1}" draggable="false" ${attrs}>`;return `<div class="slide-layer ${i===0?'active':''}" data-design-text="${esc(JSON.stringify(payload))}" data-photo-design="${esc(JSON.stringify(photoDesign))}"><div class="op-photo-window window-${photoDesign.shape}" style="${esc(this.maskStyle(photoDesign.shape))}">${element}</div></div>`}).join('');return `<article class="postcard op-design op-v2 op-v3 tpl-${firstStyle.template} mode-${mode} transition-${tr}" data-post-id="${esc(item.id||'preview')}" style="--op-photo-opacity:${this.clamp(firstStyle.opacity,15,100,100)/100}"><div class="op-canvas"><div class="media-col"><div class="media-stage" data-movie="1" data-speed="${this.clamp(item.speed,1300,15000,3500)}" data-design-transition="${tr}">${media}${!photos.length?'<div class="op-empty">＋ 加入你的照片</div>':''}<div class="gif-corner-pills">${photos.length>1||photos.some(p=>p.mediaType==='video'||String(p.mime||'').startsWith('video/'))?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}</div><div class="gif-dots">${photos.length>1?photos.map((_,i)=>`<span class="gif-dot ${i===0?'on':''}"></span>`).join(''):''}</div></div></div><div class="op-copy ${td.direction==='vertical'?'vertical-text':''}" data-text-group="${esc(initial.id)}" style="--op-font:${esc(this.fonts[td.font]||this.fonts.serif)};--op-size:${sz}px;--op-size-number:${sz};--op-align:${['left','center','right'].includes(td.align)?td.align:'center'};--op-text-color:${/^#[a-f\d]{6}$/i.test(td.color)?td.color:'#ffffff'};--op-panel:${this.clamp(td.panel,0,95,20)/100};left:${this.clamp(td.textX,5,95,50)}%;top:${this.clamp(td.textY,5,95,55)}%;width:${this.clamp(td.textWidth,20,95,72)}%"><p class="op-message">${esc(initial.text)}</p>${item.question?`<div class="op-question">${esc(item.question)}</div>`:''}</div><div class="op-signature"><span>${esc(author.name||'Your name')}</span><span>${esc(school)}</span></div><div class="op-editorial" aria-hidden="true">${esc(this.templates[firstStyle.template].split(' · ')[0])}</div></div></article>`}
+ render(item,opts,photoSrc,esc){const d=this.read(item.effect);const safe=(key,values,fallback)=>values.includes(d[key])?d[key]:fallback;const template=safe('template',Object.keys(this.templates),'quiet');const shape=safe('shape',['original','round','circle','arch','torn','wave'],'original');const tr=safe('transition',['fade','slide','zoom','wipe','mixed'],'fade');const mode=safe('mode',['split','backdrop'],'backdrop');const author=opts.getUser?.(item.userId)||{name:item.userId};const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';const photos=(item.photos||[]).slice(0,10);const firstStyle=this.photoStyle(d,0);const initial=this.textFor(item,d,0);const td=initial.style;const sz=this.clamp(td.size,12,120,28);const media=photos.map((p,i)=>{const frame=d.framing?.[i]||{};const payload=this.textFor(item,d,i);const photoDesign=this.photoStyle(d,i);const attrs=`style="object-position:${this.clamp(frame.x,0,100,50)}% ${this.clamp(frame.y,0,100,50)}%;transform:translate(${(50-this.clamp(frame.x,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%,${(50-this.clamp(frame.y,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%) scale(${this.clamp(frame.zoom,1,3,1)})"`;let element;if(p.mediaType==='video'||String(p.mime||'').startsWith('video/')){element=p.fileId&&!p.url?`<video data-drive-video="${esc(p.fileId)}" muted autoplay loop playsinline ${attrs}></video>`:`<video src="${esc(photoSrc(p))}" muted autoplay loop playsinline ${attrs}></video>`}else element=`<img loading="lazy" decoding="async" src="${esc(photoSrc(p))}" alt="Photo ${i+1}" draggable="false" ${attrs}>`;return `<div class="slide-layer ${i===0?'active':''}" data-design-text="${esc(JSON.stringify(payload))}" data-photo-design="${esc(JSON.stringify(photoDesign))}"><div class="op-photo-window window-${photoDesign.shape}" style="${esc(this.maskStyle(photoDesign.shape))}">${element}</div></div>`}).join('');return `<article class="postcard op-design op-v2 op-v3 tpl-${firstStyle.template} mode-${mode} transition-${tr}" data-post-id="${esc(item.id||'preview')}" style="--op-photo-opacity:${this.clamp(firstStyle.opacity,15,100,100)/100}"><div class="op-canvas"><div class="media-col"><div class="media-stage" data-movie="1" data-speed="${this.clamp(item.speed,1300,15000,3500)}" data-design-transition="${tr}">${media}${!photos.length?'<div class="op-empty">＋ 加入你的照片</div>':''}${photos.length&&window.PalStamp?window.PalStamp(author.name,author.team,item.createdAt):''}<div class="gif-corner-pills">${photos.length>1||photos.some(p=>p.mediaType==='video'||String(p.mime||'').startsWith('video/'))?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}</div><div class="gif-dots">${photos.length>1?photos.map((_,i)=>`<span class="gif-dot ${i===0?'on':''}"></span>`).join(''):''}</div></div></div><div class="op-copy ${td.direction==='vertical'?'vertical-text':''}" data-text-group="${esc(initial.id)}" style="--op-font:${esc(this.fonts[td.font]||this.fonts.serif)};--op-size:${sz}px;--op-size-number:${sz};--op-align:${['left','center','right'].includes(td.align)?td.align:'center'};--op-text-color:${/^#[a-f\d]{6}$/i.test(td.color)?td.color:'#ffffff'};--op-panel:${this.clamp(td.panel,0,95,20)/100};left:${this.clamp(td.textX,5,95,50)}%;top:${this.clamp(td.textY,5,95,55)}%;width:${this.clamp(td.textWidth,20,95,72)}%"><p class="op-message">${esc(initial.text)}</p>${item.question?`<div class="op-question">${esc(item.question)}</div>`:''}</div><div class="op-signature"><span>${esc(author.name||'Your name')}</span><span>${esc(school)}</span></div><div class="op-editorial" aria-hidden="true">${esc(this.templates[firstStyle.template].split(' · ')[0])}</div></div></article>`}
 };
 </script>
 <style>
@@ -4567,6 +4593,10 @@ html.pmd-lock,html.pmd-lock body{overflow:hidden}
 .pmd-tabbar{display:none}
 .pmd-val{flex:none;width:46px;text-align:right;font:700 12.5px ui-monospace,Menlo,monospace;color:#fff}
 .pmd-tplbtn,.pmd-galx{display:none}
+.pmd-stagebar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px;min-height:40px}
+.pmd-selbar{display:inline-flex;gap:8px}.pmd-selbar:empty{display:none}
+.pmd-selb{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid #55555c;background:#2a2a30;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.pmd-selb.del{background:#3a1416;border-color:#ff3b30;color:#ffd6d3}
 .pmd-galtop{display:flex;align-items:center;gap:8px}.pmd-galtop h2{flex:1}
 .pmd-palbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;padding:2px 0}
 .pmd-pal{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:99px;border:1px solid var(--d-line);background:var(--d-panel);color:var(--d-mute);font-size:12.5px;font-weight:700;cursor:pointer}
@@ -4600,8 +4630,10 @@ html.pmd-lock,html.pmd-lock body{overflow:hidden}
  #pmDesk[data-v=edit] .pmd-stagecol{position:relative;flex:none;height:42svh;padding:0 10px 4px;box-shadow:0 8px 14px -10px #000}
  .pmd-desk{flex:1;min-height:0;align-items:center;padding:22px 0 2px}
  #pmdPw{width:min(100%,calc((42svh - 84px)*.8))}
+ #pmDesk[data-v=edit] .pmd-stagecol{touch-action:none}
  #pmdPw.l{width:min(100%,calc((42svh - 84px)*1.5))}
- .pmd-tplbtn{display:inline-flex;align-items:center;gap:6px;flex:none;margin:2px auto 0;min-height:38px;padding:0 16px;border-radius:99px;border:1px solid #55555c;background:#2a2a30;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+ .pmd-stagebar{flex:none;margin-top:2px;min-height:38px}
+ .pmd-tplbtn{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:38px;padding:0 16px;border-radius:99px;border:1px solid #55555c;background:#2a2a30;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
  .pmd-tplbtn[hidden]{display:none}
  #pmDesk[data-v=edit] .pmd-insp{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 14px 30px!important}
  .pmd-gal{display:none;position:fixed;left:0;right:0;bottom:0;top:var(--pwb,42svh);z-index:10040;background:#1c1c20;border-top:1px solid #444;border-radius:18px 18px 0 0;box-shadow:0 -14px 40px #000b;overflow:auto;overscroll-behavior:contain;padding:4px 14px 24px!important}
@@ -5133,8 +5165,9 @@ function read(effect){
   const raw=String(effect||'').split('|mag=')[1];if(!raw)return null;
   try{const o=JSON.parse(b64d(raw.split('|')[0]));return (o.i||[]).map(x=>x.v!==undefined?{kind:'video',id:uid(),src:x.v,ar:Number(x.ar)||0,layers:(x.L||[]).map(fat)}:{kind:'page',id:uid(),tpl:x.t,o:x.o==='l'?'l':'p',bg:x.bg||'#ffffff',layers:(x.L||[]).map(fat)})}catch(_){return null}
 }
+const NO_STICKER=['star','heart','badge','barcode','circle','tape'];
 function instantiate(tp,ids,aspect,texts={}){
-  const L=JSON.parse(JSON.stringify(tp.L));
+  const L=JSON.parse(JSON.stringify(tp.L)).filter(l=>!(l.type==='deco'&&NO_STICKER.includes(l.kind)));
   const slots=[...new Set(L.filter(l=>l.type==='photo').map(l=>l.slot))];
   const sa={};slots.forEach(s=>{const l=L.find(x=>x.type==='photo'&&x.slot===s);sa[s]=l.w*AR[tp.o]/l.h});
   const map={};
@@ -5198,9 +5231,10 @@ function decoSVG(L){
 const pageHTML=(pg,resolve,cropId)=>(pg.layers||[]).map((l,i)=>layerHTML(l,i,resolve,cropId)).join('');
 const arOf=pg=>pg.kind==='video'?(Number(pg.ar)||16/9):(AR[pg.o]||.8);
 const vidTag=(v,cls)=>!v?'':v.url?`<video class="${cls}" src="${esc(v.url)}" muted playsinline loop autoplay preload="metadata"></video>`:v.fileId?`<video class="${cls}" data-drive-video="${esc(v.fileId)}" muted playsinline loop autoplay></video>`:'';
-const pageBox=(pg,resolve,extra='')=>pg.kind==='video'
- ?`<div class="pmg pmvid${extra}" style="aspect-ratio:${arOf(pg)};--ar:${arOf(pg)}">${vidTag(resolve(pg.src,true),'pmbgv')}${pageHTML(pg,resolve)}</div>`
- :`<div class="pmg${pg.o==='l'?' l':''}${extra}" style="background:${safeBg(pg.bg)};--ar:${AR[pg.o]||.8}">${pageHTML(pg,resolve)}</div>`;
+const pageBox=(pg,resolve,extra='',over='')=>pg.kind==='video'
+ ?`<div class="pmg pmvid${extra}" style="aspect-ratio:${arOf(pg)};--ar:${arOf(pg)}">${vidTag(resolve(pg.src,true),'pmbgv')}${pageHTML(pg,resolve)}${over}</div>`
+ :`<div class="pmg${pg.o==='l'?' l':''}${extra}" style="background:${safeBg(pg.bg)};--ar:${AR[pg.o]||.8}">${pageHTML(pg,resolve)}${over}</div>`;
+const stampOf=(item,who)=>window.PalStamp?window.PalStamp(who?.name||item.userId,who?.team,item.createdAt):'';
 const newVideoPiece=(src,ar)=>({kind:'video',id:uid(),src,ar:Number(ar)||16/9,layers:[Object.assign(T('cap',t('vidPh'),50,84,84,(Number(ar)||16/9)>=1?3.6:5.4,'sans',{color:'#ffffff',bg:'#111111',weight:700}),{id:uid()})]});
 
 /* ---------- a finished post: plays piece by piece through the site's movie player ---------- */
@@ -5210,17 +5244,18 @@ function renderCard(item,opts,photoSrc){
   const ph=item.photos||[];const resolve=(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)};
   const shown=items.filter(it=>it.kind==='page'||ph[it.src]);
   const allL=shown.length&&shown.every(it=>it.kind==='video'?arOf(it)>=1:it.o==='l');
+  const author=opts.getUser?.(item.userId)||{name:item.userId};const st=stampOf(item,author);
   const slides=shown.map((it,i)=>{
-    return `<div class="slide-layer pmv-slide${i?'':' active'}">${pageBox(it,resolve)}</div>`}).join('');
-  const author=opts.getUser?.(item.userId)||{name:item.userId};const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';
+    return `<div class="slide-layer pmv-slide${i?'':' active'}">${pageBox(it,resolve,'',st)}</div>`}).join('');const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';
   const many=shown.length>1||shown.some(it=>it.kind==='video');
   return `<article class="postcard pmv-card" data-post-id="${esc(item.id||'preview')}"><div class="media-stage pmv-stage" data-movie="1" data-speed="${pieceMs(item.speed)}" style="--pmv-ar:${allL?1.5:.8}">${slides||'<div class="pmv-empty">＋</div>'}<div class="gif-corner-pills">${many?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}${shown.some(it=>it.kind==='video')?'<button type="button" class="gif-mini-btn pmv-fsbtn" data-pmfs aria-label="Full screen">⛶</button>':''}</div><div class="gif-dots">${shown.length>1?shown.map((_,i)=>`<span class="gif-dot${i?'':' on'}"></span>`).join(''):''}</div></div>${item.question?`<div class="pmv-foot"><div class="op-question pmv-q">${esc(item.question)}</div></div>`:''}<div class="pmv-sig"><span>${esc(author.name||'')}</span><span>${esc(school)}</span></div></article>`;
 }
-function cover(item,photoSrc){const items=read(item.effect);if(items)ensureFonts(items);const ph=item.photos||[];const pg=items&&(items.find(it=>it.kind==='page')||items.find(it=>it.kind==='video'&&ph[it.src]));if(!pg)return '';return pageBox(pg,(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)})}
+function cover(item,photoSrc,who){const items=read(item.effect);if(items)ensureFonts(items);const ph=item.photos||[];const pg=items&&(items.find(it=>it.kind==='page')||items.find(it=>it.kind==='video'&&ph[it.src]));if(!pg)return '';return pageBox(pg,(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)},'',who?stampOf(item,who):'')}
 /* film reel: one frame per piece */
-function reelFrames(item,photoSrc){
+function reelFrames(item,photoSrc,who){
   const items=read(item.effect);if(!items)return null;ensureFonts(items);const ph=item.photos||[];const resolve=(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)};
-  return items.map(it=>{if(it.kind==='video'){return ph[it.src]?{pageHtml:pageBox(it,resolve),src:''}:null}const f=pageIds(it)[0];return {pageHtml:pageBox(it,resolve),src:f!==undefined?resolve(f):''}}).filter(Boolean);
+  const st=who?stampOf(item,who):'';
+  return items.map(it=>{if(it.kind==='video'){return ph[it.src]?{pageHtml:pageBox(it,resolve,'',st),src:''}:null}const f=pageIds(it)[0];return {pageHtml:pageBox(it,resolve,'',st),src:f!==undefined?resolve(f):''}}).filter(Boolean);
 }
 
 /* ---------- the editing desk (full-screen, above the site's editor window) ---------- */
@@ -5243,7 +5278,7 @@ function build(){
    <div class="pmd-bar"><label class="pmd-btn"><span data-l="morePhotos"></span><input type="file" id="pmdMore" accept="image/*" multiple hidden></label><span class="pmd-stat" id="pmdStat"></span></div>
    <details class="pmd-old" id="pmdOldBox"><summary data-l="fromOld"></summary><div class="pmd-picked" id="pmdOld"></div></details>
    <h2 id="pmdTplHead"></h2><div class="pmd-tabs" id="pmdOri"></div><div class="pmd-tabs" id="pmdCats"></div><div class="pmd-tgrid" id="pmdGrid"></div></div></div>
-  <div class="pmd-edit"><section class="pmd-stagecol"><div class="pmd-desk"><div id="pmdPw"><div id="pmdPage" class="pmg"></div><div id="pmdOv"></div></div></div><button type="button" class="pmd-tplbtn" id="pmdTplBtn">▦ <span id="pmdTplBtnL"></span></button></section>
+  <div class="pmd-edit"><section class="pmd-stagecol"><div class="pmd-desk"><div id="pmdPw"><div id="pmdPage" class="pmg"></div><div id="pmdOv"></div></div></div><div class="pmd-stagebar"><button type="button" class="pmd-tplbtn" id="pmdTplBtn">▦ <span id="pmdTplBtnL"></span></button><span class="pmd-selbar" id="pmdSelBar"></span></div></section>
    <section class="pmd-insp" id="pmdInsp"></section>
    <section class="pmd-gal"><div class="pmd-galtop"><h2 id="pmdGalHead"></h2><button type="button" class="pmd-galx" id="pmdGalX" aria-label="close">✕</button></div><div class="pmd-tabs" id="pmdEOri"></div><div class="pmd-tgrid" id="pmdEGrid"></div></section></div>
   <input type="file" id="pmdRep" accept="image/*" hidden>`;
@@ -5376,7 +5411,7 @@ function phoneText(L){const f=FONTS[L.font]||FONTS.sans;
 const actsHTML=()=>`<div class="pmd-acts"><button type="button" class="pmd-mini" data-act="front">${esc(t('front'))}</button><button type="button" class="pmd-mini" data-act="back">${esc(t('back2'))}</button><button type="button" class="pmd-mini" data-act="dup">${esc(t('dup'))}</button><button type="button" class="pmd-mini" data-act="del">${esc(t('del2'))}</button></div>`;
 function renderInspector(){
   const L=selL(),el=q('#pmdInsp'),pg=S.pg;if(!pg)return;let h='';
-  const addBtns=`<div class="pmd-chips"><button type="button" class="pmd-mini" data-act="addText">${esc(t('addText'))}</button><button type="button" class="pmd-mini" data-act="addSticker">${esc(t('addSticker'))}</button></div>`;
+  const addBtns=`<div class="pmd-chips"><button type="button" class="pmd-mini" data-act="addText">${esc(t('addText'))}</button></div>`;
   const rot=L?rng('rot',t('rot'),-180,180,1,Math.round(L.rot||0)):'';
   if(!L&&pg.kind==='video'){
     h=tabbed('vnone','',[{id:'add',label:t('add'),body:addBtns},{id:'help',label:t('tHelp'),head:false,body:`<div class="pmd-help">${esc(t('vidHelp'))}</div>`}]);
@@ -5404,14 +5439,15 @@ function renderInspector(){
      {id:'more',label:t('tMore'),head:false,body:actsHTML()}]);
   }else{
     h=tabbed('deco',t('selDeco'),[
-     {id:'kind',label:t('sticker'),body:`<div class="pmd-chips" data-strip="decos">${Object.entries(t('decos')).map(([k,v])=>chip(L.kind===k,`data-set="kind" data-v="${k}"`,v)).join('')}</div>`},
      {id:'color',label:t('color'),body:(isPhone()?quickRow('dcolor','color',L.color,t('color')):dd('dcolor',ddSw(L.color),sws('color',L.color),()=>colPop('color',L.color)))+(L.kind==='badge'?`<h3><label for="pmd-badge">${esc(t('badgeText'))}</label></h3><textarea id="pmd-badge" data-k="text" style="min-height:44px">${esc(L.text)}</textarea>`:'')},
      {id:'rot',label:t('rot'),head:false,body:rot},
      {id:'more',label:t('tMore'),head:false,body:actsHTML()}]);
   }
   const keep={};el.querySelectorAll('[data-strip]').forEach(x=>keep[x.dataset.strip]=x.scrollLeft);const top=el.scrollTop;
   el.innerHTML=h;
-  el.querySelectorAll('[data-strip]').forEach(x=>{if(keep[x.dataset.strip])x.scrollLeft=keep[x.dataset.strip]});el.scrollTop=top;showOn(el);placePop(el);markPw();S.rt=Date.now();
+  el.querySelectorAll('[data-strip]').forEach(x=>{if(keep[x.dataset.strip])x.scrollLeft=keep[x.dataset.strip]});el.scrollTop=top;showOn(el);placePop(el);S.rt=Date.now();
+  const sb=q('#pmdSelBar');if(sb)sb.innerHTML=L?`<button type="button" class="pmd-selb" data-sel="dup">⧉ ${esc(t('dup'))}</button><button type="button" class="pmd-selb del" data-sel="del">🗑 ${esc(t('del2'))}</button>`:'';
+  markPw();
 }
 function placePop(el){const pop=el.querySelector('.pmd-dd.open .pmd-ddpop');if(!pop)return;const r=pop.parentNode.querySelector('.pmd-ddbtn').getBoundingClientRect();
  const w=Math.max(r.width,300),below=innerHeight-r.bottom-10,above=r.top-10;pop.style.width=w+'px';pop.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
@@ -5434,13 +5470,20 @@ function bindDesk(){
     const R=pageEl.getBoundingClientRect(),el=pageEl.querySelector(`[data-id="${L.id}"]`),ph=el?.querySelector('.pmph');
     g={type,id:L.id,R,sx:e.clientX,sy:e.clientY,c:{x:R.left+L.x/100*R.width,y:R.top+L.y/100*R.height},hw:(el?.offsetWidth||10)/2,hh:(el?.offsetHeight||10)/2,fw:ph?.offsetWidth||100,fh:ph?.offsetHeight||100,o:JSON.parse(JSON.stringify(L)),moved:false,...extra};
   };
+  const two=()=>[...ptrs.values()].slice(-2);
+  const startPinch=L0=>{const pr=two();if(pr.length<2)return;const [a,b]=pr;startGesture('pinch',L0,{clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2},{d0:Math.hypot(b.x-a.x,b.y-a.y)||1,a0:Math.atan2(b.y-a.y,b.x-a.x),crop:S.crop===L0.id})};
+  /* a second finger may land beside the postcard: it still counts for pinch / rotate */
+  q('.pmd-stagecol').addEventListener('pointerdown',e=>{if(pw.contains(e.target)||e.target.closest('button'))return;const L0=selL();if(!L0||ptrs.size<1||ptrs.has(e.pointerId)||e.pointerType==='mouse')return;
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});try{pw.setPointerCapture(e.pointerId)}catch(_){}startPinch(L0);e.preventDefault()});
+  root.addEventListener('gesturestart',e=>e.preventDefault());
   pw.addEventListener('pointerdown',e=>{
     if(e.button>0)return;
     if(e.target.closest('.pmtx[contenteditable=true],.pmtx[contenteditable=plaintext-only]'))return;
+    if(e.isPrimary)ptrs.clear();
     ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     try{pw.setPointerCapture(e.pointerId)}catch(_){}
     const L0=selL();
-    if(ptrs.size===2&&L0){const [a,b]=[...ptrs.values()];startGesture('pinch',L0,{clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2},{d0:Math.hypot(b.x-a.x,b.y-a.y)||1,a0:Math.atan2(b.y-a.y,b.x-a.x),crop:S.crop===L0.id});e.preventDefault();return}
+    if(ptrs.size>=2&&L0){startPinch(L0);e.preventDefault();return}
     const hd=e.target.closest('[data-h]'),ly=e.target.closest('.pml');
     if(hd&&L0)startGesture(hd.dataset.h==='rot'?'rot':'resize',L0,e,{h:hd.dataset.h});
     else if(ly){const id=ly.dataset.id,was=S.sel===id;if(!was){S.sel=id;if(S.crop!==id){S.crop=null;renderPage()}renderOverlay();renderInspector()}
@@ -5472,7 +5515,7 @@ function bindDesk(){
       else{const ay=-sy*g.hh,nh=Math.max(12,sy*(p.y-ay));cl={x:0,y:ay+sy*nh/2};if(L.type==='text')L.w=+(o.w*nh/(2*g.hh)).toFixed(2);else L.h=+(o.h*nh/(2*g.hh)).toFixed(2)}
       const c=rotV(cl.x,cl.y,rad);L.x=+(o.x+c.x/R.width*100).toFixed(2);L.y=+(o.y+c.y/R.height*100).toFixed(2);
     }else if(g.type==='pinch'&&ptrs.size>=2){
-      const [a,b]=[...ptrs.values()],s=Math.max(.05,Math.hypot(b.x-a.x,b.y-a.y)/g.d0),mx=(a.x+b.x)/2-g.sx,my=(a.y+b.y)/2-g.sy;
+      const [a,b]=two(),s=Math.max(.05,Math.hypot(b.x-a.x,b.y-a.y)/g.d0),mx=(a.x+b.x)/2-g.sx,my=(a.y+b.y)/2-g.sy;
       if(g.crop){L.z=+clamp(o.z*s,.2,10).toFixed(3);const l=rotV(mx,my,-rad);L.px=+(o.px+l.x/g.fw*100).toFixed(2);L.py=+(o.py+l.y/g.fh*100).toFixed(2)}
       else{if(L.type==='text'){L.size=+(o.size*s).toFixed(2);L.w=+(o.w*s).toFixed(2)}else{L.w=+(o.w*s).toFixed(2);L.h=+(o.h*s).toFixed(2)}
         L.rot=Math.round((o.rot+(Math.atan2(b.y-a.y,b.x-a.x)-g.a0)*180/Math.PI)*10)/10;
@@ -5564,6 +5607,10 @@ function bindDesk(){
   q('#pmdCats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){S.cat=b.dataset.cat;renderPick()}});
   q('#pmdGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tpl]');if(!b)return;const tp=TPLS.find(x=>x.id===b.dataset.tpl);
     const pg=instantiate(tp,S.draft,aspect);S.draft=[];ctx.onCreate(pg);S.pg=pg;S.eori='all';hist=[];hi=-1;commit(true);ctx.onChange();go('edit')});
+  q('#pmdSelBar').addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if(!b)return;const L=selL(),pg=S.pg;if(!L||!pg)return;
+    if(b.dataset.sel==='del'){pg.layers.splice(pg.layers.indexOf(L),1);S.sel=null;S.crop=null}
+    else{const n=JSON.parse(JSON.stringify(L));n.id=uid();n.x+=4;n.y+=4;pg.layers.splice(pg.layers.indexOf(L)+1,0,n);S.sel=n.id}
+    renderPage();renderInspector();commit();renderEditGal()});
   q('#pmdTplBtn').addEventListener('click',()=>{S.dd=null;renderInspector();markPw();root.classList.add('tplopen')});
   q('#pmdGalX').addEventListener('click',()=>root.classList.remove('tplopen'));
   q('#pmdEOri').addEventListener('click',e=>{const b=e.target.closest('[data-ori]');if(b){S.eori=b.dataset.ori;renderEditGal()}});
@@ -5633,6 +5680,9 @@ window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書�
 .op-v2 .op-copy{position:absolute!important;z-index:5!important;transform:translate(-50%,-50%)!important;padding:12px!important;background:rgb(14 22 22 / var(--op-panel))!important;border-radius:3px!important;color:var(--op-text-color)!important;font-family:var(--op-font)!important;font-size:var(--op-size)!important;font-size:clamp(12px,calc(var(--op-size-number) * .1cqi),var(--op-size))!important;text-align:var(--op-align)!important;line-height:1.35!important;box-sizing:border-box;max-height:88%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:none!important;text-shadow:0 1px 12px #0005}
 .op-v2 .op-message{font:inherit!important;color:inherit!important;line-height:inherit!important;text-align:inherit!important;margin:0!important;white-space:pre-wrap;animation:none!important;column-count:1!important;max-height:none!important;overflow:visible!important}
 .op-v2 .op-copy.vertical-text .op-message{writing-mode:vertical-rl;margin-inline:auto!important;max-height:65cqi!important;overflow:auto!important}
+.pal-stamp{position:absolute;bottom:4%;right:2.5%;width:34%;max-width:200px;z-index:950;pointer-events:none;transform:rotate(-8deg);transform-origin:70% 50%;color:#c8102e;opacity:.86;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 2px rgba(255,255,255,.5))}
+.pal-stamp.jp{color:#1d3fbb}
+.pal-stamp svg{display:block;width:100%;height:auto;overflow:visible}
 .op-v2 .op-signature{position:absolute;z-index:6;left:5%;right:5%;top:6%;display:flex;justify-content:space-between;gap:14px;color:white;font:500 12px Arial,sans-serif;letter-spacing:1px;text-shadow:0 1px 6px #0009;pointer-events:none}
 .op-v2 .op-editorial{position:absolute;bottom:5%;left:5%;z-index:4;font:italic 24px Georgia,serif;color:white;text-shadow:0 1px 8px #0008;pointer-events:none}
 .op-v2:before{inset:12px;z-index:4;border:1px solid #fff9;opacity:.8;pointer-events:none}
@@ -5919,7 +5969,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 · phone editor'
+  BUILD_TIME: '2026/12/12 · no stickers'
 };
 
 </script>
@@ -10903,7 +10953,7 @@ window.createDemoState = function () {
     const frames = [];
     const intro = (state.intros || []).find((i) => i.userId === uid);
     const magFrames = (it, date) => {
-      const fr = window.PalMag && window.PalMag.isMag(it) ? window.PalMag.reelFrames(it, window.Studio.photoSrc) : null;
+      const fr = window.PalMag && window.PalMag.isMag(it) ? window.PalMag.reelFrames(it, window.Studio.photoSrc, getUser(it.userId) || { name: it.userId }) : null;
       if (!fr) return false;
       fr.forEach((f) => {
         if (f.pageHtml) frames.push({ pageHtml: f.pageHtml, src: f.src || '', fileId: '', mediaType: 'page', mime: '', date, caption: '', comment: '' });
@@ -10948,7 +10998,7 @@ window.createDemoState = function () {
 
   // 膠卷小圖：取這一篇的第一張（明信片／照片／影片）
   function filmThumb(it) {
-    const fr = window.PalMag && window.PalMag.isMag(it) ? window.PalMag.reelFrames(it, window.Studio.photoSrc) : null;
+    const fr = window.PalMag && window.PalMag.isMag(it) ? window.PalMag.reelFrames(it, window.Studio.photoSrc, getUser(it.userId) || { name: it.userId }) : null;
     if (fr && fr[0]) {
       if (fr[0].pageHtml) return `<span class="film-mini-fit">${fr[0].pageHtml}</span>`;
       return `<span class="film-mini-vid">▶</span>`;
@@ -11405,7 +11455,7 @@ window.createDemoState = function () {
           const top = ch[n - 1];
           const media = (top.photos || []).find((m) => !rlIsVideo(m)) || null;
           const src = media ? window.Studio.photoSrc(media) : '';
-          const magCover = window.PalMag && window.PalMag.isMag(top) ? window.PalMag.cover(top, window.Studio.photoSrc) : '';
+          const magCover = window.PalMag && window.PalMag.isMag(top) ? window.PalMag.cover(top, window.Studio.photoSrc, getUser(top.userId) || { name: top.userId }) : '';
           const tu = getDisplayUser(top.userId) || { name: '' };
           const unread = ch.some((p) => me && p.userId !== me.id && (!getItemStatusForMe(p).hasViewed || relayUnreadComments(p) > 0));
           let layers = '';
