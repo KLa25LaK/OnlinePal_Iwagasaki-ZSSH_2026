@@ -4565,6 +4565,9 @@ html.pmd-lock,html.pmd-lock body{overflow:hidden}
 .pmd-help{background:#2a2a30;border-radius:12px;padding:14px;color:#d4d4d8;font-size:14px}
 .pmd-help b{color:#fff}
 .pmd-tabbar{display:none}
+.pmd-val{flex:none;width:46px;text-align:right;font:700 12.5px ui-monospace,Menlo,monospace;color:#fff}
+.pmd-tplbtn,.pmd-galx{display:none}
+.pmd-galtop{display:flex;align-items:center;gap:8px}.pmd-galtop h2{flex:1}
 .pmd-palbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;padding:2px 0}
 .pmd-pal{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:99px;border:1px solid var(--d-line);background:var(--d-panel);color:var(--d-mute);font-size:12.5px;font-weight:700;cursor:pointer}
 .pmd-pal.on{background:#fff;color:#111;border-color:#fff}
@@ -4592,7 +4595,39 @@ html.pmd-lock,html.pmd-lock body{overflow:hidden}
  .pmd-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.pmd-chips>*{flex:none}
  .pmd-acts{margin-top:0;padding-top:0;border-top:0}
  #pmDesk .pmd-insp textarea{min-height:60px}
- .pmd-gal{border-top:1px solid var(--d-line)}
+ /* phone: photo fixed on top (about 40%), tools scroll underneath, layouts in a bottom sheet */
+ #pmDesk[data-v=edit] .pmd-edit{display:flex;flex-direction:column;overflow:hidden}
+ #pmDesk[data-v=edit] .pmd-stagecol{position:relative;flex:none;height:42svh;padding:0 10px 4px;box-shadow:0 8px 14px -10px #000}
+ .pmd-desk{flex:1;min-height:0;align-items:center;padding:22px 0 2px}
+ #pmdPw{width:min(100%,calc((42svh - 84px)*.8))}
+ #pmdPw.l{width:min(100%,calc((42svh - 84px)*1.5))}
+ .pmd-tplbtn{display:inline-flex;align-items:center;gap:6px;flex:none;margin:2px auto 0;min-height:38px;padding:0 16px;border-radius:99px;border:1px solid #55555c;background:#2a2a30;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+ .pmd-tplbtn[hidden]{display:none}
+ #pmDesk[data-v=edit] .pmd-insp{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 14px 30px!important}
+ .pmd-gal{display:none;position:fixed;left:0;right:0;bottom:0;top:var(--pwb,42svh);z-index:10040;background:#1c1c20;border-top:1px solid #444;border-radius:18px 18px 0 0;box-shadow:0 -14px 40px #000b;overflow:auto;overscroll-behavior:contain;padding:4px 14px 24px!important}
+ #pmDesk.tplopen .pmd-gal:not([hidden]){display:block}
+ .pmd-galtop{position:sticky;top:0;z-index:2;background:#1c1c20;padding-top:6px}
+ .pmd-galx{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #55555c;background:#2a2a30;color:#fff;font-size:16px;cursor:pointer}
+ .pmd-gal .pmd-tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .pmd-mrow{margin-top:14px}
+ .pmd-mlab{font-size:13px;font-weight:800;color:var(--d-mute);margin-bottom:6px}
+ .pmd-mfont{width:100%;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:10px;border:1px solid var(--d-line);background:#1c1c20;color:#f2f2f2;font-weight:700;cursor:pointer;text-align:left}
+ .pmd-mfn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+ .pmd-msize{display:flex;align-items:center;gap:10px}.pmd-msize .pmd-mini{min-width:52px;min-height:44px;font-size:20px}
+ .pmd-sizev{min-width:56px;text-align:center;font:800 18px ui-monospace,Menlo,monospace}
+ .pmd-qrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+ .pmd-qsw{width:36px;height:36px;border-radius:50%;border:2px solid #fff3;padding:0;cursor:pointer;flex:none}
+ .pmd-qsw.on{border-color:#fff;box-shadow:0 0 0 2px var(--d-acc)}
+ .pmd-qsw.none{background:linear-gradient(135deg,#fff 45%,var(--d-acc) 45% 55%,#fff 55%)}
+ .pmd-qmore{min-height:38px;padding:0 12px;border-radius:99px;border:1px solid var(--d-line);background:var(--d-panel);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+ .pmd-mstyle{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pmd-mstyle .pmd-mini{min-width:44px;min-height:42px}
+ .pmd-insp .pmd-row>label{width:44px}
+ .pmd-sheet{position:fixed;left:0;right:0;bottom:0;max-height:calc(100svh - var(--pwb,42svh));z-index:10050;display:flex;flex-direction:column;background:#fff;color:#111;border-radius:18px 18px 0 0;box-shadow:0 -14px 40px #000b}
+ .pmd-sheet-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px;border-bottom:1px solid #eee;font-size:15px}
+ .pmd-sheet-x{width:38px;height:38px;border-radius:50%;border:1px solid #ddd;background:#f4f4f5;color:#111;font-size:15px;cursor:pointer}
+ .pmd-sheet-b{overflow:auto;padding:8px 12px 24px;overscroll-behavior:contain}
+ .pmd-sheet .pmf-row{min-height:46px}
+ .pmd-sheet .pmc-sw{min-height:30px}
 }
 </style>
 <script>
@@ -4617,7 +4652,7 @@ zh:{cancel:'取消',back:'← 回到作品',done:'完成這一份 ✓',undo:'復
  filters:{none:'原色',bw:'黑白',warm:'暖調',cool:'冷調',fade:'淡雅',pop:'鮮豔'},
  frames:{none:'無',white:'白邊',line:'黑框',polaroid:'拍立得'},
  decos:{star:'星星',heart:'愛心',tape:'紙膠帶',circle:'手繪圈',badge:'徽章',barcode:'條碼',rule:'細線',block:'色塊',arrow:'箭頭',holes:'底片孔',dot:'圓點',box:'方框',cloud:'雲朵框',rainbow:'彩虹',bolt:'閃電',sparkle:'閃亮',wave:'山丘',flower:'小花',dashes:'虛線'},
- tText:'文字',tMore:'排列',tHelp:'說明',recentFonts:'最近使用的字型',allFonts:'所有字型',moreColors:'更多色彩…',noColor:'無（透明）',patterns:'圖樣',pals:{basic:'基本',morandi:'莫蘭迪',cute:'可愛馬卡龍',formal:'莊重經典',vivid:'鮮豔活力',earth:'大地自然'},
+ tText:'文字',tMore:'排列',tHelp:'說明',more:'更多',recentFonts:'最近使用的字型',allFonts:'所有字型',moreColors:'更多色彩…',noColor:'無（透明）',patterns:'圖樣',pals:{basic:'基本',morandi:'莫蘭迪',cute:'可愛馬卡龍',formal:'莊重經典',vivid:'鮮豔活力',earth:'大地自然'},
  cats:{fashion:'時尚',japan:'日系',minimal:'文青',school:'校刊',cute:'可愛',avant:'前衛',cool:'帥氣',collage:'拼貼'},
  piecesHead:'我的作品',piecesLead:'一張明信片最多拼 6 張照片。全部最多 10 張照片或影片。做 2 張以上的明信片，會自動輪播。',
  stats:'{n} 份 · 照片和影片 {p} / 10',itemN:'第 {n} 份',photosIn:'{n} 張照片',videoLbl:'影片',edit:'編輯',del:'刪除',
@@ -4638,7 +4673,7 @@ en:{cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',un
  filters:{none:'Original',bw:'B&W',warm:'Warm',cool:'Cool',fade:'Faded',pop:'Vivid'},
  frames:{none:'None',white:'White edge',line:'Black line',polaroid:'Instant'},
  decos:{star:'Star',heart:'Heart',tape:'Tape',circle:'Marker ring',badge:'Badge',barcode:'Barcode',rule:'Rule',block:'Colour block',arrow:'Arrow',holes:'Film holes',dot:'Dot',box:'Box',cloud:'Cloud',rainbow:'Rainbow',bolt:'Lightning',sparkle:'Sparkle',wave:'Hill',flower:'Flower',dashes:'Dashed line'},
- tText:'Text',tMore:'Arrange',tHelp:'Help',recentFonts:'Recently used',allFonts:'All fonts',moreColors:'More colours…',noColor:'None (clear)',patterns:'Patterns',pals:{basic:'Basic',morandi:'Morandi',cute:'Cute pastel',formal:'Classic',vivid:'Vivid',earth:'Earthy'},
+ tText:'Text',tMore:'Arrange',tHelp:'Help',more:'More',recentFonts:'Recently used',allFonts:'All fonts',moreColors:'More colours…',noColor:'None (clear)',patterns:'Patterns',pals:{basic:'Basic',morandi:'Morandi',cute:'Cute pastel',formal:'Classic',vivid:'Vivid',earth:'Earthy'},
  cats:{fashion:'Fashion',japan:'Japanese',minimal:'Minimal',school:'School',cute:'Cute',avant:'Avant-garde',cool:'Cool',collage:'Collage'},
  piecesHead:'My pieces',piecesLead:'Up to 6 photos in one postcard. Up to 10 photos or videos in total. Make 2 or more postcards and they play as a slideshow.',
  stats:'{n} pieces · photos and videos {p} / 10',itemN:'Piece {n}',photosIn:'{n} photos',videoLbl:'Video',edit:'Edit',del:'Delete',
@@ -4659,7 +4694,7 @@ ja:{cancel:'キャンセル',back:'← 作品一覧へ',done:'この1つを完�
  filters:{none:'オリジナル',bw:'モノクロ',warm:'あたたか',cool:'クール',fade:'やわらか',pop:'ビビッド'},
  frames:{none:'なし',white:'白ふち',line:'黒ふち',polaroid:'チェキ'},
  decos:{star:'星',heart:'ハート',tape:'マステ',circle:'手描き丸',badge:'バッジ',barcode:'バーコード',rule:'ライン',block:'色ブロック',arrow:'矢印',holes:'フィルム穴',dot:'まる',box:'枠線',cloud:'くもフレーム',rainbow:'にじ',bolt:'いなずま',sparkle:'キラキラ',wave:'おか',flower:'お花',dashes:'点線'},
- tText:'文字',tMore:'並べ替え',tHelp:'使い方',recentFonts:'最近使ったフォント',allFonts:'すべてのフォント',moreColors:'その他の色…',noColor:'なし（透明）',patterns:'パターン',pals:{basic:'基本',morandi:'くすみ(モランディ)',cute:'パステル',formal:'クラシック',vivid:'ビビッド',earth:'アース'},
+ tText:'文字',tMore:'並べ替え',tHelp:'使い方',more:'もっと',recentFonts:'最近使ったフォント',allFonts:'すべてのフォント',moreColors:'その他の色…',noColor:'なし（透明）',patterns:'パターン',pals:{basic:'基本',morandi:'くすみ(モランディ)',cute:'パステル',formal:'クラシック',vivid:'ビビッド',earth:'アース'},
  cats:{fashion:'ファッション',japan:'日本の雑誌',minimal:'ミニマル',cute:'かわいい',avant:'アバンギャルド',cool:'クール',collage:'コラージュ',school:'学校'},
  piecesHead:'わたしの作品',piecesLead:'ポストカード1枚に写真は6枚まで。全部で写真・動画は10個まで。ポストカードを2枚以上作ると、自動でスライドショーになります。',
  stats:'{n} 個 · 写真と動画 {p} / 10',itemN:'{n} 個目',photosIn:'写真 {n} 枚',videoLbl:'動画',edit:'編集',del:'削除',
@@ -5208,9 +5243,9 @@ function build(){
    <div class="pmd-bar"><label class="pmd-btn"><span data-l="morePhotos"></span><input type="file" id="pmdMore" accept="image/*" multiple hidden></label><span class="pmd-stat" id="pmdStat"></span></div>
    <details class="pmd-old" id="pmdOldBox"><summary data-l="fromOld"></summary><div class="pmd-picked" id="pmdOld"></div></details>
    <h2 id="pmdTplHead"></h2><div class="pmd-tabs" id="pmdOri"></div><div class="pmd-tabs" id="pmdCats"></div><div class="pmd-tgrid" id="pmdGrid"></div></div></div>
-  <div class="pmd-edit"><section class="pmd-stagecol"><div class="pmd-desk"><div id="pmdPw"><div id="pmdPage" class="pmg"></div><div id="pmdOv"></div></div></div></section>
+  <div class="pmd-edit"><section class="pmd-stagecol"><div class="pmd-desk"><div id="pmdPw"><div id="pmdPage" class="pmg"></div><div id="pmdOv"></div></div></div><button type="button" class="pmd-tplbtn" id="pmdTplBtn">▦ <span id="pmdTplBtnL"></span></button></section>
    <section class="pmd-insp" id="pmdInsp"></section>
-   <section class="pmd-gal"><h2 id="pmdGalHead"></h2><div class="pmd-tabs" id="pmdEOri"></div><div class="pmd-tgrid" id="pmdEGrid"></div></section></div>
+   <section class="pmd-gal"><div class="pmd-galtop"><h2 id="pmdGalHead"></h2><button type="button" class="pmd-galx" id="pmdGalX" aria-label="close">✕</button></div><div class="pmd-tabs" id="pmdEOri"></div><div class="pmd-tgrid" id="pmdEGrid"></div></section></div>
   <input type="file" id="pmdRep" accept="image/*" hidden>`;
   document.body.appendChild(root);
   bindDesk();
@@ -5263,7 +5298,7 @@ function renderPick(){
 let guide={v:false,h:false};
 function renderPage(){const pg=S.pg;if(!pg)return;const el=q('#pmdPage'),pw=q('#pmdPw'),vid=pg.kind==='video';
   root.toggleAttribute('data-vid',vid);
-  if(vid){const ar=arOf(pg);el.className='pmg pmvid';el.style.aspectRatio=ar;pw.className=ar>=1?'l':'';pw.style.aspectRatio=ar;pw.style.width=`min(100%, ${ar>=1?900:560}px, calc((100svh - ${innerWidth<1000?330:240}px) * ${ar}))`;el.style.background='transparent';ensureVid(pg)}
+  if(vid){const ar=arOf(pg);el.className='pmg pmvid';el.style.aspectRatio=ar;pw.className=ar>=1?'l':'';pw.style.aspectRatio=ar;pw.style.width=`min(100%, ${ar>=1?900:560}px, ${innerWidth<1000?`calc((42svh - 84px) * ${ar})`:`calc((100svh - 240px) * ${ar})`})`;el.style.background='transparent';ensureVid(pg)}
   else{el.className='pmg'+(pg.o==='l'?' l':'');el.style.aspectRatio='';pw.className=pg.o==='l'?'l':'';pw.style.aspectRatio='';pw.style.width='';el.style.background=safeBg(pg.bg);q('#pmdVid')?.remove()}
   el.innerHTML=pageHTML(pg,purl,S.crop);renderOverlay()}
 function ensureVid(pg){
@@ -5283,8 +5318,8 @@ function renderOverlay(){
 }
 function updateLayer(L){const el=q('#pmdPage').querySelector(`[data-id="${L.id}"]`);if(!el)return renderPage();el.outerHTML=layerHTML(L,S.pg.layers.indexOf(L),purl,S.crop);renderOverlay()}
 function renderEditGal(){
-  const pg=S.pg;if(!pg)return;q('.pmd-gal').hidden=pg.kind==='video';if(pg.kind==='video')return;const ids=pageIds(pg),n=Math.max(1,ids.length);
-  q('#pmdGalHead').textContent=t('changeTpl',{n:ids.length});
+  const pg=S.pg;if(!pg)return;q('.pmd-gal').hidden=pg.kind==='video';q('#pmdTplBtn').hidden=pg.kind==='video';if(pg.kind==='video'){root.classList.remove('tplopen');return}const ids=pageIds(pg),n=Math.max(1,ids.length);
+  q('#pmdGalHead').textContent=t('changeTpl',{n:ids.length});q('#pmdTplBtnL').textContent=t('changeTpl',{n:ids.length});
   q('#pmdEOri').innerHTML=oriChips(S.eori);
   const list=n<=MAXPER?TPLS.filter(tp=>tplCount(tp)===n&&(S.eori==='all'||tp.o===S.eori)):[];
   q('#pmdEGrid').innerHTML=list.map(tp=>tcard(tp,instantiate(tp,ids,aspect,pageTexts(pg)),pg.tpl===tp.id)).join('');
@@ -5319,7 +5354,25 @@ const tabbed=(key,title,secs)=>{if(!secs.some(x=>x.id===S.tab[key]))S.tab[key]=s
 /* desktop: fonts and colours fold into drop-downs (click to open); on a phone they stay as swipe strips */
 const dd=(key,sum,mob,pop)=>`<div class="pmd-dd${S.dd===key?' open':''}"><button type="button" class="pmd-ddbtn" data-ddt="${key}" aria-expanded="${S.dd===key}">${sum}<span class="pmd-ddcaret">▾</span></button>${S.dd===key&&innerWidth>=1000?`<div class="pmd-ddpop">${pop()}</div>`:''}<div class="pmd-ddbody">${mob}</div></div>`;
 const ddSw=(c,none)=>!c?`<i class="pmd-ddsw none"></i><span>${esc(none||'—')}</span>`:`<i class="pmd-ddsw" style="background:${c}"></i><span>${/^#/.test(c)?esc(c):''}</span>`;
-const rng=(k,label,min,max,step,val)=>`<div class="pmd-row"><label for="pmr-${k}">${esc(label)}</label><input type="range" id="pmr-${k}" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+const fmtV=(k,v)=>k==='rot'?Math.round(v)+'°':k==='z'?Math.round(v*100)+'%':(+v).toFixed(2);
+const rng=(k,label,min,max,step,val)=>`<div class="pmd-row"><label for="pmr-${k}">${esc(label)}</label><input type="range" id="pmr-${k}" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"><output class="pmd-val">${fmtV(k,val)}</output></div>`;
+/* phone: one page of text tools; fonts and full colour board slide up from the bottom */
+const isPhone=()=>innerWidth<1000;
+const markPw=()=>{if(!root||!isPhone())return;const b=q('#pmdPw')?.getBoundingClientRect().bottom||0;root.style.setProperty('--pwb',Math.round(Math.min(b+8,innerHeight*.55))+'px')};
+const QUICK=['#111111','#ffffff','#e60012','#ffd400','#2f6b4f','#1d3fbb','#ff4d8d'];
+const sheet=(key,title,pop)=>S.dd===key?`<div class="pmd-dd open pmd-sheetwrap"><div class="pmd-sheet" role="dialog"><div class="pmd-sheet-h"><b>${esc(title)}</b><button type="button" class="pmd-sheet-x" data-ddt="${key}" aria-label="close">✕</button></div><div class="pmd-sheet-b">${pop()}</div></div></div>`:'';
+const quickRow=(key,k,val,title,none,isBg)=>{const v=String(val||'').toLowerCase();let list=QUICK.slice(0,none?6:7);if(v&&/^#/.test(v)&&!list.includes(v))list=[...list.slice(0,-1),v];
+ return `<div class="pmd-qrow">${none?`<button type="button" class="pmd-qsw none${!v?' on':''}" data-set="${k}" data-v="" aria-label="none"></button>`:''}${list.map(c=>`<button type="button" class="pmd-qsw${v===c?' on':''}" style="background:${c}" ${isBg?`data-bg="${c}"`:`data-set="${k}" data-v="${c}"`} aria-label="${c}"></button>`).join('')}<span class="pmd-dd"><button type="button" class="pmd-qmore" data-ddt="${key}">🎨 ${esc(t('more'))}</button></span></div>${sheet(key,title,()=>colPop(k,val,none,isBg))}`};
+const mRow=(label,body)=>`<div class="pmd-mrow"><div class="pmd-mlab">${esc(label)}</div>${body}</div>`;
+function phoneText(L){const f=FONTS[L.font]||FONTS.sans;
+ return `<label class="pmd-note" for="pmd-text">${esc(t('text'))}</label><textarea id="pmd-text" data-k="text">${esc(L.text)}</textarea>
+ ${mRow(t('font'),`<span class="pmd-dd"><button type="button" class="pmd-mfont" data-ddt="font"><span class="pmd-ddfont" style="font-family:${f.css}">Aa あ 字</span><span class="pmd-mfn">${esc(f.n)}</span><span class="pmd-ddcaret">▸</span></button></span>${sheet('font',t('font'),()=>fontPop(L.font))}`)}
+ ${mRow(t('size'),`<div class="pmd-msize"><button type="button" class="pmd-mini" data-act="size-">−</button><b class="pmd-sizev">${(+L.size).toFixed(1)}</b><button type="button" class="pmd-mini" data-act="size+">＋</button></div>`)}
+ ${mRow(t('color'),quickRow('color','color',L.color,t('color')))}
+ ${mRow(t('hl'),quickRow('hl','bg',L.bg,t('hl'),true))}
+ ${mRow(t('style'),`<div class="pmd-mstyle"><button type="button" class="pmd-mini${L.weight>=700?' on':''}" data-act="bold"><b>B</b></button><button type="button" class="pmd-mini${L.italic?' on':''}" data-act="italic"><i>I</i></button><button type="button" class="pmd-mini${L.upper?' on':''}" data-act="upper">${esc(t('upper'))}</button><button type="button" class="pmd-mini${L.vertical?' on':''}" data-act="vertical">${esc(t('vertical'))}</button><button type="button" class="pmd-mini${L.stroke?' on':''}" data-act="stroke">${esc(t('outline'))}</button></div><div class="pmd-mstyle">${['left','center','right'].map(a=>`<button type="button" class="pmd-mini${L.align===a?' on':''}" data-set="align" data-v="${a}" aria-label="${esc(t('align'))} ${a}">${a==='left'?'⟸':a==='right'?'⟹':'⟺'}</button>`).join('')}</div>`)}
+ ${rng('ls',t('ls'),-0.1,0.6,0.01,L.ls)}${rng('lh',t('lh'),0.7,2.2,0.05,L.lh)}${rng('rot',t('rot'),-180,180,1,Math.round(L.rot||0))}
+ ${actsHTML()}`}
 const actsHTML=()=>`<div class="pmd-acts"><button type="button" class="pmd-mini" data-act="front">${esc(t('front'))}</button><button type="button" class="pmd-mini" data-act="back">${esc(t('back2'))}</button><button type="button" class="pmd-mini" data-act="dup">${esc(t('dup'))}</button><button type="button" class="pmd-mini" data-act="del">${esc(t('del2'))}</button></div>`;
 function renderInspector(){
   const L=selL(),el=q('#pmdInsp'),pg=S.pg;if(!pg)return;let h='';
@@ -5328,7 +5381,9 @@ function renderInspector(){
   if(!L&&pg.kind==='video'){
     h=tabbed('vnone','',[{id:'add',label:t('add'),body:addBtns},{id:'help',label:t('tHelp'),head:false,body:`<div class="pmd-help">${esc(t('vidHelp'))}</div>`}]);
   }else if(!L){
-    h=tabbed('none','',[{id:'add',label:t('add'),body:addBtns},{id:'bg',label:t('pageBg'),body:dd('pagebg',ddSw(pg.bg),bgSws(pg),()=>colPop('pagebg',pg.bg,false,true))},{id:'help',label:t('tHelp'),head:false,body:`<div class="pmd-help">${t('help')}</div>`}]);
+    h=tabbed('none','',[{id:'add',label:t('add'),body:addBtns},{id:'bg',label:t('pageBg'),body:isPhone()?quickRow('pagebg','pagebg',pg.bg,t('pageBg'),false,true):dd('pagebg',ddSw(pg.bg),bgSws(pg),()=>colPop('pagebg',pg.bg,false,true))},{id:'help',label:t('tHelp'),head:false,body:`<div class="pmd-help">${t('help')}</div>`}]);
+  }else if(L.type==='text'&&isPhone()){
+    h=phoneText(L);
   }else if(L.type==='text'){
     h=tabbed('text',t('selText'),[
      {id:'txt',label:t('tText'),body:`<label class="pmd-note" for="pmd-text">${esc(t('text'))}</label><textarea id="pmd-text" data-k="text">${esc(L.text)}</textarea>`},
@@ -5350,13 +5405,13 @@ function renderInspector(){
   }else{
     h=tabbed('deco',t('selDeco'),[
      {id:'kind',label:t('sticker'),body:`<div class="pmd-chips" data-strip="decos">${Object.entries(t('decos')).map(([k,v])=>chip(L.kind===k,`data-set="kind" data-v="${k}"`,v)).join('')}</div>`},
-     {id:'color',label:t('color'),body:dd('dcolor',ddSw(L.color),sws('color',L.color),()=>colPop('color',L.color))+(L.kind==='badge'?`<h3><label for="pmd-badge">${esc(t('badgeText'))}</label></h3><textarea id="pmd-badge" data-k="text" style="min-height:44px">${esc(L.text)}</textarea>`:'')},
+     {id:'color',label:t('color'),body:(isPhone()?quickRow('dcolor','color',L.color,t('color')):dd('dcolor',ddSw(L.color),sws('color',L.color),()=>colPop('color',L.color)))+(L.kind==='badge'?`<h3><label for="pmd-badge">${esc(t('badgeText'))}</label></h3><textarea id="pmd-badge" data-k="text" style="min-height:44px">${esc(L.text)}</textarea>`:'')},
      {id:'rot',label:t('rot'),head:false,body:rot},
      {id:'more',label:t('tMore'),head:false,body:actsHTML()}]);
   }
   const keep={};el.querySelectorAll('[data-strip]').forEach(x=>keep[x.dataset.strip]=x.scrollLeft);const top=el.scrollTop;
   el.innerHTML=h;
-  el.querySelectorAll('[data-strip]').forEach(x=>{if(keep[x.dataset.strip])x.scrollLeft=keep[x.dataset.strip]});el.scrollTop=top;showOn(el);placePop(el);S.rt=Date.now();
+  el.querySelectorAll('[data-strip]').forEach(x=>{if(keep[x.dataset.strip])x.scrollLeft=keep[x.dataset.strip]});el.scrollTop=top;showOn(el);placePop(el);markPw();S.rt=Date.now();
 }
 function placePop(el){const pop=el.querySelector('.pmd-dd.open .pmd-ddpop');if(!pop)return;const r=pop.parentNode.querySelector('.pmd-ddbtn').getBoundingClientRect();
  const w=Math.max(r.width,300),below=innerHeight-r.bottom-10,above=r.top-10;pop.style.width=w+'px';pop.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
@@ -5364,7 +5419,7 @@ function placePop(el){const pop=el.querySelector('.pmd-dd.open .pmd-ddpop');if(!
 function showOn(el){el.querySelectorAll('.pmd-tabbar,.pmd-sec.on [data-strip]').forEach(x=>{if(x.scrollLeft||x.scrollWidth<=x.clientWidth)return;const on=x.querySelector('.on');if(on&&on.offsetLeft+on.offsetWidth>x.clientWidth)x.scrollLeft=on.offsetLeft-12})}
 function deskWords(){const el=q('#pmdTitle');if(!el||!S.pg)return;const n=pieceWords(S.pg);el.innerHTML=`${esc(t('editing',{n:ctx.indexOf(S.pg)+1}))}<span class="pmd-wc${n>100?' over':''}">${esc(t('deskWords',{n}))}</span>`}
 function renderEdit(){renderPage();renderInspector();renderEditGal();chrome()}
-function go(v){S.view=v;S.sel=null;S.crop=null;renderDesk();root.scrollTop=0}
+function go(v){root.classList.remove('tplopen');S.view=v;S.sel=null;S.crop=null;renderDesk();root.scrollTop=0}
 
 /* history: the page being edited is changed in place, so the site's draft always holds the latest version */
 let hist=[],hi=-1;
@@ -5447,19 +5502,20 @@ function bindDesk(){
 
   insp.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;let v=e.target.value;
     if(k==='pagebg'){S.pg.bg=v;renderPage();return}
-    const L=selL();if(!L)return;if(e.target.type==='range')v=+v;
+    const L=selL();if(!L)return;if(e.target.type==='range'){v=+v;const o=e.target.parentNode.querySelector('.pmd-val');if(o)o.textContent=fmtV(k,v)}
     if(k==='text'){L.text=v;L._edited=true;deskWords()}else L[k]=v;updateLayer(L)});
-  insp.addEventListener('change',e=>{if(e.target.dataset.k){commit();if(e.target.closest('.pmd-ddpop')){S.dd=null;renderInspector()}else if(e.target.dataset.k==='pagebg')renderInspector()}});
+  insp.addEventListener('change',e=>{if(e.target.dataset.k){commit();if(e.target.closest('.pmd-ddpop,.pmd-sheet')){S.dd=null;renderInspector()}else if(e.target.dataset.k==='pagebg')renderInspector()}});
   /* close a pop-up menu when clicking elsewhere, pressing Esc, or scrolling the panel */
   document.addEventListener('pointerdown',e=>{if(S.dd&&!e.target.closest('.pmd-dd')){S.dd=null;renderInspector()}},true);
   document.addEventListener('keydown',e=>{if(S.dd&&e.key==='Escape'){S.dd=null;renderInspector()}});
   insp.addEventListener('scroll',e=>{if(S.dd&&e.target===insp&&Date.now()-(S.rt||0)>400){S.dd=null;renderInspector()}});
-  addEventListener('resize',()=>{if(S.dd){S.dd=null;renderInspector()}});
+  let wasPhone=isPhone();
+  addEventListener('resize',()=>{const ph=isPhone();if(S.dd&&!ph){S.dd=null;renderInspector()}if(ph!==wasPhone){wasPhone=ph;root.classList.remove('tplopen');if(S.view==='edit')renderInspector()}});
   insp.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;const L=selL(),pg=S.pg;
     if(b.dataset.tab){S.tab[b.dataset.tkey]=b.dataset.tab;insp.querySelectorAll('.pmd-tab').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});insp.querySelectorAll('.pmd-sec').forEach(x=>x.classList.toggle('on',x.dataset.sec===b.dataset.tab));showOn(insp);return}
     if(b.dataset.ddt){S.dd=S.dd===b.dataset.ddt?null:b.dataset.ddt;renderInspector();return}
-    if(b.closest('.pmd-ddpop')&&(b.dataset.set||b.dataset.bg!==undefined))S.dd=null;
+    if(b.closest('.pmd-ddpop,.pmd-sheet')&&(b.dataset.set||b.dataset.bg!==undefined))S.dd=null;
     if(b.dataset.set==='font')noteFont(b.dataset.v);
     if(b.dataset.bg!==undefined){pg.bg=b.dataset.bg;renderPage();commit();renderInspector();return}
     if(b.dataset.set&&L){L[b.dataset.set]=b.dataset.v;if(b.dataset.set==='kind'&&b.dataset.v==='badge'&&!L.text)L.text='NEW';updateLayer(L);commit();renderInspector();return}
@@ -5508,10 +5564,11 @@ function bindDesk(){
   q('#pmdCats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){S.cat=b.dataset.cat;renderPick()}});
   q('#pmdGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tpl]');if(!b)return;const tp=TPLS.find(x=>x.id===b.dataset.tpl);
     const pg=instantiate(tp,S.draft,aspect);S.draft=[];ctx.onCreate(pg);S.pg=pg;S.eori='all';hist=[];hi=-1;commit(true);ctx.onChange();go('edit')});
+  q('#pmdTplBtn').addEventListener('click',()=>{S.dd=null;renderInspector();markPw();root.classList.add('tplopen')});
+  q('#pmdGalX').addEventListener('click',()=>root.classList.remove('tplopen'));
   q('#pmdEOri').addEventListener('click',e=>{const b=e.target.closest('[data-ori]');if(b){S.eori=b.dataset.ori;renderEditGal()}});
   q('#pmdEGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tpl]');if(!b)return;const tp=TPLS.find(x=>x.id===b.dataset.tpl),old=S.pg;
-    const n=instantiate(tp,pageIds(old),aspect,pageTexts(old));Object.assign(old,{tpl:n.tpl,o:n.o,bg:n.bg,layers:n.layers});S.sel=null;S.crop=null;commit();renderEdit();
-    if(innerWidth<1000)pw.scrollIntoView({behavior:'smooth',block:'center'})});
+    const n=instantiate(tp,pageIds(old),aspect,pageTexts(old));Object.assign(old,{tpl:n.tpl,o:n.o,bg:n.bg,layers:n.layers});S.sel=null;S.crop=null;commit();renderEdit()});
   root.querySelector('.pmd-head').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=b.dataset.d;
     if(d==='back'||d==='done'){document.activeElement?.blur?.();close()}
     else if(d==='undo'&&hi>0){hi--;restore(hist[hi]);chrome()}
@@ -5862,7 +5919,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/11 · film strip'
+  BUILD_TIME: '2026/12/12 · phone editor'
 };
 
 </script>
