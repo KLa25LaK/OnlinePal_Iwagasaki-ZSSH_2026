@@ -803,6 +803,16 @@ body.is-cover #tab-cover.on {
   display: flex;
   flex-direction: column;
 }
+/* 封面每個區塊：內容放不下時，可以在區塊裡往下捲（人名不再被切掉） */
+body.is-cover .mag-tile {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128,128,128,.55) transparent;
+}
+body.is-cover .mag-tile::-webkit-scrollbar { width: 6px; }
+body.is-cover .mag-tile::-webkit-scrollbar-thumb { background: rgba(128,128,128,.55); border-radius: 6px; }
+body.is-cover .member-chips-mini { max-height: none; overflow: visible; }
 
 .cover-claim-bar {
   margin-bottom: 10px;
@@ -4502,6 +4512,35 @@ html.pmd-lock,html.pmd-lock body{overflow:hidden}
 .pmd-mini{min-height:38px;min-width:38px;padding:0 10px;border-radius:8px;border:1px solid var(--d-line);background:var(--d-panel);font-weight:700;cursor:pointer;color:var(--d-ink)}
 .pmd-mini.on{background:#fff;color:#111}
 .pmd-fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pmd-ddbtn{width:100%;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--d-line);background:#1c1c20;color:#f2f2f2;font:600 13px "Nunito","Noto Sans TC",sans-serif;cursor:pointer;text-align:left}
+.pmd-ddbtn:hover{border-color:#777}
+.pmd-ddbtn>span:not(.pmd-ddcaret):not(.pmd-ddfont){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pmd-ddfont{font-size:20px;line-height:1;background:#fff;color:#111;border-radius:6px;padding:5px 8px}
+.pmd-ddsw{width:26px;height:26px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.35)}
+.pmd-ddsw.none{background:linear-gradient(135deg,transparent 45%,#e60012 45%,#e60012 55%,transparent 55%),#fff}
+.pmd-ddcaret{margin-left:auto;opacity:.7;transition:transform .15s}
+.pmd-dd.open .pmd-ddcaret{transform:rotate(180deg)}
+.pmd-ddbody{display:none}
+.pmd-ddpop{position:fixed;z-index:10050;background:#fff;color:#111;border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,.45);padding:10px;overflow-y:auto;font:500 13px "Nunito","Noto Sans TC",sans-serif;overscroll-behavior:contain}
+.pmc-h{font-weight:800;font-size:12.5px;color:#555;margin:6px 4px 6px}
+.pmc-auto{display:block;width:100%;padding:7px;border:1.5px solid #ccc;border-radius:6px;background:#fff;color:#111;font-weight:700;cursor:pointer;margin-bottom:6px}
+.pmc-auto.on{border-color:#1d3fbb;box-shadow:inset 0 0 0 1px #1d3fbb}
+.pmc-board{display:flex;gap:3px;align-items:flex-start;padding:2px}
+.pmc-col{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.pmc-pat{display:flex;gap:4px;margin:0 2px 6px}.pmc-pat .pmc-sw{width:34px;height:24px}
+.pmc-sw{width:100%;aspect-ratio:1;border:1px solid rgba(0,0,0,.14);border-radius:3px;cursor:pointer;padding:0}
+.pmc-sw:hover{outline:2px solid #111;outline-offset:1px;position:relative;z-index:1}
+.pmc-sw.on{outline:2.5px solid #e60012;outline-offset:1px;position:relative;z-index:1}
+.pmc-more{display:flex;align-items:center;gap:8px;margin-top:8px;padding:9px 6px 4px;border-top:1px solid #e5e5e5;cursor:pointer;font-weight:700;position:relative}
+.pmc-more:hover{background:#f3f3f3;border-radius:6px}
+.pmc-more input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.pmc-pal{font-size:18px}
+.pmf-row{display:flex;align-items:center;gap:8px;width:100%;padding:7px 8px;border:0;border-radius:6px;background:transparent;color:#111;cursor:pointer;text-align:left}
+.pmf-row:hover{background:#eef2ff}.pmf-row.on{background:#f2f2f2}
+.pmf-ck{width:14px;flex:none;font-weight:800}
+.pmf-name{font-size:19px;line-height:1.2;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmf-smp{font-size:13px;color:#777;flex:none}
+.pmf-hr{border:0;border-top:1px solid #e5e5e5;margin:6px 4px}
 .pmd-fonts button{min-height:52px;border-radius:8px;border:1px solid var(--d-line);background:#fff;color:#111!important;font-size:19px;line-height:1.1;padding:4px 6px;cursor:pointer}
 .pmd-fonts button small{display:block;font:600 11px "Nunito","Noto Sans TC",sans-serif;color:#666;margin-top:2px}
 .pmd-fonts button.on{outline:3px solid var(--d-acc);outline-offset:-1px}
@@ -4529,6 +4568,7 @@ html.pmd-lock,html.pmd-lock body{overflow:hidden}
  .pmd-insp{padding:0 12px 12px!important;background:#121214;border-top:1px solid var(--d-line)}
  .pmd-ttl,.pmd-sech{display:none}
  .pmd-tabbar{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -12px 10px;padding:0 8px;border-bottom:1px solid var(--d-line);position:sticky;top:0;background:#121214;z-index:2}
+ .pmd-ddbtn,.pmd-ddpop{display:none!important}.pmd-ddbody{display:block!important}
  .pmd-tabbar::-webkit-scrollbar,.pmd-fonts::-webkit-scrollbar,.pmd-sws::-webkit-scrollbar,.pmd-chips::-webkit-scrollbar,.pmd-palbar::-webkit-scrollbar{display:none}
  .pmd-tab{flex:none;min-height:44px;padding:0 13px;border:0;border-bottom:3px solid transparent;background:none;color:var(--d-mute);font-weight:800;font-size:14.5px;cursor:pointer}
  .pmd-tab.on{color:#fff;border-bottom-color:var(--d-acc)}
@@ -4566,7 +4606,7 @@ zh:{cancel:'取消',back:'← 回到作品',done:'完成這一份 ✓',undo:'復
  filters:{none:'原色',bw:'黑白',warm:'暖調',cool:'冷調',fade:'淡雅',pop:'鮮豔'},
  frames:{none:'無',white:'白邊',line:'黑框',polaroid:'拍立得'},
  decos:{star:'星星',heart:'愛心',tape:'紙膠帶',circle:'手繪圈',badge:'徽章',barcode:'條碼',rule:'細線',block:'色塊',arrow:'箭頭',holes:'底片孔',dot:'圓點',box:'方框',cloud:'雲朵框',rainbow:'彩虹',bolt:'閃電',sparkle:'閃亮',wave:'山丘',flower:'小花',dashes:'虛線'},
- tText:'文字',tMore:'排列',tHelp:'說明',pals:{basic:'基本',morandi:'莫蘭迪',cute:'可愛馬卡龍',formal:'莊重經典',vivid:'鮮豔活力',earth:'大地自然'},
+ tText:'文字',tMore:'排列',tHelp:'說明',recentFonts:'最近使用的字型',allFonts:'所有字型',moreColors:'更多色彩…',noColor:'無（透明）',patterns:'圖樣',pals:{basic:'基本',morandi:'莫蘭迪',cute:'可愛馬卡龍',formal:'莊重經典',vivid:'鮮豔活力',earth:'大地自然'},
  cats:{fashion:'時尚',japan:'日系',minimal:'文青',school:'校刊',cute:'可愛',avant:'前衛',cool:'帥氣',collage:'拼貼'},
  piecesHead:'我的作品',piecesLead:'一份 = 一張排好版的明信片，或一段影片。先選一張或幾張照片做成一份，編輯好、寫上字，再做下一份。播放時是一份一份播。',
  stats:'{n} 份 · 照片和影片 {p} / 10',itemN:'第 {n} 份',photosIn:'{n} 張照片',videoLbl:'影片',edit:'編輯',del:'刪除',
@@ -4587,7 +4627,7 @@ en:{cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',un
  filters:{none:'Original',bw:'B&W',warm:'Warm',cool:'Cool',fade:'Faded',pop:'Vivid'},
  frames:{none:'None',white:'White edge',line:'Black line',polaroid:'Instant'},
  decos:{star:'Star',heart:'Heart',tape:'Tape',circle:'Marker ring',badge:'Badge',barcode:'Barcode',rule:'Rule',block:'Colour block',arrow:'Arrow',holes:'Film holes',dot:'Dot',box:'Box',cloud:'Cloud',rainbow:'Rainbow',bolt:'Lightning',sparkle:'Sparkle',wave:'Hill',flower:'Flower',dashes:'Dashed line'},
- tText:'Text',tMore:'Arrange',tHelp:'Help',pals:{basic:'Basic',morandi:'Morandi',cute:'Cute pastel',formal:'Classic',vivid:'Vivid',earth:'Earthy'},
+ tText:'Text',tMore:'Arrange',tHelp:'Help',recentFonts:'Recently used',allFonts:'All fonts',moreColors:'More colours…',noColor:'None (clear)',patterns:'Patterns',pals:{basic:'Basic',morandi:'Morandi',cute:'Cute pastel',formal:'Classic',vivid:'Vivid',earth:'Earthy'},
  cats:{fashion:'Fashion',japan:'Japanese',minimal:'Minimal',school:'School',cute:'Cute',avant:'Avant-garde',cool:'Cool',collage:'Collage'},
  piecesHead:'My pieces',piecesLead:'One piece = one designed postcard, or one video. Pick one or a few photos, make them into a piece, add your words, then make the next one. It plays piece by piece.',
  stats:'{n} pieces · photos and videos {p} / 10',itemN:'Piece {n}',photosIn:'{n} photos',videoLbl:'Video',edit:'Edit',del:'Delete',
@@ -4608,7 +4648,7 @@ ja:{cancel:'キャンセル',back:'← 作品一覧へ',done:'この1つを完�
  filters:{none:'オリジナル',bw:'モノクロ',warm:'あたたか',cool:'クール',fade:'やわらか',pop:'ビビッド'},
  frames:{none:'なし',white:'白ふち',line:'黒ふち',polaroid:'チェキ'},
  decos:{star:'星',heart:'ハート',tape:'マステ',circle:'手描き丸',badge:'バッジ',barcode:'バーコード',rule:'ライン',block:'色ブロック',arrow:'矢印',holes:'フィルム穴',dot:'まる',box:'枠線',cloud:'くもフレーム',rainbow:'にじ',bolt:'いなずま',sparkle:'キラキラ',wave:'おか',flower:'お花',dashes:'点線'},
- tText:'文字',tMore:'並べ替え',tHelp:'使い方',pals:{basic:'基本',morandi:'くすみ(モランディ)',cute:'パステル',formal:'クラシック',vivid:'ビビッド',earth:'アース'},
+ tText:'文字',tMore:'並べ替え',tHelp:'使い方',recentFonts:'最近使ったフォント',allFonts:'すべてのフォント',moreColors:'その他の色…',noColor:'なし（透明）',patterns:'パターン',pals:{basic:'基本',morandi:'くすみ(モランディ)',cute:'パステル',formal:'クラシック',vivid:'ビビッド',earth:'アース'},
  cats:{fashion:'ファッション',japan:'日本の雑誌',minimal:'ミニマル',cute:'かわいい',avant:'アバンギャルド',cool:'クール',collage:'コラージュ',school:'学校'},
  piecesHead:'わたしの作品',piecesLead:'1つ = レイアウトしたポストカード1枚、または動画1本。写真を1枚か数枚選んで1つ作り、文字を入れて仕上げたら次の1つへ。再生は1つずつ流れます。',
  stats:'{n} 個 · 写真と動画 {p} / 10',itemN:'{n} 個目',photosIn:'写真 {n} 枚',videoLbl:'動画',edit:'編集',del:'削除',
@@ -5139,7 +5179,7 @@ function reelFrames(item,photoSrc){
 
 /* ---------- the editing desk (full-screen, above the site's editor window) ---------- */
 let ctx=null,root=null;
-const S={view:'pick',draft:[],ori:'all',cat:'all',eori:'all',pg:null,sel:null,crop:null,tab:{},pal:'basic'};
+const S={view:'pick',draft:[],ori:'all',cat:'all',eori:'all',pg:null,sel:null,crop:null,tab:{},pal:'basic',dd:null};
 const q=s=>root.querySelector(s);
 const aspect=id=>Number(ctx?.media().find(m=>m.mid===id)?.a)||1;
 const purl=id=>ctx?.resolve(id)||'';
@@ -5245,12 +5285,29 @@ const PALS={basic:SWATCH,
  formal:['#0b1f3a','#1c2b4a','#3a0f1e','#5c1a2b','#1f3b2d','#2e2e2e','#4a3b2a','#6b5b3e','#8c7b55','#b39b5e','#d9d2c5','#f5f1e8'],
  vivid:['#ff006e','#ef476f','#fb5607','#ffbe0b','#fee440','#06d6a0','#00f5d4','#118ab2','#3a86ff','#8338ec','#9b5de5','#f15bb5'],
  earth:['#6f4e37','#a47148','#c19a6b','#d4a373','#dda15e','#bc6c25','#ede0d4','#e9edc9','#ccd5ae','#606c38','#283618','#8d99ae']};
-const palBar=()=>`<div class="pmd-palbar" data-strip="pal">${Object.keys(PALS).map(k=>`<button type="button" class="pmd-pal${S.pal===k?' on':''}" data-pal="${k}"><i style="background:linear-gradient(90deg,${PALS[k].slice(0,4).join(',')})"></i>${esc(t('pals')[k])}</button>`).join('')}</div>`;
-const sws=(k,val,none)=>`${palBar()}<div class="pmd-sws" data-strip="sw-${k}">${none?`<button type="button" class="pmd-sw none${!val?' on':''}" data-set="${k}" data-v="" aria-label="none"></button>`:''}${(PALS[S.pal]||SWATCH).map(c=>`<button type="button" class="pmd-sw${val===c?' on':''}" style="background:${c}" data-set="${k}" data-v="${c}" aria-label="${c}"></button>`).join('')}<input type="color" data-k="${k}" value="${/^#[0-9a-f]{6}$/i.test(val)?val:'#111111'}" aria-label="${esc(t('color'))}"></div>`;
-const bgSws=pg=>`${palBar()}<div class="pmd-sws" data-strip="sw-bg">${(S.pal==='basic'?BGS:PALS[S.pal]).map(b=>`<button type="button" class="pmd-sw${pg.bg===b?' on':''}" style="background:${b}" data-bg="${esc(b)}" aria-label="bg"></button>`).join('')}<input type="color" data-k="pagebg" value="${/^#[0-9a-f]{6}$/i.test(pg.bg)?pg.bg:'#ffffff'}" aria-label="${esc(t('pageBg'))}"></div>`;
+/* colours: one board, similar colours side by side (no series), plus one custom picker */
+const hsl=c=>{const n=parseInt(c.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,sat=0;if(d){sat=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return {h,s:sat,l}};
+const COLCOLS=(()=>{const all=[...new Set([...SWATCH,...Object.values(PALS).flat(),...BGS.filter(b=>/^#[0-9a-f]{6}$/i.test(b))].map(c=>c.toLowerCase()))];
+ const neu=all.filter(c=>{const x=hsl(c);return x.s<.14||x.l>.95||x.l<.08}).sort((a,b)=>hsl(b).l-hsl(a).l);
+ const chr=all.filter(c=>!neu.includes(c)).sort((a,b)=>((hsl(a).h+20)%360)-((hsl(b).h+20)%360));
+ const R=6,cut=arr=>{const out=[];for(let i=0;i<arr.length;i+=R)out.push(arr.slice(i,i+R).sort((a,b)=>hsl(b).l-hsl(a).l));return out};
+ return [...cut(neu),...cut(chr)]})();
+const COLFLAT=COLCOLS.flat();
+const sws=(k,val,none)=>`<div class="pmd-sws" data-strip="sw-${k}">${none?`<button type="button" class="pmd-sw none${!val?' on':''}" data-set="${k}" data-v="" aria-label="none"></button>`:''}${COLFLAT.map(c=>`<button type="button" class="pmd-sw${String(val).toLowerCase()===c?' on':''}" style="background:${c}" data-set="${k}" data-v="${c}" aria-label="${c}"></button>`).join('')}<input type="color" data-k="${k}" value="${/^#[0-9a-f]{6}$/i.test(val)?val:'#111111'}" aria-label="${esc(t('color'))}"></div>`;
+const bgSws=pg=>`<div class="pmd-sws" data-strip="sw-bg">${BGS.filter(b=>!/^#/.test(b)).concat(COLFLAT).map(b=>`<button type="button" class="pmd-sw${pg.bg===b?' on':''}" style="background:${b}" data-bg="${esc(b)}" aria-label="bg"></button>`).join('')}<input type="color" data-k="pagebg" value="${/^#[0-9a-f]{6}$/i.test(pg.bg)?pg.bg:'#ffffff'}" aria-label="${esc(t('pageBg'))}"></div>`;
+/* desktop pop-up colour board (Word style) */
+const colPop=(k,val,none,isBg)=>`${none?`<button type="button" class="pmc-auto${!val?' on':''}" data-set="${k}" data-v="">${esc(t('noColor'))}</button>`:''}${isBg?`<div class="pmc-h">${esc(t('patterns'))}</div><div class="pmc-pat">${BGS.filter(b=>!/^#/.test(b)).map(b=>`<button type="button" class="pmc-sw${val===b?' on':''}" style="background:${b}" data-bg="${esc(b)}" aria-label="pattern"></button>`).join('')}</div>`:''}<div class="pmc-board">${COLCOLS.map(col=>`<div class="pmc-col">${col.map(c=>`<button type="button" class="pmc-sw${String(val).toLowerCase()===c?' on':''}" style="background:${c}" ${isBg?`data-bg="${c}"`:`data-set="${k}" data-v="${c}"`} title="${c}" aria-label="${c}"></button>`).join('')}</div>`).join('')}</div><label class="pmc-more"><span class="pmc-pal">🎨</span>${esc(t('moreColors'))}<input type="color" data-k="${isBg?'pagebg':k}" value="${/^#[0-9a-f]{6}$/i.test(val)?val:'#111111'}"></label>`;
+/* desktop pop-up font list (Word style): each name in its own font, recent ones on top */
+const RECENT_KEY='pm_recent_fonts';const recentFonts=()=>{try{return (JSON.parse(localStorage.getItem(RECENT_KEY))||[]).filter(k=>FONTS[k])}catch(_){return []}};
+const noteFont=k=>{try{localStorage.setItem(RECENT_KEY,JSON.stringify([k,...recentFonts().filter(x=>x!==k)].slice(0,4)))}catch(_){}};
+const fontRow=(k,cur)=>{const f=FONTS[k];return `<button type="button" class="pmf-row${cur===k?' on':''}" data-set="font" data-v="${k}"><span class="pmf-ck">${cur===k?'✓':''}</span><span class="pmf-name" style="font-family:${f.css}">${esc(f.n)}</span><span class="pmf-smp" style="font-family:${f.css}">Aa あ 字</span></button>`};
+const fontPop=cur=>{const rec=recentFonts();return `${rec.length?`<div class="pmc-h">${esc(t('recentFonts'))}</div>${rec.map(k=>fontRow(k,cur)).join('')}<hr class="pmf-hr">`:''}<div class="pmc-h">${esc(t('allFonts'))}</div>${Object.keys(FONTS).map(k=>fontRow(k,cur)).join('')}`};
 /* inspector: on a phone the groups become tabs under the photo, so the photo never moves away */
 const tabbed=(key,title,secs)=>{if(!secs.some(x=>x.id===S.tab[key]))S.tab[key]=secs[0].id;const cur=S.tab[key];
  return `${title?`<h2 class="pmd-ttl">${esc(title)}</h2>`:''}<div class="pmd-tabbar" role="tablist" data-strip="tabs-${key}">${secs.map(x=>`<button type="button" role="tab" class="pmd-tab${x.id===cur?' on':''}" data-tab="${x.id}" data-tkey="${key}" aria-selected="${x.id===cur}">${esc(x.label)}</button>`).join('')}</div>${secs.map(x=>`<div class="pmd-sec${x.id===cur?' on':''}" data-sec="${x.id}">${x.head===false?'':`<h3 class="pmd-sech">${esc(x.label)}</h3>`}${x.body}</div>`).join('')}`};
+/* desktop: fonts and colours fold into drop-downs (click to open); on a phone they stay as swipe strips */
+const dd=(key,sum,mob,pop)=>`<div class="pmd-dd${S.dd===key?' open':''}"><button type="button" class="pmd-ddbtn" data-ddt="${key}" aria-expanded="${S.dd===key}">${sum}<span class="pmd-ddcaret">▾</span></button>${S.dd===key&&innerWidth>=1000?`<div class="pmd-ddpop">${pop()}</div>`:''}<div class="pmd-ddbody">${mob}</div></div>`;
+const ddSw=(c,none)=>!c?`<i class="pmd-ddsw none"></i><span>${esc(none||'—')}</span>`:`<i class="pmd-ddsw" style="background:${c}"></i><span>${/^#/.test(c)?esc(c):''}</span>`;
 const rng=(k,label,min,max,step,val)=>`<div class="pmd-row"><label for="pmr-${k}">${esc(label)}</label><input type="range" id="pmr-${k}" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
 const actsHTML=()=>`<div class="pmd-acts"><button type="button" class="pmd-mini" data-act="front">${esc(t('front'))}</button><button type="button" class="pmd-mini" data-act="back">${esc(t('back2'))}</button><button type="button" class="pmd-mini" data-act="dup">${esc(t('dup'))}</button><button type="button" class="pmd-mini" data-act="del">${esc(t('del2'))}</button></div>`;
 function renderInspector(){
@@ -5260,14 +5317,14 @@ function renderInspector(){
   if(!L&&pg.kind==='video'){
     h=tabbed('vnone','',[{id:'add',label:t('add'),body:addBtns},{id:'help',label:t('tHelp'),head:false,body:`<div class="pmd-help">${esc(t('vidHelp'))}</div>`}]);
   }else if(!L){
-    h=tabbed('none','',[{id:'add',label:t('add'),body:addBtns},{id:'bg',label:t('pageBg'),body:bgSws(pg)},{id:'help',label:t('tHelp'),head:false,body:`<div class="pmd-help">${t('help')}</div>`}]);
+    h=tabbed('none','',[{id:'add',label:t('add'),body:addBtns},{id:'bg',label:t('pageBg'),body:dd('pagebg',ddSw(pg.bg),bgSws(pg),()=>colPop('pagebg',pg.bg,false,true))},{id:'help',label:t('tHelp'),head:false,body:`<div class="pmd-help">${t('help')}</div>`}]);
   }else if(L.type==='text'){
     h=tabbed('text',t('selText'),[
      {id:'txt',label:t('tText'),body:`<label class="pmd-note" for="pmd-text">${esc(t('text'))}</label><textarea id="pmd-text" data-k="text">${esc(L.text)}</textarea>`},
-     {id:'font',label:t('font'),body:`<div class="pmd-fonts" data-strip="fonts">${Object.entries(FONTS).map(([k,f])=>`<button type="button" class="${L.font===k?'on':''}" data-set="font" data-v="${k}" style="font-family:${f.css}">Aa あ 字<small>${esc(f.n)}</small></button>`).join('')}</div>`},
+     {id:'font',label:t('font'),body:dd('font',`<span class="pmd-ddfont" style="font-family:${(FONTS[L.font]||FONTS.sans).css}">Aa あ 字</span><span>${esc((FONTS[L.font]||FONTS.sans).n)}</span>`,`<div class="pmd-fonts" data-strip="fonts">${Object.entries(FONTS).map(([k,f])=>`<button type="button" class="${L.font===k?'on':''}" data-set="font" data-v="${k}" style="font-family:${f.css}">Aa あ 字<small>${esc(f.n)}</small></button>`).join('')}</div>`,()=>fontPop(L.font))},
      {id:'size',label:t('size'),body:`<div class="pmd-row"><button type="button" class="pmd-mini" data-act="size-">−</button><input type="range" data-k="size" min="0.6" max="40" step="0.1" value="${L.size}" aria-label="${esc(t('size'))}"><button type="button" class="pmd-mini" data-act="size+">＋</button></div>`},
-     {id:'color',label:t('color'),body:sws('color',L.color)},
-     {id:'hl',label:t('hl'),body:sws('bg',L.bg,true)},
+     {id:'color',label:t('color'),body:dd('color',ddSw(L.color),sws('color',L.color),()=>colPop('color',L.color))},
+     {id:'hl',label:t('hl'),body:dd('hl',ddSw(L.bg,t('frames').none),sws('bg',L.bg,true),()=>colPop('bg',L.bg,true))},
      {id:'style',label:t('style'),body:`<div class="pmd-chips" data-strip="sty"><button type="button" class="pmd-mini${L.weight>=700?' on':''}" data-act="bold"><b>B</b></button><button type="button" class="pmd-mini${L.italic?' on':''}" data-act="italic"><i>I</i></button><button type="button" class="pmd-mini${L.upper?' on':''}" data-act="upper">${esc(t('upper'))}</button><button type="button" class="pmd-mini${L.vertical?' on':''}" data-act="vertical">${esc(t('vertical'))}</button><button type="button" class="pmd-mini${L.stroke?' on':''}" data-act="stroke">${esc(t('outline'))}</button>${['left','center','right'].map(a=>`<button type="button" class="pmd-mini${L.align===a?' on':''}" data-set="align" data-v="${a}" aria-label="${esc(t('align'))} ${a}">${a==='left'?'⟸':a==='right'?'⟹':'⟺'}</button>`).join('')}</div>
      ${rng('ls',t('ls'),-0.1,0.6,0.01,L.ls)}${rng('lh',t('lh'),0.7,2.2,0.05,L.lh)}${rot}`},
      {id:'more',label:t('tMore'),head:false,body:actsHTML()}]);
@@ -5282,14 +5339,17 @@ function renderInspector(){
   }else{
     h=tabbed('deco',t('selDeco'),[
      {id:'kind',label:t('sticker'),body:`<div class="pmd-chips" data-strip="decos">${Object.entries(t('decos')).map(([k,v])=>chip(L.kind===k,`data-set="kind" data-v="${k}"`,v)).join('')}</div>`},
-     {id:'color',label:t('color'),body:sws('color',L.color)+(L.kind==='badge'?`<h3><label for="pmd-badge">${esc(t('badgeText'))}</label></h3><textarea id="pmd-badge" data-k="text" style="min-height:44px">${esc(L.text)}</textarea>`:'')},
+     {id:'color',label:t('color'),body:dd('dcolor',ddSw(L.color),sws('color',L.color),()=>colPop('color',L.color))+(L.kind==='badge'?`<h3><label for="pmd-badge">${esc(t('badgeText'))}</label></h3><textarea id="pmd-badge" data-k="text" style="min-height:44px">${esc(L.text)}</textarea>`:'')},
      {id:'rot',label:t('rot'),head:false,body:rot},
      {id:'more',label:t('tMore'),head:false,body:actsHTML()}]);
   }
   const keep={};el.querySelectorAll('[data-strip]').forEach(x=>keep[x.dataset.strip]=x.scrollLeft);const top=el.scrollTop;
   el.innerHTML=h;
-  el.querySelectorAll('[data-strip]').forEach(x=>{if(keep[x.dataset.strip])x.scrollLeft=keep[x.dataset.strip]});el.scrollTop=top;showOn(el);
+  el.querySelectorAll('[data-strip]').forEach(x=>{if(keep[x.dataset.strip])x.scrollLeft=keep[x.dataset.strip]});el.scrollTop=top;showOn(el);placePop(el);S.rt=Date.now();
 }
+function placePop(el){const pop=el.querySelector('.pmd-dd.open .pmd-ddpop');if(!pop)return;const r=pop.parentNode.querySelector('.pmd-ddbtn').getBoundingClientRect();
+ const w=Math.max(r.width,300),below=innerHeight-r.bottom-10,above=r.top-10;pop.style.width=w+'px';pop.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+ if(below>=300||below>=above){pop.style.top=(r.bottom+4)+'px';pop.style.bottom='auto';pop.style.maxHeight=below+'px'}else{pop.style.bottom=(innerHeight-r.top+4)+'px';pop.style.top='auto';pop.style.maxHeight=above+'px'}}
 function showOn(el){el.querySelectorAll('.pmd-tabbar,.pmd-sec.on [data-strip]').forEach(x=>{if(x.scrollLeft||x.scrollWidth<=x.clientWidth)return;const on=x.querySelector('.on');if(on&&on.offsetLeft+on.offsetWidth>x.clientWidth)x.scrollLeft=on.offsetLeft-12})}
 function deskWords(){const el=q('#pmdTitle');if(!el||!S.pg)return;const n=pieceWords(S.pg);el.innerHTML=`${esc(t('editing',{n:ctx.indexOf(S.pg)+1}))}<span class="pmd-wc${n>100?' over':''}">${esc(t('deskWords',{n}))}</span>`}
 function renderEdit(){renderPage();renderInspector();renderEditGal();chrome()}
@@ -5378,11 +5438,18 @@ function bindDesk(){
     if(k==='pagebg'){S.pg.bg=v;renderPage();return}
     const L=selL();if(!L)return;if(e.target.type==='range')v=+v;
     if(k==='text'){L.text=v;L._edited=true;deskWords()}else L[k]=v;updateLayer(L)});
-  insp.addEventListener('change',e=>{if(e.target.dataset.k){commit();if(e.target.dataset.k==='pagebg')renderInspector()}});
+  insp.addEventListener('change',e=>{if(e.target.dataset.k){commit();if(e.target.closest('.pmd-ddpop')){S.dd=null;renderInspector()}else if(e.target.dataset.k==='pagebg')renderInspector()}});
+  /* close a pop-up menu when clicking elsewhere, pressing Esc, or scrolling the panel */
+  document.addEventListener('pointerdown',e=>{if(S.dd&&!e.target.closest('.pmd-dd')){S.dd=null;renderInspector()}},true);
+  document.addEventListener('keydown',e=>{if(S.dd&&e.key==='Escape'){S.dd=null;renderInspector()}});
+  insp.addEventListener('scroll',e=>{if(S.dd&&e.target===insp&&Date.now()-(S.rt||0)>400){S.dd=null;renderInspector()}});
+  addEventListener('resize',()=>{if(S.dd){S.dd=null;renderInspector()}});
   insp.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;const L=selL(),pg=S.pg;
     if(b.dataset.tab){S.tab[b.dataset.tkey]=b.dataset.tab;insp.querySelectorAll('.pmd-tab').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});insp.querySelectorAll('.pmd-sec').forEach(x=>x.classList.toggle('on',x.dataset.sec===b.dataset.tab));showOn(insp);return}
-    if(b.dataset.pal){S.pal=b.dataset.pal;renderInspector();return}
+    if(b.dataset.ddt){S.dd=S.dd===b.dataset.ddt?null:b.dataset.ddt;renderInspector();return}
+    if(b.closest('.pmd-ddpop')&&(b.dataset.set||b.dataset.bg!==undefined))S.dd=null;
+    if(b.dataset.set==='font')noteFont(b.dataset.v);
     if(b.dataset.bg!==undefined){pg.bg=b.dataset.bg;renderPage();commit();renderInspector();return}
     if(b.dataset.set&&L){L[b.dataset.set]=b.dataset.v;if(b.dataset.set==='kind'&&b.dataset.v==='badge'&&!L.text)L.text='NEW';updateLayer(L);commit();renderInspector();return}
     const a=b.dataset.act;if(!a)return;
@@ -5771,20 +5838,20 @@ window.APP_CONFIG = {
 
   // 重要日程（YYYY-MM-DD）— 12/14 直接開跑第一輪！
   DATES: {
-    RELAY_START: '2026-12-14',    // 12/14 第一間學校（日本岩ヶ崎高校）正式開跑！
+    RELAY_START: '2026-12-14',    // 12/14（一）台灣 A 組正式開跑！
     MEETUP_JAN: '2027-01-22',     // 1月線上同步見面會（後台可改）
     MEETUP_FEB: '2027-02-19',     // 2月線上同步見面會（後台可改）
     MEETUP_FINAL: '2027-03-17'    // 3/17 台灣相見歡！
   },
 
-  // 預設排程模式：'mon_thu' (固定週一日本、週四台灣，週末放假) | 'two_weekdays' (每輪2個上課日，自動跳週末)
+  // 預設排程模式：'mon_thu' (固定週一台灣、週四日本，週末放假) | 'two_weekdays' (每輪2個上課日，自動跳週末)
   SCHEDULE_MODE: 'mon_thu',
 
   // 預設語言：'zh' | 'en' | 'ja'
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/11 · faster login'
+  BUILD_TIME: '2026/12/11 · word-style menus'
 };
 
 </script>
@@ -5820,7 +5887,7 @@ window.I18N = {
     coverBlock2Desc: '15 位成員的專屬照片日記：隨時記錄日常，第一個任務先用 10 張照片介紹自己，累積成 35mm 膠卷播放。',
     coverBlock3Kicker: '03 · DEAR PAL · 友伴信札',
     coverBlock3Title: '友伴信札 · Dear Pal',
-    coverBlock3Desc: '固定週一日本、週四台灣（週末休息），分享彼此近況、以照片回應並問出下一個好奇的問題。',
+    coverBlock3Desc: '固定週一台灣、週四日本（週末休息），分享彼此近況、以照片回應並問出下一個好奇的問題。',
     coverBlock4Kicker: '04 · EDITOR’S DESK',
     coverBlock4Title: '老師後台',
     coverBlock4Desc: '查看誰完成了什麼、開下一輪抽籤、管理 PIN 碼。',
@@ -5869,9 +5936,9 @@ window.I18N = {
     countdownLabel: '距離 3/17 相見歡',
     daysUnit: '天',
     ribbonWarmupTitle: '12/14 正式起跑：第一輪即將由日本岩ヶ崎高校出發！',
-    ribbonWarmupSub: '固定週一日本、週四台灣（週末放假）· 隨時可到「照片日記」記錄日常',
+    ribbonWarmupSub: '固定週一台灣、週四日本（週末放假）· 隨時可到「照片日記」記錄日常',
     ribbonRelayTitle: '第 {n} 輪友伴信札進行中：{side}',
-    ribbonRelaySub: '固定週一日本、週四台灣（週末放假！）· 隨時可到「照片日記」分享日常',
+    ribbonRelaySub: '固定週一台灣、週四日本（週末放假！）· 隨時可到「照片日記」分享日常',
     ribbonPausedTitle: '☕ 目前為休兵期間（寒假／段考）',
     ribbonPausedSub: '友伴信札暫停中，歡迎在「照片日記」自由分享照片！',
     sideJP: '日本岩ヶ崎高校輪值',
@@ -6055,7 +6122,7 @@ window.I18N = {
     adminRoundCtrlTitle: '🗓️ 排程與輪次控制',
     adminCurrentRound: '目前輪次',
     adminScheduleMode: '排程模式',
-    modeMonThu: '固定週一日本、週四台灣（週末休兵）',
+    modeMonThu: '固定週一台灣、週四日本（週末休兵）',
     modeTwoWeekdays: '每輪 2 個上課日（自動跳過週末）',
     adminPauseBtn: '☕ 切換休兵狀態（過年／段考）',
     adminStartNextRound: '🎲 開啟下一輪並智慧抽籤配對',
@@ -6259,10 +6326,10 @@ window.I18N = {
     teamTagJP: '日本 · 岩ヶ崎',
     relayNotStartedHint: '第 1 輪友伴信札尚未開啟——等老師按下「開啟下一輪」完成隨機配對後，輪到的同學就會在這裡看到自己的信札任務卡！現在先到「照片日記」完成你的 10 張照片自我介紹吧。',
     relayEmptyWaiting: '12/14 起跑後，等老師開啟第 1 輪友伴信札，大家的跨海近況與提問就會陸續出現在這裡！',
-    relayCardSlot1Top: 'MON · JP',
-    relayCardSlot1Sub: '12/14 Round 1 起跑',
-    relayCardSlot2Top: 'THU · TW',
-    relayCardSlot2Sub: '台灣 A / B 組輪流接棒',
+    relayCardSlot1Top: 'MON · TW',
+    relayCardSlot1Sub: '台灣 A / B 組輪流（12/14 A 組起跑）',
+    relayCardSlot2Top: 'THU · JP',
+    relayCardSlot2Sub: '日本接棒（12/17 起）',
     sandboxTileKicker: '04B · SANDBOX',
     sandboxTileTitle: '老師測試區',
     sandboxBrandTag: '🧪 測試區',
@@ -6279,17 +6346,18 @@ window.I18N = {
     studentQuickLinksTitle: '🚀 快速前往完成任務',
     studentJumpBriefing: '📋 查看未看／未留言清單',
     autoRelayOpenTitle: '📮 友伴信札開放中（自動接棒）',
-    autoRelayOpenSub: '日本 12/14 起跑 → 台灣第一批（A組）→ 日本 → 台灣第二批（B組）自動配對，不用等老師開輪！',
+    autoRelayOpenSub: '12/14（一）台灣 A 組起跑 → 12/17（四）日本 → 12/21（一）台灣 B 組 → 日本 … 自動配對，不用等老師開輪！',
     batchLabelA: '台灣第一批（A組）',
     batchLabelB: '台灣第二批（B組）',
     batchLabelJP: '日本岩ヶ崎組',
     autoOpenCardBtn: '✉️ 拆開我的友伴信札！',
     autoOpenCardSub: '系統會從已送達的信札裡，優先配對你還沒遇過的朋友 🎁',
     autoWaitingTitle: '⏳ 等待上一批朋友寄出新信札中…',
-    autoWaitingSubTW_A: '你是台灣第一批（A組 · 第 {r} 輪）。只要日本同學寄出第 {prev} 輪信札，這裡就會自動亮起讓你拆信回覆（不用等到 12/17 喔！）。',
+    autoWaitingSubTW_A: '你是台灣第一批（A組 · 第 {r} 輪）。只要日本同學寄出第 {prev} 輪信札，這裡就會自動亮起讓你拆信回覆（不用等到星期一喔！）。',
     autoWaitingSubTW_B: '你是台灣第二批（B組 · 第 {r} 輪）。目前由第一批（A組）先與日本交流，等日本完成第 {prev} 輪信札就會自動輪到你喔！',
+    autoWaitingSubJPFirst: '台灣 A 組 12/14（一）先寄出第 1 輪信札，寄到後這裡就會自動亮起，讓你拆開第 2 輪信札回覆（12/17 週四）！',
     autoWaitingSubJP: '你已完成上一輪！等台灣同學寄出第 {prev} 輪回信後，這裡就會自動亮起讓你拆開第 {r} 輪信札！',
-    autoRound1ReadySub: '第 1 輪現已開放！拍下想分享的照片、寫一段英文近況，並問台灣朋友一個好奇的問題吧！',
+    autoRound1ReadySub: '第 1 輪現已開放！拍下想分享的照片、寫一段英文近況，並問日本朋友一個好奇的問題吧！',
     autoRound1ReadySubSandbox: '測試區：誰先寄都可以！你寄出後就換對方回信，一天可以來回很多次。',
     autoLastDoneHint: '✅ 你上次已完成第 {r} 輪信札',
     autoAdminModeNote: '✨ 已啟用「自動拆信箱」模式：第 1 輪現已開放，之後每批學生只要上一批有人寄信即可自動拆信配對，老師不需每次手動按下一輪！（寒假／段考只需按「☕ 休兵模式」即可暫停）',
@@ -6391,7 +6459,7 @@ window.I18N = {
     coverBlock2Desc: '15 personal photo diaries — post anytime, start with your 10-photo self-intro, and replay as a 35mm film strip.',
     coverBlock3Kicker: '03 · DEAR PAL',
     coverBlock3Title: 'Dear Pal',
-    coverBlock3Desc: 'Mon (Japan) & Thu (Taiwan), weekends free — share your life, answer a friend’s question, and ask a new one.',
+    coverBlock3Desc: 'Mon (Taiwan) & Thu (Japan), weekends free — share your life, answer a friend’s question, and ask a new one.',
     coverBlock4Kicker: '04 · EDITOR’S DESK',
     coverBlock4Title: 'Teacher Desk',
     coverBlock4Desc: 'See who completed what, start rounds, and manage PINs.',
@@ -6440,9 +6508,9 @@ window.I18N = {
     countdownLabel: 'Until Mar 17 Meetup',
     daysUnit: 'days',
     ribbonWarmupTitle: 'Dec 14 Kickoff: Round 1 Starts with Iwagasaki High!',
-    ribbonWarmupSub: 'Mon (Japan) & Thu (Taiwan), weekends free · Share anytime in Photo Diary',
+    ribbonWarmupSub: 'Mon (Taiwan) & Thu (Japan), weekends free · Share anytime in Photo Diary',
     ribbonRelayTitle: 'Round {n} Active: {side}',
-    ribbonRelaySub: 'Mon = Japan, Thu = Taiwan (Weekends OFF!) · Photo Diary is open anytime!',
+    ribbonRelaySub: 'Mon = Taiwan, Thu = Japan (Weekends OFF!) · Photo Diary is open anytime!',
     ribbonPausedTitle: '☕ Holiday Break Mode',
     ribbonPausedSub: 'Dear Pal is paused for break. Feel free to share in Photo Diary!',
     sideJP: '🇯🇵 Iwagasaki High Turn',
@@ -6619,7 +6687,7 @@ window.I18N = {
     adminRoundCtrlTitle: '🗓️ Schedule & Round Controls',
     adminCurrentRound: 'Current Round',
     adminScheduleMode: 'Schedule Mode',
-    modeMonThu: 'Fixed Mon (JP) & Thu (TW), Weekends OFF',
+    modeMonThu: 'Fixed Mon (TW) & Thu (JP), Weekends OFF',
     modeTwoWeekdays: '2 Weekdays per Round (Auto-skip Weekends)',
     adminPauseBtn: '☕ Toggle Holiday Pause',
     adminStartNextRound: '🎲 Start Next Round (Smart Match)',
@@ -6820,10 +6888,10 @@ window.I18N = {
     teamTagJP: 'Japan · Iwagasaki',
     relayNotStartedHint: 'Round 1 has not started yet. Once a teacher starts Round 1 and matches partners, your mission card will appear right here! Meanwhile, head to Photo Diary to finish your 10-photo self-intro.',
     relayEmptyWaiting: 'Kicks off Dec 14! Once Round 1 opens, Dear Pal cards from Japan and Taiwan will appear here.',
-    relayCardSlot1Top: 'MON · JP',
-    relayCardSlot1Sub: 'Dec 14 · Round 1',
-    relayCardSlot2Top: 'THU · TW',
-    relayCardSlot2Sub: 'Group A & B Turns',
+    relayCardSlot1Top: 'MON · TW',
+    relayCardSlot1Sub: 'Taiwan A / B take turns (A starts Dec 14)',
+    relayCardSlot2Top: 'THU · JP',
+    relayCardSlot2Sub: 'Japan replies (from Dec 17)',
     sandboxTileKicker: '04B · SANDBOX',
     sandboxTileTitle: 'Teacher Sandbox',
     sandboxBrandTag: '🧪 SANDBOX',
@@ -6840,17 +6908,18 @@ window.I18N = {
     studentQuickLinksTitle: '🚀 Quick Actions',
     studentJumpBriefing: '📋 Open Unread / Uncommented List',
     autoRelayOpenTitle: '📮 Dear Pal Open (Auto-Matching)',
-    autoRelayOpenSub: 'Japan kicks off Dec 14 → Taiwan Group A → Japan → Taiwan Group B automatically — reply anytime once a letter arrives!',
+    autoRelayOpenSub: 'Mon Dec 14 Taiwan Group A starts → Thu Dec 17 Japan → Mon Dec 21 Taiwan Group B → Japan … automatically — reply anytime once a letter arrives!',
     batchLabelA: 'Taiwan Batch 1 (Group A)',
     batchLabelB: 'Taiwan Batch 2 (Group B)',
     batchLabelJP: 'Japan (Iwagasaki)',
     autoOpenCardBtn: '✉️ Open My Dear Pal Letter!',
     autoOpenCardSub: 'Matches you with a new classmate whose letter has arrived 🎁',
     autoWaitingTitle: '⏳ Waiting for a new letter to arrive…',
-    autoWaitingSubTW_A: 'You are in Taiwan Batch 1 (Group A · Round {r}). As soon as a Japanese classmate posts Round {prev}, you can open & reply right away — no need to wait until Dec 17!',
+    autoWaitingSubTW_A: 'You are in Taiwan Batch 1 (Group A · Round {r}). As soon as a Japanese classmate posts Round {prev}, you can open & reply right away — no need to wait until Monday!',
     autoWaitingSubTW_B: 'You are in Taiwan Batch 2 (Group B · Round {r}). Batch 1 goes first — once Japan posts Round {prev}, your letter will unlock here automatically!',
+    autoWaitingSubJPFirst: 'Taiwan Group A sends Round 1 on Mon Dec 14. Once a letter arrives, it unlocks here so you can open and reply in Round 2 (Thu Dec 17)!',
     autoWaitingSubJP: 'Great job finishing your last round! Once a Taiwanese classmate replies in Round {prev}, your Round {r} letter will unlock here automatically!',
-    autoRound1ReadySub: 'Round 1 is open now! Share a photo, write a short life update in English, and ask your Taiwanese pen pal a question!',
+    autoRound1ReadySub: 'Round 1 is open now! Share a photo, write a short life update in English, and ask your Japanese pen pal a question!',
     autoRound1ReadySubSandbox: 'Sandbox: either side can start! After you send, it’s the other side’s turn — go back and forth as many times as you like.',
     autoLastDoneHint: '✅ Last completed: Round {r}',
     autoAdminModeNote: '✨ Auto-Mailbox Mode is ON: Round 1 is open now, and each batch automatically unlocks as soon as letters arrive — no manual “Next Round” clicks needed! (Use Break Mode anytime for holidays.)',
@@ -6951,7 +7020,7 @@ window.I18N = {
     coverBlock2Desc: '15人それぞれのフォト日記。いつでも日常の写真を残せて、35mmフィルムのように再生できます。',
     coverBlock3Kicker: '03 · DEAR PAL · ともだち便り',
     coverBlock3Title: 'ともだち便り · Dear Pal',
-    coverBlock3Desc: '月曜(日本)・木曜(台湾)の固定リズム（土日休み）。近況をシェアして、質問に答えて距離を近づけよう。',
+    coverBlock3Desc: '月曜(台湾)・木曜(日本)の固定リズム（土日休み）。近況をシェアして、質問に答えて距離を近づけよう。',
     coverBlock4Kicker: '04 · EDITOR’S DESK',
     coverBlock4Title: '先生用ダッシュボード',
     coverBlock4Desc: '全員の達成状況、次の回の抽選、PIN管理はこちら。',
@@ -7000,9 +7069,9 @@ window.I18N = {
     countdownLabel: '3/17 会える日まであと',
     daysUnit: '日',
     ribbonWarmupTitle: '12/14 スタート：第1回は岩ヶ崎高校から！',
-    ribbonWarmupSub: '月曜(日本)・木曜(台湾) 固定（土日休み）·「フォト日記」はいつでも投稿OK',
+    ribbonWarmupSub: '月曜(台湾)・木曜(日本) 固定（土日休み）·「フォト日記」はいつでも投稿OK',
     ribbonRelayTitle: '第 {n} 回 ともだち便り進行中：{side}',
-    ribbonRelaySub: '月曜＝日本、木曜＝台湾（土日おやすみ！）·「フォト日記」はいつでもOK',
+    ribbonRelaySub: '月曜＝台湾、木曜＝日本（土日おやすみ！）·「フォト日記」はいつでもOK',
     ribbonPausedTitle: '☕ おやすみ期間中（冬休み・テスト期間）',
     ribbonPausedSub: 'ともだち便りはお休み中です。「フォト日記」には自由に投稿できます！',
     sideJP: '岩ヶ崎高校の番',
@@ -7179,7 +7248,7 @@ window.I18N = {
     adminRoundCtrlTitle: '🗓️ スケジュール＆回の管理',
     adminCurrentRound: '現在の回',
     adminScheduleMode: 'スケジュール方式',
-    modeMonThu: '毎週 月曜(日本)・木曜(台湾) 固定（土日休み）',
+    modeMonThu: '毎週 月曜(台湾)・木曜(日本) 固定（土日休み）',
     modeTwoWeekdays: '平日2日ごと（土日を自動スキップ）',
     adminPauseBtn: '☕ お休みモード切替（冬休み・テスト）',
     adminStartNextRound: '🎲 次の回を開始（自動ランダム抽選）',
@@ -7380,10 +7449,10 @@ window.I18N = {
     teamTagJP: '日本 · 岩ヶ崎',
     relayNotStartedHint: '第1回ともだち便りはまだ開始前です。先生が「次の回を開始」を押してペアが決まると、ここにカードが表示されます！それまでは「フォト日記」で写真・動画10個の自己紹介を完成させよう。',
     relayEmptyWaiting: '12/14 スタート！先生が第1回を開始すると、みんなのともだち便りがここに並びます。',
-    relayCardSlot1Top: 'MON · JP',
-    relayCardSlot1Sub: '12/14 第1回スタート',
-    relayCardSlot2Top: 'THU · TW',
-    relayCardSlot2Sub: '台湾 A / B 組交代制',
+    relayCardSlot1Top: 'MON · TW',
+    relayCardSlot1Sub: '台湾 A / B 組交代（12/14 A組スタート）',
+    relayCardSlot2Top: 'THU · JP',
+    relayCardSlot2Sub: '日本がお返事（12/17〜）',
     sandboxTileKicker: '04B · SANDBOX',
     sandboxTileTitle: '先生テスト体験区',
     sandboxBrandTag: '🧪 テスト区',
@@ -7400,17 +7469,18 @@ window.I18N = {
     studentQuickLinksTitle: '🚀 ミッションへすぐ移動',
     studentJumpBriefing: '📋 未閲覧・未コメント一覧を見る',
     autoRelayOpenTitle: '📮 ともだち便り受付中（自動ペアリング）',
-    autoRelayOpenSub: '日本 12/14スタート → 台湾A組 → 日本 → 台湾B組 へ自動でつながります！お返事が届き次第いつでも返信OK！',
+    autoRelayOpenSub: '12/14（月）台湾A組スタート → 12/17（木）日本 → 12/21（月）台湾B組 → 日本 … と自動でつながります！お便りが届き次第いつでも返信OK！',
     batchLabelA: '台湾 第1グループ（A組）',
     batchLabelB: '台湾 第2グループ（B組）',
     batchLabelJP: '日本・岩ヶ崎',
     autoOpenCardBtn: '✉️ ともだち便りをひらく！',
     autoOpenCardSub: '届いたお便りの中から、まだペアになっていない相手を優先して選びます 🎁',
     autoWaitingTitle: '⏳ つぎのお便りが届くのを待っています…',
-    autoWaitingSubTW_A: 'あなたは台湾 第1グループ（A組・第 {r} 回）です。日本の第 {prev} 回が届くと、12/17を待たずにいつでも返信できます！',
+    autoWaitingSubTW_A: 'あなたは台湾 第1グループ（A組・第 {r} 回）です。日本の第 {prev} 回が届くと、月曜日を待たずにいつでも返信できます！',
     autoWaitingSubTW_B: 'あなたは台湾 第2グループ（B組・第 {r} 回）です。日本の第 {prev} 回が届くと自動でアンロックされます！',
+    autoWaitingSubJPFirst: '12/14（月）に台湾A組が第1回のお便りを送ります。届いたらここがひらいて、第2回でお返事できます（12/17・木）！',
     autoWaitingSubJP: '前回の投稿ありがとう！台湾から第 {prev} 回のお返事が届くと、第 {r} 回のお便りが自動でひらけるようになります！',
-    autoRound1ReadySub: '第1回は今すぐ投稿できます！写真と近況の英語メッセージ、台湾の友だちへの質問を送ってみよう！',
+    autoRound1ReadySub: '第1回は今すぐ投稿できます！写真と近況の英語メッセージ、日本の友だちへの質問を送ってみよう！',
     autoRound1ReadySubSandbox: 'テスト区：どちらから始めてもOK！送ったら相手の番です。1日に何回でもやり取りできます。',
     autoLastDoneHint: '✅ 前回完了：第 {r} 回',
     autoAdminModeNote: '✨ 自動ペアリング稼働中：第1回は受付中で、お便りが届き次第つぎのグループが自動でひらけます（毎回手動で「次の回」を押す必要はありません）。',
@@ -9750,8 +9820,15 @@ window.createDemoState = function () {
   }
 
   // 台灣 10 位學生分為固定第一批（A 組）與第二批（B 組），並依「姓氏筆畫由少到多」排列；日本 5 人依「英文字母 A→Z」排列！
-  const TW_GROUP_A_NAMES = new Set(['吳沛儒', '周沚褕', '郭芃輝', '黃伃岑', '戴開妍']);
-  const TW_GROUP_A_IDS = new Set(['TW01', 'TW02', 'TW03', 'TW04', 'TW05']);
+  // 2026/12/11 起 A／B 組互調：這 5 位改為 B 組，其他 5 位為 A 組
+  const TW_GROUP_B_NAMES = new Set(['吳沛儒', '周沚褕', '郭芃輝', '黃伃岑', '戴開妍']);
+  const TW_GROUP_B_IDS = new Set(['TW01', 'TW02', 'TW03', 'TW04', 'TW05']);
+  // 接棒順序：第 1 輪台灣 A 組（週一）→ 第 2 輪日本（週四）→ 第 3 輪台灣 B 組（週一）→ 第 4 輪日本 → …
+  function relayRoundOwner(r) {
+    const n = Number(r) || 1;
+    if (n % 2 === 0) return { team: 'JP', group: '' };
+    return { team: 'TW', group: n % 4 === 1 ? 'A' : 'B' };
+  }
   const TW_STROKE_ORDER = {
     '吳沛儒': 1, '周沚褕': 2, '郭芃輝': 3, '黃伃岑': 4, '戴開妍': 5,
     '沈怡婕': 6, '徐筱媗': 7, '張翊岑': 8, '陳韡妮': 9, '簡瑞伶': 10
@@ -9762,9 +9839,9 @@ window.createDemoState = function () {
 
   function getTwGroup(u) {
     if (!u || u.team !== 'TW' || u.role !== 'student') return '';
-    if (u.name && TW_GROUP_A_NAMES.has(u.name.trim())) return 'A';
-    if (u.name && u.name.trim()) return 'B';
-    return TW_GROUP_A_IDS.has(u.id) ? 'A' : 'B';
+    if (u.name && TW_GROUP_B_NAMES.has(u.name.trim())) return 'B';
+    if (u.name && u.name.trim()) return 'A';
+    return TW_GROUP_B_IDS.has(u.id) ? 'B' : 'A';
   }
 
   function sortMembers(list) {
@@ -9863,7 +9940,7 @@ window.createDemoState = function () {
     const doneRounds = new Set(myPosts.map((p) => Number(p.roundNo)));
     const lastPost = myPosts[0] || null;
 
-    // 計算該同學所屬的輪次序列：日本 1,3,5,7...｜台灣 A組 2,6,10...｜台灣 B組 4,8,12...｜測試區台灣 2,4,6...
+    // 計算該同學所屬的輪次序列：台灣 A組 1,5,9...｜日本 2,4,6...｜台灣 B組 3,7,11...｜測試區不限
     const isJP = u.team === 'JP';
     const twGroup = isJP ? '' : (sandboxMode ? 'A' : getTwGroup(u));
     let nextRoundNo = 1;
@@ -9873,14 +9950,15 @@ window.createDemoState = function () {
       nextRoundNo = maxR + 1;
     } else {
       for (let k = 0; k < 40; k++) {
-        const r = isJP ? (1 + 2 * k) : (twGroup === 'A' ? (2 + 4 * k) : (4 + 4 * k));
+        const r = isJP ? (2 + 2 * k) : (twGroup === 'A' ? (1 + 4 * k) : (3 + 4 * k));
         if (!doneRounds.has(r)) { nextRoundNo = r; break; }
       }
     }
 
     if (nextRoundNo === 1) {
-      const jpList = getStudents('JP');
-      const idx = Math.max(0, jpList.findIndex((x) => x.id === u.id));
+      // 第 1 輪由台灣 A 組起跑（測試區誰都可以）
+      const starters = sandboxMode ? getStudents(u.team) : getStudents('TW').filter((x) => getTwGroup(x) === 'A');
+      const idx = Math.max(0, starters.findIndex((x) => x.id === u.id));
       return { status: 'ready_round1', roundNo: 1, threadNo: idx + 1, lastPost, twGroup };
     }
 
@@ -10472,7 +10550,7 @@ window.createDemoState = function () {
                 if (relayThumbs[i]) {
                   return `<div class="relay-mini-photo"><img loading="lazy" decoding="async" src="${esc(relayThumbs[i])}" alt=""></div>`;
                 }
-                const flag = i === 0 ? '🇯🇵' : '🇹🇼';
+                const flag = i === 0 ? '🇹🇼' : '🇯🇵';
                 const topTxt = i === 0 ? t('relayCardSlot1Top') : t('relayCardSlot2Top');
                 const subTxt = i === 0 ? t('relayCardSlot1Sub') : t('relayCardSlot2Sub');
                 return `
@@ -11427,7 +11505,7 @@ window.createDemoState = function () {
         `;
       } else if (info?.status === 'waiting') {
         const waitKey = me.team === 'JP'
-          ? 'autoWaitingSubJP'
+          ? (Number(info.roundNo) === 2 ? 'autoWaitingSubJPFirst' : 'autoWaitingSubJP')
           : (info.twGroup === 'A' ? 'autoWaitingSubTW_A' : 'autoWaitingSubTW_B');
         missionHtml = `
           <div class="card" style="margin-bottom:20px;border-left:4px solid ${me.team === 'TW' ? 'var(--tw)' : 'var(--jp)'}">
@@ -11782,9 +11860,9 @@ window.createDemoState = function () {
             const sbTeam = sandboxMode ? sandboxRoundTeam(activeR) : null;
             const expected = sandboxMode
               ? getStudents().filter((u) => rPosts.some((p) => p.userId === u.id) || !rPosts.length)
-              : activeR % 2 === 1
+              : relayRoundOwner(activeR).team === 'JP'
               ? getStudents('JP')
-              : getStudents('TW').filter((u) => getTwGroup(u) === (activeR % 4 === 2 ? 'A' : 'B'));
+              : getStudents('TW').filter((u) => getTwGroup(u) === relayRoundOwner(activeR).group);
             return `
               <table class="nice-table" style="margin-top:10px">
                 <thead><tr><th>${esc(t('colStudent'))}</th><th>${esc(t('colStatus'))}</th></tr></thead>
@@ -11891,7 +11969,7 @@ window.createDemoState = function () {
   async function startNextRound() {
     const prevRound = getCurrentRound();
     const nextNo = (Number(state.settings.currentRound) || 0) + 1;
-    const nextSide = nextNo % 2 === 1 ? 'JP' : 'TW';
+    const nextSide = relayRoundOwner(nextNo).team;
 
     // 只針對「參與接龍中 (active !== false)」的同學抽籤，若有人中途退出絕不卡死！
     const activeJP = getStudents('JP').filter((u) => u.active !== false).map((u) => u.id);
@@ -11903,9 +11981,9 @@ window.createDemoState = function () {
     if (nextSide === 'JP') {
       selected = activeJP.slice(0, teamSize);
     } else {
-      // 台灣 10 位學生固定分 A 組（周沚褕、吳沛儒、戴開妍、黃伃岑、郭芃輝）與 B 組（另外 5 人）輪流上陣！
+      // 台灣 10 位學生固定分 A 組與 B 組（周沚褕、吳沛儒、戴開妍、黃伃岑、郭芃輝）輪流上陣！
       const prevTwRounds = (state.rounds || []).filter((r) => r.side === 'TW');
-      twGroupUsed = prevTwRounds.length % 2 === 0 ? 'A' : 'B';
+      twGroupUsed = relayRoundOwner(nextNo).group;
       const counts = {};
       activeTW.forEach((id) => { counts[id] = 0; });
       prevTwRounds.forEach((r) => (r.assignments || []).forEach((a) => { if (counts[a.userId] !== undefined) counts[a.userId]++; }));
@@ -14204,9 +14282,9 @@ window.createDemoState = function () {
         const sbTeam = sandboxMode ? sandboxRoundTeam(activeR) : null;
         const expected = sandboxMode
           ? getStudents().filter((u) => rPosts.some((p) => p.userId === u.id) || !rPosts.length)
-          : activeR % 2 === 1
+          : relayRoundOwner(activeR).team === 'JP'
           ? getStudents('JP')
-          : getStudents('TW').filter((u) => getTwGroup(u) === (activeR % 4 === 2 ? 'A' : 'B'));
+          : getStudents('TW').filter((u) => getTwGroup(u) === relayRoundOwner(activeR).group);
         const missing = expected
           .filter((u) => !rPosts.some((p) => p.userId === u.id))
           .map((u) => displayName(u));
