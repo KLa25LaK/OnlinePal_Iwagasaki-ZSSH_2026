@@ -4054,6 +4054,46 @@ body.is-sandbox .roster-row-6x1 {
 .spinner-stage { position: relative; width: min(920px, 100%); background: var(--bg); border: 2.5px solid var(--ink); border-radius: 24px; padding: 26px; text-align: center; }
 
 .toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 80; background: var(--ink); color: #fff; padding: 10px 20px; border-radius: 99px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 26px rgba(0,0,0,0.22); max-width: calc(100% - 28px); text-align: center; }
+/* 精簡：手機和電腦都已經有分頁列，不再顯示「返回封面」；膠卷固定橫式 */
+.back-link[data-tab="cover"] { display: none !important; }
+[data-action="diary-film-dir"] { display: none !important; }
+.pass-both td { white-space: nowrap; }
+.pass-both .pb { display: inline-block; width: 16px; color: var(--muted); }
+.pass-both .pb.on { color: var(--ink); font-weight: 800; }
+.pass-both td.pb-full { background: #E3F4EA; }
+.trash-row { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1.5px solid var(--line-strong); border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.trash-thumb { width: 64px; height: 64px; border-radius: 8px; overflow: hidden; background: var(--surface-alt); display: grid; place-items: center; flex-shrink: 0; }
+.trash-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.trash-info { flex: 1; min-width: 160px; font-size: 13.5px; }
+.trash-prev { color: var(--ink-soft); margin: 2px 0; }
+.trash-info small { color: var(--muted); }
+.trash-acts { display: flex; gap: 6px; }
+.roster-dirty { background: #fff4d6; border: 1.5px solid #e0a800; border-radius: 10px; padding: 8px 12px; font-weight: 800; margin-bottom: 8px; }
+.feat-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 18px; margin-bottom: 26px; }
+.feat-wall-item > * { width: 100%; max-width: none; }
+.mail-arrival { position: fixed; inset: 0; z-index: 20000; display: grid; place-items: center; background: rgba(20, 18, 16, .55); animation: mailFade .3s ease; cursor: pointer; }
+.mail-arrival.out { opacity: 0; transition: opacity .3s; }
+.mail-card { background: #fffdf7; border: 2px solid #161618; border-radius: 22px; padding: 28px 34px; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,.3); animation: mailFly .9s cubic-bezier(.2,.9,.3,1.2); max-width: 86vw; }
+.mail-card h2 { margin: 6px 0 4px; font-family: var(--font-serif); font-size: 28px; }
+.mail-card p { margin: 0 0 8px; color: var(--ink-soft); }
+.mail-card small { color: var(--muted); font-weight: 700; }
+.mail-env { font-size: 64px; animation: mailWiggle 1.2s ease .9s 2; }
+@keyframes mailFade { from { opacity: 0; } }
+@keyframes mailFly { from { transform: translate(-60vw, 30vh) rotate(-25deg) scale(.4); opacity: 0; } 70% { opacity: 1; } }
+@keyframes mailWiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+.badge-pop { position: fixed; left: 50%; top: 90px; transform: translateX(-50%); z-index: 20001; background: #161618; color: #fff; padding: 14px 22px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 12px 30px rgba(0,0,0,.3); animation: mailFly .7s ease; cursor: pointer; }
+.badge-pop span { color: #FFC845; font-weight: 800; }
+.pms-qt { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 7px 9px; border: 1.5px solid var(--line-strong); border-radius: 10px; font: inherit; font-size: 14px; resize: vertical; background: #fff; }
+.pms-qt:focus { outline: none; border-color: var(--ink); }
+.relay-deadline { margin: 6px 0 10px; font-weight: 800; font-size: 13.5px; color: var(--ink); }
+.dl-card .dl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 10px; border-radius: 10px; margin-bottom: 6px; background: var(--surface-alt); }
+.dl-card .dl-row > span:first-child { min-width: 150px; }
+.dl-card .dl-row.over { background: #fdecec; border: 1.5px solid #e04848; }
+.dl-card .dl-over { background: #e04848; color: #fff; }
+.dl-card .dl-acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.dl-card .dl-pick { width: auto; min-width: 150px; padding: 5px 8px; }
+.dl-card .dl-cover { color: var(--sage); font-weight: 700; }
+.mission-card.cover-task { border-color: var(--gold); margin-bottom: 16px; }
 .confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
 .loading-mask { position: fixed; inset: 0; z-index: 85; background: rgba(247,246,242,0.84); backdrop-filter: blur(4px); display: grid; place-items: center; }
 .loading-box { background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 22px 34px; text-align: center; font-weight: 600; }
@@ -4690,7 +4730,7 @@ zh:{cancel:'取消',back:'← 回到作品',done:'完成這一份 ✓',undo:'復
  stats:'{n} 份 · 照片和影片 {p} / 10',itemN:'第 {n} 份',photosIn:'{n} 張照片',videoLbl:'影片',edit:'編輯',del:'刪除',
  empty:'還沒有作品。按「選照片做一份」開始。',addCard:'＋ 選照片做一份',reuse:'用已上傳的照片做一份',addVideo:'＋ 加一段影片（10 秒內）',
  preview:'預覽（一份一份播）',myWords:'你自己寫的英文：{n} 字',needWords:'請在明信片上寫下你自己的英文（點版型裡的字就能改）。',full:'已經 10 張了，不能再加。',tooBig:'內容太多了，請刪掉一些文字或貼紙。',
- introNeed:'自我介紹需要剛好 10 張照片或影片（現在 {n} 張）。',introProg:'自我介紹：{n} / 10',
+ introNeed:'自我介紹需要剛好 10 段：每段一張照片或一段影片，加一句英文（現在 {n} 段）。',introProg:'自我介紹：{n} / 10 段',addMedia:'＋ 新增照片或影片',reroll:'🎲 換版型',quickPh:'在這裡寫一句英文',introLead:'10 段、10 件事介紹自己：每段一張照片或一段 10 秒內影片，各寫一句英文（短短幾個字也可以）。系統會自動排版，想自己改再按「編輯」。',quickLead:'選好照片，系統會自動排版。寫一句英文就能寄出；想自己改再按「編輯」換版型。',introOne:'自我介紹每一段只能放一張照片或一段影片（第 {n} 段有 {k} 張）。',introText:'第 {n} 段還沒寫英文。',
  pieceWords:'{n} / 100 字',pieceOver:'第 {i} 份超過 100 個英文字（現在 {n} 字），請精簡後再發布。',deskWords:'這一份 {n} / 100 字',vidPh:'在這裡寫影片的英文',vidNeed:'第 {n} 份影片還沒寫英文。請按這一份的「編輯」，把影片上的字改成你自己的英文。',vidTrim:'影片超過 10 秒，已自動保留前 10 秒。',vidWork:'正在處理影片（超過 10 秒會自動剪成 10 秒）…',vidHelp:'影片會照常播放。點影片上的字就能改成你的英文；文字可以拖到影片上的任何地方，也可以按「＋文字」再加一段。'},
 en:{cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',undo:'Undo',redo:'Redo',all:'All',
  pickTitle:'Which photos go on this piece?',pickLead:'Use 1 to 6 photos; one is fine too. Layouts that fit appear below with your photos in them. Tap one to start editing.',
@@ -4711,7 +4751,7 @@ en:{cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',un
  stats:'{n} pieces · photos and videos {p} / 10',itemN:'Piece {n}',photosIn:'{n} photos',videoLbl:'Video',edit:'Edit',del:'Delete',
  empty:'Nothing yet. Tap “Make a piece from photos” to start.',addCard:'＋ Make a piece from photos',reuse:'Use photos already uploaded',addVideo:'＋ Add a video (up to 10 s)',
  preview:'Preview (piece by piece)',myWords:'Your own English: {n} words',needWords:'Write your own English on the card (tap any text in the layout to change it).',full:'You already have 10. No more can be added.',tooBig:'Too much on the cards. Please remove some text or stickers.',
- introNeed:'Your self-introduction needs exactly 10 photos or videos (now {n}).',introProg:'Self-introduction: {n} / 10',
+ introNeed:'Your self-introduction needs exactly 10 pieces: one photo or video each, plus one English sentence (now {n}).',introProg:'Self-introduction: {n} / 10 pieces',addMedia:'＋ Add photos or videos',reroll:'🎲 New layout',quickPh:'Write one sentence in English',introLead:'Introduce yourself in 10 pieces: one photo or one video (up to 10 sec) each, with one English sentence (a few words is fine). The layout is automatic; tap “Edit” to change it.',quickLead:'Pick photos and the layout is made for you. Write one English sentence and send. Tap “Edit” to change the layout.',introOne:'Each intro piece can have only one photo or video (piece {n} has {k}).',introText:'Piece {n} still needs an English sentence.',
  pieceWords:'{n} / 100 words',pieceOver:'Piece {i} has more than 100 English words (now {n}). Please shorten it before publishing.',deskWords:'This piece {n} / 100 words',vidPh:'Write about this video here',vidNeed:'Piece {n} is a video with no English yet. Tap “Edit” on it and change the words on the video to your own English.',vidTrim:'The video was longer than 10 seconds, so only the first 10 seconds were kept.',vidWork:'Preparing the video (longer ones are cut to 10 seconds)…',vidHelp:'The video plays as normal. Tap the words on the video to change them to your English. Text can go anywhere on the video; tap “＋ Text” to add more.'},
 ja:{cancel:'キャンセル',back:'← 作品一覧へ',done:'この1つを完成 ✓',undo:'元に戻す',redo:'やり直す',all:'すべて',
  pickTitle:'この1つに入れる写真は？',pickLead:'1〜6枚。1枚だけでもOK。下にその写真で合うレイアウトが出るので、選ぶと編集が始まります。',
@@ -4732,7 +4772,7 @@ ja:{cancel:'キャンセル',back:'← 作品一覧へ',done:'この1つを完�
  stats:'{n} 個 · 写真と動画 {p} / 10',itemN:'{n} 個目',photosIn:'写真 {n} 枚',videoLbl:'動画',edit:'編集',del:'削除',
  empty:'まだ何もありません。「写真を選んで1つ作る」から始めましょう。',addCard:'＋ 写真を選んで1つ作る',reuse:'アップ済みの写真で作る',addVideo:'＋ 動画を入れる（10秒以内）',
  preview:'プレビュー（1つずつ再生）',myWords:'自分で書いた英語：{n} 語',needWords:'カードに自分の英語を書いてください（レイアウトの文字をタップすると変えられます）。',full:'もう10あります。これ以上は入れられません。',tooBig:'内容が多すぎます。文字やステッカーを少し減らしてください。',
- introNeed:'自己紹介は写真・動画がちょうど10必要です（いま {n}）。',introProg:'自己紹介：{n} / 10',
+ introNeed:'自己紹介はちょうど10枚必要です。1枚に写真か動画を1つ、英語をひとこと（いま {n} 枚）。',introProg:'自己紹介：{n} / 10 枚',addMedia:'＋ 写真・動画を追加',reroll:'🎲 デザインを変える',quickPh:'ここに英語でひとこと',introLead:'10枚で自己紹介：1枚に写真1枚か10秒以内の動画1つ、英語をひとこと（短くてもOK）。デザインは自動です。変えたいときは「編集」。',quickLead:'写真を選ぶと自動でデザインされます。英語をひとこと書けば送れます。変えたいときは「編集」。',introOne:'自己紹介は1枚に写真か動画を1つだけです（{n}枚目に{k}つ）。',introText:'{n}枚目の英語がまだです。',
  pieceWords:'{n} / 100 語',pieceOver:'{i} 個目が英語100語を超えています（いま {n} 語）。短くしてから投稿してください。',deskWords:'この1つ {n} / 100 語',vidPh:'ここに動画の英語を書こう',vidNeed:'{n} 個目の動画にまだ英語がありません。その1つの「編集」を押して、動画の上の文字を自分の英語に変えてください。',vidTrim:'動画が10秒より長かったので、最初の10秒だけを使います。',vidWork:'動画を準備中（10秒より長い動画は10秒にカット）…',vidHelp:'動画はそのまま再生されます。動画の上の文字をタップして自分の英語に。文字は動画のどこへでも動かせます。「＋文字」で追加もできます。'}};
 const lang=()=>{const l=window.AppUI?.lang;return I18N[l]?l:'zh'};
 const t=(k,v)=>{let s=(I18N[lang()][k]??I18N.zh[k]??k);if(v&&typeof s==='string')for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
@@ -5660,12 +5700,54 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-pmfs]');
 const fsChange=()=>{if(fs&&!document.fullscreenElement&&!document.webkitFullscreenElement&&fs.real)fsExit();else if(fs&&(document.fullscreenElement||document.webkitFullscreenElement))fs.real=true};
 document.addEventListener('fullscreenchange',fsChange);document.addEventListener('webkitfullscreenchange',fsChange);
 document.addEventListener('keydown',e=>{if(fs&&e.key==='Escape')fsExit()});
-return {isMag,read,pack,renderCard,reelFrames,cover,open,close,t,pageIds,ownTexts,pieceWords,fromPhotos,thumb,ensureFonts,pieceMs,newVideoPiece,MAXP};
+/* ---------- 速發：系統自動挑版型、依字數調字級 ---------- */
+const QROLE=['headline','body','lines','caption','sub','cap','side'],QDROP=['headline','body','lines','caption','sub','cap','side'];
+function quickTarget(tp){const tl=tp.L.filter(l=>l.type==='text'&&!l.vertical&&!l.rot&&!l.stroke);for(const r of QROLE){const l=tl.filter(x=>x.role===r).sort((a,b)=>b.w*b.size-a.w*a.size)[0];if(l)return l}return null}
+function fitSize(L0,text){
+  const s0=String(text||''),len=s0.length||1,nl=(s0.match(/\n/g)||[]).length,n0=Math.max(2,String(L0.text||'').split('\n').length);
+  const lh=L0.lh||1.2,allowH=n0*L0.size*lh*1.05,cw=/[぀-ヿ㐀-鿿]/.test(s0)?1.05:.7;
+  const longest=Math.max(1,...s0.split(/\s+/).map(w=>w.length));let sz=Math.min(L0.size,L0.w/(longest*cw*(L0.upper?1.15:1)));
+  for(let k=0;k<40;k++){const cpl=Math.max(1,Math.floor(L0.w/(sz*cw)));if((Math.ceil(len/cpl)+nl)*sz*lh<=allowH||sz<=1.7)break;sz*=.92}
+  return Math.max(1.7,+sz.toFixed(2));
+}
+function quickLayer(pg){
+  if(pg.kind==='video')return (pg.layers||[]).find(l=>l.type==='text')||null;
+  const ed=(pg.layers||[]).find(l=>l.type==='text'&&l._edited);if(ed)return ed;
+  const tp=TPLS.find(x=>x.id===pg.tpl),L0=tp&&quickTarget(tp);if(!L0)return (pg.layers||[]).find(l=>l.type==='text')||null;
+  return pg.layers.find(l=>l.type==='text'&&l.role===L0.role&&l.x===L0.x&&l.y===L0.y)||null;
+}
+function quickText(pg){const L=(pg.layers||[]).find(l=>l.type==='text'&&l._edited);return L?String(L.text||''):''}
+function applyQuickText(pg,text){
+  const txt=String(text||'');let L=quickLayer(pg);
+  if(!L&&pg.kind!=='video'&&txt.trim()){L=Object.assign(T('body',txt,50,88,84,3,'serif',{align:'left',lh:1.4,color:'#222222'}),{id:uid()});pg.layers.push(L)}
+  if(!L)return;
+  if(pg.kind==='video'){L.text=txt.trim()?txt:t('vidPh');L._edited=!!txt.trim();L.size=txt.length>60?2.6:((Number(pg.ar)||16/9)>=1?3.6:5.4);return}
+  const tp=TPLS.find(x=>x.id===pg.tpl),L0=tp&&tp.L.find(l=>l.type==='text'&&l.role===L.role&&l.x===L.x&&l.y===L.y);
+  if(!txt.trim()){if(L0){L.text=L0.text;L.size=L0.size}L._edited=false;return}
+  L.text=txt;L._edited=true;if(L0)L.size=fitSize(L0,txt);
+}
+function autoPage(ids,asp,text,avoid){
+  const n=ids.length,land=ids.filter(id=>asp(id)>1.15).length>n/2,txt=String(text||'').trim();
+  let list=TPLS.filter(tp=>tplCount(tp)===n&&quickTarget(tp));
+  const same=list.filter(tp=>(tp.o==='l')===land);if(same.length)list=same;
+  if(avoid&&list.length>1)list=list.filter(tp=>tp.id!==avoid);
+  if(!list.length){const it=fromPhotos(ids.map(m=>({mid:m})),txt)[0];return it}
+  // 依字數算出每個版型能給的字級，挑字比較大、看得清楚的版型（再隨機一個，讓每次不一樣）
+  const sample=txt||'A short sentence about my day here';
+  const sc=list.map(tp=>({tp,v:fitSize(quickTarget(tp),sample)}));
+  const top=Math.max(...sc.map(x=>x.v)),pool=sc.filter(x=>x.v>=top*.6);
+  const tp=pool[Math.floor(Math.random()*pool.length)].tp,pg=instantiate(tp,ids,asp);
+  const keep=quickLayer(pg);
+  pg.layers=pg.layers.filter(l=>!(l.type==='text'&&l!==keep&&QDROP.includes(l.role)));
+  if(txt)applyQuickText(pg,txt);
+  return pg;
+}
+return {isMag,read,pack,renderCard,reelFrames,cover,open,close,t,pageIds,ownTexts,pieceWords,fromPhotos,thumb,ensureFonts,pieceMs,newVideoPiece,MAXP,autoPage,applyQuickText,quickText};
 })();
 </script>
 <script>
 /* 創作器（選模板／造型／字型等）三語文字：依目前介面語言顯示 */
-window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書頁", "hello": "Hello! · 可愛手帳", "cafe": "Café Break · 咖啡剪貼", "sea": "By the Sea · 海岸微風", "city": "City Lines · 黑白建築", "tea": "Tea Time · 和風茶帖", "dusk": "After Dusk · 暮色花園", "sport": "Off We Go · 活力海報", "street": "Old Streets · 台灣花磚", "ballet": "A Soft Pause · 柔光舞步"}, "shapes": {"original": "依模板", "full": "滿版", "half_left": "左側半版", "half_right": "右側半版", "half_top": "上方大圖", "wave": "雙邊波浪", "wave_left": "左圖波浪", "wave_right": "右圖波浪", "heart": "愛心", "arch": "拱形", "circle": "橢圓", "scallop": "花邊", "torn": "撕紙", "blob": "有機形", "diagonal": "斜切", "ticket": "票券", "round": "圓角"}, "fonts": {"serif": "典雅襯線", "rounded": "圓潤手帳", "sans": "簡約", "mono": "打字機", "hand": "手寫感"}, "aligns": {"left": "靠左", "center": "置中", "right": "靠右"}, "directions": {"horizontal": "橫排", "vertical": "直排"}, "transitions": {"fade": "淡入淡出", "slide": "滑動", "zoom": "推近", "wipe": "揭幕", "mixed": "混合"}, "designingPhoto": "正在設計照片 {n}", "applyAll": "將此張設計套用全部", "template": "模板", "currentShape": "目前照片造型", "font": "字型", "size": "文字大小 · 12–120", "color": "文字顏色", "align": "對齊", "direction": "方向", "panel": "文字底色深度", "textWidth": "文字區寬度", "textX": "文字左右位置", "textY": "文字上下位置", "zoom": "目前照片放大", "photoX": "目前照片左右取景", "photoY": "目前照片上下取景", "opacity": "此照片濃度", "transition": "照片轉場", "transitionAnim": "照片轉場 · Transition", "addGroup": "＋ 新增文字組", "groupN": "文字組 {n}", "editGroup": "調整此組字型／位置", "removeGroup": "移除此組", "photoN": "照片 {n}", "groupPh": "三個字，或一段故事都可以", "exitGrouped": "返回共用／逐張文字", "customGroups": "自訂照片分組", "steadyNote": "文字固定呈現，不隨照片轉場移動。Text stays steady while photos change.", "animNote": "共用文字保持固定。選擇「選排版 → 中央固定文字」將照片作為背景。", "thisTemplate": "此張模板", "thisShape": "此張造型", "fontSize": "字級", "centerText": "文字置中", "introNote": "解鎖第一步：一次完成 10 個照片或 10 秒內影片片段並發布自我介紹，開啟照片日記。", "dailyNote": "照片或 10 秒內影片，可混合，合計最多 10 個。", "editorHelp": "拖文字調位置；拖照片調取景。先點縮圖，每張可選不同模板與造型；「套用全部」才會統一。按 ▶ 預覽轉場。", "collectOwn": "📷 收集自己的片段", "editPhotoAria": "編輯照片 {n}", "pickGroupPhotos": "請先勾選這組要使用的照片", "processing": "處理照片／檢查 10 秒影片中…", "videoUnreadable": "這支影片無法讀取，請改用手機一般 MP4/MOV（10秒內）", "onlyMedia": "只收照片和 10 秒內短影片喔！", "readFail": "檔案讀取失敗，請改用 JPG / PNG 或 10 秒內 MP4", "max10": "每篇照片＋影片合計最多 10 個", "introNeed10": "請集齊 10 個照片或 10 秒內影片片段並發布自我介紹，才能解鎖照片日記。", "videoTooLong": "每支影片必須在 10 秒以內", "uploadFail": "上傳失敗："}, "en": {"templates": {"quiet": "Quiet Days · Classic Book Page", "hello": "Hello! · Cute Planner", "cafe": "Café Break · Café Scrapbook", "sea": "By the Sea · Seaside Breeze", "city": "City Lines · Monochrome Architecture", "tea": "Tea Time · Japanese Tea Note", "dusk": "After Dusk · Twilight Garden", "sport": "Off We Go · Energetic Poster", "street": "Old Streets · Taiwanese Tiles", "ballet": "A Soft Pause · Soft-Light Dance"}, "shapes": {"original": "Template default", "full": "Full bleed", "half_left": "Left half", "half_right": "Right half", "half_top": "Large top photo", "wave": "Double wave", "wave_left": "Wave (photo left)", "wave_right": "Wave (photo right)", "heart": "Heart", "arch": "Arch", "circle": "Oval", "scallop": "Scalloped", "torn": "Torn paper", "blob": "Organic", "diagonal": "Diagonal cut", "ticket": "Ticket", "round": "Rounded"}, "fonts": {"serif": "Classic serif", "rounded": "Rounded planner", "sans": "Simple", "mono": "Typewriter", "hand": "Handwritten"}, "aligns": {"left": "Left", "center": "Center", "right": "Right"}, "directions": {"horizontal": "Horizontal", "vertical": "Vertical"}, "transitions": {"fade": "Fade", "slide": "Slide", "zoom": "Zoom in", "wipe": "Reveal", "mixed": "Mixed"}, "designingPhoto": "Designing photo {n}", "applyAll": "Apply this design to all", "template": "Template", "currentShape": "Shape of this photo", "font": "Font", "size": "Text size · 12–120", "color": "Text color", "align": "Alignment", "direction": "Direction", "panel": "Text background strength", "textWidth": "Text box width", "textX": "Text position (left–right)", "textY": "Text position (up–down)", "zoom": "Zoom this photo", "photoX": "Photo framing (left–right)", "photoY": "Photo framing (up–down)", "opacity": "Photo opacity", "transition": "Photo transition", "transitionAnim": "Photo transition", "addGroup": "＋ Add text group", "groupN": "Text group {n}", "editGroup": "Edit this group’s font / position", "removeGroup": "Remove this group", "photoN": "Photo {n}", "groupPh": "A few words or a whole story — both are fine", "exitGrouped": "Back to shared / per-photo text", "customGroups": "Custom photo groups", "steadyNote": "Text stays steady while photos change.", "animNote": "Shared text stays in place. Choose “Layout → centered fixed text” to use the photo as a background.", "thisTemplate": "Template (this photo)", "thisShape": "Shape (this photo)", "fontSize": "Size", "centerText": "Center text", "introNote": "First step to unlock: collect 10 photos or video clips (10 sec or shorter) and publish your self-introduction to open Photo Diary.", "dailyNote": "Photos or videos up to 10 sec — mix freely, up to 10 in total.", "editorHelp": "Drag the text to move it; drag the photo to adjust the framing. Tap a thumbnail first — each photo can have its own template and shape; only “Apply to all” makes them the same. Press ▶ to preview transitions.", "collectOwn": "📷 Collect your moments", "editPhotoAria": "Edit photo {n}", "pickGroupPhotos": "Please tick the photos for this group first", "processing": "Processing photos / checking 5-sec videos…", "videoUnreadable": "This video can’t be read. Please use a regular phone MP4/MOV (10 sec or shorter).", "onlyMedia": "Only photos and videos of 10 seconds or less!", "readFail": "Couldn’t read the file. Please use JPG / PNG or an MP4 of 10 sec or less.", "max10": "Up to 10 photos + videos per post", "introNeed10": "Collect 10 photos or video clips (10 sec or shorter) and publish your introduction to unlock Photo Diary.", "videoTooLong": "Each video must be 10 seconds or shorter", "uploadFail": "Upload failed: "}, "ja": {"templates": {"quiet": "Quiet Days · 上品なブックページ", "hello": "Hello! · かわいい手帳", "cafe": "Café Break · カフェのスクラップ", "sea": "By the Sea · 海辺のそよ風", "city": "City Lines · モノクロ建築", "tea": "Tea Time · 和風の茶帖", "dusk": "After Dusk · 夕暮れの庭", "sport": "Off We Go · 元気なポスター", "street": "Old Streets · 台湾の花タイル", "ballet": "A Soft Pause · やわらかな光のステップ"}, "shapes": {"original": "テンプレート通り", "full": "全面", "half_left": "左半分", "half_right": "右半分", "half_top": "上に大きく", "wave": "両側ウェーブ", "wave_left": "左ウェーブ", "wave_right": "右ウェーブ", "heart": "ハート", "arch": "アーチ", "circle": "だ円", "scallop": "スカラップ", "torn": "ちぎり紙", "blob": "オーガニック", "diagonal": "ななめカット", "ticket": "チケット", "round": "角丸"}, "fonts": {"serif": "エレガント", "rounded": "まるもじ手帳", "sans": "シンプル", "mono": "タイプライター", "hand": "手書き風"}, "aligns": {"left": "左寄せ", "center": "中央", "right": "右寄せ"}, "directions": {"horizontal": "横書き", "vertical": "縦書き"}, "transitions": {"fade": "フェード", "slide": "スライド", "zoom": "ズーム", "wipe": "ワイプ", "mixed": "ミックス"}, "designingPhoto": "写真 {n} をデザイン中", "applyAll": "このデザインを全部に適用", "template": "テンプレート", "currentShape": "この写真の形", "font": "フォント", "size": "文字サイズ · 12–120", "color": "文字の色", "align": "そろえ", "direction": "向き", "panel": "文字の背景の濃さ", "textWidth": "文字エリアの幅", "textX": "文字の左右位置", "textY": "文字の上下位置", "zoom": "この写真を拡大", "photoX": "写真の左右の位置", "photoY": "写真の上下の位置", "opacity": "写真の濃さ", "transition": "写真の切り替え", "transitionAnim": "写真の切り替え", "addGroup": "＋ 文字グループを追加", "groupN": "文字グループ {n}", "editGroup": "このグループのフォント／位置を調整", "removeGroup": "このグループを削除", "photoN": "写真 {n}", "groupPh": "ひとことでも、長いストーリーでもOK", "exitGrouped": "共通／1枚ずつの文字に戻る", "customGroups": "写真をグループ分け", "steadyNote": "写真が切り替わっても、文字は動かずに表示されます。", "animNote": "共通の文字は固定されます。「デザイン → 中央固定テキスト」を選ぶと、写真を背景にできます。", "thisTemplate": "この写真のテンプレート", "thisShape": "この写真の形", "fontSize": "サイズ", "centerText": "文字を中央に", "introNote": "解除の第一歩：写真または10秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが使えるようになります。", "dailyNote": "写真と10秒以内の動画を自由に組み合わせて、合計10個まで。", "editorHelp": "文字をドラッグして位置を調整、写真をドラッグして構図を調整できます。まずサムネイルをタップすると、写真ごとに違うテンプレートと形を選べます（「全部に適用」で統一）。▶ で切り替えをプレビュー。", "collectOwn": "📷 自分のシーンを集める", "editPhotoAria": "写真 {n} を編集", "pickGroupPhotos": "まずこのグループで使う写真にチェックを入れてください", "processing": "写真を処理中／10秒動画を確認中…", "videoUnreadable": "この動画は読み込めません。スマホの通常のMP4/MOV（10秒以内）を使ってください。", "onlyMedia": "写真と10秒以内の動画だけアップできます！", "readFail": "ファイルを読み込めませんでした。JPG / PNG または10秒以内のMP4を使ってください。", "max10": "1投稿につき写真＋動画は合計10個まで", "introNeed10": "写真または10秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが解除されます。", "videoTooLong": "動画は1本10秒以内にしてください", "uploadFail": "アップロード失敗："}};
+window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書頁", "hello": "Hello! · 可愛手帳", "cafe": "Café Break · 咖啡剪貼", "sea": "By the Sea · 海岸微風", "city": "City Lines · 黑白建築", "tea": "Tea Time · 和風茶帖", "dusk": "After Dusk · 暮色花園", "sport": "Off We Go · 活力海報", "street": "Old Streets · 台灣花磚", "ballet": "A Soft Pause · 柔光舞步"}, "shapes": {"original": "依模板", "full": "滿版", "half_left": "左側半版", "half_right": "右側半版", "half_top": "上方大圖", "wave": "雙邊波浪", "wave_left": "左圖波浪", "wave_right": "右圖波浪", "heart": "愛心", "arch": "拱形", "circle": "橢圓", "scallop": "花邊", "torn": "撕紙", "blob": "有機形", "diagonal": "斜切", "ticket": "票券", "round": "圓角"}, "fonts": {"serif": "典雅襯線", "rounded": "圓潤手帳", "sans": "簡約", "mono": "打字機", "hand": "手寫感"}, "aligns": {"left": "靠左", "center": "置中", "right": "靠右"}, "directions": {"horizontal": "橫排", "vertical": "直排"}, "transitions": {"fade": "淡入淡出", "slide": "滑動", "zoom": "推近", "wipe": "揭幕", "mixed": "混合"}, "designingPhoto": "正在設計照片 {n}", "applyAll": "將此張設計套用全部", "template": "模板", "currentShape": "目前照片造型", "font": "字型", "size": "文字大小 · 12–120", "color": "文字顏色", "align": "對齊", "direction": "方向", "panel": "文字底色深度", "textWidth": "文字區寬度", "textX": "文字左右位置", "textY": "文字上下位置", "zoom": "目前照片放大", "photoX": "目前照片左右取景", "photoY": "目前照片上下取景", "opacity": "此照片濃度", "transition": "照片轉場", "transitionAnim": "照片轉場 · Transition", "addGroup": "＋ 新增文字組", "groupN": "文字組 {n}", "editGroup": "調整此組字型／位置", "removeGroup": "移除此組", "photoN": "照片 {n}", "groupPh": "三個字，或一段故事都可以", "exitGrouped": "返回共用／逐張文字", "customGroups": "自訂照片分組", "steadyNote": "文字固定呈現，不隨照片轉場移動。Text stays steady while photos change.", "animNote": "共用文字保持固定。選擇「選排版 → 中央固定文字」將照片作為背景。", "thisTemplate": "此張模板", "thisShape": "此張造型", "fontSize": "字級", "centerText": "文字置中", "introNote": "解鎖第一步：一次完成 10 個照片或 10 秒內影片片段並發布自我介紹，開啟照片日記。", "dailyNote": "照片或 10 秒內影片，可混合，合計最多 10 個。", "editorHelp": "拖文字調位置；拖照片調取景。先點縮圖，每張可選不同模板與造型；「套用全部」才會統一。按 ▶ 預覽轉場。", "collectOwn": "📷 收集自己的片段", "editPhotoAria": "編輯照片 {n}", "pickGroupPhotos": "請先勾選這組要使用的照片", "processing": "處理照片／檢查 10 秒影片中…", "videoUnreadable": "這支影片無法讀取，請改用手機一般 MP4/MOV（10秒內）", "onlyMedia": "只收照片和 10 秒內短影片喔！", "readFail": "檔案讀取失敗，請改用 JPG / PNG 或 10 秒內 MP4", "max10": "每篇照片＋影片合計最多 10 個", "introNeed10": "請集齊 10 個照片或 10 秒內影片片段並發布自我介紹，才能解鎖照片日記。", "videoTooLong": "每支影片必須在 10 秒以內", "uploadFail": "上傳失敗："}, "en": {"templates": {"quiet": "Quiet Days · Classic Book Page", "hello": "Hello! · Cute Planner", "cafe": "Café Break · Café Scrapbook", "sea": "By the Sea · Seaside Breeze", "city": "City Lines · Monochrome Architecture", "tea": "Tea Time · Japanese Tea Note", "dusk": "After Dusk · Twilight Garden", "sport": "Off We Go · Energetic Poster", "street": "Old Streets · Taiwanese Tiles", "ballet": "A Soft Pause · Soft-Light Dance"}, "shapes": {"original": "Template default", "full": "Full bleed", "half_left": "Left half", "half_right": "Right half", "half_top": "Large top photo", "wave": "Double wave", "wave_left": "Wave (photo left)", "wave_right": "Wave (photo right)", "heart": "Heart", "arch": "Arch", "circle": "Oval", "scallop": "Scalloped", "torn": "Torn paper", "blob": "Organic", "diagonal": "Diagonal cut", "ticket": "Ticket", "round": "Rounded"}, "fonts": {"serif": "Classic serif", "rounded": "Rounded planner", "sans": "Simple", "mono": "Typewriter", "hand": "Handwritten"}, "aligns": {"left": "Left", "center": "Center", "right": "Right"}, "directions": {"horizontal": "Horizontal", "vertical": "Vertical"}, "transitions": {"fade": "Fade", "slide": "Slide", "zoom": "Zoom in", "wipe": "Reveal", "mixed": "Mixed"}, "designingPhoto": "Designing photo {n}", "applyAll": "Apply this design to all", "template": "Template", "currentShape": "Shape of this photo", "font": "Font", "size": "Text size · 12–120", "color": "Text color", "align": "Alignment", "direction": "Direction", "panel": "Text background strength", "textWidth": "Text box width", "textX": "Text position (left–right)", "textY": "Text position (up–down)", "zoom": "Zoom this photo", "photoX": "Photo framing (left–right)", "photoY": "Photo framing (up–down)", "opacity": "Photo opacity", "transition": "Photo transition", "transitionAnim": "Photo transition", "addGroup": "＋ Add text group", "groupN": "Text group {n}", "editGroup": "Edit this group’s font / position", "removeGroup": "Remove this group", "photoN": "Photo {n}", "groupPh": "A few words or a whole story — both are fine", "exitGrouped": "Back to shared / per-photo text", "customGroups": "Custom photo groups", "steadyNote": "Text stays steady while photos change.", "animNote": "Shared text stays in place. Choose “Layout → centered fixed text” to use the photo as a background.", "thisTemplate": "Template (this photo)", "thisShape": "Shape (this photo)", "fontSize": "Size", "centerText": "Center text", "introNote": "First step to unlock: collect 10 photos or video clips (10 sec or shorter) and publish your self-introduction to open Photo Diary.", "dailyNote": "Photos or videos up to 10 sec — mix freely, up to 10 in total.", "editorHelp": "Drag the text to move it; drag the photo to adjust the framing. Tap a thumbnail first — each photo can have its own template and shape; only “Apply to all” makes them the same. Press ▶ to preview transitions.", "collectOwn": "📷 Collect your moments", "editPhotoAria": "Edit photo {n}", "pickGroupPhotos": "Please tick the photos for this group first", "processing": "Processing photos / checking 10-sec videos…", "videoUnreadable": "This video can’t be read. Please use a regular phone MP4/MOV (10 sec or shorter).", "onlyMedia": "Only photos and videos of 10 seconds or less!", "readFail": "Couldn’t read the file. Please use JPG / PNG or an MP4 of 10 sec or less.", "max10": "Up to 10 photos + videos per post", "introNeed10": "Collect 10 photos or video clips (10 sec or shorter) and publish your introduction to unlock Photo Diary.", "videoTooLong": "Each video must be 10 seconds or shorter", "uploadFail": "Upload failed: "}, "ja": {"templates": {"quiet": "Quiet Days · 上品なブックページ", "hello": "Hello! · かわいい手帳", "cafe": "Café Break · カフェのスクラップ", "sea": "By the Sea · 海辺のそよ風", "city": "City Lines · モノクロ建築", "tea": "Tea Time · 和風の茶帖", "dusk": "After Dusk · 夕暮れの庭", "sport": "Off We Go · 元気なポスター", "street": "Old Streets · 台湾の花タイル", "ballet": "A Soft Pause · やわらかな光のステップ"}, "shapes": {"original": "テンプレート通り", "full": "全面", "half_left": "左半分", "half_right": "右半分", "half_top": "上に大きく", "wave": "両側ウェーブ", "wave_left": "左ウェーブ", "wave_right": "右ウェーブ", "heart": "ハート", "arch": "アーチ", "circle": "だ円", "scallop": "スカラップ", "torn": "ちぎり紙", "blob": "オーガニック", "diagonal": "ななめカット", "ticket": "チケット", "round": "角丸"}, "fonts": {"serif": "エレガント", "rounded": "まるもじ手帳", "sans": "シンプル", "mono": "タイプライター", "hand": "手書き風"}, "aligns": {"left": "左寄せ", "center": "中央", "right": "右寄せ"}, "directions": {"horizontal": "横書き", "vertical": "縦書き"}, "transitions": {"fade": "フェード", "slide": "スライド", "zoom": "ズーム", "wipe": "ワイプ", "mixed": "ミックス"}, "designingPhoto": "写真 {n} をデザイン中", "applyAll": "このデザインを全部に適用", "template": "テンプレート", "currentShape": "この写真の形", "font": "フォント", "size": "文字サイズ · 12–120", "color": "文字の色", "align": "そろえ", "direction": "向き", "panel": "文字の背景の濃さ", "textWidth": "文字エリアの幅", "textX": "文字の左右位置", "textY": "文字の上下位置", "zoom": "この写真を拡大", "photoX": "写真の左右の位置", "photoY": "写真の上下の位置", "opacity": "写真の濃さ", "transition": "写真の切り替え", "transitionAnim": "写真の切り替え", "addGroup": "＋ 文字グループを追加", "groupN": "文字グループ {n}", "editGroup": "このグループのフォント／位置を調整", "removeGroup": "このグループを削除", "photoN": "写真 {n}", "groupPh": "ひとことでも、長いストーリーでもOK", "exitGrouped": "共通／1枚ずつの文字に戻る", "customGroups": "写真をグループ分け", "steadyNote": "写真が切り替わっても、文字は動かずに表示されます。", "animNote": "共通の文字は固定されます。「デザイン → 中央固定テキスト」を選ぶと、写真を背景にできます。", "thisTemplate": "この写真のテンプレート", "thisShape": "この写真の形", "fontSize": "サイズ", "centerText": "文字を中央に", "introNote": "解除の第一歩：写真または10秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが使えるようになります。", "dailyNote": "写真と10秒以内の動画を自由に組み合わせて、合計10個まで。", "editorHelp": "文字をドラッグして位置を調整、写真をドラッグして構図を調整できます。まずサムネイルをタップすると、写真ごとに違うテンプレートと形を選べます（「全部に適用」で統一）。▶ で切り替えをプレビュー。", "collectOwn": "📷 自分のシーンを集める", "editPhotoAria": "写真 {n} を編集", "pickGroupPhotos": "まずこのグループで使う写真にチェックを入れてください", "processing": "写真を処理中／10秒動画を確認中…", "videoUnreadable": "この動画は読み込めません。スマホの通常のMP4/MOV（10秒以内）を使ってください。", "onlyMedia": "写真と10秒以内の動画だけアップできます！", "readFail": "ファイルを読み込めませんでした。JPG / PNG または10秒以内のMP4を使ってください。", "max10": "1投稿につき写真＋動画は合計10個まで", "introNeed10": "写真または10秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが解除されます。", "videoTooLong": "動画は1本10秒以内にしてください", "uploadFail": "アップロード失敗："}};
 </script>
 
 <style>
@@ -5870,6 +5952,7 @@ window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書�
   <!-- 登入彈窗（選編號/名字 + 4 位數 PIN 碼） -->
   <div id="loginBackdrop" class="modal-backdrop" hidden>
     <div class="modal-card login-card" role="dialog" aria-modal="true">
+      <button id="loginCloseBtn" class="modal-close" type="button" aria-label="Close" hidden>✕</button>
       <div class="login-hero">
         <div class="login-lang-box">
           <div class="login-lang-label">🌐 Language · 選擇語言 · 言語</div>
@@ -5898,6 +5981,9 @@ window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書�
           <button type="button" id="loginBackBtn" class="btn btn-soft" data-i18n="back">返回</button>
           <button type="button" id="loginSubmitBtn" class="btn btn-dark" data-i18n="loginGo">登入</button>
         </div>
+      </div>
+      <div id="loginLogoutRow" style="text-align:center;margin-top:12px" hidden>
+        <button type="button" id="loginLogoutBtn" class="btn btn-soft" style="font-size:13px"></button>
       </div>
       <div id="loginBuildTag" class="login-build-tag"></div>
     </div>
@@ -5969,7 +6055,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 00:51'
+  BUILD_TIME: '2026/12/12 12:21'
 };
 
 </script>
@@ -6124,11 +6210,11 @@ window.I18N = {
     videoTooBig: '影片檔案太大，無法處理。請用手機一般畫質重新錄一段。',
     wordCountLabel: '{n} / 100 words',
     wordLimitOver: '有一份超過 100 個英文單字，請精簡後再發布！',
-    deleteModalTitle: '再三確認：永久刪除貼文',
+    deleteModalTitle: '要刪除這一篇嗎？',
     deleteStep1Warn: '刪除後將無法復原，台灣與日本學生都將不再看到這則內容。',
     deleteCheckLabel: '我已再次確認，要永久刪除這則貼文',
     deleteTypePrompt: '請在下方輸入 DELETE 以解鎖最終刪除按鈕：',
-    deleteFinalBtn: '確認永久刪除',
+    deleteFinalBtn: '刪除',
     cancel: '取消',
     activeInRelay: '參與中',
     pausedInRelay: '已暫停（不抽籤）',
@@ -6243,9 +6329,29 @@ window.I18N = {
     modeMonThu: '固定週一台灣、週四日本（週末休兵）',
     modeTwoWeekdays: '每輪 2 個上課日（自動跳過週末）',
     adminPauseBtn: '☕ 切換休兵狀態（過年／段考）',
+    deadlineLine: '⏰ 寄信期限：{d}',
+    coverTaskTitle: '🙋 老師請你幫 {name} 補寫第 {r} 輪的信',
+    coverTaskSub: '這封信會寄給下一位同學，請照樣回答問題、再問一個新問題。',
+    coverTaskBtn: '✍️ 開始補寫',
+    adminDeadlineTitle: '⏰ 寄信期限與補位',
+    adminDeadlineSub: '台灣收到信後到週二 23:59，日本收到信後到週五 23:59（台灣時間）。過了期限的人會變紅色，可以指派一位已寄完的同學補位，或老師自己代寫。',
+    adminNoPending: '目前沒有人正在等著寄信。',
+    overdueBadge: '已過期限',
+    coverPick: '選補位的同學…',
+    coverAssignBtn: '指派補位',
+    coverSelfBtn: '我來代寫',
+    coverCancelBtn: '取消補位',
+    coverAssignedLine: '已指派 {name} 補位',
+    coverDoneLine: '{name} 已補寫完成',
+    toastCoverSaved: '已指派補位！對方會在待辦看到。',
+    toastCoverNeedPick: '請先選一位補位的同學',
+    toastCoverCanceled: '已取消補位',
+    wd: '日,一,二,三,四,五,六',
     adminStartNextRound: '🎲 開啟下一輪並智慧抽籤配對',
     adminCopyMissing: '📋 一鍵複製本輪未交名單',
     adminPassportGridTitle: '🛂 「認識護照」互看詳細矩陣',
+    matrixBothLegend: '每一格有兩個勾：左邊＝台灣同學看過日本同學的自介，右邊＝日本同學看過台灣同學的自介。兩個都打勾會變綠色。',
+    thisRoundTag: '本輪 R{n}',
     adminRosterTitle: '👥 學生名單、頭像與 PIN 碼管理',
     adminSaveRoster: '💾 儲存名單與設定',
     colStudent: '學生',
@@ -6324,6 +6430,37 @@ window.I18N = {
     moreStamps: '＋ 更多情緒／表情',
     lessStamps: '收合',
     badgesTitle: '成就徽章 · MILESTONE BADGES',
+    deleteOneSub: '刪除後會先放進垃圾桶，老師可以救回。',
+    trashBtn: '🗑 垃圾桶',
+    trashTitle: '🗑 垃圾桶',
+    trashSub: '刪掉的作品會先放在這裡。按「救回」就會回到原本的位置。',
+    trashEmpty: '垃圾桶是空的。',
+    trashRestore: '救回',
+    trashPurge: '永久刪除',
+    trashPurgeConfirm: '永久刪除後就救不回來了，確定嗎？',
+    toastRestored: '已救回！',
+    toastPurged: '已永久刪除',
+    trashDeletedBy: '{who} 刪除 · {when}',
+    mailTitle: "You've got mail!",
+    mailSub: '有一封友伴信札在等你回覆 ✉️',
+    mailCoverSub: '老師請你幫忙補寫一封信 ✉️',
+    tapToOpen: '點一下打開',
+    badgeEarnedTitle: '🏅 獲得新徽章！',
+    featWallTitle: '⭐ 精選作品',
+    featWallEmpty: '還沒有精選作品。',
+    teacherMeetupTools: '🕸️ 見面會工具（連線圖、話題轉盤）',
+    teacherMeetupToolsSub: '只有老師看得到。見面會時打開「精選」頁使用。',
+    openTools: '打開',
+    barMyTodo: '📋 清單',
+    barNewComments: '💬 {n} 則新留言給你',
+    barMyTurnMail: '✉️ 輪到你寄信！',
+    barCoverTurn: '✉️ 老師請你補寫一封信',
+    barIntroTodo: '🔒 完成自介 {n}/10',
+    barUnviewedShort: '👀 {n} 篇還沒看',
+    barAllDone: '✓ 都完成了',
+    briefingNewComments: '💬 有人留言給你',
+    rosterUnsaved: '名冊改了還沒儲存，確定要離開嗎？',
+    rosterUnsavedBar: '⚠️ 名冊有改動，記得按「儲存」',
     spotlightUnlocked: '★ 已解鎖「精選時刻」推薦權！',
     spotlightLockedHint: '完成任一進階任務（5篇日記／3輪友伴信札／10次互動）就能解鎖「推上精選時刻」資格！目前：日記 {d}/5、信札 {r}/3、互動 {i}/10',
     badgeDefs: {
@@ -6501,8 +6638,14 @@ window.I18N = {
     pinRandomTitle: '隨機重抽 4 位數 PIN',
     toastNoReelPhotos: '還沒有累積照片可以播放膠卷喔！',
     toastPublished: '發布成功！',
+    toastPublishedNoSync: '已發布！但畫面更新失敗，請重新整理網頁。',
+    toastClaimFail: '沒領到信（網路不穩），請再按一次。',
+    toastDraftPhotoFail: '⚠️ 照片草稿沒存好，請先不要關掉視窗，直接完成發布。',
+    loginClose: '關閉',
+    logoutBtn: '登出這台裝置',
+    logoutDone: '已登出',
     toastSavedRoster: '名單與設定已儲存！',
-    toastDeletedPost: '已永久刪除該則貼文',
+    toastDeletedPost: '已刪除（老師可以從垃圾桶救回）',
     toastPassportStamped: '已蓋上認識章！',
     toastOnlyOwnSchoolEdit: '你只能修正自己學校學生的檔案！',
     toastOnlyOwnSchoolDelete: '你只能刪除自己學校學生的檔案！',
@@ -6512,7 +6655,7 @@ window.I18N = {
     toastNeedComment: '請用英文寫一段內容！',
     toastNeedQuestion: '請寫下要問下一位同學的問題！',
     toastMax10: '最多上傳 10 個照片或 10 秒內影片（Max 10）',
-    toastMax3Interests: '最多選 5 個興趣標籤（Max 5）',
+    toastMax3Interests: '最多選 3 個興趣標籤（Max 3）',
     toastPinRandomizedOne: '已為 {uid} 產生新亂數 PIN（請記得按下方儲存！）',
     toastPinRandomizedAll: '已為本校學生重新產生不連續 4 位數亂數 PIN！請按下方「儲存」生效。',
     toastCopiedPins: '已複製本校學生帳密發放表（不含老師密碼）！',
@@ -6692,11 +6835,11 @@ window.I18N = {
     videoTooBig: 'This video is too large to process. Please record again in normal quality.',
     wordCountLabel: '{n} / 100 words',
     wordLimitOver: 'One piece is over 100 words! Please shorten it before publishing.',
-    deleteModalTitle: 'Double-Check: Permanently Delete Post',
+    deleteModalTitle: 'Delete this post?',
     deleteStep1Warn: 'This cannot be undone. Both Taiwan and Japan students will no longer see it.',
     deleteCheckLabel: 'I have double-checked and want to permanently delete this post',
     deleteTypePrompt: 'Type DELETE below to unlock the final delete button:',
-    deleteFinalBtn: 'Permanently Delete',
+    deleteFinalBtn: 'Delete',
     cancel: 'Cancel',
     activeInRelay: 'Active',
     pausedInRelay: 'Paused (Skip Draw)',
@@ -6808,9 +6951,29 @@ window.I18N = {
     modeMonThu: 'Fixed Mon (TW) & Thu (JP), Weekends OFF',
     modeTwoWeekdays: '2 Weekdays per Round (Auto-skip Weekends)',
     adminPauseBtn: '☕ Toggle Holiday Pause',
+    deadlineLine: '⏰ Send by: {d}',
+    coverTaskTitle: '🙋 Your teacher asked you to write Round {r} for {name}',
+    coverTaskSub: 'This letter goes to the next classmate. Answer the question and ask a new one.',
+    coverTaskBtn: '✍️ Start writing',
+    adminDeadlineTitle: '⏰ Deadlines & Cover',
+    adminDeadlineSub: 'Taiwan: until Tue 23:59 after the letter arrives. Japan: until Fri 23:59 (Taiwan time). Overdue students turn red — assign a classmate who already sent, or write it yourself.',
+    adminNoPending: 'Nobody is waiting to send right now.',
+    overdueBadge: 'Overdue',
+    coverPick: 'Choose a classmate…',
+    coverAssignBtn: 'Assign cover',
+    coverSelfBtn: 'I will write it',
+    coverCancelBtn: 'Cancel cover',
+    coverAssignedLine: '{name} is covering',
+    coverDoneLine: '{name} finished the cover letter',
+    toastCoverSaved: 'Cover assigned! They will see it in their to-do list.',
+    toastCoverNeedPick: 'Please choose a classmate first',
+    toastCoverCanceled: 'Cover canceled',
+    wd: 'Sun,Mon,Tue,Wed,Thu,Fri,Sat',
     adminStartNextRound: '🎲 Start Next Round (Smart Match)',
     adminCopyMissing: '📋 Copy Missing List for LINE',
     adminPassportGridTitle: '🛂 Friend Passport Matrix',
+    matrixBothLegend: 'Each cell has two marks: left = the Taiwan student viewed the Japan student’s intro; right = the Japan student viewed the Taiwan student’s intro. Green = both.',
+    thisRoundTag: 'This round R{n}',
     adminRosterTitle: '👥 Roster, Avatars & PIN Manager',
     adminSaveRoster: '💾 Save Roster & Settings',
     colStudent: 'Student',
@@ -6886,6 +7049,37 @@ window.I18N = {
     moreStamps: '+ More Moods / Emoji',
     lessStamps: 'Less',
     badgesTitle: 'MILESTONE BADGES',
+    deleteOneSub: 'It goes to the trash first; your teacher can restore it.',
+    trashBtn: '🗑 Trash',
+    trashTitle: '🗑 Trash',
+    trashSub: 'Deleted posts stay here. Tap “Restore” to put one back.',
+    trashEmpty: 'The trash is empty.',
+    trashRestore: 'Restore',
+    trashPurge: 'Delete forever',
+    trashPurgeConfirm: 'This cannot be undone. Delete forever?',
+    toastRestored: 'Restored!',
+    toastPurged: 'Deleted forever',
+    trashDeletedBy: 'Deleted by {who} · {when}',
+    mailTitle: "You've got mail!",
+    mailSub: 'A Dear Pal letter is waiting for your reply ✉️',
+    mailCoverSub: 'Your teacher asked you to write a cover letter ✉️',
+    tapToOpen: 'Tap to open',
+    badgeEarnedTitle: '🏅 New badge!',
+    featWallTitle: '⭐ Featured',
+    featWallEmpty: 'No featured posts yet.',
+    teacherMeetupTools: '🕸️ Meetup tools (connection web, topic spinner)',
+    teacherMeetupToolsSub: 'Teachers only. Open the Highlights tab during the meetup.',
+    openTools: 'Open',
+    barMyTodo: '📋 List',
+    barNewComments: '💬 {n} new comments for you',
+    barMyTurnMail: '✉️ Your turn to send!',
+    barCoverTurn: '✉️ Teacher asked you to cover a letter',
+    barIntroTodo: '🔒 Finish intro {n}/10',
+    barUnviewedShort: '👀 {n} not seen yet',
+    barAllDone: '✓ All done',
+    briefingNewComments: '💬 New comments for you',
+    rosterUnsaved: 'The roster has unsaved changes. Leave anyway?',
+    rosterUnsavedBar: '⚠️ Roster changed — remember to press Save',
     spotlightUnlocked: '★ Cover Spotlight Unlocked!',
     spotlightLockedHint: 'Complete any advanced goal (5 diaries / 3 Dear Pal cards / 10 interactions) to unlock Cover Spotlight! Now: Diaries {d}/5, Dear Pal {r}/3, Interactions {i}/10',
     badgeDefs: {
@@ -7063,8 +7257,14 @@ window.I18N = {
     pinRandomTitle: 'Generate random 4-digit PIN',
     toastNoReelPhotos: 'No photos yet to play as a film reel!',
     toastPublished: 'Published!',
+    toastPublishedNoSync: 'Published! The page failed to refresh — please reload.',
+    toastClaimFail: 'Could not get your letter (network issue). Please tap again.',
+    toastDraftPhotoFail: '⚠️ Photos in your draft were not saved. Keep this window open and publish now.',
+    loginClose: 'Close',
+    logoutBtn: 'Log out of this device',
+    logoutDone: 'Logged out',
     toastSavedRoster: 'Roster and settings saved!',
-    toastDeletedPost: 'Post permanently deleted.',
+    toastDeletedPost: 'Deleted (your teacher can restore it from the trash).',
     toastPassportStamped: 'Passport stamped!',
     toastOnlyOwnSchoolEdit: 'You can only edit your own school’s students!',
     toastOnlyOwnSchoolDelete: 'You can only delete your own school’s students!',
@@ -7074,7 +7274,7 @@ window.I18N = {
     toastNeedComment: 'Please write a short message in English!',
     toastNeedQuestion: 'Please write a question for the next classmate!',
     toastMax10: 'Up to 10 photos or ≤10s videos max!',
-    toastMax3Interests: 'Up to 5 interest tags max!',
+    toastMax3Interests: 'Up to 3 interest tags max!',
     toastPinRandomizedOne: 'New random PIN generated for {uid} (click Save below!)',
     toastPinRandomizedAll: 'New random 4-digit PINs generated for your students! Click Save below.',
     toastCopiedPins: 'Copied your students’ login list (teacher PINs excluded)!',
@@ -7253,11 +7453,11 @@ window.I18N = {
     videoTooBig: '動画が大きすぎて処理できません。通常画質で撮り直してください。',
     wordCountLabel: '{n} / 100 words',
     wordLimitOver: '100語を超えているものがあります。短くしてから投稿してください。',
-    deleteModalTitle: '最終確認：投稿を完全に削除しますか？',
+    deleteModalTitle: 'この投稿を削除しますか？',
     deleteStep1Warn: '削除すると元に戻せません。台湾・日本の両方の生徒から見えなくなります。',
     deleteCheckLabel: '内容を確認し、この投稿を完全に削除することに同意します',
     deleteTypePrompt: '下に DELETE と入力すると削除ボタンが押せます：',
-    deleteFinalBtn: '完全に削除する',
+    deleteFinalBtn: '削除する',
     cancel: 'キャンセル',
     activeInRelay: '参加中',
     pausedInRelay: '一時停止（抽選外）',
@@ -7369,9 +7569,29 @@ window.I18N = {
     modeMonThu: '毎週 月曜(台湾)・木曜(日本) 固定（土日休み）',
     modeTwoWeekdays: '平日2日ごと（土日を自動スキップ）',
     adminPauseBtn: '☕ お休みモード切替（冬休み・テスト）',
+    deadlineLine: '⏰ 送る期限：{d}',
+    coverTaskTitle: '🙋 先生から：{name}さんの代わりに第 {r} ラウンドの手紙を書いてください',
+    coverTaskSub: 'この手紙は次の人に届きます。質問に答えて、新しい質問をしてね。',
+    coverTaskBtn: '✍️ 書きはじめる',
+    adminDeadlineTitle: '⏰ 期限と代わりの人',
+    adminDeadlineSub: '台湾は手紙が届いてから火曜 23:59 まで、日本は金曜 23:59（台湾時間）まで。期限を過ぎた人は赤くなります。送り終わった生徒を代わりに指名するか、先生が代わりに書けます。',
+    adminNoPending: 'いま手紙を待っている人はいません。',
+    overdueBadge: '期限切れ',
+    coverPick: '代わりの生徒を選ぶ…',
+    coverAssignBtn: '代わりを指名',
+    coverSelfBtn: '先生が書く',
+    coverCancelBtn: '指名を取り消す',
+    coverAssignedLine: '{name}さんが代わりに書きます',
+    coverDoneLine: '{name}さんが代わりに書きました',
+    toastCoverSaved: '指名しました！やることリストに表示されます。',
+    toastCoverNeedPick: '先に代わりの生徒を選んでください',
+    toastCoverCanceled: '取り消しました',
+    wd: '日,月,火,水,木,金,土',
     adminStartNextRound: '🎲 次の回を開始（自動ランダム抽選）',
     adminCopyMissing: '📋 未提出リストをコピー',
     adminPassportGridTitle: '🛂 自己紹介パスポート達成マトリクス',
+    matrixBothLegend: '各マスに2つの印：左＝台湾の生徒が日本の生徒の自己紹介を見た、右＝日本の生徒が台湾の生徒の自己紹介を見た。両方そろうと緑になります。',
+    thisRoundTag: '今回 R{n}',
     adminRosterTitle: '👥 メンバー名・アイコン・PIN管理',
     adminSaveRoster: '💾 名簿と設定を保存',
     colStudent: '生徒',
@@ -7447,6 +7667,37 @@ window.I18N = {
     moreStamps: '＋ もっとリアクション',
     lessStamps: 'とじる',
     badgesTitle: 'バッジ・達成記録',
+    deleteOneSub: '削除するとゴミ箱に入ります。先生が元に戻せます。',
+    trashBtn: '🗑 ゴミ箱',
+    trashTitle: '🗑 ゴミ箱',
+    trashSub: '削除した作品はここに入ります。「戻す」を押すと元の場所に戻ります。',
+    trashEmpty: 'ゴミ箱は空です。',
+    trashRestore: '戻す',
+    trashPurge: '完全に削除',
+    trashPurgeConfirm: '完全に削除すると戻せません。よろしいですか？',
+    toastRestored: '戻しました！',
+    toastPurged: '完全に削除しました',
+    trashDeletedBy: '{who} が削除 · {when}',
+    mailTitle: "You've got mail!",
+    mailSub: 'ともだち便りがあなたの返事を待っています ✉️',
+    mailCoverSub: '先生から代わりの手紙のお願いが届いています ✉️',
+    tapToOpen: 'タップして開く',
+    badgeEarnedTitle: '🏅 新しいバッジ！',
+    featWallTitle: '⭐ ピックアップ作品',
+    featWallEmpty: 'まだピックアップ作品はありません。',
+    teacherMeetupTools: '🕸️ 交流会ツール（つながりマップ・話題ルーレット）',
+    teacherMeetupToolsSub: '先生だけに表示されます。交流会のときに「ピックアップ」ページで使います。',
+    openTools: '開く',
+    barMyTodo: '📋 リスト',
+    barNewComments: '💬 新しいコメント {n} 件',
+    barMyTurnMail: '✉️ 手紙を送る番です！',
+    barCoverTurn: '✉️ 先生から代わりの手紙のお願い',
+    barIntroTodo: '🔒 自己紹介 {n}/10',
+    barUnviewedShort: '👀 未読 {n}',
+    barAllDone: '✓ ぜんぶ完了',
+    briefingNewComments: '💬 あなたへの新しいコメント',
+    rosterUnsaved: '名簿の変更が保存されていません。移動しますか？',
+    rosterUnsavedBar: '⚠️ 名簿が変更されています。「保存」を押してください',
     spotlightUnlocked: '★「特集」への掲載資格をゲット！',
     spotlightLockedHint: '日記5件・ともだち便り3回・交流10回のいずれかを達成すると「表紙の特集」へ投稿を載せられます！（現在：日記{d}/5・便り{r}/3・交流{i}/10）',
     badgeDefs: {
@@ -7624,8 +7875,14 @@ window.I18N = {
     pinRandomTitle: '4桁ランダムPINを生成',
     toastNoReelPhotos: 'フィルム再生する写真がまだありません！',
     toastPublished: '投稿しました！',
+    toastPublishedNoSync: '投稿できました！画面の更新に失敗したので、ページを再読み込みしてください。',
+    toastClaimFail: '手紙を受け取れませんでした（通信エラー）。もう一度押してください。',
+    toastDraftPhotoFail: '⚠️ 下書きの写真が保存できませんでした。画面を閉じずにそのまま投稿してください。',
+    loginClose: '閉じる',
+    logoutBtn: 'この端末からログアウト',
+    logoutDone: 'ログアウトしました',
     toastSavedRoster: '名簿と設定を保存しました！',
-    toastDeletedPost: '投稿を完全に削除しました。',
+    toastDeletedPost: '削除しました（先生がゴミ箱から戻せます）。',
     toastPassportStamped: 'パスポートにスタンプを押しました！',
     toastOnlyOwnSchoolEdit: '自校の生徒のファイルのみ編集できます！',
     toastOnlyOwnSchoolDelete: '自校の生徒のファイルのみ削除できます！',
@@ -7635,7 +7892,7 @@ window.I18N = {
     toastNeedComment: '英語でメッセージを書いてください！',
     toastNeedQuestion: '次の人への質問を書いてください！',
     toastMax10: '写真・10秒以内動画は最大10個までです！',
-    toastMax3Interests: '興味タグは最大5つまで選べます！',
+    toastMax3Interests: '興味タグは最大3つまで選べます！',
     toastPinRandomizedOne: '{uid} のランダムPINを生成しました（下の保存を押してください）',
     toastPinRandomizedAll: '自校生徒の4桁ランダムPINを再生成しました！下の「保存」を押してください。',
     toastCopiedPins: '自校生徒のログイン一覧をコピーしました（先生PINは除外）！',
@@ -9575,6 +9832,11 @@ window.createDemoState = function () {
   const CACHE_KEY = 'onlinepal_cache_v1';
   const PUB_CACHE_KEY = 'onlinepal_pub_cache_v1';
   function readCache(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (_) { return null; } }
+  // 快取到這台裝置時，不存任何 PIN（老師帳號會拿到本校學生 PIN，不能留在電腦裡）
+  function stripCachePins(val) {
+    if (!val || !val.state || !Array.isArray(val.state.users)) return val;
+    return { ...val, state: { ...val.state, users: val.state.users.map((u) => { const c = { ...u }; delete c.pin; return c; }) } };
+  }
   function writeCache(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) { try { localStorage.removeItem(key); } catch (__) {} } }
 
   const esc = (s) => String(s ?? '')
@@ -9662,6 +9924,13 @@ window.createDemoState = function () {
     return !!(u.name && u.name.trim());
   }
 
+  // 自介進度：已發布的，或存在雲端的草稿（取比較多的那個）
+  function getIntroProgress(u) {
+    if (!u || !state) return 0;
+    const d = (state.introDrafts || []).find((x) => x.userId === u.id);
+    return Math.max(getIntroPhotoCount(u), d && Array.isArray(d.photos) ? d.photos.length : 0);
+  }
+
   function getIntroPhotoCount(u) {
     if (!u || !state) return 0;
     const intro = (state.intros || []).find((i) => i.userId === u.id);
@@ -9698,8 +9967,8 @@ window.createDemoState = function () {
   function hasCompletedIntro(u) {
     if (!u) return false;
     if (u.role === 'teacher') return true;
-    // 老師測試區：自我介紹有 1 張以上就算完成，可以直接測日記
-    if (sandboxMode) return getIntroPhotoCount(u) >= 1;
+    // 老師測試區：跟學生一樣要 10 段
+    if (sandboxMode) return getIntroPhotoCount(u) === 10;
     const minNeeded = 10;
     const intro=(state.intros||[]).find(i=>i.userId===u.id);
     return isClaimed(u) && getIntroPhotoCount(u) === minNeeded && intro?.photos?.length===10;
@@ -9765,17 +10034,28 @@ window.createDemoState = function () {
 
     const unviewedItems = [];
     const uncommentedItems = [];
+    const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
     allOther.forEach((item) => {
       const st = getItemStatusForMe(item);
       if (!st.hasViewed) unviewedItems.push(item);
-      if (!st.hasCommented) uncommentedItems.push(item);
+      // 「還沒留言」只算最近 7 天的作品，免得數字越堆越大
+      if (!st.hasCommented && new Date(item.createdAt || 0).getTime() >= weekAgo) uncommentedItems.push(item);
     });
+    // 有人在「我的作品」留了新留言
+    const seenKey = 'onlinepal_cmt_seen_' + me.id;
+    let seenTs = '';
+    try { seenTs = localStorage.getItem(seenKey) || ''; if (!seenTs) { seenTs = new Date().toISOString(); localStorage.setItem(seenKey, seenTs); } } catch (_) {}
+    const myIds = new Set([...(state.intros || []), ...(state.posts || [])].filter((x) => x.userId === me.id).map((x) => x.id));
+    const newCommentTargets = [];
+    (state.comments || []).filter((c) => c.userId !== me.id && myIds.has(c.targetId) && String(c.createdAt || '') > seenTs)
+      .forEach((c) => { if (!newCommentTargets.includes(c.targetId)) newCommentTargets.push(c.targetId); });
+    const newCommentItems = newCommentTargets.map((id) => { const it = findItemById(id); return it ? { ...it, _kind: it.kind || (String(id).indexOf('intro') === 0 ? 'intro' : 'daily') } : null; }).filter(Boolean);
 
     const isStudent = me.role === 'student';
-    const introPhotos = isStudent ? getIntroPhotoCount(me) : 10;
+    const introPhotos = isStudent ? getIntroProgress(me) : 10;
     const introDone = isStudent ? hasCompletedIntro(me) : true;
     const autoRelay = isStudent ? getStudentAutoRelayInfo(me) : null;
-    const activeRelayTurn = !!(autoRelay && ['ready_round1', 'can_claim', 'claimed'].includes(autoRelay.status));
+    const activeRelayTurn = !!(autoRelay && ['ready_round1', 'can_claim', 'claimed'].includes(autoRelay.status)) || myCoverTasks().length > 0;
 
     const allStudents = getStudents();
     return {
@@ -9787,6 +10067,7 @@ window.createDemoState = function () {
       totalOtherItems: allOther.length,
       unviewedItems,
       uncommentedItems,
+      newCommentItems,
       badgesInfo: computeUserBadges(me.id),
       claimedCount: allStudents.filter(hasUploadedIntro).length,
       totalStudents: allStudents.length
@@ -9810,6 +10091,15 @@ window.createDemoState = function () {
 
     let pillsHtml = '';
     if (s.isStudent) {
+      // 只放一顆最重要的提醒，其餘都在「查看清單」裡
+      const covers = myCoverTasks();
+      if (covers.length) pillsHtml = `<button type="button" class="rem-pill alert" data-action="go-tab" data-tab="relay">${esc(t('barCoverTurn'))}</button>`;
+      else if (s.activeRelayTurn) pillsHtml = `<button type="button" class="rem-pill alert" data-action="go-tab" data-tab="relay">${esc(t('barMyTurnMail'))}</button>`;
+      else if (!s.introDone) pillsHtml = `<button type="button" class="rem-pill gold" data-action="open-studio" data-mode="intro">${esc(t('barIntroTodo', { n: s.introPhotos }))}</button>`;
+      else if (s.newCommentItems.length) pillsHtml = `<button type="button" class="rem-pill gold" data-action="open-briefing">${esc(t('barNewComments', { n: s.newCommentItems.length }))}</button>`;
+      else if (s.unviewedItems.length) pillsHtml = `<button type="button" class="rem-pill" data-action="open-briefing">${esc(t('barUnviewedShort', { n: s.unviewedItems.length }))}</button>`;
+      else pillsHtml = `<button type="button" class="rem-pill done" data-action="open-briefing">${esc(t('barAllDone'))}</button>`;
+    } else if (false) {
       if (!s.introDone) {
         pillsHtml += `<button type="button" class="rem-pill gold" data-action="open-studio" data-mode="intro">🔒 ${esc(t('barIntroLock', { n: s.introPhotos }))}</button>`;
       }
@@ -9823,9 +10113,10 @@ window.createDemoState = function () {
         pillsHtml += `<button type="button" class="rem-pill ${s.uncommentedItems.length ? 'gold' : 'done'}" data-action="open-briefing">💬 ${esc(t('barUncommented', { n: s.uncommentedItems.length }))}</button>`;
       }
     } else {
-      pillsHtml += `<button type="button" class="rem-pill" data-action="go-tab" data-tab="admin">📊 ${esc(t('barTeacherSummary', { c: s.claimedCount, t: s.totalStudents }))}</button>`;
-      pillsHtml += `<button type="button" class="rem-pill ${s.unviewedItems.length ? 'alert' : 'done'}" data-action="open-briefing">👀 ${esc(t('barUnviewed', { n: s.unviewedItems.length }))}</button>`;
-      pillsHtml += `<button type="button" class="rem-pill ${s.uncommentedItems.length ? 'gold' : 'done'}" data-action="open-briefing">💬 ${esc(t('barUncommented', { n: s.uncommentedItems.length }))}</button>`;
+      const covers = myCoverTasks();
+      pillsHtml = covers.length
+        ? `<button type="button" class="rem-pill alert" data-action="go-tab" data-tab="relay">${esc(t('barCoverTurn'))}</button>`
+        : `<button type="button" class="rem-pill" data-action="go-tab" data-tab="admin">📊 ${esc(t('barTeacherSummary', { c: s.claimedCount, t: s.totalStudents }))}</button>`;
     }
 
     bar.innerHTML = `
@@ -9834,6 +10125,11 @@ window.createDemoState = function () {
         <button type="button" class="rem-open-btn" data-action="open-briefing">${esc(t('barViewList'))} ↗</button>
       </div>
     `;
+  }
+
+  // 使用者已經打開別的視窗（例如正在編輯）時，不要再自動跳提醒蓋掉它
+  function isBusyWithModal() {
+    return !$('modalBackdrop').hidden || !$('loginBackdrop').hidden || !!document.querySelector('#pmDesk.open, #pmDesk:not([hidden])');
   }
 
   function openBriefingModal() {
@@ -9911,6 +10207,12 @@ window.createDemoState = function () {
 
         ${tasksHtml}
 
+        ${s.newCommentItems.length ? `
+        <div class="briefing-section">
+          <h3 class="briefing-section-title">${esc(t('briefingNewComments'))} (${s.newCommentItems.length})</h3>
+          ${renderBriefingList(s.newCommentItems, '')}
+        </div>` : ''}
+
         <div class="briefing-section">
           <h3 class="briefing-section-title">${esc(t('briefingUnviewedTitle', { n: s.unviewedItems.length }))}</h3>
           ${renderBriefingList(s.unviewedItems, t('briefingAllViewed'))}
@@ -9929,6 +10231,53 @@ window.createDemoState = function () {
     `;
 
     openModal(html);
+    try { localStorage.setItem('onlinepal_cmt_seen_' + me.id, new Date().toISOString()); } catch (_) {}
+    renderReminderBar();
+  }
+
+  // ===== 進站問候：輪到寄信時「You've got mail」並直接到信札頁；平常不自動跳清單 =====
+  function autoGreet() {
+    if (!me || !state || sandboxMode) return;
+    const key = 'onlinepal_greeted_' + me.id;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (_) {}
+    const s = computeReminderSummary();
+    if (!s || !s.activeRelayTurn || state.settings?.paused) return;
+    if (isBusyWithModal()) return;
+    switchTab('relay');
+    showMailArrival(myCoverTasks().length > 0);
+  }
+  function showMailArrival(isCover) {
+    document.getElementById('mailArrival')?.remove();
+    const el = document.createElement('div');
+    el.id = 'mailArrival';
+    el.className = 'mail-arrival';
+    el.innerHTML = `<div class="mail-card"><div class="mail-env">✉️</div><h2>${esc(t('mailTitle'))}</h2><p>${esc(t(isCover ? 'mailCoverSub' : 'mailSub'))}</p><small>${esc(t('tapToOpen'))}</small></div>`;
+    el.onclick = () => { el.classList.add('out'); setTimeout(() => el.remove(), 350); };
+    document.body.appendChild(el);
+    setTimeout(() => { if (el.isConnected) el.onclick(); }, 4200);
+  }
+
+  // ===== 拿到新徽章時跳出慶祝 =====
+  function checkNewBadges() {
+    if (!me || me.role !== 'student' || sandboxMode || !state) return;
+    const info = computeUserBadges(me.id);
+    const key = 'onlinepal_badges_seen_' + me.id;
+    let seen = null;
+    try { seen = JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) {}
+    const now = Object.keys(info.badges).filter((k) => info.badges[k]);
+    try { localStorage.setItem(key, JSON.stringify(now)); } catch (_) {}
+    if (!seen) return; // 第一次只記錄，不跳
+    const fresh = now.filter((k) => !seen.includes(k));
+    if (!fresh.length) return;
+    const defs = t('badgeDefs') || {};
+    const names = fresh.map((k) => (defs[k] && defs[k].name) || k).join('、');
+    window.Studio.launchConfetti();
+    const el = document.createElement('div');
+    el.className = 'badge-pop';
+    el.innerHTML = `<strong>${esc(t('badgeEarnedTitle'))}</strong><span>${esc(names)}</span>`;
+    el.onclick = () => el.remove();
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
   }
 
   function displayName(u) {
@@ -10005,6 +10354,15 @@ window.createDemoState = function () {
     } catch (_) {}
   }
 
+  function removeLocalClaim(roundNo, userId) {
+    try {
+      const k = sandboxMode ? 'onlinepal_sb_claims_v1' : 'onlinepal_claims_v1';
+      const map = getLocalClaims();
+      delete map[`${roundNo}:${userId}`];
+      localStorage.setItem(k, JSON.stringify(map));
+    } catch (_) {}
+  }
+
   function getPairHistoryMap() {
     const history = {};
     const add = (u1, u2) => {
@@ -10046,6 +10404,54 @@ window.createDemoState = function () {
     return Math.max(1, Number(state?.settings?.currentRound || 0), maxPostR);
   }
 
+  // ===== 寄信期限（台灣：收到信後的週二 23:59；日本：週五 23:59，都是台灣時間）＋ 老師指派補位 =====
+  const RELAY_START = '2026-12-12T00:00:00+08:00'; // 第 1 輪（台灣 A 組）開放的時間
+  function relayDeadlineAfter(arrivalIso, team) {
+    const H8 = 8 * 3600 * 1000, ms = new Date(arrivalIso || RELAY_START).getTime();
+    if (!Number.isFinite(ms)) return null;
+    const w = new Date(ms + H8); // 台灣牆上時間（用 UTC 欄位讀）
+    const target = team === 'JP' ? 5 : 2;
+    const days = (target - w.getUTCDay() + 7) % 7;
+    let dl = Date.UTC(w.getUTCFullYear(), w.getUTCMonth(), w.getUTCDate() + days, 23, 59, 59) - H8;
+    if (dl - ms < 12 * 3600 * 1000) dl += 7 * 24 * 3600 * 1000; // 剩不到半天就算到下一週
+    return new Date(dl);
+  }
+  function getCovers() { return Array.isArray(state?.settings?.covers) ? state.settings.covers : []; }
+  function coverOfPost(p) {
+    if (!p || p.kind !== 'relay') return null;
+    return getCovers().find((c) => c.subUid === p.userId && Number(c.roundNo) === Number(p.roundNo)
+      && String(c.targetPostId || '') === String(p.replyToPostId || '')
+      && Number(c.threadNo || 0) === Number(p.threadNo || 0)) || null;
+  }
+  function isCoverPost(p) { return !!(p && (p.coverFor || coverOfPost(p))); }
+  function coverDonePost(c) {
+    return (state.posts || []).find((p) => p.kind === 'relay' && p.userId === c.subUid && Number(p.roundNo) === Number(c.roundNo)
+      && String(p.replyToPostId || '') === String(c.targetPostId || '') && Number(p.threadNo || 0) === Number(c.threadNo || 0)) || null;
+  }
+  function myCoverTasks() {
+    if (!me || sandboxMode || state?.settings?.paused) return [];
+    return getCovers().filter((c) => c.subUid === me.id && !coverDonePost(c));
+  }
+  function relayDeadlineFor(u, info) {
+    if (!u || !info || sandboxMode) return null;
+    let arrival = null;
+    if (info.status === 'ready_round1') arrival = RELAY_START;
+    else if (info.status === 'claimed' && info.targetPost) arrival = info.targetPost.createdAt;
+    else if (info.status === 'can_claim' && info.availablePosts?.length) {
+      arrival = info.availablePosts.map((p) => p.createdAt).filter(Boolean).sort()[0] || null;
+    }
+    return arrival ? relayDeadlineAfter(arrival, u.team) : null;
+  }
+  function fmtDeadline(d) {
+    if (!d) return '';
+    const w = new Date(d.getTime() + 8 * 3600 * 1000);
+    const wd = String(t('wd')).split(',')[w.getUTCDay()] || '';
+    const pad = (n) => String(n).padStart(2, '0');
+    return lang === 'en'
+      ? `${wd} ${w.getUTCMonth() + 1}/${w.getUTCDate()} 23:59`
+      : `${w.getUTCMonth() + 1}/${w.getUTCDate()}（${wd}）${pad(w.getUTCHours())}:${pad(w.getUTCMinutes())}`;
+  }
+
   function getStudentAutoRelayInfo(u) {
     if (!u || u.role !== 'student' || !state) return null;
     if (u.active === false) return { status: 'paused_student', roundNo: 0, lastPost: null };
@@ -10053,9 +10459,11 @@ window.createDemoState = function () {
 
     const relayPosts = (state.posts || []).filter((p) => p.kind === 'relay');
     const myPosts = relayPosts
-      .filter((p) => p.userId === u.id)
+      .filter((p) => p.userId === u.id && (sandboxMode || !isCoverPost(p)))
       .sort((a, b) => Number(b.roundNo || 0) - Number(a.roundNo || 0));
     const doneRounds = new Set(myPosts.map((p) => Number(p.roundNo)));
+    // 老師已指派別人幫他補寫的那一輪，也算完成（直接跳到下一輪）
+    if (!sandboxMode) getCovers().forEach((c) => { if (c.lateUid === u.id) doneRounds.add(Number(c.roundNo)); });
     const lastPost = myPosts[0] || null;
 
     // 計算該同學所屬的輪次序列：台灣 A組 1,5,9...｜日本 2,4,6...｜台灣 B組 3,7,11...｜測試區不限
@@ -10108,6 +10516,7 @@ window.createDemoState = function () {
     (roundRec?.assignments || []).forEach((a) => {
       if (a.userId !== u.id && a.targetPostId) takenIds.add(a.targetPostId);
     });
+    getCovers().forEach((c) => { if (Number(c.roundNo) === nextRoundNo && c.targetPostId) takenIds.add(c.targetPostId); });
     const availablePosts = prevPosts.filter((p) => !takenIds.has(p.id));
 
     if (availablePosts.length > 0) {
@@ -10161,12 +10570,25 @@ window.createDemoState = function () {
     saveLocalClaim(roundNo, me.id, pick.id, threadNo);
 
     if (LIVE) {
+      let res = null;
       try {
-        await apiCall('claimLetter', { roundNo, targetPostId: pick.id, threadNo, side: me.team, twGroup: info.twGroup || '' });
-        await syncFromServer(true);
+        res = await apiCall('claimLetter', { roundNo, targetPostId: pick.id, threadNo, side: me.team, twGroup: info.twGroup || '' });
       } catch (_) {
-        // 若尚未更新新版 Code.gs，優雅降級使用本機鎖定，完全不中斷使用！
+        // 後台沒收到 → 收回剛剛的本機配對，請學生再按一次（避免兩個人回同一封）
+        roundRec.assignments = roundRec.assignments.filter((a) => a.userId !== me.id);
+        removeLocalClaim(roundNo, me.id);
+        toast(t('toastClaimFail'), 4500);
+        renderAll();
+        return;
       }
+      const sa = res && res.assignment;
+      if (sa && sa.targetPostId && sa.targetPostId !== pick.id) {
+        // 這封剛好被別人先領走，後台改配了另一封
+        const a = roundRec.assignments.find((x) => x.userId === me.id);
+        if (a) { a.targetPostId = sa.targetPostId; a.threadNo = sa.threadNo || a.threadNo; }
+        saveLocalClaim(roundNo, me.id, sa.targetPostId, sa.threadNo || threadNo);
+      }
+      try { await syncFromServer(true); } catch (_) {}
     } else {
       saveDemo();
     }
@@ -10269,10 +10691,12 @@ window.createDemoState = function () {
     if (!LIVE) return;
     if (!quiet) setLoading(true, sandboxMode ? 'Loading Teacher Sandbox…' : 'Syncing with Google Drive…');
     try {
+      const sbAtStart = sandboxMode;
       const res = await apiCall('bootstrap');
+      if (sandboxMode !== sbAtStart) return; // 等待中切換了正式區／測試區，這份資料已經不對，丟掉
       if (res && res.state) {
         state = res.state;
-        if (!sandboxMode && me && me.id) writeCache(CACHE_KEY, { uid: me.id, state });
+        if (!sandboxMode && me && me.id) writeCache(CACHE_KEY, stripCachePins({ uid: me.id, state }));
         if (sandboxMode && realTeacherAuth) {
           const mappedId = sandboxRole === 'teacher'
             ? realTeacherAuth.id
@@ -10497,14 +10921,20 @@ window.createDemoState = function () {
       $('headerAvatar').textContent = me.role === 'teacher'
         ? (me.team === 'JP' ? '🇯🇵' : '🇹🇼')
         : (nm ? nm.slice(0, 1).toUpperCase() : '●');
-      $('headerName').textContent = isClaimed(me) ? me.name : t('unclaimedSlot');
+      const bc = me.role === 'student' && state ? computeUserBadges(me.id).count : 0;
+      $('headerName').textContent = (isClaimed(me) ? me.name : t('unclaimedSlot')) + (bc ? ` 🏅${bc}` : '');
     } else {
       $('headerAvatar').textContent = '→';
       $('headerName').textContent = t('loginGo');
     }
   }
 
+  let rosterDirty = false;
   function switchTab(tab, memberId = null) {
+    if (rosterDirty && currentTab === 'admin' && tab !== 'admin') {
+      if (!confirm(t('rosterUnsaved'))) return;
+      rosterDirty = false;
+    }
     currentTab = tab;
     if (tab === 'diaries') selectedMemberId = memberId;
     else selectedMemberId = null;
@@ -10706,7 +11136,7 @@ window.createDemoState = function () {
               <div class="admin-mini-stat">
                 <div><b>${myBd.count}/6</b><span>${esc(t('statBadgesEarned'))}</span></div>
                 <div><b>${mySt.passportDone}/${mySt.passportTotal}</b><span>${esc(t('statPassportShort'))}</span></div>
-                <div><b>${myIntroN}/${sandboxMode ? 1 : 10}</b><span>${esc(t('statIntrosDone'))}</span></div>
+                <div><b>${myIntroN}/10</b><span>${esc(t('statIntrosDone'))}</span></div>
               </div>
               <div class="mobile-swipe-cue">${esc(t('swipeCue4'))}</div>
             </div>
@@ -10877,7 +11307,7 @@ window.createDemoState = function () {
           <h2>${esc(t('coverBlock1Title'))} · ${daysLeft} ${esc(t('daysUnit'))}</h2>
           <p class="section-sub">${esc(t('meetupSub'))}</p>
         </div>
-        <button type="button" class="btn btn-dark" data-action="open-spinner">${esc(t('spinTopicBtn'))}</button>
+        ${me && me.role === 'teacher' ? `<button type="button" class="btn btn-dark" data-action="open-spinner">${esc(t('spinTopicBtn'))}</button>` : ''}
       </div>
 
       <div class="meetup-milestones">
@@ -10895,6 +11325,11 @@ window.createDemoState = function () {
         </div>
       </div>
 
+      ${!(me && me.role === 'teacher') ? `
+      <div class="section-head"><h3>${esc(t('featWallTitle'))}</h3></div>
+      ${topicPosts.length ? `<div class="feat-wall">${topicPosts.map((p) => `<div class="feat-wall-item">${renderPostCard(p)}</div>`).join('')}</div>`
+        : `<div class="card" style="text-align:center;padding:34px;color:var(--muted)">${esc(t('featWallEmpty'))}</div>`}
+      ` : `
       <div class="graph-box">
         <div class="section-head" style="margin-bottom:6px">
           <div>
@@ -10943,8 +11378,9 @@ window.createDemoState = function () {
         <h3>${esc(t('highlightsBoxTitle', { n: topicPosts.length }))}</h3>
       </div>
       ${topicPosts.length
-        ? `<div class="postcard-strip">${topicPosts.map((p) => renderPostCard(p)).join('')}</div>`
+        ? `<div class="feat-wall">${topicPosts.map((p) => `<div class="feat-wall-item">${renderPostCard(p)}</div>`).join('')}</div>`
         : `<div class="card" style="text-align:center;padding:34px;color:var(--muted)">${esc(t('spinnerEmpty'))}</div>`}
+      `}
     `;
   }
 
@@ -11121,7 +11557,7 @@ window.createDemoState = function () {
         }
       }
 
-      const introTarget = sandboxMode ? 1 : 10;
+      const introTarget = 10;
       const allStudentsList = [...getStudents('JP'), ...getStudents('TW')];
       const myStampedSet = new Set((state.passports || []).filter((p) => p.viewerId === me?.id).map((p) => p.targetUserId));
       const filmItems = [
@@ -11607,6 +12043,7 @@ window.createDemoState = function () {
               <span class="pill ${me.team === 'JP' ? 'pill-jp' : 'pill-tw'}">${esc(batchBadge)} · ${esc(t('roundLabel', { n: 1 }))}</span>
             </div>
             <p class="section-sub" style="margin:10px 0 14px">${esc(t(sandboxMode ? 'autoRound1ReadySubSandbox' : 'autoRound1ReadySub'))}</p>
+            ${(() => { const dl = relayDeadlineFor(me, info); return dl ? `<p class="relay-deadline">${esc(t('deadlineLine', { d: fmtDeadline(dl) }))}</p>` : ''; })()}
             <button type="button" class="btn btn-dark" data-action="open-studio" data-mode="relay">${esc(t('replyNowBtn'))}</button>
           </div>
         `;
@@ -11617,6 +12054,7 @@ window.createDemoState = function () {
               <span class="pill pill-butter">${esc(t('yourTurnBadge'))}</span>
               <span class="pill ${me.team === 'TW' ? 'pill-tw' : 'pill-jp'}">${esc(batchBadge)} · ${esc(t('roundLabel', { n: info.roundNo }))}</span>
             </div>
+            ${(() => { const dl = relayDeadlineFor(me, info); return dl ? `<p class="relay-deadline">${esc(t('deadlineLine', { d: fmtDeadline(dl) }))}</p>` : ''; })()}
             <div class="flip-stage">
               <button type="button" class="lucky-card" data-action="claim-auto-letter">
                 <span class="big-ico">✉️</span>
@@ -11639,10 +12077,8 @@ window.createDemoState = function () {
               <div style="font-weight:700">${esc(t('matchedWith', { name: displayName(targetUser) }))}</div>
               <div style="font-size:12.5px;color:var(--muted);margin-top:3px">${esc(t('questionToAnswer'))}</div>
               <div class="q-big">“${esc(info.targetPost.question)}”</div>
-              <div style="margin-top:8px">
-                <button type="button" class="btn-chip" data-action="open-post-modal" data-target="${esc(info.targetPost.id)}">${esc(t('viewPartnerPost'))}</button>
-              </div>
             </div>
+            ${(() => { const dl = relayDeadlineFor(me, info); return dl ? `<p class="relay-deadline">${esc(t('deadlineLine', { d: fmtDeadline(dl) }))}</p>` : ''; })()}
             <button type="button" class="btn btn-dark" data-action="open-studio" data-mode="relay">${esc(t('replyNowBtn'))}</button>
             ${lastDoneBar}
           </div>
@@ -11670,6 +12106,18 @@ window.createDemoState = function () {
         </div>
       `;
     }
+
+    const coverHtml = myCoverTasks().map((c) => {
+      const late = getUser(c.lateUid), tp = c.targetPostId ? findItemById(c.targetPostId) : null;
+      return `
+        <div class="mission-card cover-task">
+          <strong style="font-size:16px">${esc(t('coverTaskTitle', { name: displayName(late), r: c.roundNo }))}</strong>
+          <p class="section-sub" style="margin:6px 0 10px">${esc(t('coverTaskSub'))}</p>
+          ${tp && tp.question ? `<div class="target-prompt-box"><div style="font-size:12.5px;color:var(--muted)">${esc(t('questionToAnswer'))}</div><div class="q-big">“${esc(tp.question)}”</div></div>` : ''}
+          <button type="button" class="btn btn-dark" data-action="open-cover" data-round="${esc(c.roundNo)}" data-late="${esc(c.lateUid)}">${esc(t('coverTaskBtn'))}</button>
+        </div>`;
+    }).join('');
+    missionHtml = coverHtml + missionHtml;
 
     const relayLocked = isRelayLockedForMe();
     const myAutoInfo = (me && me.role === 'student') ? getStudentAutoRelayInfo(me) : null;
@@ -11707,7 +12155,7 @@ window.createDemoState = function () {
           <p class="section-sub">${esc(t('relaySub'))}</p>
         </div>
       </div>
-      ${(relayLocked || relayStack == null) ? missionHtml : ''}
+      ${(relayLocked || relayStack == null) ? missionHtml : coverHtml}
       ${listHtml}
     `;
     el.querySelectorAll('.rl-top-mag video[data-drive-video]').forEach((v) => window.PalDesign?.resolveVideo?.(v));
@@ -11716,6 +12164,67 @@ window.createDemoState = function () {
       const cur = relayChain(relayStack)[relayIdx];
       if (cur) markSeen([cur.id], true);
     }
+  }
+
+  // 老師後台：誰正在等著寄信、期限、逾期補位
+  function adminDeadlineHTML() {
+    const now = Date.now();
+    const rows = [];
+    getStudents().forEach((u) => {
+      const info = getStudentAutoRelayInfo(u);
+      const dl = relayDeadlineFor(u, info);
+      if (!dl) return;
+      rows.push({ u, info, dl, over: now > dl.getTime() });
+    });
+    const covers = getCovers();
+    rows.sort((a, b) => (b.over - a.over) || (a.dl - b.dl));
+    const coverRows = covers.map((c) => {
+      const late = getUser(c.lateUid), sub = getUser(c.subUid), done = !!coverDonePost(c);
+      return `<div class="dl-row"><span><b>${esc(displayName(late))}</b> · R${esc(c.roundNo)}</span>
+        <span class="dl-cover">${esc(t(done ? 'coverDoneLine' : 'coverAssignedLine', { name: displayName(sub) }))}</span>
+        ${done ? '' : `<button type="button" class="btn btn-soft btn-sm" data-action="cover-cancel" data-round="${esc(c.roundNo)}" data-late="${esc(c.lateUid)}">${esc(t('coverCancelBtn'))}</button>`}</div>`;
+    }).join('');
+    const body = rows.length ? rows.map(({ u, info, dl, over }) => {
+      const cands = getStudents(u.team).filter((x) => x.id !== u.id
+        && (state.posts || []).some((p) => p.kind === 'relay' && p.userId === x.id && Number(p.roundNo) === Number(info.roundNo) && !isCoverPost(p)));
+      return `<div class="dl-row ${over ? 'over' : ''}">
+        <span><b>${esc(displayName(u))}</b> · ${u.team === 'JP' ? '🇯🇵' : '🇹🇼'} R${esc(info.roundNo)}</span>
+        <span>${esc(fmtDeadline(dl))}${over ? ` <span class="pill dl-over">${esc(t('overdueBadge'))}</span>` : ''}</span>
+        ${over ? `<span class="dl-acts">
+          <select class="select dl-pick" data-late="${esc(u.id)}"><option value="">${esc(t('coverPick'))}</option>${cands.map((x) => `<option value="${esc(x.id)}">${esc(displayName(x))}</option>`).join('')}</select>
+          <button type="button" class="btn btn-dark btn-sm" data-action="cover-assign" data-late="${esc(u.id)}">${esc(t('coverAssignBtn'))}</button>
+          <button type="button" class="btn btn-soft btn-sm" data-action="cover-self" data-late="${esc(u.id)}">${esc(t('coverSelfBtn'))}</button>
+        </span>` : ''}
+      </div>`;
+    }).join('') : `<p class="section-sub">${esc(t('adminNoPending'))}</p>`;
+    return `
+      <div class="card dl-card" style="margin-bottom:18px">
+        <div class="section-head" style="margin-bottom:4px">
+          <h3 style="margin:0;font-family:var(--font-serif)">${esc(t('adminDeadlineTitle'))}</h3>
+          <button type="button" class="btn btn-dark btn-sm" data-action="toggle-pause">${esc(t('adminPauseBtn'))} (${state.settings.paused ? 'ON' : 'OFF'})</button>
+        </div>
+        <p class="section-sub" style="margin-bottom:10px">${esc(t('adminDeadlineSub'))}</p>
+        ${body}
+        ${coverRows ? `<div style="margin-top:12px;border-top:1px dashed var(--line-strong);padding-top:8px">${coverRows}</div>` : ''}
+      </div>`;
+  }
+
+  // 老師指派補位（subUid 可以是同學，也可以是老師自己）
+  async function assignCover(lateUid, subUid) {
+    const u = getUser(lateUid);
+    const info = getStudentAutoRelayInfo(u);
+    if (!u || !info || !['ready_round1', 'can_claim', 'claimed'].includes(info.status)) return null;
+    let targetPostId = '', threadNo = info.threadNo || 1;
+    if (info.status === 'claimed' && info.targetPost) { targetPostId = info.targetPost.id; threadNo = info.threadNo || info.targetPost.threadNo || 1; }
+    else if (info.status === 'can_claim') {
+      const tp = [...info.availablePosts].sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')))[0];
+      targetPostId = tp.id; threadNo = tp.threadNo || 1;
+    }
+    const rec = { roundNo: info.roundNo, lateUid, subUid, targetPostId, threadNo, at: new Date().toISOString() };
+    state.settings.covers = [...getCovers().filter((c) => !(c.lateUid === lateUid && Number(c.roundNo) === Number(info.roundNo))), rec];
+    if (LIVE) await apiCall('saveSettings', { settings: state.settings });
+    else saveDemo();
+    return rec;
   }
 
   // ===== 4. 老師後台（誰完成了什麼總覽）=====
@@ -11754,7 +12263,7 @@ window.createDemoState = function () {
     const bd = computeUserBadges(me.id);
     const st = computeStudentStats(me);
     const introN = getIntroPhotoCount(me);
-    const introTarget = sandboxMode ? 1 : 10;
+    const introTarget = 10;
     const oppositeList = getStudents(me.team === 'TW' ? 'JP' : 'TW');
     const stampedIds = new Set((state.passports || []).filter((p) => p.viewerId === me.id).map((p) => p.targetUserId));
     const pct = oppositeList.length ? Math.round((st.passportDone / oppositeList.length) * 100) : 0;
@@ -11891,27 +12400,45 @@ window.createDemoState = function () {
     const twList = getStudents('TW');
     const hasPass = (v, tar) => (state.passports || []).some((p) => p.viewerId === v && p.targetUserId === tar);
 
-    const matrixTable = (viewers, targets, label) => `
-      <div style="margin-top:12px;overflow-x:auto">
-        <strong style="font-size:13px">${esc(label)}</strong>
-        <table class="nice-table" style="margin-top:6px">
+    // 護照合併成一張：每格左邊＝台灣同學看過這位日本同學，右邊＝日本同學看過這位台灣同學
+    const passMatrix = () => `
+      <p class="section-sub" style="margin:4px 0 8px">${esc(t('matrixBothLegend'))}</p>
+      <div style="overflow-x:auto">
+        <table class="nice-table pass-both">
           <thead>
             <tr>
-              <th>${esc(t('matrixCorner'))}</th>
-              ${targets.map((x) => `<th style="text-align:center">${esc(displayName(x))}</th>`).join('')}
+              <th>🇹🇼 \ 🇯🇵</th>
+              ${jpList.map((x) => `<th style="text-align:center">${esc(displayName(x))}</th>`).join('')}
             </tr>
           </thead>
           <tbody>
-            ${viewers.map((v) => `
+            ${twList.map((v) => `
               <tr>
                 <td><b>${esc(displayName(v))}</b></td>
-                ${targets.map((x) => `<td style="text-align:center">${hasPass(v.id, x.id) ? '✓' : '—'}</td>`).join('')}
+                ${jpList.map((x) => {
+                  const a1 = hasPass(v.id, x.id), a2 = hasPass(x.id, v.id);
+                  return `<td style="text-align:center" class="${a1 && a2 ? 'pb-full' : ''}"><span class="pb ${a1 ? 'on' : ''}">${a1 ? '✓' : '·'}</span><span class="pb ${a2 ? 'on' : ''}">${a2 ? '✓' : '·'}</span></td>`;
+                }).join('')}
               </tr>
             `).join('')}
           </tbody>
         </table>
       </div>
     `;
+
+    // 本輪該寄信的人（合併進總表顯示）
+    const activeRNo = getActiveRoundNumber();
+    const activeRPosts = (state.posts || []).filter((p) => p.kind === 'relay' && Number(p.roundNo) === activeRNo);
+    const activeExpected = new Set((sandboxMode
+      ? getStudents().filter((u) => activeRPosts.some((p) => p.userId === u.id) || !activeRPosts.length)
+      : relayRoundOwner(activeRNo).team === 'JP'
+      ? getStudents('JP')
+      : getStudents('TW').filter((u) => getTwGroup(u) === relayRoundOwner(activeRNo).group)).map((u) => u.id));
+    const thisRoundPill = (u) => {
+      if (!activeExpected.has(u.id)) return '';
+      const done = activeRPosts.some((p) => p.userId === u.id || p.coverFor === u.id);
+      return `<div style="margin-top:3px"><span class="pill ${done ? 'pill-mint' : 'pill-butter'}" style="font-size:11px">${esc(t('thisRoundTag', { n: activeRNo }))} ${done ? '✓' : esc(t('statusTodo'))}</span></div>`;
+    };
 
     el.innerHTML = `
       <div class="page-top-bar">
@@ -11932,6 +12459,7 @@ window.createDemoState = function () {
             <button type="button" class="btn-chip ${adminFilter === 'TW' ? 'on' : ''}" data-action="admin-filter" data-val="TW">${esc(t('filterTW'))}</button>
             <button type="button" class="btn-chip ${adminFilter === 'JP' ? 'on' : ''}" data-action="admin-filter" data-val="JP">${esc(t('filterJP'))}</button>
             <button type="button" class="btn-chip ${adminFilter === 'incomplete' ? 'on' : ''}" data-action="admin-filter" data-val="incomplete">${esc(t('adminFilterIncomplete'))}</button>
+            <button type="button" class="btn btn-soft btn-sm" data-action="copy-missing">${esc(t('adminCopyMissing'))}</button>
           </div>
         </div>
         <div style="overflow-x:auto">
@@ -11966,6 +12494,7 @@ window.createDemoState = function () {
                     <td>
                       <span class="pill ${st.relayDone === st.relayAssigned ? 'pill-mint' : 'pill-butter'}">${st.relayDone} / ${st.relayAssigned}</span>
                       <div style="font-size:11px;margin-top:2px">${st.relayDetails.map((d) => `R${d.roundNo}${d.done ? '✓' : '…'}`).join(' ')}</div>
+                      ${thisRoundPill(u)}
                     </td>
                     <td><b>${st.dailyCount}</b> ${esc(t('entriesUnit'))}</td>
                     <td>💬 ${st.commentCount} · 🏷 ${st.stampCount}</td>
@@ -11981,55 +12510,20 @@ window.createDemoState = function () {
       </div>
 
       <!-- 2. 自動拆信箱狀態與休兵控制（免手動按下一輪！） -->
-      <div class="admin-grid">
-        <div class="card">
-          <h3 style="margin-top:0;font-family:var(--font-serif)">${esc(t('adminRoundCtrlTitle'))}</h3>
-          <p class="section-sub" style="margin-bottom:10px">${esc(t('autoAdminModeNote'))}</p>
-          <p class="section-sub">
-            ${esc(t('adminCurrentRound'))}：<b>Round ${getActiveRoundNumber()}</b>
-          </p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-            <button type="button" class="btn btn-dark btn-sm" data-action="toggle-pause">${esc(t('adminPauseBtn'))} (${state.settings.paused ? 'ON' : 'OFF'})</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="section-head" style="margin-bottom:4px">
-            <h3 style="margin:0;font-family:var(--font-serif)">${esc(t('roundSubmissionsTitle', { n: getActiveRoundNumber() }))}</h3>
-            <button type="button" class="btn btn-soft btn-sm" data-action="copy-missing">${esc(t('adminCopyMissing'))}</button>
-          </div>
-          ${(() => {
-            const activeR = getActiveRoundNumber();
-            const rPosts = (state.posts || []).filter((p) => p.kind === 'relay' && Number(p.roundNo) === activeR);
-            const sbTeam = sandboxMode ? sandboxRoundTeam(activeR) : null;
-            const expected = sandboxMode
-              ? getStudents().filter((u) => rPosts.some((p) => p.userId === u.id) || !rPosts.length)
-              : relayRoundOwner(activeR).team === 'JP'
-              ? getStudents('JP')
-              : getStudents('TW').filter((u) => getTwGroup(u) === relayRoundOwner(activeR).group);
-            return `
-              <table class="nice-table" style="margin-top:10px">
-                <thead><tr><th>${esc(t('colStudent'))}</th><th>${esc(t('colStatus'))}</th></tr></thead>
-                <tbody>
-                  ${expected.map((u) => {
-                    const submitted = rPosts.some((p) => p.userId === u.id);
-                    return `<tr>
-                      <td><b>${esc(displayName(u))}</b></td>
-                      <td>${submitted ? `<span class="pill pill-mint">${esc(t('statusDone'))}</span>` : `<span class="pill pill-butter">${esc(t('statusTodo'))}</span>`}</td>
-                    </tr>`;
-                  }).join('')}
-                </tbody>
-              </table>
-            `;
-          })()}
-        </div>
+      ${sandboxMode ? '' : adminDeadlineHTML()}
+      <div class="card" style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div><strong>${esc(t('teacherMeetupTools'))}</strong><p class="section-sub" style="margin:2px 0 0">${esc(t('teacherMeetupToolsSub'))}</p></div>
+        <span style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-soft btn-sm" data-action="go-tab" data-tab="highlights">${esc(t('openTools'))}</button>
+          <button type="button" class="btn btn-soft btn-sm" data-action="open-trash">${esc(t('trashBtn'))}</button>
+        </span>
       </div>
+      ${sandboxMode ? `<div class="card" style="margin-bottom:18px"><p class="section-sub" style="margin:0">${esc(t('adminCurrentRound'))}：<b>Round ${getActiveRoundNumber()}</b></p></div>` : ''}
 
       <!-- 3. 互看護照矩陣 -->
       <div class="card" style="margin-bottom:20px">
         <h3 style="margin-top:0;font-family:var(--font-serif)">${esc(t('adminPassportGridTitle'))}</h3>
-        ${matrixTable(twList, jpList, t('matrixTwToJp', { tw: twList.length, jp: jpList.length }))}
-        ${matrixTable(jpList, twList, t('matrixJpToTw', { jp: jpList.length, tw: twList.length }))}
+        ${passMatrix()}
       </div>
 
       <!-- 4. 名額、PIN 碼與見面會日期管理（僅顯示並允許修正「自己學校」學生與自己的帳號） -->
@@ -12110,132 +12604,6 @@ window.createDemoState = function () {
     return { startDate: fmt(start), dueDate: fmt(due) };
   }
 
-  async function startNextRound() {
-    const prevRound = getCurrentRound();
-    const nextNo = (Number(state.settings.currentRound) || 0) + 1;
-    const nextSide = relayRoundOwner(nextNo).team;
-
-    // 只針對「參與接龍中 (active !== false)」的同學抽籤，若有人中途退出絕不卡死！
-    const activeJP = getStudents('JP').filter((u) => u.active !== false).map((u) => u.id);
-    const activeTW = getStudents('TW').filter((u) => u.active !== false).map((u) => u.id);
-    const teamSize = Math.max(1, Math.min(5, activeJP.length, activeTW.length));
-
-    let selected = [];
-    let twGroupUsed = '';
-    if (nextSide === 'JP') {
-      selected = activeJP.slice(0, teamSize);
-    } else {
-      // 台灣 10 位學生固定分 A 組與 B 組（周沚褕、吳沛儒、戴開妍、黃伃岑、郭芃輝）輪流上陣！
-      const prevTwRounds = (state.rounds || []).filter((r) => r.side === 'TW');
-      twGroupUsed = relayRoundOwner(nextNo).group;
-      const counts = {};
-      activeTW.forEach((id) => { counts[id] = 0; });
-      prevTwRounds.forEach((r) => (r.assignments || []).forEach((a) => { if (counts[a.userId] !== undefined) counts[a.userId]++; }));
-
-      const primary = activeTW.filter((id) => getTwGroup(getUser(id)) === twGroupUsed);
-      // 若該組有人請假／暫停，從另一組補「參與次數最少」的人，確保 5 條線絕不中斷
-      const backup = activeTW
-        .filter((id) => getTwGroup(getUser(id)) !== twGroupUsed)
-        .sort((a, b) => (counts[a] - counts[b]) || (Math.random() - 0.5));
-      selected = [...primary, ...backup].slice(0, teamSize);
-    }
-
-    let targets = [];
-    if (prevRound) {
-      const prevPosts = (state.posts || []).filter((p) => p.kind === 'relay' && Number(p.roundNo) === Number(prevRound.roundNo));
-      if (prevPosts.length > 0) {
-        for (let i = 0; i < selected.length; i++) targets.push(prevPosts[i % prevPosts.length]);
-      }
-    }
-
-    // 累積所有歷史配對次數（同時統計已交件貼文 ＋ 歷屆輪次配對紀錄，確保優先排之前沒遇過的人！）
-    const history = {};
-    const addHist = (u1, u2) => {
-      if (!u1 || !u2) return;
-      history[`${u1}__${u2}`] = (history[`${u1}__${u2}`] || 0) + 1;
-      history[`${u2}__${u1}`] = (history[`${u2}__${u1}`] || 0) + 1;
-    };
-    const countedPairs = new Set();
-    (state.posts || []).filter((p) => p.kind === 'relay' && p.replyToUserId).forEach((p) => {
-      const key = `${p.roundNo}:${p.userId}->${p.replyToUserId}`;
-      if (!countedPairs.has(key)) { countedPairs.add(key); addHist(p.userId, p.replyToUserId); }
-    });
-    (state.rounds || []).forEach((r) => {
-      (r.assignments || []).forEach((a) => {
-        if (!a.targetPostId) return;
-        const tp = findItemById(a.targetPostId);
-        if (!tp) return;
-        const key = `${r.roundNo}:${a.userId}->${tp.userId}`;
-        if (!countedPairs.has(key)) { countedPairs.add(key); addHist(a.userId, tp.userId); }
-      });
-    });
-
-    // 精確窮舉所有排列（5! = 120 種），找出「重複配對數最低（優先 0 重複！）」的所有最佳組合再隨機抽一組！
-    const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
-    const allPerms = (arr) => {
-      if (arr.length <= 1) return [arr];
-      const res = [];
-      for (let i = 0; i < arr.length; i++) {
-        const rest = [...arr.slice(0, i), ...arr.slice(i + 1)];
-        allPerms(rest).forEach((p) => res.push([arr[i], ...p]));
-      }
-      return res;
-    };
-
-    let bestPerm = shuffle(selected);
-    if (targets.length === selected.length && selected.length <= 6) {
-      const perms = allPerms(selected);
-      let bestScore = Infinity;
-      let tiedBest = [];
-      perms.forEach((perm) => {
-        let score = 0;
-        perm.forEach((uid, idx) => {
-          const c = history[`${uid}__${targets[idx].userId}`] || 0;
-          score += c * 100 + c * c * 10;
-        });
-        if (score < bestScore) {
-          bestScore = score;
-          tiedBest = [perm];
-        } else if (score === bestScore) {
-          tiedBest.push(perm);
-        }
-      });
-      bestPerm = tiedBest[Math.floor(Math.random() * tiedBest.length)];
-    }
-
-    const { startDate, dueDate } = computeNextDates(prevRound);
-    const newRound = {
-      roundNo: nextNo,
-      side: nextSide,
-      twGroup: twGroupUsed,
-      startDate,
-      dueDate,
-      assignments: bestPerm.map((uid, i) => ({
-        userId: uid,
-        threadNo: targets[i] ? (targets[i].threadNo || (i + 1)) : (i + 1),
-        targetPostId: targets[i] ? targets[i].id : null,
-        revealed: !targets[i]
-      }))
-    };
-
-    if (LIVE) {
-      setLoading(true);
-      try {
-        await apiCall('startNextRound', { round: newRound, scheduleMode: state.settings.scheduleMode });
-        await syncFromServer(true);
-      } catch (e) { toast('Error: ' + e.message); setLoading(false); return; }
-      setLoading(false);
-    } else {
-      state.rounds.push(newRound);
-      state.settings.currentRound = nextNo;
-      saveDemo();
-    }
-
-    window.Studio.launchConfetti();
-    toast(t('toastRoundStarted', { n: nextNo, side: nextSide }));
-    renderAll();
-  }
-
   // ===== 自動草稿暫存保險箱（IndexedDB 存照片影片 ＋ localStorage 即時存文字，防重整／防跳出遺失！）=====
   const DraftStore = (() => {
     const DB_NAME = 'onlinepal_drafts_v1';
@@ -12282,14 +12650,15 @@ window.createDemoState = function () {
         // 2. 非同步將完整草稿（含多張壓縮照片＆短片！）存入 IndexedDB（容量大、不爆 5MB 上限！）
         try {
           const db = await openDB();
-          if (!db) return;
-          await new Promise((res) => {
+          if (!db) return !(data.photos || []).some((p) => p.url && p.url.length >= 400);
+          return await new Promise((res) => {
             const tx = db.transaction(STORE, 'readwrite');
             tx.objectStore(STORE).put({ ...data, savedAt: Date.now() }, key);
-            tx.oncomplete = () => res();
-            tx.onerror = () => res();
+            tx.oncomplete = () => res(true);
+            tx.onerror = () => res(false);
+            tx.onabort = () => res(false);
           });
-        } catch (_) {}
+        } catch (_) { return false; }
       },
       async load(key) {
         if (!key) return null;
@@ -12358,11 +12727,13 @@ window.createDemoState = function () {
   })();
 
   let draftSaveTimer = null;
+  let draftPhotoWarned = false;
   function saveCurrentStudioDraft(immediate = false) {
     if (!studioDraft || !studioDraft.draftKey) return;
     const snap = {
       design: { ...studioDraft.design },
       displayName: studioDraft.displayName,
+      newId: studioDraft.newId,
       style: studioDraft.style,
       layout: studioDraft.layout,
       effect: studioDraft.effect,
@@ -12378,22 +12749,48 @@ window.createDemoState = function () {
     };
     const key = studioDraft.draftKey;
     const doWrite = () => {
-      DraftStore.save(key, snap);
-      const badge = $('draftSaveBadge');
-      if (badge) badge.hidden = false;
+      DraftStore.save(key, snap).then((ok) => {
+        const badge = $('draftSaveBadge');
+        if (ok === false) {
+          if (badge) badge.hidden = true;
+          if (!draftPhotoWarned) { draftPhotoWarned = true; toast(t('toastDraftPhotoFail'), 6000); }
+        } else if (badge) badge.hidden = false;
+      });
     };
     clearTimeout(draftSaveTimer);
     if (immediate) doWrite();
     else draftSaveTimer = setTimeout(doWrite, 220);
   }
 
-  window.addEventListener('beforeunload', () => { if (studioDraft) saveCurrentStudioDraft(true); });
+  window.addEventListener('beforeunload', (e) => {
+    if (studioDraft) saveCurrentStudioDraft(true);
+    if (rosterDirty) { e.preventDefault(); e.returnValue = ''; }
+  });
+  // 名冊（名字、PIN、日期）改了就記下來，離開前提醒按儲存
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (!el || !el.closest || !el.closest('#tab-admin')) return;
+    if (el.matches('[data-roster-name],[data-roster-pin],[data-roster-active],#cfgJanDate,#cfgFebDate,#cfgFinalDate')) {
+      rosterDirty = true;
+      const btn = document.querySelector('#tab-admin [data-action="save-roster"]');
+      if (btn && !document.getElementById('rosterDirtyNote')) btn.insertAdjacentHTML('beforebegin', `<div id="rosterDirtyNote" class="roster-dirty">${esc(t('rosterUnsavedBar'))}</div>`);
+    }
+  }, true);
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el && el.matches && el.matches('#tab-admin [data-roster-active]')) {
+      rosterDirty = true;
+      const btn = document.querySelector('#tab-admin [data-action="save-roster"]');
+      if (btn && !document.getElementById('rosterDirtyNote')) btn.insertAdjacentHTML('beforebegin', `<div id="rosterDirtyNote" class="roster-dirty">${esc(t('rosterUnsavedBar'))}</div>`);
+    }
+  }, true);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden' && studioDraft) saveCurrentStudioDraft(true);
   });
 
   // ===== 統一創作器（第一個自介含「key 名字」＋ 每日日記 ＋ 接龍，支援自動草稿暫存＆老師修正本校學生檔案）=====
-  async function openStudioModal(mode, editId = null, targetUid = null, skipDraftRestore = false) {
+  async function openStudioModal(mode, editId = null, targetUid = null, skipDraftRestore = false, opts = {}) {
+    const cover = opts && opts.cover ? opts.cover : null;
     if (!me) { openLoginModal(); return; }
     const ownerUid = targetUid || me.id;
     if (!canManageUser(ownerUid)) {
@@ -12435,6 +12832,15 @@ window.createDemoState = function () {
           replyToUserId: existing.replyToUserId || null,
           replyToQuestion: existing.replyToQuestion || ''
         };
+      } else if (cover) {
+        const tp = cover.targetPostId ? findItemById(cover.targetPostId) : null;
+        replyInfo = {
+          roundNo: Number(cover.roundNo),
+          threadNo: Number(cover.threadNo) || tp?.threadNo || 1,
+          replyToPostId: tp?.id || null,
+          replyToUserId: tp?.userId || null,
+          replyToQuestion: tp?.question || ''
+        };
       } else {
         const autoInfo = getStudentAutoRelayInfo(ownerUser);
         const tp = autoInfo?.targetPost || null;
@@ -12448,13 +12854,16 @@ window.createDemoState = function () {
       }
     }
 
+    // 自介還沒發布、這台裝置也沒有草稿 → 用雲端草稿接著做
+    const cloudIntro = (mode === 'intro' && !existing) ? (state.introDrafts || []).find((x) => x.userId === ownerUid) || null : null;
+    const base = existing || cloudIntro;
     const parsedFx = window.Studio.parseEffect(existing?.effect);
-    const existingPhotos = (existing?.photos || []).map((p) => ({ ...p }));
+    const existingPhotos = (base?.photos || []).map((p) => ({ ...p }));
     const existingHasCaptions = existingPhotos.some((p) => (p.caption || '').trim());
     const initTextMode = existing
       ? ((!String(existing.comment || '').trim() && existingHasCaptions) ? 'per_photo' : 'shared')
       : (mode === 'intro' ? 'per_photo' : 'shared');
-    const draftKey = `${sandboxMode ? 'sb' : 'live'}_${ownerUid}_${mode}_${existing?.id || 'new'}`;
+    const draftKey = `${sandboxMode ? 'sb' : 'live'}_${ownerUid}_${mode}_${existing?.id || (cover ? `cover_${cover.roundNo}_${cover.lateUid}` : 'new')}`;
 
     let savedDraft = null;
     if (!skipDraftRestore) {
@@ -12479,7 +12888,10 @@ window.createDemoState = function () {
       restoredFromDraft: !!savedDraft,
       ...replyInfo,
       userId: ownerUid,
-      displayName: savedDraft?.displayName ?? (ownerUser.name || ''),
+      coverFor: cover ? cover.lateUid : (existing?.coverFor || ''),
+      nameLocked: !!String(ownerUser.name || '').trim(),
+      displayName: String(ownerUser.name || '').trim() ? ownerUser.name.trim() : (savedDraft?.displayName ?? ''),
+      newId: existing ? null : (savedDraft?.newId || `${mode}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`),
       design: savedDraft?.design ? window.PalDesign.read('cinema|static'+window.PalDesign.pack(savedDraft.design)) : window.PalDesign.read(existing?.effect),
       style: savedDraft?.style || existing?.style || 'cloud',
       layout: savedDraft?.layout || existing?.layout || 'right',
@@ -12492,7 +12904,7 @@ window.createDemoState = function () {
       previewCollapsed: false,
       comment: savedDraft?.comment ?? (existing?.comment || ''),
       question: savedDraft?.question ?? (existing?.question || ''),
-      interests: Array.isArray(savedDraft?.interests) ? [...savedDraft.interests] : [...(ownerUser.interests || [])],
+      interests: Array.isArray(savedDraft?.interests) ? [...savedDraft.interests] : (cloudIntro?.interests?.length ? [...cloudIntro.interests] : [...(ownerUser.interests || [])]),
       photos: restoredPhotos
     };
 
@@ -12503,7 +12915,7 @@ window.createDemoState = function () {
     });
     let mag = Array.isArray(savedDraft?.mag) && savedDraft.photos?.some((p) => p.mid) ? savedDraft.mag : null;
     if (!mag) {
-      const stored = restoredPhotos === existingPhotos && existing && window.PalMag.isMag(existing) ? window.PalMag.read(existing.effect) : null;
+      const stored = restoredPhotos === existingPhotos && base && window.PalMag.isMag(base) ? window.PalMag.read(base.effect) : null;
       if (stored) {
         const midAt = (i) => studioDraft.photos[i]?.mid || '';
         stored.forEach((it) => {
@@ -12588,184 +13000,7 @@ window.createDemoState = function () {
   }
 
   function renderStudioModal() {
-    if (studioDraft && studioDraft.mag) { renderMagStudio(); return; }
-    const d = studioDraft;
-    const titleKey = d.mode === 'intro' ? 'studioIntroTitle' : d.mode === 'relay' ? 'studioRelayTitle' : 'studioDailyTitle';
-    const stylesDict = window.I18N[lang].styles;
-    const styleMeta = window.Studio.STYLE_META || {};
-    const fxDict = window.I18N[lang].effects;
-    const taDict = window.I18N[lang].textAnims;
-    const intDict = window.I18N[lang].interests;
-    const fxIcons = { cinema: '🎬', snap: '📸', film: '🎞', sticker: '✦', dreamy: '◌', wipe: '◧' };
-    const taIcons = { typewriter: '⌨', slide: '↑', marquee: '↕', static: '—' };
-    const isPerPhoto = d.textMode === 'per_photo' && d.photos.length >= 2;
-    const totalWords = countStudioTotalWords(d);
-
-    const activeTool = d.activeTool || 'style';
-    const samplePhoto = (d.photos[0] && !window.Studio.isVideoItem(d.photos[0]))
-      ? window.Studio.photoSrc(d.photos[0])
-      : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23CBE5F6'/%3E%3Cstop offset='100%25' stop-color='%23F7DFD0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='120' fill='url(%23g)'/%3E%3Ccircle cx='120' cy='32' r='16' fill='%23FFF5C2'/%3E%3Cpath d='M0 92 Q45 64 90 86 T160 76 L160 120 L0 120 Z' fill='%2378A284' fill-opacity='0.7'/%3E%3C/svg%3E";
-
-    const design = d.design;
-    if(design.grouped)ensureDesignGroups(d);
-    const group=design.grouped?(design.groups.find(g=>g.id===design.assignments[design.editPhoto||0])||design.groups[0]):null;
-    const textStyle={...design,...group?.style};
-    const photoDesign=window.PalDesign.photoStyle(design,design.editPhoto||0);
-    const rawPhotoShape=design.photoStyles?.[design.editPhoto||0]?.shape||design.shape||'original';
-    const frame=design.framing?.[design.editPhoto||0]||{x:50,y:50,zoom:1};
-    const pick = (key, label, options) => `<label>${label}<select class="select" data-design-key="${key}">${Object.entries(options).map(([value,name])=>`<option value="${value}" ${String((['font','align','direction'].includes(key)?textStyle:['template','mode','opacity','transition'].includes(key)?photoDesign:key==='shape'?{shape:rawPhotoShape}:design)[key])===value?'selected':''}>${name}</option>`).join('')}</select></label>`;
-    const range=(key,label,min,max,value,step=1)=>`<label>${label}<input data-design-key="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
-    const shapePicker=`<div class="op-shape-picker">${Object.entries(dt('shapes')).filter(([key])=>key!=='original').map(([key,name])=>`<button type="button" class="op-shape-choice ${photoDesign.shape===key?'on':''}" data-photo-shape="${key}"><span class="op-shape-swatch op-v3"><span class="op-photo-window window-${key}" style="${esc(window.PalDesign.maskStyle(key))}"></span></span>${name}</button>`).join('')}</div>`;
-    const designPanel=`<div class="op-controls"><div class="op-photo-scope"><strong id="photoScopeLabel">${esc(dt('designingPhoto',{n:(design.editPhoto||0)+1}))}</strong><button type="button" class="btn-chip" data-apply-photo-all>${esc(dt('applyAll'))}</button></div><div class="op-controls-grid">${pick('template',esc(dt('template')),dt('templates'))}${pick('shape',esc(dt('currentShape')),dt('shapes'))}${shapePicker}${pick('font',esc(dt('font')),dt('fonts'))}${range('size',esc(dt('size')),12,120,textStyle.size)}<label>${esc(dt('color'))}<input data-design-key="color" type="color" value="${/^#[a-f\d]{6}$/i.test(textStyle.color)?textStyle.color:'#ffffff'}"></label>${pick('align',esc(dt('align')),dt('aligns'))}${pick('direction',esc(dt('direction')),dt('directions'))}${range('panel',esc(dt('panel')),0,95,textStyle.panel??20)}${range('textWidth',esc(dt('textWidth')),20,95,textStyle.textWidth??72)}${range('textX',esc(dt('textX')),8,92,textStyle.textX??50)}${range('textY',esc(dt('textY')),8,92,textStyle.textY??55)}${range('zoom',esc(dt('zoom')),1,3,frame.zoom??1,.05)}${range('photoX',esc(dt('photoX')),0,100,frame.x??50)}${range('photoY',esc(dt('photoY')),0,100,frame.y??50)}${range('opacity',esc(dt('opacity')),15,100,photoDesign.opacity)}${pick('transition',esc(dt('transition')),dt('transitions'))}</div></div>`;
-    const stylePanelHtml=designPanel;
-    const groupPanel=design.grouped?`<div class="op-group-actions"><button type="button" class="btn-chip" data-add-text-group>${esc(dt('addGroup'))}</button></div>${design.groups.map((g,i)=>`<div class="op-group-row"><div class="op-group-actions"><strong>${esc(dt('groupN',{n:i+1}))}</strong><button type="button" class="btn-chip" data-edit-text-group="${esc(g.id)}">${esc(dt('editGroup'))}</button>${design.groups.length>1?`<button type="button" class="btn-chip" data-delete-text-group="${esc(g.id)}">${esc(dt('removeGroup'))}</button>`:''}</div><div class="op-group-photos">${d.photos.map((p,idx)=>`<label><input type="checkbox" data-assign-photo="${idx}" data-group="${esc(g.id)}" ${design.assignments[idx]===g.id?'checked':''}>${esc(dt('photoN',{n:idx+1}))}</label>`).join('')}</div><textarea class="textarea" data-group-text="${esc(g.id)}" placeholder="${esc(dt('groupPh'))}">${esc(g.text||'')}</textarea></div>`).join('')}`:'';
-
-    const textPanelHtml = `
-      ${d.mode === 'intro' ? `
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-          <input id="studioDisplayName" class="input" style="flex:1;min-width:160px;padding:7px 10px" maxlength="32" value="${esc(d.displayName)}" placeholder="${esc(t('claimYourNamePh'))}">
-          <span class="pill pill-lav">${esc(t('introPhotoProgress', { n: d.photos.length }))}</span>
-        </div>
-      ` : ''}
-
-      ${design.grouped?`<button type="button" class="btn-chip" data-exit-grouped>${esc(dt('exitGrouped'))}</button>${groupPanel}`:`      ${d.photos.length >= 2 ? `
-        <div class="studio-text-mode-tabs" role="group" style="margin-top:0">
-          <button type="button" class="text-mode-btn ${!isPerPhoto && !design.grouped ? 'on' : ''}" data-studio-textmode="shared">${esc(t('textModeShared'))}</button>
-          <button type="button" class="text-mode-btn ${isPerPhoto && !design.grouped ? 'on' : ''}" data-studio-textmode="per_photo">${esc(t('textModePerPhoto'))}</button>
-          <button type="button" class="text-mode-btn" data-studio-grouped>${esc(dt('customGroups'))}</button>
-        </div>
-      ` : ''}
-
-      ${isPerPhoto ? `<div id="studioTray" class="photo-tray mode-per-photo"></div>` : `
-        <div id="studioTray" class="photo-tray mode-shared"></div>
-        <textarea id="studioComment" class="textarea studio-main-textarea" style="margin-top:8px" placeholder="${esc(t(d.mode === 'intro' ? 'commentPhIntro' : d.mode === 'relay' ? 'commentPhRelay' : 'commentPhDaily'))}">${esc(d.comment)}</textarea>
-      `}
-`}
-      <div id="studioWordCount" style="font-size:12px;font-weight:800;margin-top:5px;color:var(--muted)">${esc(t('wordCountLabel', { n: totalWords }))}</div>
-
-      <p class="section-sub">${esc(dt('steadyNote'))}</p>
-      ${d.mode === 'intro' ? `
-        <label class="field-lbl">${esc(t('interestsLabel'))} <span id="studioIntCount" style="color:var(--accent)">(${d.interests.length}/5)</span></label>
-        <div id="studioPickedInterests" class="picked-tags-row">
-          ${d.interests.map((k) => `<button type="button" class="picked-tag-pill" data-studio-interest="${k}">${esc(intDict[k] || k)} ✕</button>`).join('')}
-        </div>
-        <div class="h-scroll-bar" role="listbox">
-          ${Object.keys(intDict).map((k) => `
-            <button type="button" class="btn-chip ${d.interests.includes(k) ? 'on' : ''}" data-studio-interest="${k}">${esc(intDict[k])}</button>
-          `).join('')}
-        </div>
-      ` : ''}
-
-      ${d.mode === 'relay' ? `
-        <label class="field-lbl" for="studioQuestion">${esc(t('questionLabel'))}</label>
-        <div style="display:flex;gap:6px;align-items:center">
-          <input id="studioQuestion" class="input" style="flex:1" value="${esc(d.question)}" placeholder="${esc(t('questionPh'))}">
-          <button type="button" class="btn-chip" id="inspireQBtn" style="white-space:nowrap">${esc(t('inspireBtn'))}</button>
-        </div>
-      ` : ''}
-    `;
-
-    const animPanelHtml = `
-      ${pick('transition',esc(dt('transitionAnim')),dt('transitions'))}
-      <p class="section-sub">${esc(dt('animNote'))}</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
-        <div>
-          <label class="field-lbl" style="margin-top:0">${esc(t('speedLabel'))}</label>
-          <select id="studioSpeed" class="select">
-            <option value="3500" ${d.speed === 3500 ? 'selected' : ''}>${esc(t('speedSlow'))}</option>
-            <option value="2200" ${d.speed === 2200 ? 'selected' : ''}>${esc(t('speedMed'))}</option>
-            <option value="1300" ${d.speed === 1300 ? 'selected' : ''}>${esc(t('speedFast'))}</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-lbl" style="margin-top:0">${esc(t('bgmLabel'))}</label>
-          <select id="studioBgm" class="select">
-            <option value="off" ${d.bgm === 'off' ? 'selected' : ''}>${esc(t('bgmOff'))}</option>
-            <option value="musicbox" ${d.bgm === 'musicbox' ? 'selected' : ''}>${esc(t('bgmMusicbox'))}</option>
-            <option value="lofi" ${d.bgm === 'lofi' ? 'selected' : ''}>${esc(t('bgmLofi'))}</option>
-            <option value="acoustic" ${d.bgm === 'acoustic' ? 'selected' : ''}>${esc(t('bgmAcoustic'))}</option>
-          </select>
-        </div>
-      </div>
-    `;
-
-    const html = `
-      <div class="studio-shell">
-        <div class="studio-top-media-bar" style="padding-right:38px">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <h2 style="margin:0;font-family:var(--font-serif);font-size:20px">${esc(t(titleKey))}</h2>
-            <span id="draftSaveBadge" class="draft-saved-pill" ${d.restoredFromDraft ? '' : 'hidden'}>${esc(t('draftSavedStatus'))}</span>
-          </div>
-          <label class="studio-upload-pill">
-            <span>${d.mode==='intro'?esc(dt('collectOwn')):esc(t('addPhotosShort'))} (${d.photos.length}/10)</span>
-            <input id="studioFileInput" type="file" accept="image/*,video/*" multiple hidden>
-          </label>
-        </div>
-
-        ${d.restoredFromDraft ? `
-          <div class="draft-restored-bar" style="margin-bottom:0">
-            <span>${esc(t('draftRestoredBanner'))}</span>
-            <button type="button" class="btn-chip" id="studioClearDraftBtn">${esc(t('draftClearBtn'))}</button>
-          </div>
-        ` : ''}
-
-        ${d.mode === 'relay' && d.replyToQuestion ? `
-          <div class="target-prompt-box" style="margin:0;padding:8px 12px">
-            <small style="font-weight:700;color:var(--muted)">${esc(t('questionToAnswer'))}</small>
-            <div class="q-big" style="font-size:16px">“${esc(d.replyToQuestion)}”</div>
-          </div>
-        ` : ''}
-
-        ${d.mode==='intro'?`<div class="target-prompt-box" style="margin:0;padding:14px 18px;font-weight:400;line-height:1.8;white-space:pre-line">${esc(t('introReflection'))}</div>`:''}
-        <!-- 主舞台：左側大明信片即時顯示 ＋ 右側三顆直向工具鍵（選排版／選字／選動畫！） -->
-        <div class="studio-stage-row">
-          <div class="studio-live-stage">
-            <div id="studioPreviewBox"></div>
-            <div class="op-photo-strip">${d.photos.map((p,i)=>`<button type="button" class="op-photo-select ${i===(design.editPhoto||0)?'on':''}" data-design-photo="${i}" aria-label="${esc(dt('editPhotoAria',{n:i+1}))}">${window.Studio.isVideoItem(p)?'<span>▶</span>':`<img loading="lazy" decoding="async" src="${esc(window.Studio.photoSrc(p))}" alt="">`}<span>${i+1}</span><small>${esc(dt('shapes')[window.PalDesign.photoStyle(design,i).shape])}</small></button>`).join('')}</div>
-            <div class="op-quickbar">${pick('template',esc(dt('thisTemplate')),dt('templates'))}${pick('shape',esc(dt('thisShape')),dt('shapes'))}${pick('font',esc(dt('font')),dt('fonts'))}<label>${esc(dt('fontSize'))}<input type="number" min="12" max="120" value="${textStyle.size}" data-design-key="size" style="width:65px"></label><button type="button" class="btn-chip" data-center-text>${esc(dt('centerText'))}</button></div>
-            <p class="op-editor-note">${esc(dt(d.mode==='intro'?'introNote':'dailyNote'))} ${esc(dt('editorHelp'))}</p>
-            ${!d.photos.length ? `
-              <label class="upload-drop" style="padding:10px">
-                <strong style="font-size:13px">${esc(t('uploadBtnText'))}</strong>
-                <span style="font-size:11.5px;color:var(--muted)">${esc(t('uploadSubText'))}</span>
-                <input type="file" accept="image/*,video/*" multiple hidden data-extra-upload="1">
-              </label>
-            ` : ''}
-          </div>
-
-          <aside class="studio-tool-rail" role="tablist">
-            <button type="button" class="studio-rail-btn ${activeTool === 'style' ? 'on' : ''}" data-studio-tool="style">
-              <span class="sr-ico">🎨</span>
-              <span>${esc(t('toolStyle'))}</span>
-            </button>
-            <button type="button" class="studio-rail-btn ${activeTool === 'text' ? 'on' : ''}" data-studio-tool="text">
-              <span class="sr-ico">✏️</span>
-              <span>${esc(t('toolText'))}</span>
-            </button>
-            <button type="button" class="studio-rail-btn ${activeTool === 'anim' ? 'on' : ''}" data-studio-tool="anim">
-              <span class="sr-ico">✨</span>
-              <span>${esc(t('toolAnim'))}</span>
-            </button>
-          </aside>
-        <!-- 對應右側選中工具的精簡操作面板（點任何按鈕上方大明信片立刻變！） -->
-        <div class="studio-active-panel">
-          ${activeTool === 'style' ? stylePanelHtml : activeTool === 'text' ? textPanelHtml : animPanelHtml}
-        </div>
-
-
-        </div>
-
-        <div class="studio-bottom-bar">
-          <button type="button" class="btn btn-dark" style="flex:1" id="studioPublishBtn" data-studio-publish="1">${esc(t('publishBtn'))}</button>
-          
-        </div>
-      </div>
-    `;
-
-    openModal(html);
-    renderStudioTray();
-    renderStudioPreview();
-    bindStudioEvents();
+    renderMagStudio();
   }
 
   // ===== 雜誌編輯器（自我介紹／日記／友伴信札共用）：先選照片 → 選版型 → 自由拖拉，一份一份組成 =====
@@ -12851,8 +13086,9 @@ window.createDemoState = function () {
       return `${i ? '<span class="pms-arrow" aria-hidden="true">→</span>' : ''}<div class="pms-item">
         <div class="pms-meta"><b>${esc(T('itemN', { n: i + 1 }))}</b><span>${esc(meta)}</span></div>
         <div class="pms-tv">${vis}</div>
+        ${(it.layers || []).filter((l) => l.type === 'text' && l._edited).length <= 1 ? `<textarea class="pms-qt" data-qt="${i}" rows="2" maxlength="600" placeholder="${esc(T('quickPh'))}">${esc(M.quickText(it))}</textarea>` : ''}
         <div class="pms-wc${window.PalMag.pieceWords(it) > 100 ? ' over' : ''}">${esc(T('pieceWords', { n: window.PalMag.pieceWords(it) }))}</div>
-        <div class="pms-acts"><button type="button" class="pms-edit" data-mag="edit" data-i="${i}">${esc(T('edit'))}</button><button type="button" data-mag="left" data-i="${i}" ${i ? '' : 'disabled'} aria-label="‹">‹</button><button type="button" data-mag="right" data-i="${i}" ${i < n - 1 ? '' : 'disabled'} aria-label="›">›</button><button type="button" data-mag="del" data-i="${i}">${esc(T('del'))}</button></div>
+        <div class="pms-acts"><button type="button" class="pms-edit" data-mag="edit" data-i="${i}">${esc(T('edit'))}</button>${it.kind === 'page' && it.tpl ? `<button type="button" data-mag="reroll" data-i="${i}" title="${esc(T('reroll'))}">🎲</button>` : ''}<button type="button" data-mag="left" data-i="${i}" ${i ? '' : 'disabled'} aria-label="‹">‹</button><button type="button" data-mag="right" data-i="${i}" ${i < n - 1 ? '' : 'disabled'} aria-label="›">›</button><button type="button" data-mag="del" data-i="${i}">${esc(T('del'))}</button></div>
       </div>`;
     }).join('') : `<div class="pms-empty">${esc(T('empty'))}</div>`;
 
@@ -12862,15 +13098,11 @@ window.createDemoState = function () {
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <h2 style="margin:0;font-family:var(--font-serif);font-size:20px">${esc(t(titleKey))}</h2>
             <span id="draftSaveBadge" class="draft-saved-pill" ${d.restoredFromDraft ? '' : 'hidden'}>${esc(t('draftSavedStatus'))}</span>
+            ${d.restoredFromDraft ? `<button type="button" class="btn-chip" id="studioClearDraftBtn" style="font-size:12px">${esc(t('draftClearBtn'))}</button>` : ''}
           </div>
-          ${d.mode === 'intro' ? `<span class="pill pill-lav">${esc(T('introProg', { n: used.length }))}</span>` : ''}
+          ${d.mode === 'intro' ? `<span class="pill pill-lav">${esc(T('introProg', { n }))}</span>` : ''}
         </div>
 
-        ${d.restoredFromDraft ? `
-          <div class="draft-restored-bar" style="margin-bottom:0">
-            <span>${esc(t('draftRestoredBanner'))}</span>
-            <button type="button" class="btn-chip" id="studioClearDraftBtn">${esc(t('draftClearBtn'))}</button>
-          </div>` : ''}
 
         ${d.mode === 'relay' && d.replyToQuestion ? `
           <div class="target-prompt-box" style="margin:0;padding:8px 12px">
@@ -12879,19 +13111,16 @@ window.createDemoState = function () {
           </div>` : ''}
 
         ${d.mode === 'intro' ? `
-          <div class="target-prompt-box" style="margin:0;padding:14px 18px;font-weight:400;line-height:1.8;white-space:pre-line">${esc(t('introReflection'))}</div>
-          <input id="studioDisplayName" class="input" maxlength="32" value="${esc(d.displayName)}" placeholder="${esc(t('claimYourNamePh'))}">` : ''}
+          ${d.nameLocked ? `<div class="input" style="background:var(--surface-alt);font-weight:800">${esc(d.displayName)}</div>` : `<input id="studioDisplayName" class="input" maxlength="32" value="${esc(d.displayName)}" placeholder="${esc(t('claimYourNamePh'))}">`}` : ''}
 
         ${n ? `<div><p class="pms-ph">${esc(T('preview'))}</p><div id="studioPreviewBox" class="pms-preview"></div></div>` : ''}
 
         <div class="pms-sec">
           <h3>${esc(T('piecesHead'))}</h3>
-          <p class="pms-lead">${esc(T('piecesLead'))}</p>
+          <p class="pms-lead">${esc(T(d.mode === 'intro' ? 'introLead' : (n ? 'piecesLead' : 'quickLead')))}</p>
           <div class="pms-items">${itemsHtml}</div>
           <div class="pms-add">
-            <label class="btn btn-dark">${esc(T('addCard'))}<input type="file" id="magNewFiles" accept="image/*" multiple hidden></label>
-            ${hasPhotos ? `<button type="button" class="btn btn-soft" data-mag-reuse="1">${esc(T('reuse'))}</button>` : ''}
-            <label class="btn btn-soft">${esc(T('addVideo'))}<input type="file" id="magVideoFile" accept="video/*" hidden></label>
+            <label class="btn btn-dark">${esc(T('addMedia'))}<input type="file" id="magNewFiles" accept="image/*,video/*" multiple hidden></label>
             <span class="pms-stat">${esc(T('stats', { n, p: used.length }))}</span>
           </div>
         </div>
@@ -12900,7 +13129,7 @@ window.createDemoState = function () {
 
         ${d.mode === 'intro' ? `
           <div>
-            <label class="field-lbl">${esc(t('interestsLabel'))} <span id="studioIntCount" style="color:var(--accent)">(${d.interests.length}/5)</span></label>
+            <label class="field-lbl">${esc(t('interestsLabel'))} <span id="studioIntCount" style="color:var(--accent)">(${d.interests.length}/3)</span></label>
             <div id="studioPickedInterests" class="picked-tags-row">
               ${d.interests.map((k) => `<button type="button" class="picked-tag-pill" data-studio-interest="${k}">${esc(intDict[k] || k)} ✕</button>`).join('')}
             </div>
@@ -12917,26 +13146,6 @@ window.createDemoState = function () {
               <button type="button" class="btn-chip" id="inspireQBtn" style="white-space:nowrap">${esc(t('inspireBtn'))}</button>
             </div>
           </div>` : ''}
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <div>
-            <label class="field-lbl" style="margin-top:0">${esc(t('speedLabel'))}</label>
-            <select id="studioSpeed" class="select">
-              <option value="3500" ${d.speed === 3500 ? 'selected' : ''}>${esc(t('speedSlow'))}</option>
-              <option value="2200" ${d.speed === 2200 ? 'selected' : ''}>${esc(t('speedMed'))}</option>
-              <option value="1300" ${d.speed === 1300 ? 'selected' : ''}>${esc(t('speedFast'))}</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-lbl" style="margin-top:0">${esc(t('bgmLabel'))}</label>
-            <select id="studioBgm" class="select">
-              <option value="off" ${d.bgm === 'off' ? 'selected' : ''}>${esc(t('bgmOff'))}</option>
-              <option value="musicbox" ${d.bgm === 'musicbox' ? 'selected' : ''}>${esc(t('bgmMusicbox'))}</option>
-              <option value="lofi" ${d.bgm === 'lofi' ? 'selected' : ''}>${esc(t('bgmLofi'))}</option>
-              <option value="acoustic" ${d.bgm === 'acoustic' ? 'selected' : ''}>${esc(t('bgmAcoustic'))}</option>
-            </select>
-          </div>
-        </div>
 
         <div class="studio-bottom-bar">
           <button type="button" class="btn btn-dark" style="flex:1" id="studioPublishBtn" data-studio-publish="1">${esc(t('publishBtn'))}</button>
@@ -12978,9 +13187,53 @@ window.createDemoState = function () {
       if (!files.length) return;
       if (room() <= 0) { toast(T('full'), 3600); return; }
       if (files.length > room()) toast(T('limit', { n: magUsedMids().length }), 3600);
-      const mids = await magAddFiles(files.slice(0, room()));
-      if (mids.length && studioDraft === d) openMagDesk({ draft: mids });
+      const pick = files.slice(0, room());
+      const imgs = pick.filter((f) => f.type.startsWith('image/')), vids = pick.filter((f) => f.type.startsWith('video/'));
+      const mids = imgs.length ? await magAddFiles(imgs) : [];
+      if (studioDraft !== d) return;
+      const asp = (mid) => Number(magPhoto(mid)?.a) || 1;
+      // 自動排版：自介一段一張；日記／信札一張明信片最多 6 張
+      if (d.mode === 'intro') mids.forEach((m) => d.mag.push(window.PalMag.autoPage([m], asp, '')));
+      else {
+        const chunks = mids.length <= 6 ? [mids] : [mids.slice(0, Math.ceil(mids.length / 2)), mids.slice(Math.ceil(mids.length / 2))];
+        chunks.filter((c) => c.length).forEach((c) => d.mag.push(window.PalMag.autoPage(c, asp, '')));
+      }
+      for (const f of vids) {
+        if (room() <= 0) break;
+        setLoading(true, T('vidWork'));
+        try {
+          const v = await window.Studio.readShortVideo(f);
+          const p = { ...v, caption: '', mid: newMid(), isVideo: true };
+          delete p.width; delete p.height; delete p.trimmed;
+          d.photos.push(p);
+          d.mag.push(window.PalMag.newVideoPiece(p.mid, v.width && v.height ? v.width / v.height : 16 / 9));
+          if (v.trimmed) toast(T('vidTrim'), 4200);
+        } catch (err) {
+          if (err && err.code === 'TOO_LONG') toast(t('videoTooLong', { sec: err.duration }), 4200);
+          else if (err && err.code === 'TOO_BIG') toast(t('videoTooBig'), 4200);
+          else toast(dt('videoUnreadable'), 3600);
+        } finally { setLoading(false); }
+      }
+      saveCurrentStudioDraft(true);
+      renderStudioModal();
     };
+    // 每一份下面直接寫一句英文（系統會依字數調整字的大小）
+    body.querySelectorAll('[data-qt]').forEach((ta) => {
+      const it = d.mag[Number(ta.dataset.qt)];
+      if (!it) return;
+      let tm = null;
+      ta.oninput = () => {
+        window.PalMag.applyQuickText(it, ta.value);
+        saveCurrentStudioDraft();
+        clearTimeout(tm); tm = setTimeout(() => renderMagPreview(), 350);
+      };
+      ta.onchange = () => {
+        const tv = ta.closest('.pms-item')?.querySelector('.pms-tv');
+        if (tv && it.kind === 'page') tv.innerHTML = window.PalMag.thumb(it, magResolve);
+        const wc = ta.closest('.pms-item')?.querySelector('.pms-wc');
+        if (wc) { const n = window.PalMag.pieceWords(it); wc.textContent = T('pieceWords', { n }); wc.classList.toggle('over', n > 100); }
+      };
+    });
     body.querySelectorAll('[data-mag-reuse]').forEach((b) => b.onclick = () => openMagDesk({ draft: [], showOld: true }));
     const vf = $('magVideoFile');
     if (vf) vf.onchange = async () => {
@@ -13009,6 +13262,11 @@ window.createDemoState = function () {
       const i = Number(b.dataset.i), act = b.dataset.mag, it = d.mag[i];
       if (!it) return;
       if (act === 'edit') { openMagDesk({ page: it }); return; }
+      if (act === 'reroll') {
+        const txt = window.PalMag.quickText(it);
+        const np = window.PalMag.autoPage(window.PalMag.pageIds(it), (mid) => Number(magPhoto(mid)?.a) || 1, txt, it.tpl);
+        if (np) d.mag[i] = np;
+      } else
       if (act === 'del') d.mag.splice(i, 1);
       else { const j = i + (act === 'right' ? 1 : -1); if (j < 0 || j >= d.mag.length) return; [d.mag[i], d.mag[j]] = [d.mag[j], d.mag[i]]; }
       saveCurrentStudioDraft(true);
@@ -13023,8 +13281,15 @@ window.createDemoState = function () {
     const built = magBuild(d);
     if (!built.photos.length) { toast(t('toastNeedPhoto')); return; }
     if (built.photos.length > 10) { toast(dt('max10')); return; }
-    // 老師（含測試區）測試用：自我介紹不必湊滿 10 張；學生維持 10 張
-    if (d.mode === 'intro' && !(sandboxMode || me.role === 'teacher') && built.photos.length !== 10) { toast(T('introNeed', { n: built.photos.length }), 4200); return; }
+    // 學生（含測試區的學生身分）自我介紹要剛好 10 段；老師自己的不必
+    if (d.mode === 'intro' && me.role !== 'teacher') {
+      // 自我介紹：剛好 10 段，每段一張照片或一段影片，每段都要有一句英文
+      if (d.mag.length !== 10 || built.photos.length !== 10) { toast(T('introNeed', { n: d.mag.length }), 4600); return; }
+      const multi = d.mag.findIndex((it) => it.kind === 'page' && window.PalMag.pageIds(it).length !== 1);
+      if (multi >= 0) { toast(T('introOne', { n: multi + 1, k: window.PalMag.pageIds(d.mag[multi]).length }), 4600); return; }
+      const noText = d.mag.findIndex((it) => !window.PalMag.pieceWords(it));
+      if (noText >= 0) { toast(T('introText', { n: noText + 1 }), 4600); return; }
+    }
     if (built.photos.some((p) => window.Studio.isVideoItem(p) && p.duration != null && (!Number.isFinite(Number(p.duration)) || Number(p.duration) <= 0 || Number(p.duration) > 10))) { toast(dt('videoTooLong')); return; }
     const silentVideo = d.mag.findIndex((it) => it.kind === 'video' && magPhoto(it.src) && !(it.layers || []).some((l) => l.type === 'text' && l._edited && String(l.text || '').trim()));
     if (silentVideo >= 0) { toast(T('vidNeed', { n: silentVideo + 1 }), 5200); return; }
@@ -13036,15 +13301,16 @@ window.createDemoState = function () {
     const targetOwnerId = d.userId || me.id;
     if (!canManageUser(targetOwnerId)) { toast(t('toastOnlyOwnSchoolEdit')); return; }
     const itemPayload = {
-      id: d.editId || `${d.mode}_${Date.now()}`,
+      id: d.editId || d.newId || `${d.mode}_${Date.now()}`,
       kind: d.mode === 'intro' ? 'intro' : d.mode,
       roundNo: d.roundNo,
       threadNo: d.threadNo,
       replyToPostId: d.replyToPostId,
       replyToUserId: d.replyToUserId,
       replyToQuestion: d.replyToQuestion,
+      coverFor: d.coverFor || '',
       userId: targetOwnerId,
-      displayName: d.mode === 'intro' ? d.displayName.trim() : '',
+      displayName: d.mode === 'intro' && !d.nameLocked ? d.displayName.trim() : '',
       style: d.style,
       layout: d.layout,
       effect: built.effect,
@@ -13058,30 +13324,6 @@ window.createDemoState = function () {
       createdAt: new Date().toISOString()
     };
     await saveStudioItem(d, itemPayload, targetOwnerId);
-  }
-
-  function renderStudioTray() {
-    const tray = $('studioTray');
-    if (!tray || !studioDraft) return;
-    const isPerPhoto = studioDraft.textMode === 'per_photo' && studioDraft.photos.length >= 2;
-    tray.className = `photo-tray ${isPerPhoto ? 'mode-per-photo' : 'mode-shared'}`;
-    tray.innerHTML = studioDraft.photos.map((p, i) => `
-      <div class="tray-item">
-        <div class="tray-img-wrap">
-          ${window.Studio.isVideoItem(p)
-            ? `<video src="${esc(window.Studio.photoSrc(p))}" muted playsinline style="width:100%;height:100%;object-fit:cover"></video>`
-            : `<img loading="lazy" decoding="async" src="${esc(window.Studio.photoSrc(p))}" alt="">`}
-          <span class="tray-idx">${window.Studio.isVideoItem(p) ? '▶' : (i + 1)}</span>
-          <div class="tray-acts">
-            ${i > 0 ? `<button type="button" data-tray-move="${i}" data-dir="-1">←</button>` : ''}
-            <button type="button" data-tray-del="${i}">✕</button>
-          </div>
-        </div>
-        ${isPerPhoto ? `
-          <textarea class="tray-cap-area" rows="3" data-tray-cap="${i}" placeholder="${esc(t(studioDraft.mode === 'intro' ? 'introPhotoCapPh' : 'photoCaptionPh'))}">${esc(p.caption || '')}</textarea>
-        ` : ''}
-      </div>
-    `).join('');
   }
 
   function renderStudioPreview(triggerTransitionDemo = false) {
@@ -13326,7 +13568,7 @@ window.createDemoState = function () {
     const syncInterestsUI = () => {
       const intDict = window.I18N[lang]?.interests || window.I18N.zh.interests;
       const cntEl = $('studioIntCount');
-      if (cntEl) cntEl.textContent = `(${studioDraft.interests.length}/5)`;
+      if (cntEl) cntEl.textContent = `(${studioDraft.interests.length}/3)`;
       const pickedEl = $('studioPickedInterests');
       if (pickedEl) {
         pickedEl.innerHTML = studioDraft.interests
@@ -13345,7 +13587,7 @@ window.createDemoState = function () {
         if (!intBtn || !studioDraft) return;
         const k = intBtn.dataset.studioInterest;
         if (studioDraft.interests.includes(k)) studioDraft.interests = studioDraft.interests.filter((x) => x !== k);
-        else if (studioDraft.interests.length < 5) studioDraft.interests.push(k);
+        else if (studioDraft.interests.length < 3) studioDraft.interests.push(k);
         else { toast(t('toastMax3Interests')); return; }
         syncInterestsUI();
         saveCurrentStudioDraft();
@@ -13426,66 +13668,29 @@ window.createDemoState = function () {
   }
 
   async function publishStudioDraft() {
-    if (studioDraft && studioDraft.mag) return publishMagDraft();
-    const d = studioDraft;
-    if(d.mode==='daily'&&me.role==='student'&&!hasCompletedIntro(me)){toast(t('diaryLockedToast',{n:getIntroPhotoCount(me)}),4200);return;}
-    if (d.mode === 'intro' && !d.displayName.trim()) { toast(t('toastNeedName')); return; }
-    if (!d.photos.length) { toast(t('toastNeedPhoto')); return; }
-    if(d.photos.length>10){toast(dt('max10'));return;}
-    // 老師（含測試區）測試用：自我介紹不必湊滿 10 張，1 張以上即可；學生維持 10 張
-    if(d.mode==='intro'&&!(sandboxMode||me.role==='teacher')&&d.photos.length!==10){toast(dt('introNeed10'),4200);return;}
-    if(d.photos.some(p=>window.Studio.isVideoItem(p)&&p.duration!=null&&(!Number.isFinite(Number(p.duration))||Number(p.duration)<=0||Number(p.duration)>10))){toast(dt('videoTooLong'));return;}
-
-
-    const isPerPhoto = d.textMode === 'per_photo' && d.photos.length >= 2;
-    const totalWords = countStudioTotalWords(d);
-    const hasAnyText = d.design.grouped ? d.design.groups.some(g=>d.design.assignments.slice(0,d.photos.length).includes(g.id)&&String(g.text||'').trim()) : isPerPhoto
-      ? d.photos.some((p) => (p.caption || '').trim().length > 0)
-      : d.comment.trim().length > 0;
-    if (!hasAnyText) { toast(t('toastNeedComment')); return; }
-    if (totalWords > 100) { toast(t('wordLimitOver'), 3600); return; }
-    if (d.mode === 'relay' && !d.question.trim()) { toast(t('toastNeedQuestion')); return; }
-
-    const targetOwnerId = d.userId || me.id;
-    if (!canManageUser(targetOwnerId)) { toast(t('toastOnlyOwnSchoolEdit')); return; }
-
-    const cleanPhotos = d.photos.map((p) => ({
-      ...p,
-      caption: isPerPhoto ? String(p.caption || '').trim() : ''
-    }));
-
-    const itemPayload = {
-      id: d.editId || `${d.mode}_${Date.now()}`,
-      kind: d.mode === 'intro' ? 'intro' : d.mode,
-      roundNo: d.roundNo,
-      threadNo: d.threadNo,
-      replyToPostId: d.replyToPostId,
-      replyToUserId: d.replyToUserId,
-      replyToQuestion: d.replyToQuestion,
-      userId: targetOwnerId,
-      displayName: d.mode === 'intro' ? d.displayName.trim() : '',
-      style: d.style,
-      layout: d.layout,
-      effect: `${d.effect}|static${window.PalDesign.pack(d.design)}`,
-      textAnim: d.textAnim,
-      speed: d.speed,
-      bgm: d.bgm,
-      comment: d.design.grouped ? d.design.groups.filter(g=>d.design.assignments.slice(0,d.photos.length).includes(g.id)).map(g=>g.text||'').join('\n\n') : isPerPhoto ? '' : d.comment.trim(),
-      question: d.mode === 'relay' ? d.question.trim() : '',
-      interests: d.interests,
-      photos: cleanPhotos,
-      createdAt: new Date().toISOString()
-    };
-
-    await saveStudioItem(d, itemPayload, targetOwnerId);
+    return publishMagDraft();
   }
 
   async function saveStudioItem(d, itemPayload, targetOwnerId) {
+    let syncWarn = false;
     if (LIVE) {
       setLoading(true, 'Uploading to Google Drive…');
       try {
-        await apiCall(d.mode === 'intro' ? 'saveIntro' : 'savePost', { item: itemPayload });
-        await syncFromServer(true);
+        const saved = await apiCall(d.mode === 'intro' ? 'saveIntro' : 'savePost', { item: itemPayload });
+        try {
+          await syncFromServer(true);
+        } catch (_) {
+          // 已經存進雲端，只是畫面沒更新：先把這篇放進畫面，提示重新整理
+          const rec = (saved && (saved.post || saved.intro)) || itemPayload;
+          if (d.mode === 'intro') {
+            const ix = state.intros.findIndex((i) => i.userId === targetOwnerId);
+            if (ix >= 0) state.intros[ix] = rec; else state.intros.push(rec);
+          } else {
+            const ix = state.posts.findIndex((p) => p.id === rec.id);
+            if (ix >= 0) state.posts[ix] = rec; else state.posts.push(rec);
+          }
+          syncWarn = true;
+        }
       } catch (e) { toast(dt('uploadFail') + e.message); setLoading(false); return; }
       setLoading(false);
     } else {
@@ -13521,9 +13726,11 @@ window.createDemoState = function () {
     }
 
     if (d.draftKey) await DraftStore.remove(d.draftKey);
+    d._published = true;
+    if (d.mode === 'intro') state.introDrafts = (state.introDrafts || []).filter((x) => x.userId !== targetOwnerId);
     closeModal();
     window.Studio.launchConfetti();
-    toast(t('toastPublished'));
+    toast(t(syncWarn ? 'toastPublishedNoSync' : 'toastPublished'), syncWarn ? 6000 : undefined);
     updateHeaderUser();
     renderReminderBar();
     if (d.mode === 'intro' || d.mode === 'daily') {
@@ -13770,7 +13977,9 @@ window.createDemoState = function () {
 
   function closeModal() {
     window.Studio.BGM.stop();
+    const closingDraft = studioDraft;
     studioDraft = null;
+    if (closingDraft && closingDraft.mode === 'intro') pushIntroDraftCloud(closingDraft);
     activeCommentsPostId = null;
     $('modalBackdrop').hidden = true;
     $('modalBody').innerHTML = '';
@@ -13803,136 +14012,150 @@ window.createDemoState = function () {
       ${openedRelayWarn ? `<div style="background:#FFF1EE;border:1.5px solid var(--accent);color:var(--accent);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;margin-bottom:14px">${esc(t('deleteRelayOpenedWarn'))}</div>` : ''}
     `;
 
-    const clearTimer = () => {
-      if (deleteCountdownTimer) { clearInterval(deleteCountdownTimer); deleteCountdownTimer = null; }
-    };
-
-    const renderStep1 = () => {
-      clearTimer();
-      openModal(`
-        <div style="max-width:520px;margin:0 auto">
-          <div style="font-size:11px;letter-spacing:0.14em;color:var(--accent);font-weight:800">${esc(t('deleteStep1Badge'))}</div>
-          <h2 style="margin:6px 0 8px;font-family:var(--font-serif);font-size:24px">${esc(t('deleteModalTitle'))}</h2>
-          <p class="section-sub" style="margin-bottom:14px">${esc(t('deleteStep1Warn'))}</p>
-          ${previewCardHtml}
-
-          <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:10px">
-            <input type="checkbox" id="delCheckAuthor" style="width:18px;height:18px;margin-top:2px;flex-shrink:0">
-            <span>${esc(t('deleteCheckAuthor', { name: authorName }))}</span>
-          </label>
-          <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:16px">
-            <input type="checkbox" id="delCheck1" style="width:18px;height:18px;margin-top:2px;flex-shrink:0">
-            <span>${esc(t('deleteCheckLabel'))}</span>
-          </label>
-
-          <div style="display:flex;justify-content:flex-end;gap:10px">
-            <button type="button" class="btn btn-soft" id="delCancelBtn">${esc(t('cancel'))}</button>
-            <button type="button" class="btn btn-accent" id="delStep1NextBtn" disabled>${esc(t('deleteNextBtn'))}</button>
-          </div>
+    // 一次確認就刪除（先放進垃圾桶，老師可以救回）
+    openModal(`
+      <div style="max-width:520px;margin:0 auto">
+        <h2 style="margin:0 0 6px;font-family:var(--font-serif);font-size:24px">${esc(t('deleteModalTitle'))}</h2>
+        <p class="section-sub" style="margin-bottom:14px">${esc(t('deleteOneSub'))}</p>
+        ${previewCardHtml}
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px">
+          <button type="button" class="btn btn-soft" id="delCancelBtn">${esc(t('cancel'))}</button>
+          <button type="button" class="btn btn-accent" id="delFinalBtn">🗑️ ${esc(t('deleteFinalBtn'))}</button>
         </div>
-      `);
-      const cA = $('delCheckAuthor');
-      const c1 = $('delCheck1');
-      const nextBtn = $('delStep1NextBtn');
-      const sync1 = () => { nextBtn.disabled = !(cA.checked && c1.checked); };
-      cA.onchange = sync1;
-      c1.onchange = sync1;
-      $('delCancelBtn').onclick = () => { clearTimer(); closeModal(); };
-      nextBtn.onclick = renderStep2;
-    };
-
-    const renderStep2 = () => {
-      clearTimer();
-      openModal(`
-        <div style="max-width:520px;margin:0 auto">
-          <div style="font-size:11px;letter-spacing:0.14em;color:var(--accent);font-weight:800">${esc(t('deleteStep2Badge'))}</div>
-          <h2 style="margin:6px 0 8px;font-family:var(--font-serif);font-size:24px">${esc(t('deleteModalTitle'))}</h2>
-          ${previewCardHtml}
-
-          <label class="field-lbl" for="delTypeInput">${esc(t('deleteTypePrompt'))}</label>
-          <input id="delTypeInput" class="input" placeholder="DELETE" autocomplete="off">
-
-          <div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px">
-            <button type="button" class="btn btn-soft" id="delBack1Btn">${esc(t('deleteBackBtn'))}</button>
-            <div style="display:flex;gap:8px">
-              <button type="button" class="btn btn-soft" id="delCancelBtn">${esc(t('cancel'))}</button>
-              <button type="button" class="btn btn-accent" id="delStep2NextBtn" disabled>${esc(t('deleteNextBtn'))}</button>
-            </div>
-          </div>
-        </div>
-      `);
-      const inp = $('delTypeInput');
-      const nextBtn = $('delStep2NextBtn');
-      inp.oninput = () => { nextBtn.disabled = inp.value.trim().toUpperCase() !== 'DELETE'; };
-      inp.focus();
-      $('delBack1Btn').onclick = renderStep1;
-      $('delCancelBtn').onclick = () => { clearTimer(); closeModal(); };
-      nextBtn.onclick = renderStep3;
-    };
-
-    const renderStep3 = () => {
-      clearTimer();
-      let leftSec = 3;
-      openModal(`
-        <div style="max-width:520px;margin:0 auto;text-align:center">
-          <div style="font-size:11px;letter-spacing:0.14em;color:var(--accent);font-weight:800">${esc(t('deleteStep3Badge'))}</div>
-          <h2 style="margin:8px 0 10px;font-family:var(--font-serif);font-size:24px;color:var(--accent)">${esc(t('deleteFinalBtn'))}</h2>
-          <p style="font-size:14px;font-weight:700;line-height:1.65;color:var(--ink);margin:0 0 16px">${esc(t('deleteStep3Warn', { name: authorName }))}</p>
-          <div style="text-align:left">${previewCardHtml}</div>
-
-          <div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap">
-            <button type="button" class="btn btn-soft" id="delBack2Btn">${esc(t('deleteBackBtn'))}</button>
-            <div style="display:flex;gap:8px">
-              <button type="button" class="btn btn-soft" id="delCancelBtn">${esc(t('cancel'))}</button>
-              <button type="button" class="btn btn-accent" id="delFinalBtn" disabled>${esc(t('deleteWaitBtn', { s: leftSec }))}</button>
-            </div>
-          </div>
-        </div>
-      `);
-      const finalBtn = $('delFinalBtn');
-      deleteCountdownTimer = setInterval(() => {
-        if (!document.body.contains(finalBtn)) { clearTimer(); return; }
-        leftSec--;
-        if (leftSec <= 0) {
-          clearTimer();
-          finalBtn.disabled = false;
-          finalBtn.textContent = `🗑️ ${t('deleteFinalBtn')}`;
-        } else {
-          finalBtn.textContent = t('deleteWaitBtn', { s: leftSec });
-        }
-      }, 1000);
-
-      $('delBack2Btn').onclick = renderStep2;
-      $('delCancelBtn').onclick = () => { clearTimer(); closeModal(); };
-      finalBtn.onclick = async () => {
-        if (finalBtn.disabled) return;
-        clearTimer();
-        if (LIVE) {
-          setLoading(true, '正在永久刪除…');
-          try {
-            await apiCall('deletePost', { postId });
-            await syncFromServer(true);
-          } catch (err) {
-            toast('刪除失敗：' + err.message);
-            setLoading(false);
-            return;
-          }
+      </div>
+    `);
+    $('delCancelBtn').onclick = () => closeModal();
+    $('delFinalBtn').onclick = async () => {
+      if (LIVE) {
+        setLoading(true, '…');
+        try {
+          await apiCall('deletePost', { postId });
+          await syncFromServer(true);
+        } catch (err) {
+          toast('刪除失敗：' + err.message);
           setLoading(false);
-        } else {
-          if (String(postId).startsWith('intro_')) {
-            state.intros = state.intros.filter((x) => x.id !== postId);
-          } else {
-            state.posts = state.posts.filter((x) => x.id !== postId);
-          }
-          saveDemo();
+          return;
         }
-        closeModal();
-        renderAll();
-        toast(t('toastDeletedPost'));
-      };
+        setLoading(false);
+      } else {
+        const isIntro = String(postId).startsWith('intro_');
+        const rec = isIntro ? state.intros.find((x) => x.id === postId) : state.posts.find((x) => x.id === postId);
+        if (rec) {
+          state.trash = state.trash || [];
+          state.trash.unshift({ trashId: 't_' + Date.now(), itemId: postId, kind: isIntro ? 'intro' : rec.kind, userId: rec.userId, deletedBy: me.id, deletedAt: new Date().toISOString(), preview: String(rec.comment || rec.question || '').slice(0, 90), rec });
+        }
+        if (isIntro) state.intros = state.intros.filter((x) => x.id !== postId);
+        else state.posts = state.posts.filter((x) => x.id !== postId);
+        saveDemo();
+      }
+      closeModal();
+      renderAll();
+      toast(t('toastDeletedPost'));
     };
+  }
 
-    renderStep1();
+  // ===== 自介還沒做完：關掉編輯器時，悄悄存一份到雲端（換手機／電腦也接得下去） =====
+  function pushIntroDraftCloud(d) {
+    if (!LIVE || sandboxMode || !d || d._published || !Array.isArray(d.mag) || !d.mag.length) return;
+    const owner = getUser(d.userId);
+    if (owner && owner.role === 'student' && hasCompletedIntro(owner)) return;
+    const order = [];
+    const srcOf = (mid) => {
+      if (!d.photos.some((p) => p.mid === mid)) return '';
+      let i = order.indexOf(mid);
+      if (i < 0) { order.push(mid); i = order.length - 1; }
+      return i;
+    };
+    const effect = 'cinema|static' + window.PalMag.pack(d.mag, srcOf);
+    const photos = order.map((mid) => { const { isVideo: _v, ...rest } = d.photos.find((p) => p.mid === mid); return { ...rest, caption: '' }; });
+    const sigKey = 'onlinepal_introcloud_sig_' + d.userId;
+    const sig = effect.length + ':' + effect.slice(-300) + ':' + photos.map((p) => p.mid + (p.fileId || '')).join(',') + ':' + (d.interests || []).join(',');
+    try { if (localStorage.getItem(sigKey) === sig) return; } catch (_) {}
+    const draftKey = d.draftKey;
+    apiCall('saveIntroDraft', { item: { userId: d.userId, effect, photos, interests: d.interests || [] } }).then(async (res) => {
+      const rec = res && res.draft;
+      if (!rec) return;
+      try { localStorage.setItem(sigKey, sig); } catch (_) {}
+      state.introDrafts = [...(state.introDrafts || []).filter((x) => x.userId !== rec.userId), rec];
+      // 已經上傳到雲端的照片，本機草稿改記雲端編號，下次就不用再傳一次
+      try {
+        const local = await DraftStore.load(draftKey);
+        if (local && Array.isArray(local.photos)) {
+          local.photos.forEach((p) => {
+            const up = rec.photos.find((x) => x.mid && x.mid === p.mid);
+            if (up && up.fileId) { p.fileId = up.fileId; delete p.base64; if (p.url && p.url.indexOf('data:') === 0) p.url = ''; }
+          });
+          await DraftStore.save(draftKey, local);
+        }
+      } catch (_) {}
+      renderReminderBar();
+    }).catch(() => {});
+  }
+
+  // ===== 老師的垃圾桶：救回或永久刪除 =====
+  async function openTrashModal() {
+    let list = [];
+    if (LIVE) {
+      setLoading(true, '…');
+      try { const r = await apiCall('trashList'); list = (r && r.trash) || []; }
+      catch (err) { toast(err.message); setLoading(false); return; }
+      setLoading(false);
+    } else {
+      list = (state.trash || []).filter((x) => getUser(x.userId)?.team === me.team);
+    }
+    const rows = list.map((x) => {
+      const owner = getUser(x.userId), by = getUser(x.deletedBy);
+      const p0 = x.rec ? (x.rec.photos || [])[0] : (x.fileId ? { fileId: x.fileId, mediaType: x.mediaType } : null);
+      const thumb = p0 && p0.mediaType !== 'video' ? window.Studio.photoSrc(p0, 320) : '';
+      const when = x.deletedAt ? new Date(x.deletedAt).toLocaleString() : '';
+      return `<div class="trash-row">
+        <div class="trash-thumb">${thumb ? `<img loading="lazy" src="${esc(thumb)}" alt="">` : (p0 ? '▶' : '—')}</div>
+        <div class="trash-info"><b>${esc(displayName(owner) || x.userId)}</b> · ${esc(x.kind || '')}
+          <div class="trash-prev">${esc(x.preview || '')}</div>
+          <small>${esc(t('trashDeletedBy', { who: displayName(by) || x.deletedBy, when }))}</small></div>
+        <div class="trash-acts">
+          <button type="button" class="btn btn-dark btn-sm" data-trash-restore="${esc(x.trashId)}">${esc(t('trashRestore'))}</button>
+          <button type="button" class="btn btn-soft btn-sm" data-trash-purge="${esc(x.trashId)}">${esc(t('trashPurge'))}</button>
+        </div>
+      </div>`;
+    }).join('');
+    openModal(`<div style="max-width:640px;margin:0 auto">
+      <h2 style="margin:0 0 6px;font-family:var(--font-serif)">${esc(t('trashTitle'))}</h2>
+      <p class="section-sub" style="margin-bottom:12px">${esc(t('trashSub'))}</p>
+      ${rows || `<p class="section-sub">${esc(t('trashEmpty'))}</p>`}
+    </div>`);
+    $('modalBody').querySelectorAll('[data-trash-restore]').forEach((b) => b.onclick = async () => {
+      const id = b.dataset.trashRestore;
+      if (LIVE) {
+        setLoading(true, '…');
+        try { await apiCall('restorePost', { trashId: id }); await syncFromServer(true); }
+        catch (err) { toast(err.message); setLoading(false); return; }
+        setLoading(false);
+      } else {
+        const x = (state.trash || []).find((y) => y.trashId === id);
+        if (x && x.rec) { if (x.kind === 'intro') state.intros.push(x.rec); else state.posts.push(x.rec); }
+        state.trash = (state.trash || []).filter((y) => y.trashId !== id);
+        saveDemo();
+      }
+      toast(t('toastRestored'));
+      renderAll();
+      openTrashModal();
+    });
+    $('modalBody').querySelectorAll('[data-trash-purge]').forEach((b) => b.onclick = async () => {
+      if (!confirm(t('trashPurgeConfirm'))) return;
+      const id = b.dataset.trashPurge;
+      if (LIVE) {
+        setLoading(true, '…');
+        try { await apiCall('purgeTrash', { trashId: id }); }
+        catch (err) { toast(err.message); setLoading(false); return; }
+        setLoading(false);
+      } else {
+        state.trash = (state.trash || []).filter((y) => y.trashId !== id);
+        saveDemo();
+      }
+      toast(t('toastPurged'));
+      openTrashModal();
+    });
   }
 
   function openTopicSpinner() {
@@ -13966,15 +14189,29 @@ window.createDemoState = function () {
   let loginGroup = 'TW';
   let loginSelectedUid = null;
 
-  function openLoginModal(defaultGroup = 'TW') {
-    loginGroup = defaultGroup;
+  function openLoginModal(defaultGroup = null) {
+    loginGroup = defaultGroup || (lang === 'ja' ? 'JP' : 'TW');
     loginSelectedUid = null;
     $('loginPinArea').hidden = true;
     $('loginRosterGrid').hidden = false;
     $('loginErr').textContent = '';
     $('pinInput').value = '';
     renderLoginRoster();
+    // 已登入時：可以按 ✕ 關掉、也可以登出這台裝置
+    $('loginCloseBtn').hidden = !me;
+    $('loginLogoutRow').hidden = !me || sandboxMode;
+    $('loginLogoutBtn').textContent = t('logoutBtn');
     $('loginBackdrop').hidden = false;
+  }
+
+  function logoutThisDevice() {
+    try {
+      localStorage.removeItem(AUTH_KEY);
+      localStorage.removeItem(CACHE_KEY);
+      Object.keys(sessionStorage).filter((k) => k.indexOf('onlinepal_briefed_') === 0).forEach((k) => sessionStorage.removeItem(k));
+    } catch (_) {}
+    toast(t('logoutDone'));
+    setTimeout(() => location.reload(), 400);
   }
 
   function renderLoginRoster() {
@@ -14016,13 +14253,14 @@ window.createDemoState = function () {
           state = j.state;
           const fresh = getUser(me.id);
           if (fresh) me = { ...fresh, pin };
-          writeCache(CACHE_KEY, { uid: me.id, state });
+          writeCache(CACHE_KEY, stripCachePins({ uid: me.id, state }));
         } else {
           // 舊版 Code.gs：照舊再抓一次
           await syncFromServer(true);
         }
       } catch (e) {
         $('loginErr').textContent = /LOCKED/.test(String(e && e.message)) ? t('loginLocked') : t('loginWrongPin');
+        $('pinInput').value = '';
         setLoading(false);
         return;
       }
@@ -14031,6 +14269,7 @@ window.createDemoState = function () {
       const u = getUser(loginSelectedUid);
       if (!u || String(u.pin) !== pin) {
         $('loginErr').textContent = `${t('loginWrongPin')} (預覽 PIN: ${u?.pin || '1111'})`;
+        $('pinInput').value = '';
         return;
       }
       me = { ...u };
@@ -14040,9 +14279,8 @@ window.createDemoState = function () {
     $('loginBackdrop').hidden = true;
     renderAll();
 
-    // 登入後先跳出「未看／未留言／待辦任務」提示彈窗；關掉後上方常駐提醒列會一直保留！
-    try { sessionStorage.setItem('onlinepal_briefed_' + me.id, '1'); } catch (_) {}
-    openBriefingModal();
+    // 登入後：輪到寄信就「You've got mail」直接到信札頁；平常不自動跳清單
+    autoGreet();
   }
 
   // ===== 全域事件委派 =====
@@ -14074,7 +14312,17 @@ window.createDemoState = function () {
     };
 
     $('modalCloseBtn').onclick = closeModal;
-    $('modalBackdrop').onclick = (e) => { if (e.target === $('modalBackdrop')) closeModal(); };
+    $('loginCloseBtn').onclick = () => { if (me) $('loginBackdrop').hidden = true; };
+    $('loginLogoutBtn').onclick = logoutThisDevice;
+    let backdropDown = false;
+    $('modalBackdrop').addEventListener('pointerdown', (e) => { backdropDown = e.target === $('modalBackdrop'); });
+    $('modalBackdrop').onclick = (e) => {
+      const startedOnBackdrop = backdropDown;
+      backdropDown = false;
+      if (e.target !== $('modalBackdrop') || !startedOnBackdrop) return;
+      if ($('modalBody').querySelector('.studio-shell')) return; // 編輯中只能按 ✕ 關閉
+      closeModal();
+    };
     $('spinnerCloseBtn').onclick = () => {
       window.Studio.stopFilmReel();
       activeSpinnerPostId = null;
@@ -14106,6 +14354,12 @@ window.createDemoState = function () {
     $('loginBackBtn').onclick = () => { $('loginPinArea').hidden = true; $('loginRosterGrid').hidden = false; };
     $('loginSubmitBtn').onclick = submitPinLogin;
     $('pinInput').onkeydown = (e) => { if (e.key === 'Enter') submitPinLogin(); };
+    // 打滿 4 碼就自動登入
+    $('pinInput').oninput = () => {
+      const v = $('pinInput').value.replace(/\D/g, '');
+      if (v !== $('pinInput').value) $('pinInput').value = v;
+      if (v.length === 4) submitPinLogin();
+    };
 
     $('demoQuickUser').onchange = () => {
       const u = getUser($('demoQuickUser').value);
@@ -14412,10 +14666,35 @@ window.createDemoState = function () {
         navigator.clipboard?.writeText(txt).then(() => toast(t('toastCopiedPins'))).catch(() => alert(txt));
         return;
       }
-      if (act === 'start-next-round') {
-        const sel = $('adminSchedSelect');
-        if (sel) state.settings.scheduleMode = sel.value;
-        await startNextRound();
+      if (act === 'cover-assign' || act === 'cover-self') {
+        const lateUid = btn.dataset.late;
+        const sel = document.querySelector(`.dl-pick[data-late="${lateUid}"]`);
+        const subUid = act === 'cover-self' ? me.id : (sel ? sel.value : '');
+        if (!subUid) { toast(t('toastCoverNeedPick')); return; }
+        try {
+          const rec = await assignCover(lateUid, subUid);
+          renderAll();
+          if (rec && act === 'cover-self') openStudioModal('relay', null, null, false, { cover: rec });
+          else if (rec) toast(t('toastCoverSaved'));
+        } catch (err) { toast(err.message); }
+        return;
+      }
+      if (act === 'cover-cancel') {
+        const lateUid = btn.dataset.late, rNo = Number(btn.dataset.round);
+        state.settings.covers = getCovers().filter((c) => !(c.lateUid === lateUid && Number(c.roundNo) === rNo));
+        if (LIVE) await apiCall('saveSettings', { settings: state.settings }).catch((err) => toast(err.message));
+        else saveDemo();
+        renderAll();
+        toast(t('toastCoverCanceled'));
+        return;
+      }
+      if (act === 'open-trash') {
+        if (me && me.role === 'teacher') openTrashModal();
+        return;
+      }
+      if (act === 'open-cover') {
+        const rec = getCovers().find((c) => c.subUid === me.id && c.lateUid === btn.dataset.late && Number(c.roundNo) === Number(btn.dataset.round));
+        if (rec) openStudioModal('relay', null, null, false, { cover: rec });
         return;
       }
       if (act === 'toggle-pause') {
@@ -14454,6 +14733,7 @@ window.createDemoState = function () {
         return;
       }
       if (act === 'save-roster') {
+        rosterDirty = false;
         state.settings.dates.MEETUP_JAN = $('cfgJanDate').value || state.settings.dates.MEETUP_JAN;
         state.settings.dates.MEETUP_FEB = $('cfgFebDate').value || state.settings.dates.MEETUP_FEB;
         state.settings.dates.MEETUP_FINAL = $('cfgFinalDate').value || state.settings.dates.MEETUP_FINAL;
@@ -14502,7 +14782,19 @@ window.createDemoState = function () {
         state.comments.push(newC);
         input.value = '';
         try { localStorage.removeItem('onlinepal_cmt_draft_' + targetId); } catch (_) {}
-        if (LIVE) apiCall('addComment', { comment: newC }).catch((err) => toast(err.message));
+        // 在對方學校同學的自介底下留言 = 打招呼，自動蓋上認識章
+        const tIntro = (state.intros || []).find((i) => i.id === targetId);
+        const tOwner = tIntro ? getUser(tIntro.userId) : null;
+        const autoStamp = me.role === 'student' && tOwner && tOwner.role === 'student' && tOwner.team !== me.team
+          && !(state.passports || []).some((p) => p.viewerId === me.id && p.targetUserId === tOwner.id);
+        if (autoStamp) {
+          const newP = { viewerId: me.id, targetUserId: tOwner.id, stampedAt: new Date().toISOString() };
+          state.passports.push(newP);
+          if (LIVE) apiCall('stampPassport', { comment: newC, passport: newP }).catch((err) => toast(err.message));
+          else saveDemo();
+          window.Studio.launchConfetti();
+          toast(t('toastPassportStamped'));
+        } else if (LIVE) apiCall('addComment', { comment: newC }).catch((err) => toast(err.message));
         else saveDemo();
         markSeen([targetId]);
         renderAllKeepingModal();
@@ -14589,6 +14881,7 @@ window.createDemoState = function () {
     renderSandboxBar();
     renderReminderBar();
     renderCurrentTab();
+    checkNewBadges();
   }
 
   // ===== 初始化 =====
@@ -14611,6 +14904,7 @@ window.createDemoState = function () {
           const sessKey = 'onlinepal_briefed_' + me.id;
           const before = JSON.stringify(state);
           syncFromServer(true).then(() => {
+            if (sandboxMode) return; // 老師已經進測試區，不要把正式區資料蓋回來
             const fresh = getUser(savedAuth.id);
             if (!fresh) throw new Error('Unauthorized');
             me = { ...fresh, pin: savedAuth.pin };
@@ -14619,10 +14913,7 @@ window.createDemoState = function () {
               updateHeaderUser();
               renderAllKeepingModal();
             }
-            if (!sessionStorage.getItem(sessKey)) {
-              try { sessionStorage.setItem(sessKey, '1'); } catch (_) {}
-              openBriefingModal();
-            }
+            autoGreet();
           }).catch((e) => {
             if (isAuthErr(e)) {
               // 密碼已更新或舊登入失效 → 清掉記憶，回到登入視窗
@@ -14696,7 +14987,7 @@ window.createDemoState = function () {
             <p class="section-sub" style="margin-bottom:14px">伺服器回傳：<b>${esc(e.message)}</b></p>
             <p style="font-size:13px;color:var(--ink-soft);text-align:left;background:var(--surface);border:1.5px solid var(--ink);border-radius:14px;padding:14px">
               請確認：<br>
-              1. 已在 Google 試算表「擴充功能 → Apps Script」貼上最新版 19KB 的 <b>Code.gs</b> 並存檔。<br>
+              1. 已在 Google 試算表「擴充功能 → Apps Script」貼上最新版的 <b>Code.gs</b> 並存檔。<br>
               2. 已按右上角「部署 → 管理部署作業 → ✏️ 編輯 → 版本選<b>建立新版本</b> → 部署」。
             </p>
             <button type="button" class="btn btn-dark" style="margin-top:14px" onclick="location.reload()">↻ 重新連線</button>
@@ -14711,11 +15002,7 @@ window.createDemoState = function () {
         openLoginModal();
       } else {
         // 若沿用自動登入，同一個瀏覽器工作階段首次進入也先彈出未看／未留言提醒
-        const sessKey = 'onlinepal_briefed_' + me.id;
-        if (!sessionStorage.getItem(sessKey)) {
-          try { sessionStorage.setItem(sessKey, '1'); } catch (_) {}
-          openBriefingModal();
-        }
+        autoGreet();
       }
     } else {
       try {
