@@ -5420,14 +5420,14 @@ function build(){
   bindDesk();
 }
 function open(o){
-  ensureFonts();if(!root)build();ctx=o;S.sel=null;S.crop=null;S.ori='all';S.cat='all';S.eori='all';
+  ensureFonts();if(!root)build();root.classList.remove('tplopen');ctx=o;S.sel=null;S.crop=null;S.ori='all';S.cat='all';S.eori='all';
   if(o.page){S.pg=o.page;S.view='edit'}else{S.pg=null;S.draft=[...(o.draft||[])];S.view='pick'}
   hist=[];hi=-1;if(S.pg)commit(true);
   root.hidden=false;document.documentElement.classList.add('pmd-lock');renderDesk();root.scrollTop=0;
   if(o.showOld)q('#pmdOldBox').open=true;else q('#pmdOldBox').open=false;
   loadAspects();
 }
-function close(){if(!root||root.hidden)return;const c=ctx;q('#pmdVid')?.remove();root.hidden=true;document.documentElement.classList.remove('pmd-lock');S.pg=null;S.sel=null;S.crop=null;ctx=null;c?.onClose?.()}
+function close(){if(!root||root.hidden)return;const c=ctx;q('#pmdVid')?.remove();root.classList.remove('tplopen');root.hidden=true;document.documentElement.classList.remove('pmd-lock');S.pg=null;S.sel=null;S.crop=null;ctx=null;c?.onClose?.()}
 function loadAspects(){
   const todo=ctx.media().filter(m=>!m.isVideo&&!m.a);if(!todo.length)return;
   let left=todo.length;todo.forEach(m=>{const im=new Image();im.onload=()=>{m.a=im.naturalWidth/im.naturalHeight||1;if(--left===0&&ctx&&S.view==='pick')renderPick()};im.onerror=()=>{m.a=1;--left};im.src=purl(m.mid)});
@@ -6157,7 +6157,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 18:04'
+  BUILD_TIME: '2026/12/12 19:41'
 };
 
 </script>
@@ -13492,11 +13492,22 @@ window.createDemoState = function () {
         </div>
       </div>`;
 
+    const keepTop = $('modalBody').querySelector('.pms-shell') ? ($('modalDialog')?.scrollTop || 0) : 0;
     openModal(html);
     $('modalBody').querySelectorAll('.pms-tv video[data-drive-video]').forEach((v) => window.PalDesign.resolveVideo(v, true));
     renderStudioPreview();
     bindStudioEvents();
     bindMagEvents();
+    magRestoreFocus(keepTop);
+  }
+  // 重畫編輯畫面後，停在剛剛在做的那一份（不要跳回第一張）
+  function magFocusIdx() { const d = studioDraft; if (!d || !d.mag || !d.mag.length) return 0; return Math.max(0, Math.min(d.mag.length - 1, Number(d._focus) || 0)); }
+  function magShowFocus() { const st = $('studioPreviewBox')?.querySelector('.media-stage'); if (st && st._showAt) st._showAt(magFocusIdx()); }
+  function magRestoreFocus(top) {
+    const dlg = $('modalDialog'); if (dlg) dlg.scrollTop = top || 0;
+    const strip = $('modalBody').querySelector('.pms-items'), el = strip?.querySelectorAll('.pms-item')[magFocusIdx()];
+    if (strip && el) strip.scrollLeft += el.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - el.offsetWidth) / 2;
+    magShowFocus();
   }
 
   function renderMagPreview() {
@@ -13517,6 +13528,7 @@ window.createDemoState = function () {
     box.classList.toggle('l', d.mag.length > 0 && d.mag.every((it) => it.kind === 'video' || it.o === 'l'));
     box.innerHTML = window.Studio.renderPostcardHTML(item, { t, getUser: previewUser, me, preview: true });
     window.Studio.mountMoviePlayers(box);
+    magShowFocus();
   }
 
   function bindMagEvents() {
@@ -13561,6 +13573,7 @@ window.createDemoState = function () {
           else toast(dt('videoUnreadable'), 3600);
         } finally { setLoading(false); }
       }
+      d._focus = d.mag.length - 1;
       saveCurrentStudioDraft(true);
       renderStudioModal();
     };
@@ -13569,7 +13582,9 @@ window.createDemoState = function () {
       const it = d.mag[Number(ta.dataset.qt)];
       if (!it) return;
       let tm = null;
+      ta.onfocus = () => { d._focus = Number(ta.dataset.qt); };
       ta.oninput = () => {
+        d._focus = Number(ta.dataset.qt);
         window.PalMag.applyQuickText(it, ta.value);
         saveCurrentStudioDraft();
         clearTimeout(tm); tm = setTimeout(() => renderMagPreview(), 350);
@@ -13602,12 +13617,14 @@ window.createDemoState = function () {
         else if (err && err.code === 'TOO_BIG') toast(t('videoTooBig'), 4200);
         else toast(dt('videoUnreadable'), 3600);
       } finally { setLoading(false); }
+      d._focus = d.mag.length - 1;
       saveCurrentStudioDraft(true);
       if (studioDraft === d) { renderStudioModal(); if (piece) openMagDesk({ page: piece }); }
     };
     body.querySelectorAll('[data-mag]').forEach((b) => b.onclick = () => {
       const i = Number(b.dataset.i), act = b.dataset.mag, it = d.mag[i];
       if (!it) return;
+      d._focus = i;
       if (act === 'edit') { openMagDesk({ page: it }); return; }
       if (act === 'reroll') {
         const txt = window.PalMag.quickText(it);
@@ -13615,7 +13632,7 @@ window.createDemoState = function () {
         if (np) d.mag[i] = np;
       } else
       if (act === 'del') d.mag.splice(i, 1);
-      else { const j = i + (act === 'right' ? 1 : -1); if (j < 0 || j >= d.mag.length) return; [d.mag[i], d.mag[j]] = [d.mag[j], d.mag[i]]; }
+      else { const j = i + (act === 'right' ? 1 : -1); if (j < 0 || j >= d.mag.length) return; [d.mag[i], d.mag[j]] = [d.mag[j], d.mag[i]]; d._focus = j; }
       saveCurrentStudioDraft(true);
       renderStudioModal();
     });
