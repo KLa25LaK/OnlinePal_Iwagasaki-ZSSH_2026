@@ -4071,6 +4071,23 @@ body.is-sandbox .roster-row-6x1 {
 .roster-dirty { background: #fff4d6; border: 1.5px solid #e0a800; border-radius: 10px; padding: 8px 12px; font-weight: 800; margin-bottom: 8px; }
 .feat-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 18px; margin-bottom: 26px; }
 .feat-wall-item > * { width: 100%; max-width: none; }
+.film-preview-bar.film-feat { max-height: none; min-height: 110px; }
+.film-preview-bar.film-feat .fp-cell { aspect-ratio: 4 / 3; height: auto; }
+.film-feat-cap { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #E2BE74; margin-top: 8px; }
+.cover-mail { display: flex; align-items: center; gap: 14px; background: #fffdf7; border: 2px solid #161618; border-radius: 16px; padding: 12px 16px; margin-bottom: 14px; box-shadow: 4px 4px 0 #161618; animation: cmPulse 2.2s ease-in-out infinite; }
+.cm-env { position: relative; width: 54px; height: 38px; background: #F6D7A7; border: 2px solid #161618; border-radius: 5px; flex-shrink: 0; animation: cmBounce 1.4s ease-in-out infinite; overflow: hidden; }
+.cm-flap { position: absolute; left: -2px; right: -2px; top: -2px; height: 26px; background: #EFC27F; border-bottom: 2px solid #161618; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; animation: cmFlap 2.8s ease-in-out infinite; }
+.cm-heart { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); color: var(--accent, #d0102e); font-size: 15px; animation: cmBeat 1.4s ease-in-out infinite; }
+.cm-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.cm-txt b { font-family: var(--font-serif); font-size: 20px; line-height: 1.15; }
+.cm-txt span { font-size: 13px; color: var(--ink-soft); }
+.cm-go { font-size: 12px; font-weight: 800; color: var(--accent, #d0102e); white-space: nowrap; }
+@keyframes cmBounce { 0%,100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-6px) rotate(-6deg); } 60% { transform: translateY(0) rotate(4deg); } }
+@keyframes cmFlap { 0%,60%,100% { transform: scaleY(1); } 75%,90% { transform: scaleY(-.35); } }
+@keyframes cmBeat { 0%,100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.3); } }
+@keyframes cmPulse { 0%,100% { box-shadow: 4px 4px 0 #161618; } 50% { box-shadow: 4px 4px 0 #161618, 0 0 0 6px rgba(208,16,46,.18); } }
+@media (prefers-reduced-motion: reduce) { .cover-mail, .cm-env, .cm-flap, .cm-heart { animation: none; } }
+@media (max-width: 600px) { .cm-go { display: none; } .cm-txt b { font-size: 17px; } }
 .mail-arrival { position: fixed; inset: 0; z-index: 20000; display: grid; place-items: center; background: rgba(20, 18, 16, .55); animation: mailFade .3s ease; cursor: pointer; }
 .mail-arrival.out { opacity: 0; transition: opacity .3s; }
 .mail-card { background: #fffdf7; border: 2px solid #161618; border-radius: 22px; padding: 28px 34px; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,.3); animation: mailFly .9s cubic-bezier(.2,.9,.3,1.2); max-width: 86vw; }
@@ -6062,7 +6079,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 12:28'
+  BUILD_TIME: '2026/12/12 13:03'
 };
 
 </script>
@@ -6448,6 +6465,8 @@ window.I18N = {
     toastRestored: '已救回！',
     toastPurged: '已永久刪除',
     trashDeletedBy: '{who} 刪除 · {when}',
+    mailFirstSub: '第一封信由你開始！快來寫信 ✉️',
+    coverDiaryFeatCap: '⭐ 今日精選 · 每天換一批',
     mailTitle: "You've got mail!",
     mailSub: '有一封友伴信札在等你回覆 ✉️',
     mailCoverSub: '老師請你幫忙補寫一封信 ✉️',
@@ -7067,6 +7086,8 @@ window.I18N = {
     toastRestored: 'Restored!',
     toastPurged: 'Deleted forever',
     trashDeletedBy: 'Deleted by {who} · {when}',
+    mailFirstSub: 'You get to write the very first letter! ✉️',
+    coverDiaryFeatCap: '⭐ TODAY’S PICKS · new every day',
     mailTitle: "You've got mail!",
     mailSub: 'A Dear Pal letter is waiting for your reply ✉️',
     mailCoverSub: 'Your teacher asked you to write a cover letter ✉️',
@@ -7685,6 +7706,8 @@ window.I18N = {
     toastRestored: '戻しました！',
     toastPurged: '完全に削除しました',
     trashDeletedBy: '{who} が削除 · {when}',
+    mailFirstSub: '最初の手紙はあなたから！書いてみよう ✉️',
+    coverDiaryFeatCap: '⭐ 今日のピックアップ · 毎日入れかわり',
     mailTitle: "You've got mail!",
     mailSub: 'ともだち便りがあなたの返事を待っています ✉️',
     mailCoverSub: '先生から代わりの手紙のお願いが届いています ✉️',
@@ -10421,6 +10444,17 @@ window.createDemoState = function () {
     const days = (target - w.getUTCDay() + 7) % 7;
     let dl = Date.UTC(w.getUTCFullYear(), w.getUTCMonth(), w.getUTCDate() + days, 23, 59, 59) - H8;
     if (dl - ms < 12 * 3600 * 1000) dl += 7 * 24 * 3600 * 1000; // 剩不到半天就算到下一週
+    // 老師按過暫停：信到之後、期限之前的暫停，暫停幾週就順延幾週（四捨五入，至少一週），不算逾期
+    const WEEK = 7 * 24 * 3600 * 1000;
+    const pauses = (Array.isArray(state?.settings?.pauses) ? state.settings.pauses : [])
+      .map((p) => ({ f: new Date(p.from).getTime(), t: new Date(p.to).getTime() }))
+      .filter((p) => Number.isFinite(p.f) && Number.isFinite(p.t) && p.t > p.f)
+      .sort((a, b) => a.f - b.f);
+    pauses.forEach((p) => {
+      if (p.t <= ms || p.f >= dl) return;
+      const len = p.t - Math.max(p.f, ms);
+      dl += Math.max(1, Math.round(len / WEEK)) * WEEK;
+    });
     return new Date(dl);
   }
   function getCovers() { return Array.isArray(state?.settings?.covers) ? state.settings.covers : []; }
@@ -10982,15 +11016,35 @@ window.createDemoState = function () {
       featured = featured.slice(0, 3);
     }
 
-    // 成員日記膠卷預覽（收集最新 4 張成員照片）
+    // 照片日記封面：今日精選（★ 精選優先，不夠再補最近的作品；每天換一批，每人最多一張）
     const diaryPhotos = [];
-    [...(state.posts || []).filter((p) => p.kind === 'daily'), ...(state.intros || [])]
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-      .forEach((item) => {
-        if (item.photos?.[0] && diaryPhotos.length < 4) {
-          diaryPhotos.push(window.Studio.photoSrc(item.photos[0], 480));
-        }
+    (() => {
+      const withPhoto = [...(state.posts || []).filter((p) => p.kind === 'daily'), ...(state.intros || [])]
+        .filter((x) => x.photos?.[0] && x.photos[0].mediaType !== 'video');
+      const starred = withPhoto.filter((x) => starIds.has(x.id));
+      const rest = withPhoto.filter((x) => !starIds.has(x.id)).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 24);
+      const day = Math.floor((Date.now() + 8 * 3600e3) / 864e5); // 台灣時間的「第幾天」
+      let seed = day * 9301 + 49297;
+      const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      const shuffle = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      const usedUsers = new Set();
+      [...shuffle(starred), ...shuffle(rest)].forEach((item) => {
+        if (diaryPhotos.length >= 4 || usedUsers.has(item.userId)) return;
+        usedUsers.add(item.userId);
+        diaryPhotos.push(window.Studio.photoSrc(item.photos[0], 480));
       });
+    })();
+
+    // 輪到我寄信：封面友伴信札上一直顯示「You've got mail」，寄出後才消失
+    let coverMail = null;
+    if (me && me.role === 'student' && !sandboxMode && !state.settings.paused) {
+      if (myCoverTasks().length) coverMail = 'mailCoverSub';
+      else {
+        const ri = getStudentAutoRelayInfo(me);
+        if (ri && ri.status === 'ready_round1') coverMail = 'mailFirstSub';
+        else if (ri && ['can_claim', 'claimed'].includes(ri.status)) coverMail = 'mailSub';
+      }
+    }
 
     // 成員名單膠囊（統計已上傳自介人數）
     const allStudents = getStudents();
@@ -11067,24 +11121,22 @@ window.createDemoState = function () {
             <p class="tile-desc">${esc(t('coverBlock2Desc'))}</p>
           </div>
 
-          <div class="film-preview-bar">
+          <div class="film-preview-bar film-feat">
             ${[0, 1, 2, 3].map((i) => `
               <div class="fp-cell">${diaryPhotos[i] ? `<img loading="lazy" decoding="async" src="${esc(diaryPhotos[i])}" alt="">` : ''}</div>
             `).join('')}
           </div>
-
-          <div class="member-chips-mini">
-            ${allStudents.map((u) => `
-              <span class="mchip ${isClaimed(u) ? '' : 'unclaimed'}">
-                ${u.team === 'JP' ? 'JP' : 'TW'} · ${esc(isClaimed(u) ? u.name : u.id.slice(-2))}
-              </span>
-            `).join('')}
-          </div>
+          <div class="film-feat-cap">${esc(t('coverDiaryFeatCap'))}</div>
           <div class="mobile-swipe-cue">${esc(t('swipeCue2'))}</div>
         </div>
 
         <!-- Block 3: 台灣 × 日本 C&Q 接龍 -->
-        <div class="mag-tile tile-relay" data-action="go-tab" data-tab="relay" role="button" tabindex="0">
+        <div class="mag-tile tile-relay${coverMail ? ' has-mail' : ''}" data-action="go-tab" data-tab="relay" role="button" tabindex="0">
+          ${coverMail ? `<div class="cover-mail" aria-live="polite">
+            <div class="cm-env"><span class="cm-flap"></span><span class="cm-heart">♥</span></div>
+            <div class="cm-txt"><b>${esc(t('mailTitle'))}</b><span>${esc(t(coverMail))}</span></div>
+            <span class="cm-go">${esc(t('tapToOpen'))} →</span>
+          </div>` : ''}
           <div class="tile-kicker">
             <span>${esc(t('coverBlock3Kicker'))}</span>
             <span class="tile-arrow">↗</span>
@@ -14719,6 +14771,14 @@ window.createDemoState = function () {
       }
       if (act === 'toggle-pause') {
         state.settings.paused = !state.settings.paused;
+        // 記下暫停的起訖時間：打開後，期限照暫停的週數往後延
+        const nowIso = new Date().toISOString();
+        if (!Array.isArray(state.settings.pauses)) state.settings.pauses = [];
+        if (state.settings.paused) state.settings.pausedAt = nowIso;
+        else {
+          if (state.settings.pausedAt) state.settings.pauses.push({ from: state.settings.pausedAt, to: nowIso });
+          state.settings.pausedAt = '';
+        }
         if (LIVE) await apiCall('saveSettings', { settings: state.settings }).catch((err) => toast(err.message));
         else saveDemo();
         renderAll();
