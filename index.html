@@ -2086,6 +2086,8 @@ body.is-sandbox .roster-row-6x1 {
 
 /* 自我介紹完成後，個人紀錄膠卷下方的提醒（只有本人看得到） */
 .diary-after-intro{margin:0 0 12px;padding:10px 14px;border:1.5px dashed var(--line,#ccc);border-radius:14px;background:var(--surface-alt,#f6f3ec);font-size:13.5px;line-height:1.7;color:var(--ink,#222)}
+/* 點讚貼紙視窗底下的「再按一次取消」說明 */
+.rail-popover-hint{margin:8px 2px 0;font-size:11.5px;color:var(--muted,#777);line-height:1.4}
 /* 下載作品：準備好之後的預覽＋儲存視窗 */
 .dl-ready{position:fixed;inset:0;z-index:100000;background:rgba(10,10,14,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 .dl-card{background:var(--bg,#fff);border:2.5px solid var(--ink,#111);border-radius:20px;padding:14px;max-width:min(560px,94vw);display:flex;flex-direction:column;gap:10px;align-items:stretch}
@@ -6222,7 +6224,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 21:15'
+  BUILD_TIME: '2026/12/12 21:22'
 };
 
 </script>
@@ -6634,7 +6636,9 @@ window.I18N = {
     talkBoxSub: '在任何照片日記、自介或友伴信札按下特別貼紙「🎙️ 線上見面想聊這個！」，就會自動收集到這裡並依人氣排序！',
     talkBoxEmpty: '還沒收集到見面會話題！看到想在 1 月／2 月線上見面聊的主題，快按下卡片上的「🎙️ 線上見面想聊這個！」特別貼紙吧！',
     talkVotesLabel: '🎙️ {n} 人想聊：{who}',
-    talkToastOn: '🎙️ 已收進「線上見面會想聊的主題箱」！',
+    talkToastOn: '🎙️ 已收進「線上見面會想聊的主題箱」！（再按一次可以取消）',
+    stampUndoToast: '↩️ 已取消',
+    railUndoHint: '按錯了？再按一次就會取消。',
     highlightsBoxTitle: '⭐ 封面精選時刻（{n} 則）',
     moreStamps: '＋ 更多情緒／表情',
     lessStamps: '收合',
@@ -6891,7 +6895,7 @@ window.I18N = {
     toastPausedOn: '已開啟休兵模式',
     toastPausedOff: '已恢復友伴信札排程',
     toastRoundStarted: 'Round {n} ({side}) 已開啟並完成配對！',
-    toastFeaturedOn: '★ 已將這則作品推上封面「精選時刻」！',
+    toastFeaturedOn: '★ 已將這則作品推上封面「精選時刻」！（再按一次可以取消）',
     // 24 種多元興趣標籤
     interests: {
       art: '🎨 藝術繪畫',
@@ -7286,7 +7290,9 @@ window.I18N = {
     talkBoxSub: 'Tap the special “🎙️ Let’s Talk Online!” sticker on any post or intro — it automatically collects here for our Jan & Feb online meetups!',
     talkBoxEmpty: 'No talk topics collected yet! Tap the special “🎙️ Let’s Talk Online!” sticker on any topic you want to discuss online.',
     talkVotesLabel: '🎙️ {n} want to talk: {who}',
-    talkToastOn: '🎙️ Added to Online Meetup Talk Topics!',
+    talkToastOn: '🎙️ Added to Online Meetup Talk Topics! (Tap again to undo)',
+    stampUndoToast: '↩️ Undone',
+    railUndoHint: 'Tapped by mistake? Tap it again to undo.',
     highlightsBoxTitle: '⭐ Featured Highlights ({n})',
     moreStamps: '+ More Moods / Emoji',
     lessStamps: 'Less',
@@ -7543,7 +7549,7 @@ window.I18N = {
     toastPausedOn: 'Break mode ON',
     toastPausedOff: 'Dear Pal schedule resumed',
     toastRoundStarted: 'Round {n} ({side}) started and matched!',
-    toastFeaturedOn: '★ Featured in Cover Highlights!',
+    toastFeaturedOn: '★ Featured in Cover Highlights! (Tap again to undo)',
     interests: {
       art: '🎨 Art & Drawing',
       anime: '✨ Anime & Manga',
@@ -7937,7 +7943,9 @@ window.I18N = {
     talkBoxSub: 'どの投稿でも特別ステッカー「🎙️ オンラインで話したい！」を押すと自動でここに集まり、人気順に並びます！',
     talkBoxEmpty: 'まだテーマが集まっていません。1月・2月のオンライン交流会で話したい投稿に「🎙️ オンラインで話したい！」を押してね！',
     talkVotesLabel: '🎙️ {n}人が話したい：{who}',
-    talkToastOn: '🎙️「オンライン交流会で話したいテーマ箱」に追加しました！',
+    talkToastOn: '🎙️「オンライン交流会で話したいテーマ箱」に追加しました！（もう一度押すと取り消し）',
+    stampUndoToast: '↩️ 取り消しました',
+    railUndoHint: '押しまちがえた？もう一度押すと取り消せます。',
     highlightsBoxTitle: '⭐ 表紙ピックアップ特集（{n}件）',
     moreStamps: '＋ もっとリアクション',
     lessStamps: 'とじる',
@@ -8194,7 +8202,7 @@ window.I18N = {
     toastPausedOn: 'お休みモードをONにしました',
     toastPausedOff: 'ともだち便りのスケジュールを再開しました',
     toastRoundStarted: '第 {n} 回 ({side}) を開始しペアを決定しました！',
-    toastFeaturedOn: '★ 表紙の特集モーメントに追加しました！',
+    toastFeaturedOn: '★ 表紙の特集モーメントに追加しました！（もう一度押すと取り消し）',
     interests: {
       art: '🎨 アート・絵',
       anime: '✨ アニメ・漫画',
@@ -9927,6 +9935,7 @@ window.createDemoState = function () {
           <div class="rail-popover-grid">
             ${moodKeys.map(makePopBtn).join('')}
           </div>
+          <p class="rail-popover-hint">${esc(t('railUndoHint'))}</p>
         </div>
       `;
     }
@@ -14479,6 +14488,7 @@ window.createDemoState = function () {
 
   // ===== 下載作品：一張明信片 → 圖片；只有一段影片 → 原本的影片；好幾張 → 自動播放的影片檔 =====
   let _h2iP = null, dlBusy = false;
+  let stampQueue = Promise.resolve();
   function loadHtmlToImage() {
     if (window.htmlToImage) return Promise.resolve(window.htmlToImage);
     if (_h2iP) return _h2iP;
@@ -14493,10 +14503,49 @@ window.createDemoState = function () {
   }
   const dlSleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const driveIdOf = (src) => { const m = String(src || '').match(/drive\.google\.com\/(?:thumbnail|uc)\?[^#]*?\bid=([\w-]+)/); return m ? decodeURIComponent(m[1]) : ''; };
-  async function dlDataUrls(ids) {
+  // 大照片縮小到 1600 像素以內（檔案小很多，手機才畫得出來）
+  function dlShrink(src, max = 1600) {
+    return new Promise((res) => {
+      if (!/^data:image\//.test(src) || /^data:image\/(gif|svg)/.test(src)) { res(src); return; }
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, max / Math.max(im.naturalWidth || 1, im.naturalHeight || 1));
+        if (k >= 1 && src.length < 1500000) { res(src); return; }
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(im.naturalWidth * k)); cv.height = Math.max(1, Math.round(im.naturalHeight * k));
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        try { res(cv.toDataURL('image/jpeg', 0.9)); } catch (_) { res(src); }
+      };
+      im.onerror = () => res(src);
+      im.src = src;
+    });
+  }
+  const dlBlobToData = (b) => new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.onerror = () => r(''); fr.readAsDataURL(b); });
+  // 先試 Google 的公開圖片網址（快）；不行再請後台一次給 2 張（避免一次傳太大而失敗）
+  async function dlDataUrls(ids, isVideo) {
     const out = {}, list = [...new Set(ids.filter(Boolean))];
-    if (!list.length || !window.AppUI?.fetchDriveMedia) return out;
-    for (let i = 0; i < list.length; i += 10) Object.assign(out, await window.AppUI.fetchDriveMedia(list.slice(i, i + 10)));
+    if (!list.length) return out;
+    const need = [];
+    if (!isVideo) {
+      await Promise.all(list.map(async (id) => {
+        try {
+          const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 7000);
+          const r = await fetch('https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w1600', { mode: 'cors', signal: ctl.signal });
+          clearTimeout(tm);
+          const b = r.ok ? await r.blob() : null;
+          if (b && /^image\//.test(b.type)) out[id] = await dlBlobToData(b); else need.push(id);
+        } catch (_) { need.push(id); }
+      }));
+    } else need.push(...list);
+    if (need.length && window.AppUI?.fetchDriveMedia) {
+      const step = isVideo ? 1 : 2, groups = [];
+      for (let i = 0; i < need.length; i += step) groups.push(need.slice(i, i + step));
+      for (let i = 0; i < groups.length; i += 3) {
+        const got = await Promise.all(groups.slice(i, i + 3).map((g) => window.AppUI.fetchDriveMedia(g).catch(() => ({}))));
+        got.forEach((m) => Object.assign(out, m));
+      }
+    }
+    if (!isVideo) await Promise.all(Object.keys(out).map(async (k) => { out[k] = await dlShrink(out[k]); }));
     return out;
   }
   // 雲端照片先換成內嵌圖檔，畫成圖片時才不會被瀏覽器擋下來
@@ -14514,7 +14563,7 @@ window.createDemoState = function () {
       else { im.onload = fin; im.onerror = fin; }
     })));
     const vids = [...card.querySelectorAll('video')].filter((v) => !/^(data|blob):/.test(v.currentSrc || v.src || ''));
-    const vm = await dlDataUrls(vids.map((v) => v.dataset.driveVideo || driveIdOf(v.getAttribute('src'))));
+    const vm = await dlDataUrls(vids.map((v) => v.dataset.driveVideo || driveIdOf(v.getAttribute('src'))), true);
     vids.forEach((v) => { const d = vm[v.dataset.driveVideo || driveIdOf(v.getAttribute('src'))]; if (d) v.src = d; });
     await Promise.all([...card.querySelectorAll('video')].map((v) => v.readyState >= 2 ? 0 : new Promise((res) => { const tm = setTimeout(res, 8000); v.addEventListener('loadeddata', () => { clearTimeout(tm); res(); }, { once: true }); v.load?.(); })));
   }
@@ -14647,7 +14696,7 @@ window.createDemoState = function () {
         let src = /^(data|blob):/.test(ph[0].url || '') ? ph[0].url : '';
         const v = card.querySelector('video');
         if (!src && v && /^(data|blob):/.test(v.currentSrc || v.src || '')) src = v.currentSrc || v.src;
-        if (!src && ph[0].fileId) src = (await dlDataUrls([ph[0].fileId]))[ph[0].fileId] || '';
+        if (!src && ph[0].fileId) src = (await dlDataUrls([ph[0].fileId], true))[ph[0].fileId] || '';
         if (!src) throw new Error('nosrc');
         const blob = await (await fetch(src)).blob();
         dlShowReady(blob, base + (/quicktime/.test(blob.type) ? '.mov' : /webm/.test(blob.type) ? '.webm' : '.mp4'));
@@ -14655,6 +14704,7 @@ window.createDemoState = function () {
       }
       await dlInlineMedia(card);
       const [h2i, fontEmbedCSS] = await Promise.all([loadHtmlToImage(), dlFontCSS(card)]);
+      try { await h2i.toCanvas(card, { pixelRatio: 1, filter: dlHideCtl, fontEmbedCSS }); } catch (_) {}
       if (slides.length <= 1) {
         const cv = await h2i.toCanvas(card, { pixelRatio: Math.min(3, Math.max(2, 1600 / (card.offsetWidth || 400))), filter: dlHideCtl, fontEmbedCSS });
         const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
@@ -14665,7 +14715,7 @@ window.createDemoState = function () {
       dlShowReady(blob, base + (/mp4/.test(blob.type) ? '.mp4' : '.webm'));
     } catch (e) {
       console.error(e);
-      toast(e && e.message === 'norec' ? t('dlNoRec') : t('dlFail'), 4200);
+      toast(e && e.message === 'norec' ? t('dlNoRec') : t('dlFail') + ' (' + String((e && (e.message || e.type)) || 'error').slice(0, 60) + ')', 6000);
     } finally { dlBusy = false; setLoading(false); }
   }
 
@@ -15277,9 +15327,14 @@ window.createDemoState = function () {
           }
         }
         btn.classList.add('stamp-pop');
-        const idx = state.stamps.findIndex((s) => s.targetId === targetId && s.stamp === stamp && s.userId === me.id);
-        if (idx >= 0) state.stamps.splice(idx, 1);
-        else {
+        // 再按一次＝取消。把「我」在這篇的同一種貼紙全部拿掉（以前連按兩下可能在雲端留下兩筆，這裡一次清乾淨）
+        const mineN = state.stamps.filter((s) => s.targetId === targetId && s.stamp === stamp && s.userId === me.id).length;
+        let calls = 1;
+        if (mineN > 0) {
+          state.stamps = state.stamps.filter((s) => !(s.targetId === targetId && s.stamp === stamp && s.userId === me.id));
+          calls = mineN;
+          toast(t('stampUndoToast'));
+        } else {
           state.stamps.push({ targetId, stamp, userId: me.id });
           if (stamp === 'talk') {
             window.Studio.launchConfetti();
@@ -15289,7 +15344,8 @@ window.createDemoState = function () {
             toast(t('toastFeaturedOn'));
           }
         }
-        if (LIVE) apiCall('toggleStamp', { targetId, stamp }).catch((err) => toast(err.message));
+        // 一個一個依序送到雲端，連按也不會互相打架
+        if (LIVE) for (let k = 0; k < calls; k++) stampQueue = stampQueue.then(() => apiCall('toggleStamp', { targetId, stamp })).catch((err) => toast(err.message));
         else saveDemo();
         markSeen([targetId]);
         setTimeout(() => renderAllKeepingModal(), 200);
