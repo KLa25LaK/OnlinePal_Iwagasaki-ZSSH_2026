@@ -1664,6 +1664,15 @@ body.is-sandbox .roster-row-6x1 {
   border-color: var(--accent);
   box-shadow: 0 2.5px 0 var(--accent);
 }
+/* 照片日記名單：有新更新（我還沒看過）的人，頭像框會閃爍提醒 */
+.roster-person-cell.has-unseen .member-avatar-ring {
+  animation: rosterUnseenBlink 1.3s ease-in-out infinite;
+}
+@keyframes rosterUnseenBlink {
+  0%, 100% { border-color: var(--accent); box-shadow: 0 2.5px 0 var(--accent), 0 0 0 0 rgba(255, 196, 0, 0); }
+  50% { border-color: #FFC400; box-shadow: 0 2.5px 0 #FFC400, 0 0 0 5px rgba(255, 196, 0, .45); }
+}
+@media (prefers-reduced-motion: reduce) { .roster-person-cell.has-unseen .member-avatar-ring { animation: none; } }
 .member-avatar-tile.active-member .member-avatar-ring {
   border-color: var(--ink);
   background: #FFE49E;
@@ -2075,6 +2084,14 @@ body.is-sandbox .roster-row-6x1 {
   min-width: 0;
 }
 
+/* 自我介紹完成後，個人紀錄膠卷下方的提醒（只有本人看得到） */
+.diary-after-intro{margin:0 0 12px;padding:10px 14px;border:1.5px dashed var(--line,#ccc);border-radius:14px;background:var(--surface-alt,#f6f3ec);font-size:13.5px;line-height:1.7;color:var(--ink,#222)}
+/* 下載作品：準備好之後的預覽＋儲存視窗 */
+.dl-ready{position:fixed;inset:0;z-index:100000;background:rgba(10,10,14,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.dl-card{background:var(--bg,#fff);border:2.5px solid var(--ink,#111);border-radius:20px;padding:14px;max-width:min(560px,94vw);display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.dl-card img,.dl-card video{display:block;max-width:100%;max-height:64vh;margin:0 auto;border-radius:12px;background:#111}
+.dl-acts{display:flex;gap:8px}.dl-acts .btn{flex:1}
+.dl-tip{margin:0;font-size:12.5px;color:var(--muted,#666);line-height:1.5}
 /* 右側三顆直向功能鍵（👍 點讚貼紙 / 💬 點開留言 / 🎙️ 線上想聊這個主題） */
 .pc-rail {
   position: relative;
@@ -4523,7 +4540,7 @@ window.PalDesign = {
  resolveVideo(video,now){const id=video.dataset.driveVideo;if(!id||!window.AppUI?.fetchDriveMedia)return;if(!now&&window.IntersectionObserver){if(video.dataset.vwait)return;video.dataset.vwait='1';if(!this.videoIO)this.videoIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){this.videoIO.unobserve(e.target);this.resolveVideo(e.target,true)}}),{rootMargin:'300px'});this.videoIO.observe(video);return}let pending=this.videoCache.get(id);if(!pending){pending=window.AppUI.fetchDriveMedia([id]).then(map=>map[id]||'');this.videoCache.set(id,pending);}pending.then(src=>{if(src&&document.body.contains(video)){video.src=src;if(video.closest('.slide-layer')?.classList.contains('active'))video.play()?.catch(()=>{});}}).catch(()=>this.videoCache.delete(id));},
  textFor(item,d,index){if(d.grouped){const group=(d.groups||[]).find(g=>g.id===(d.assignments||[])[index]);return {text:group?.text||'',style:{...d,...group?.style},id:group?.id||''}}return {text:String(item.comment||'').trim()?item.comment:(item.photos?.[index]?.caption||''),style:d,id:String(item.comment||'').trim()?'shared':String(index)}},
  applyText(card,payload){const copy=card.querySelector('.op-copy');if(!copy)return;const d=payload.style||this.defaults;const message=copy.querySelector('.op-message');if(message&&message.textContent!==payload.text)message.textContent=payload.text;copy.dataset.textGroup=payload.id;copy.style.setProperty('--op-font',this.fonts[d.font]||this.fonts.serif);copy.style.setProperty('--op-size',this.clamp(d.size,12,120,28)+'px');copy.style.setProperty('--op-size-number',this.clamp(d.size,12,120,28));copy.style.setProperty('--op-align',['left','center','right'].includes(d.align)?d.align:'center');copy.style.setProperty('--op-text-color',/^#[a-f\d]{6}$/i.test(d.color)?d.color:'#ffffff');copy.style.setProperty('--op-panel',this.clamp(d.panel,0,95,20)/100);copy.style.left=this.clamp(d.textX,5,95,50)+'%';copy.style.top=this.clamp(d.textY,5,95,55)+'%';copy.style.width=this.clamp(d.textWidth,20,95,72)+'%';copy.classList.toggle('vertical-text',d.direction==='vertical')},
- render(item,opts,photoSrc,esc){const d=this.read(item.effect);const safe=(key,values,fallback)=>values.includes(d[key])?d[key]:fallback;const template=safe('template',Object.keys(this.templates),'quiet');const shape=safe('shape',['original','round','circle','arch','torn','wave'],'original');const tr=safe('transition',['fade','slide','zoom','wipe','mixed'],'fade');const mode=safe('mode',['split','backdrop'],'backdrop');const author=opts.getUser?.(item.userId)||{name:item.userId};const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';const photos=(item.photos||[]).slice(0,10);const firstStyle=this.photoStyle(d,0);const initial=this.textFor(item,d,0);const td=initial.style;const sz=this.clamp(td.size,12,120,28);const media=photos.map((p,i)=>{const frame=d.framing?.[i]||{};const payload=this.textFor(item,d,i);const photoDesign=this.photoStyle(d,i);const attrs=`style="object-position:${this.clamp(frame.x,0,100,50)}% ${this.clamp(frame.y,0,100,50)}%;transform:translate(${(50-this.clamp(frame.x,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%,${(50-this.clamp(frame.y,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%) scale(${this.clamp(frame.zoom,1,3,1)})"`;let element;if(p.mediaType==='video'||String(p.mime||'').startsWith('video/')){element=p.fileId&&!p.url?`<video data-drive-video="${esc(p.fileId)}" muted autoplay loop playsinline ${attrs}></video>`:`<video src="${esc(photoSrc(p))}" muted autoplay loop playsinline ${attrs}></video>`}else element=`<img loading="lazy" decoding="async" src="${esc(photoSrc(p))}" alt="Photo ${i+1}" draggable="false" ${attrs}>`;return `<div class="slide-layer ${i===0?'active':''}" data-design-text="${esc(JSON.stringify(payload))}" data-photo-design="${esc(JSON.stringify(photoDesign))}"><div class="op-photo-window window-${photoDesign.shape}" style="${esc(this.maskStyle(photoDesign.shape))}">${element}</div></div>`}).join('');return `<article class="postcard op-design op-v2 op-v3 tpl-${firstStyle.template} mode-${mode} transition-${tr}" data-post-id="${esc(item.id||'preview')}" style="--op-photo-opacity:${this.clamp(firstStyle.opacity,15,100,100)/100}"><div class="op-canvas"><div class="media-col"><div class="media-stage" data-movie="1" data-speed="${this.clamp(item.speed,1300,15000,3500)}" data-design-transition="${tr}">${media}${!photos.length?'<div class="op-empty">＋ 加入你的照片</div>':''}${photos.length&&window.PalStamp?window.PalStamp(author.name,author.team,item.createdAt,item.stampColor):''}<div class="gif-corner-pills">${photos.length>1||photos.some(p=>p.mediaType==='video'||String(p.mime||'').startsWith('video/'))?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}</div><div class="gif-dots">${photos.length>1?photos.map((_,i)=>`<span class="gif-dot ${i===0?'on':''}"></span>`).join(''):''}</div></div></div><div class="op-copy ${td.direction==='vertical'?'vertical-text':''}" data-text-group="${esc(initial.id)}" style="--op-font:${esc(this.fonts[td.font]||this.fonts.serif)};--op-size:${sz}px;--op-size-number:${sz};--op-align:${['left','center','right'].includes(td.align)?td.align:'center'};--op-text-color:${/^#[a-f\d]{6}$/i.test(td.color)?td.color:'#ffffff'};--op-panel:${this.clamp(td.panel,0,95,20)/100};left:${this.clamp(td.textX,5,95,50)}%;top:${this.clamp(td.textY,5,95,55)}%;width:${this.clamp(td.textWidth,20,95,72)}%"><p class="op-message">${esc(initial.text)}</p>${item.question?`<div class="op-question">${esc(item.question)}</div>`:''}</div><div class="op-signature"><span>${esc(author.name||'Your name')}</span><span>${esc(school)}</span></div><div class="op-editorial" aria-hidden="true">${esc(this.templates[firstStyle.template].split(' · ')[0])}</div></div></article>`}
+ render(item,opts,photoSrc,esc){const d=this.read(item.effect);const safe=(key,values,fallback)=>values.includes(d[key])?d[key]:fallback;const template=safe('template',Object.keys(this.templates),'quiet');const shape=safe('shape',['original','round','circle','arch','torn','wave'],'original');const tr=safe('transition',['fade','slide','zoom','wipe','mixed'],'fade');const mode=safe('mode',['split','backdrop'],'backdrop');const author=opts.getUser?.(item.userId)||{name:item.userId};const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';const photos=(item.photos||[]).slice(0,10);const firstStyle=this.photoStyle(d,0);const initial=this.textFor(item,d,0);const td=initial.style;const sz=this.clamp(td.size,12,120,28);const media=photos.map((p,i)=>{const frame=d.framing?.[i]||{};const payload=this.textFor(item,d,i);const photoDesign=this.photoStyle(d,i);const attrs=`style="object-position:${this.clamp(frame.x,0,100,50)}% ${this.clamp(frame.y,0,100,50)}%;transform:translate(${(50-this.clamp(frame.x,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%,${(50-this.clamp(frame.y,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%) scale(${this.clamp(frame.zoom,1,3,1)})"`;let element;if(p.mediaType==='video'||String(p.mime||'').startsWith('video/')){element=p.fileId&&!p.url?`<video data-drive-video="${esc(p.fileId)}" muted autoplay loop playsinline ${attrs}></video>`:`<video src="${esc(photoSrc(p))}" muted autoplay loop playsinline ${attrs}></video>`}else element=`<img loading="lazy" decoding="async" src="${esc(photoSrc(p))}" alt="Photo ${i+1}" draggable="false" ${attrs}>`;return `<div class="slide-layer ${i===0?'active':''}" data-design-text="${esc(JSON.stringify(payload))}" data-photo-design="${esc(JSON.stringify(photoDesign))}"><div class="op-photo-window window-${photoDesign.shape}" style="${esc(this.maskStyle(photoDesign.shape))}">${element}</div></div>`}).join('');return `<article class="postcard op-design op-v2 op-v3 tpl-${firstStyle.template} mode-${mode} transition-${tr}" data-post-id="${esc(item.id||'preview')}" style="--op-photo-opacity:${this.clamp(firstStyle.opacity,15,100,100)/100}"><div class="op-canvas"><div class="media-col"><div class="media-stage" data-movie="1" data-speed="${this.clamp(item.speed,1300,15000,3500)}" data-design-transition="${tr}">${media}${!photos.length?'<div class="op-empty">＋ 加入你的照片</div>':''}${photos.length&&item.kind==='relay'&&window.PalStamp?window.PalStamp(author.name,author.team,item.createdAt,item.stampColor):''}<div class="gif-corner-pills">${photos.length>1||photos.some(p=>p.mediaType==='video'||String(p.mime||'').startsWith('video/'))?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}</div><div class="gif-dots">${photos.length>1?photos.map((_,i)=>`<span class="gif-dot ${i===0?'on':''}"></span>`).join(''):''}</div></div></div><div class="op-copy ${td.direction==='vertical'?'vertical-text':''}" data-text-group="${esc(initial.id)}" style="--op-font:${esc(this.fonts[td.font]||this.fonts.serif)};--op-size:${sz}px;--op-size-number:${sz};--op-align:${['left','center','right'].includes(td.align)?td.align:'center'};--op-text-color:${/^#[a-f\d]{6}$/i.test(td.color)?td.color:'#ffffff'};--op-panel:${this.clamp(td.panel,0,95,20)/100};left:${this.clamp(td.textX,5,95,50)}%;top:${this.clamp(td.textY,5,95,55)}%;width:${this.clamp(td.textWidth,20,95,72)}%"><p class="op-message">${esc(initial.text)}</p>${item.question?`<div class="op-question">${esc(item.question)}</div>`:''}</div><div class="op-signature"><span>${esc(author.name||'Your name')}</span><span>${esc(school)}</span></div><div class="op-editorial" aria-hidden="true">${esc(this.templates[firstStyle.template].split(' · ')[0])}</div></div></article>`}
 };
 </script>
 <style>
@@ -5373,7 +5390,8 @@ const vidTag=(v,cls)=>!v?'':v.url?`<video class="${cls}" src="${esc(v.url)}" mut
 const pageBox=(pg,resolve,extra='',over='')=>pg.kind==='video'
  ?`<div class="pmg pmvid${extra}" style="aspect-ratio:${arOf(pg)};--ar:${arOf(pg)}">${vidTag(resolve(pg.src,true),'pmbgv')}${pageHTML(pg,resolve)}${over}</div>`
  :`<div class="pmg${pg.o==='l'?' l':''}${extra}" style="background:${safeBg(pg.bg)};--ar:${AR[pg.o]||.8}">${pageHTML(pg,resolve)}${over}</div>`;
-const stampOf=(item,who)=>window.PalStamp?window.PalStamp(who?.name||item.userId,who?.team,item.createdAt,item.stampColor):'';
+// 郵戳只蓋在友伴信札（Dear Pal）上；照片日記、自我介紹都不蓋
+const stampOf=(item,who)=>item?.kind==='relay'&&window.PalStamp?window.PalStamp(who?.name||item.userId,who?.team,item.createdAt,item.stampColor):'';
 const newVideoPiece=(src,ar)=>({kind:'video',id:uid(),src,ar:Number(ar)||16/9,layers:[Object.assign(T('cap',t('vidPh'),50,84,84,(Number(ar)||16/9)>=1?3.6:5.4,'sans',{color:'#ffffff',bg:'#111111',weight:700}),{id:uid()})]});
 
 /* ---------- a finished post: plays piece by piece through the site's movie player ---------- */
@@ -5888,7 +5906,7 @@ return {isMag,read,pack,renderCard,reelFrames,cover,open,close,t,pageIds,ownText
 </script>
 <script>
 /* 創作器（選模板／造型／字型等）三語文字：依目前介面語言顯示 */
-window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書頁", "hello": "Hello! · 可愛手帳", "cafe": "Café Break · 咖啡剪貼", "sea": "By the Sea · 海岸微風", "city": "City Lines · 黑白建築", "tea": "Tea Time · 和風茶帖", "dusk": "After Dusk · 暮色花園", "sport": "Off We Go · 活力海報", "street": "Old Streets · 台灣花磚", "ballet": "A Soft Pause · 柔光舞步"}, "shapes": {"original": "依模板", "full": "滿版", "half_left": "左側半版", "half_right": "右側半版", "half_top": "上方大圖", "wave": "雙邊波浪", "wave_left": "左圖波浪", "wave_right": "右圖波浪", "heart": "愛心", "arch": "拱形", "circle": "橢圓", "scallop": "花邊", "torn": "撕紙", "blob": "有機形", "diagonal": "斜切", "ticket": "票券", "round": "圓角"}, "fonts": {"serif": "典雅襯線", "rounded": "圓潤手帳", "sans": "簡約", "mono": "打字機", "hand": "手寫感"}, "aligns": {"left": "靠左", "center": "置中", "right": "靠右"}, "directions": {"horizontal": "橫排", "vertical": "直排"}, "transitions": {"fade": "淡入淡出", "slide": "滑動", "zoom": "推近", "wipe": "揭幕", "mixed": "混合"}, "designingPhoto": "正在設計照片 {n}", "applyAll": "將此張設計套用全部", "template": "模板", "currentShape": "目前照片造型", "font": "字型", "size": "文字大小 · 12–120", "color": "文字顏色", "align": "對齊", "direction": "方向", "panel": "文字底色深度", "textWidth": "文字區寬度", "textX": "文字左右位置", "textY": "文字上下位置", "zoom": "目前照片放大", "photoX": "目前照片左右取景", "photoY": "目前照片上下取景", "opacity": "此照片濃度", "transition": "照片轉場", "transitionAnim": "照片轉場 · Transition", "addGroup": "＋ 新增文字組", "groupN": "文字組 {n}", "editGroup": "調整此組字型／位置", "removeGroup": "移除此組", "photoN": "照片 {n}", "groupPh": "三個字，或一段故事都可以", "exitGrouped": "返回共用／逐張文字", "customGroups": "自訂照片分組", "steadyNote": "文字固定呈現，不隨照片轉場移動。Text stays steady while photos change.", "animNote": "共用文字保持固定。選擇「選排版 → 中央固定文字」將照片作為背景。", "thisTemplate": "此張模板", "thisShape": "此張造型", "fontSize": "字級", "centerText": "文字置中", "introNote": "解鎖第一步：一次完成 10 個照片或 10 秒內影片片段並發布自我介紹，開啟照片日記。", "dailyNote": "照片或 10 秒內影片，可混合，合計最多 10 個。", "editorHelp": "拖文字調位置；拖照片調取景。先點縮圖，每張可選不同模板與造型；「套用全部」才會統一。按 ▶ 預覽轉場。", "collectOwn": "📷 收集自己的片段", "editPhotoAria": "編輯照片 {n}", "pickGroupPhotos": "請先勾選這組要使用的照片", "processing": "處理照片／檢查 10 秒影片中…", "videoUnreadable": "這支影片無法讀取，請改用手機一般 MP4/MOV（10秒內）", "onlyMedia": "只收照片和 10 秒內短影片喔！", "readFail": "檔案讀取失敗，請改用 JPG / PNG 或 10 秒內 MP4", "max10": "每篇照片＋影片合計最多 10 個", "introNeed10": "請集齊 10 個照片或 10 秒內影片片段並發布自我介紹，才能解鎖照片日記。", "videoTooLong": "每支影片必須在 10 秒以內", "uploadFail": "上傳失敗："}, "en": {"templates": {"quiet": "Quiet Days · Classic Book Page", "hello": "Hello! · Cute Planner", "cafe": "Café Break · Café Scrapbook", "sea": "By the Sea · Seaside Breeze", "city": "City Lines · Monochrome Architecture", "tea": "Tea Time · Japanese Tea Note", "dusk": "After Dusk · Twilight Garden", "sport": "Off We Go · Energetic Poster", "street": "Old Streets · Taiwanese Tiles", "ballet": "A Soft Pause · Soft-Light Dance"}, "shapes": {"original": "Template default", "full": "Full bleed", "half_left": "Left half", "half_right": "Right half", "half_top": "Large top photo", "wave": "Double wave", "wave_left": "Wave (photo left)", "wave_right": "Wave (photo right)", "heart": "Heart", "arch": "Arch", "circle": "Oval", "scallop": "Scalloped", "torn": "Torn paper", "blob": "Organic", "diagonal": "Diagonal cut", "ticket": "Ticket", "round": "Rounded"}, "fonts": {"serif": "Classic serif", "rounded": "Rounded planner", "sans": "Simple", "mono": "Typewriter", "hand": "Handwritten"}, "aligns": {"left": "Left", "center": "Center", "right": "Right"}, "directions": {"horizontal": "Horizontal", "vertical": "Vertical"}, "transitions": {"fade": "Fade", "slide": "Slide", "zoom": "Zoom in", "wipe": "Reveal", "mixed": "Mixed"}, "designingPhoto": "Designing photo {n}", "applyAll": "Apply this design to all", "template": "Template", "currentShape": "Shape of this photo", "font": "Font", "size": "Text size · 12–120", "color": "Text color", "align": "Alignment", "direction": "Direction", "panel": "Text background strength", "textWidth": "Text box width", "textX": "Text position (left–right)", "textY": "Text position (up–down)", "zoom": "Zoom this photo", "photoX": "Photo framing (left–right)", "photoY": "Photo framing (up–down)", "opacity": "Photo opacity", "transition": "Photo transition", "transitionAnim": "Photo transition", "addGroup": "＋ Add text group", "groupN": "Text group {n}", "editGroup": "Edit this group’s font / position", "removeGroup": "Remove this group", "photoN": "Photo {n}", "groupPh": "A few words or a whole story — both are fine", "exitGrouped": "Back to shared / per-photo text", "customGroups": "Custom photo groups", "steadyNote": "Text stays steady while photos change.", "animNote": "Shared text stays in place. Choose “Layout → centered fixed text” to use the photo as a background.", "thisTemplate": "Template (this photo)", "thisShape": "Shape (this photo)", "fontSize": "Size", "centerText": "Center text", "introNote": "First step to unlock: collect 10 photos or video clips (10 sec or shorter) and publish your self-introduction to open Photo Diary.", "dailyNote": "Photos or videos up to 10 sec — mix freely, up to 10 in total.", "editorHelp": "Drag the text to move it; drag the photo to adjust the framing. Tap a thumbnail first — each photo can have its own template and shape; only “Apply to all” makes them the same. Press ▶ to preview transitions.", "collectOwn": "📷 Collect your moments", "editPhotoAria": "Edit photo {n}", "pickGroupPhotos": "Please tick the photos for this group first", "processing": "Processing photos / checking 10-sec videos…", "videoUnreadable": "This video can’t be read. Please use a regular phone MP4/MOV (10 sec or shorter).", "onlyMedia": "Only photos and videos of 10 seconds or less!", "readFail": "Couldn’t read the file. Please use JPG / PNG or an MP4 of 10 sec or less.", "max10": "Up to 10 photos + videos per post", "introNeed10": "Collect 10 photos or video clips (10 sec or shorter) and publish your introduction to unlock Photo Diary.", "videoTooLong": "Each video must be 10 seconds or shorter", "uploadFail": "Upload failed: "}, "ja": {"templates": {"quiet": "Quiet Days · 上品なブックページ", "hello": "Hello! · かわいい手帳", "cafe": "Café Break · カフェのスクラップ", "sea": "By the Sea · 海辺のそよ風", "city": "City Lines · モノクロ建築", "tea": "Tea Time · 和風の茶帖", "dusk": "After Dusk · 夕暮れの庭", "sport": "Off We Go · 元気なポスター", "street": "Old Streets · 台湾の花タイル", "ballet": "A Soft Pause · やわらかな光のステップ"}, "shapes": {"original": "テンプレート通り", "full": "全面", "half_left": "左半分", "half_right": "右半分", "half_top": "上に大きく", "wave": "両側ウェーブ", "wave_left": "左ウェーブ", "wave_right": "右ウェーブ", "heart": "ハート", "arch": "アーチ", "circle": "だ円", "scallop": "スカラップ", "torn": "ちぎり紙", "blob": "オーガニック", "diagonal": "ななめカット", "ticket": "チケット", "round": "角丸"}, "fonts": {"serif": "エレガント", "rounded": "まるもじ手帳", "sans": "シンプル", "mono": "タイプライター", "hand": "手書き風"}, "aligns": {"left": "左寄せ", "center": "中央", "right": "右寄せ"}, "directions": {"horizontal": "横書き", "vertical": "縦書き"}, "transitions": {"fade": "フェード", "slide": "スライド", "zoom": "ズーム", "wipe": "ワイプ", "mixed": "ミックス"}, "designingPhoto": "写真 {n} をデザイン中", "applyAll": "このデザインを全部に適用", "template": "テンプレート", "currentShape": "この写真の形", "font": "フォント", "size": "文字サイズ · 12–120", "color": "文字の色", "align": "そろえ", "direction": "向き", "panel": "文字の背景の濃さ", "textWidth": "文字エリアの幅", "textX": "文字の左右位置", "textY": "文字の上下位置", "zoom": "この写真を拡大", "photoX": "写真の左右の位置", "photoY": "写真の上下の位置", "opacity": "写真の濃さ", "transition": "写真の切り替え", "transitionAnim": "写真の切り替え", "addGroup": "＋ 文字グループを追加", "groupN": "文字グループ {n}", "editGroup": "このグループのフォント／位置を調整", "removeGroup": "このグループを削除", "photoN": "写真 {n}", "groupPh": "ひとことでも、長いストーリーでもOK", "exitGrouped": "共通／1枚ずつの文字に戻る", "customGroups": "写真をグループ分け", "steadyNote": "写真が切り替わっても、文字は動かずに表示されます。", "animNote": "共通の文字は固定されます。「デザイン → 中央固定テキスト」を選ぶと、写真を背景にできます。", "thisTemplate": "この写真のテンプレート", "thisShape": "この写真の形", "fontSize": "サイズ", "centerText": "文字を中央に", "introNote": "解除の第一歩：写真または10秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが使えるようになります。", "dailyNote": "写真と10秒以内の動画を自由に組み合わせて、合計10個まで。", "editorHelp": "文字をドラッグして位置を調整、写真をドラッグして構図を調整できます。まずサムネイルをタップすると、写真ごとに違うテンプレートと形を選べます（「全部に適用」で統一）。▶ で切り替えをプレビュー。", "collectOwn": "📷 自分のシーンを集める", "editPhotoAria": "写真 {n} を編集", "pickGroupPhotos": "まずこのグループで使う写真にチェックを入れてください", "processing": "写真を処理中／10秒動画を確認中…", "videoUnreadable": "この動画は読み込めません。スマホの通常のMP4/MOV（10秒以内）を使ってください。", "onlyMedia": "写真と10秒以内の動画だけアップできます！", "readFail": "ファイルを読み込めませんでした。JPG / PNG または10秒以内のMP4を使ってください。", "max10": "1投稿につき写真＋動画は合計10個まで", "introNeed10": "写真または10秒以内の動画を10個そろえて自己紹介を公開すると、フォトダイアリーが解除されます。", "videoTooLong": "動画は1本10秒以内にしてください", "uploadFail": "アップロード失敗："}};
+window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書頁", "hello": "Hello! · 可愛手帳", "cafe": "Café Break · 咖啡剪貼", "sea": "By the Sea · 海岸微風", "city": "City Lines · 黑白建築", "tea": "Tea Time · 和風茶帖", "dusk": "After Dusk · 暮色花園", "sport": "Off We Go · 活力海報", "street": "Old Streets · 台灣花磚", "ballet": "A Soft Pause · 柔光舞步"}, "shapes": {"original": "依模板", "full": "滿版", "half_left": "左側半版", "half_right": "右側半版", "half_top": "上方大圖", "wave": "雙邊波浪", "wave_left": "左圖波浪", "wave_right": "右圖波浪", "heart": "愛心", "arch": "拱形", "circle": "橢圓", "scallop": "花邊", "torn": "撕紙", "blob": "有機形", "diagonal": "斜切", "ticket": "票券", "round": "圓角"}, "fonts": {"serif": "典雅襯線", "rounded": "圓潤手帳", "sans": "簡約", "mono": "打字機", "hand": "手寫感"}, "aligns": {"left": "靠左", "center": "置中", "right": "靠右"}, "directions": {"horizontal": "橫排", "vertical": "直排"}, "transitions": {"fade": "淡入淡出", "slide": "滑動", "zoom": "推近", "wipe": "揭幕", "mixed": "混合"}, "designingPhoto": "正在設計照片 {n}", "applyAll": "將此張設計套用全部", "template": "模板", "currentShape": "目前照片造型", "font": "字型", "size": "文字大小 · 12–120", "color": "文字顏色", "align": "對齊", "direction": "方向", "panel": "文字底色深度", "textWidth": "文字區寬度", "textX": "文字左右位置", "textY": "文字上下位置", "zoom": "目前照片放大", "photoX": "目前照片左右取景", "photoY": "目前照片上下取景", "opacity": "此照片濃度", "transition": "照片轉場", "transitionAnim": "照片轉場 · Transition", "addGroup": "＋ 新增文字組", "groupN": "文字組 {n}", "editGroup": "調整此組字型／位置", "removeGroup": "移除此組", "photoN": "照片 {n}", "groupPh": "三個字，或一段故事都可以", "exitGrouped": "返回共用／逐張文字", "customGroups": "自訂照片分組", "steadyNote": "文字固定呈現，不隨照片轉場移動。Text stays steady while photos change.", "animNote": "共用文字保持固定。選擇「選排版 → 中央固定文字」將照片作為背景。", "thisTemplate": "此張模板", "thisShape": "此張造型", "fontSize": "字級", "centerText": "文字置中", "introNote": "解鎖第一步：完成 10 張明信片並發布自我介紹，開啟照片日記。", "dailyNote": "照片或 10 秒內影片，可混合，合計最多 10 個。", "editorHelp": "拖文字調位置；拖照片調取景。先點縮圖，每張可選不同模板與造型；「套用全部」才會統一。按 ▶ 預覽轉場。", "collectOwn": "📷 收集自己的片段", "editPhotoAria": "編輯照片 {n}", "pickGroupPhotos": "請先勾選這組要使用的照片", "processing": "處理照片／檢查 10 秒影片中…", "videoUnreadable": "這支影片無法讀取，請改用手機一般 MP4/MOV（10秒內）", "onlyMedia": "只收照片和 10 秒內短影片喔！", "readFail": "檔案讀取失敗，請改用 JPG / PNG 或 10 秒內 MP4", "max10": "每篇照片＋影片合計最多 10 個", "introNeed10": "請完成 10 張明信片並發布自我介紹，才能解鎖照片日記。", "videoTooLong": "每支影片必須在 10 秒以內", "uploadFail": "上傳失敗："}, "en": {"templates": {"quiet": "Quiet Days · Classic Book Page", "hello": "Hello! · Cute Planner", "cafe": "Café Break · Café Scrapbook", "sea": "By the Sea · Seaside Breeze", "city": "City Lines · Monochrome Architecture", "tea": "Tea Time · Japanese Tea Note", "dusk": "After Dusk · Twilight Garden", "sport": "Off We Go · Energetic Poster", "street": "Old Streets · Taiwanese Tiles", "ballet": "A Soft Pause · Soft-Light Dance"}, "shapes": {"original": "Template default", "full": "Full bleed", "half_left": "Left half", "half_right": "Right half", "half_top": "Large top photo", "wave": "Double wave", "wave_left": "Wave (photo left)", "wave_right": "Wave (photo right)", "heart": "Heart", "arch": "Arch", "circle": "Oval", "scallop": "Scalloped", "torn": "Torn paper", "blob": "Organic", "diagonal": "Diagonal cut", "ticket": "Ticket", "round": "Rounded"}, "fonts": {"serif": "Classic serif", "rounded": "Rounded planner", "sans": "Simple", "mono": "Typewriter", "hand": "Handwritten"}, "aligns": {"left": "Left", "center": "Center", "right": "Right"}, "directions": {"horizontal": "Horizontal", "vertical": "Vertical"}, "transitions": {"fade": "Fade", "slide": "Slide", "zoom": "Zoom in", "wipe": "Reveal", "mixed": "Mixed"}, "designingPhoto": "Designing photo {n}", "applyAll": "Apply this design to all", "template": "Template", "currentShape": "Shape of this photo", "font": "Font", "size": "Text size · 12–120", "color": "Text color", "align": "Alignment", "direction": "Direction", "panel": "Text background strength", "textWidth": "Text box width", "textX": "Text position (left–right)", "textY": "Text position (up–down)", "zoom": "Zoom this photo", "photoX": "Photo framing (left–right)", "photoY": "Photo framing (up–down)", "opacity": "Photo opacity", "transition": "Photo transition", "transitionAnim": "Photo transition", "addGroup": "＋ Add text group", "groupN": "Text group {n}", "editGroup": "Edit this group’s font / position", "removeGroup": "Remove this group", "photoN": "Photo {n}", "groupPh": "A few words or a whole story — both are fine", "exitGrouped": "Back to shared / per-photo text", "customGroups": "Custom photo groups", "steadyNote": "Text stays steady while photos change.", "animNote": "Shared text stays in place. Choose “Layout → centered fixed text” to use the photo as a background.", "thisTemplate": "Template (this photo)", "thisShape": "Shape (this photo)", "fontSize": "Size", "centerText": "Center text", "introNote": "First step to unlock: make 10 postcards and publish your self-introduction to open Photo Diary.", "dailyNote": "Photos or videos up to 10 sec — mix freely, up to 10 in total.", "editorHelp": "Drag the text to move it; drag the photo to adjust the framing. Tap a thumbnail first — each photo can have its own template and shape; only “Apply to all” makes them the same. Press ▶ to preview transitions.", "collectOwn": "📷 Collect your moments", "editPhotoAria": "Edit photo {n}", "pickGroupPhotos": "Please tick the photos for this group first", "processing": "Processing photos / checking 10-sec videos…", "videoUnreadable": "This video can’t be read. Please use a regular phone MP4/MOV (10 sec or shorter).", "onlyMedia": "Only photos and videos of 10 seconds or less!", "readFail": "Couldn’t read the file. Please use JPG / PNG or an MP4 of 10 sec or less.", "max10": "Up to 10 photos + videos per post", "introNeed10": "Make 10 postcards and publish your introduction to unlock Photo Diary.", "videoTooLong": "Each video must be 10 seconds or shorter", "uploadFail": "Upload failed: "}, "ja": {"templates": {"quiet": "Quiet Days · 上品なブックページ", "hello": "Hello! · かわいい手帳", "cafe": "Café Break · カフェのスクラップ", "sea": "By the Sea · 海辺のそよ風", "city": "City Lines · モノクロ建築", "tea": "Tea Time · 和風の茶帖", "dusk": "After Dusk · 夕暮れの庭", "sport": "Off We Go · 元気なポスター", "street": "Old Streets · 台湾の花タイル", "ballet": "A Soft Pause · やわらかな光のステップ"}, "shapes": {"original": "テンプレート通り", "full": "全面", "half_left": "左半分", "half_right": "右半分", "half_top": "上に大きく", "wave": "両側ウェーブ", "wave_left": "左ウェーブ", "wave_right": "右ウェーブ", "heart": "ハート", "arch": "アーチ", "circle": "だ円", "scallop": "スカラップ", "torn": "ちぎり紙", "blob": "オーガニック", "diagonal": "ななめカット", "ticket": "チケット", "round": "角丸"}, "fonts": {"serif": "エレガント", "rounded": "まるもじ手帳", "sans": "シンプル", "mono": "タイプライター", "hand": "手書き風"}, "aligns": {"left": "左寄せ", "center": "中央", "right": "右寄せ"}, "directions": {"horizontal": "横書き", "vertical": "縦書き"}, "transitions": {"fade": "フェード", "slide": "スライド", "zoom": "ズーム", "wipe": "ワイプ", "mixed": "ミックス"}, "designingPhoto": "写真 {n} をデザイン中", "applyAll": "このデザインを全部に適用", "template": "テンプレート", "currentShape": "この写真の形", "font": "フォント", "size": "文字サイズ · 12–120", "color": "文字の色", "align": "そろえ", "direction": "向き", "panel": "文字の背景の濃さ", "textWidth": "文字エリアの幅", "textX": "文字の左右位置", "textY": "文字の上下位置", "zoom": "この写真を拡大", "photoX": "写真の左右の位置", "photoY": "写真の上下の位置", "opacity": "写真の濃さ", "transition": "写真の切り替え", "transitionAnim": "写真の切り替え", "addGroup": "＋ 文字グループを追加", "groupN": "文字グループ {n}", "editGroup": "このグループのフォント／位置を調整", "removeGroup": "このグループを削除", "photoN": "写真 {n}", "groupPh": "ひとことでも、長いストーリーでもOK", "exitGrouped": "共通／1枚ずつの文字に戻る", "customGroups": "写真をグループ分け", "steadyNote": "写真が切り替わっても、文字は動かずに表示されます。", "animNote": "共通の文字は固定されます。「デザイン → 中央固定テキスト」を選ぶと、写真を背景にできます。", "thisTemplate": "この写真のテンプレート", "thisShape": "この写真の形", "fontSize": "サイズ", "centerText": "文字を中央に", "introNote": "解除の第一歩：ポストカードを10枚作って自己紹介を公開すると、フォトダイアリーが使えるようになります。", "dailyNote": "写真と10秒以内の動画を自由に組み合わせて、合計10個まで。", "editorHelp": "文字をドラッグして位置を調整、写真をドラッグして構図を調整できます。まずサムネイルをタップすると、写真ごとに違うテンプレートと形を選べます（「全部に適用」で統一）。▶ で切り替えをプレビュー。", "collectOwn": "📷 自分のシーンを集める", "editPhotoAria": "写真 {n} を編集", "pickGroupPhotos": "まずこのグループで使う写真にチェックを入れてください", "processing": "写真を処理中／10秒動画を確認中…", "videoUnreadable": "この動画は読み込めません。スマホの通常のMP4/MOV（10秒以内）を使ってください。", "onlyMedia": "写真と10秒以内の動画だけアップできます！", "readFail": "ファイルを読み込めませんでした。JPG / PNG または10秒以内のMP4を使ってください。", "max10": "1投稿につき写真＋動画は合計10個まで", "introNeed10": "ポストカードを10枚作って自己紹介を公開すると、フォトダイアリーが解除されます。", "videoTooLong": "動画は1本10秒以内にしてください", "uploadFail": "アップロード失敗："}};
 </script>
 
 <style>
@@ -6204,9 +6222,36 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 20:40'
+  BUILD_TIME: '2026/12/12 21:11'
 };
 
+</script>
+<script>
+// 打開或重新整理網頁時，先問 GitHub 最新版的更新時間；手機上還留著舊版，就自動換成最新版
+// （手機、平板、電腦；老師、測試區、學生都一樣。只在打開／重新整理時檢查，不會打斷正在編輯的人）
+(function () {
+  var cur = (window.APP_CONFIG || {}).BUILD_TIME || '';
+  if (!cur || !window.fetch || location.protocol === 'file:') return;
+  try {
+    if (/[?&]v=/.test(location.search)) {
+      var u = new URL(location.href); u.searchParams.delete('v');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }
+  } catch (e) {}
+  fetch(location.pathname + '?_vc=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (h) {
+      var m = h.match(/BUILD_TIME:\s*'([^']+)'/);
+      if (!m || m[1] === cur) return;
+      var k = 'onlinepal_vreload', last = null;
+      try { last = JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) {}
+      if (last && last.v === m[1] && Date.now() - last.t < 60000) return; // 剛換過還是舊的（GitHub 還在更新）→ 不要一直重整
+      try { sessionStorage.setItem(k, JSON.stringify({ v: m[1], t: Date.now() })); } catch (e) {}
+      var q = location.search ? location.search + '&' : '?';
+      location.replace(location.pathname + q + 'v=' + encodeURIComponent(m[1]) + location.hash);
+    })
+    .catch(function () {});
+})();
 </script>
   <script>
 /**
@@ -6259,7 +6304,7 @@ window.I18N = {
     diaryWelcomeTitle: '歡迎來到「照片日記 · Photo Diary」',
     diaryWelcomeBody: '你可以在任何時候——一天數次、一天一次，或是幾天一次——上傳任何你想要記錄下來的 moments，累積起來就會像 35mm 膠卷一樣播放。',
     diaryMissionBadge: 'MISSION 01 · 你的第一個任務',
-    diaryMissionBody: '請先用 10 張照片介紹自己，每一張照片說明一句話，不用很長，但都得跟自己有關。',
+    diaryMissionBody: '請先用 10 張明信片介紹自己，每一張明信片寫一句話，不用很長，但都得跟自己有關。',
     diaryMissionHook: '你夠了解自己嗎？',
     textAnimLabel: '文字動態特效（4 種）',
     textAnims: {
@@ -6269,8 +6314,8 @@ window.I18N = {
       static: '靜態純淨'
     },
     introPhotoCapPh: '寫一句關於這張照片與自己的話（簡短即可）',
-    introPhotoProgress: '自己的拼圖：已收集 {n} / 10 個片段',
-    introReflection: '你有多了解自己？從喜歡的事物、日常習慣，到讓你心動的小小瞬間，挑選十個照片或 10 秒內的影片片段，拼出屬於你的樣子。\n\n不必刻意精彩，平凡的日常也藏著獨一無二的你。讓新朋友認識你，也在挑選之間，重新認識自己。\n\n集齊十個片段並發布自我介紹，就能解鎖照片日記，開始分享往後的生活。',
+    introPhotoProgress: '自己的拼圖：已完成 {n} / 10 張明信片',
+    introReflection: '你有多了解自己？從喜歡的事物、日常習慣，到讓你心動的小小瞬間，做十張明信片，拼出屬於你的樣子。\n\n不必刻意精彩，平凡的日常也藏著獨一無二的你。讓新朋友認識你，也在挑選之間，重新認識自己。\n\n完成十張明信片並發布自我介紹，就能解鎖照片日記，開始分享往後的生活。',
     writeDiaryToday: '＋ 寫今天的日記',
     diaryEntriesCount: '{n} 篇日記 · {p} 張照片',
     diaryEmptyMine: '先完成這個任務，才能解鎖照片日記。',
@@ -6303,8 +6348,8 @@ window.I18N = {
     sideTW: '台灣中山高中輪值',
 
     // 認識彼此
-    introTitle: '👋 認識彼此 · 10 張照片自介牆',
-    introSub: '點任何同學的名字，就能看他的 10 張照片自介小電影，並留言打招呼！',
+    introTitle: '👋 認識彼此 · 10 張明信片自介牆',
+    introSub: '點任何同學的名字，就能看他的 10 張明信片自介小電影，並留言打招呼！',
     makeMyIntro: '🎬 製作／編輯我的自介小電影',
     passportTitle: '🛂 我的認識護照',
     passportDescTW: '看完 5 位日本同學的自介並蓋章打招呼，解鎖破冰徽章！',
@@ -6354,7 +6399,7 @@ window.I18N = {
     noPostsYet: '這裡還沒有貼文，快來當第一個分享的人吧！',
 
     // 創作器 Studio
-    studioIntroTitle: '🎬 十個片段，拼成我的樣子',
+    studioIntroTitle: '🎬 十張明信片，拼成我的樣子',
     studioRelayTitle: '📮 寫下本輪友伴信札',
     studioDailyTitle: '📸 隨手拍分享',
     step1Photos: '上傳照片／10 秒短片 ＋ 寫下英文內容（每一張限 100 英文字）',
@@ -6391,10 +6436,20 @@ window.I18N = {
     filmDirVertical: '🎞️ 直式膠卷',
     filmDirHorizontal: '🎞️ 橫式膠卷',
     diaryFilmTitle: '個人紀錄膠卷',
+    diaryAfterIntro: '✨ 自我介紹完成！接下來，用照片記錄自己的日常生活吧！今天吃了什麼、上學或放學路上看見了什麼、讓你笑出來的小事，或是某個想要留下來的瞬間，都可以成為你的日記內容。不需要每天都有特別的事情發生，也不必刻意尋找有趣的題材。平凡的日常，也值得被記錄。',
     railReactTip: '點讚與情緒貼紙',
     railCommentTip: '點進去查看／寫留言',
     railTalkTip: '想要在線上見面聊這個主題',
     railSpotlightTip: '推上封面精選時刻',
+    railDownloadTip: '下載這張作品',
+    dlPreparing: '正在準備下載…',
+    dlPreparingN: '正在準備第 {i} / {n} 張…',
+    dlRecording: '正在製作影片 {i} / {n}…（請不要關掉畫面）',
+    dlSave: '⬇️ 儲存',
+    dlClose: '關閉',
+    dlTip: '手機：按「儲存」後選「儲存影像」或「儲存影片」，就會存進相簿。',
+    dlFail: '下載失敗，請再試一次。',
+    dlNoRec: '這個瀏覽器不能製作影片，請改用 Chrome 或 Safari。',
     commentsModalTitle: '💬 留言與互動',
     noCommentsYet: '目前還沒有留言，快來搶頭香跟對方打招呼吧！',
     reactionsSummary: '大家按的表情貼',
@@ -6509,7 +6564,7 @@ window.I18N = {
     adminRosterTitle: '👥 學生名單、頭像與 PIN 碼管理',
     adminSaveRoster: '💾 儲存名單與設定',
     colStudent: '學生',
-    colIntro: '10張自介',
+    colIntro: '10張明信片自介',
     colPassport: '互看護照',
     colRelay: '友伴信札',
     colDaily: '隨手拍',
@@ -6620,16 +6675,16 @@ window.I18N = {
     spotlightUnlocked: '★ 已解鎖「精選時刻」推薦權！',
     spotlightLockedHint: '完成任一進階任務（5篇日記／3輪友伴信札／10次互動）就能解鎖「推上精選時刻」資格！目前：日記 {d}/5、信札 {r}/3、互動 {i}/10',
     badgeDefs: {
-      self: { code: '01', name: '懂自己的人', desc: '完成 10 張自我介紹' },
+      self: { code: '01', name: '懂自己的人', desc: '完成 10 張明信片自我介紹' },
       passport: { code: '02', name: '破冰旅人', desc: '認識護照全集滿' },
       diary5: { code: '03', name: '拾光收藏家', desc: '累積 5 篇日常日記' },
       relay3: { code: '04', name: '跨海筆友', desc: '完成 3 輪友伴信札' },
       social10: { code: '05', name: '溫暖互動王', desc: '留言或貼紙互動達 10 次' },
       featured: { code: '06', name: '精選時刻之星', desc: '作品登上封面精選時刻' }
     },
-    diaryLockedBtn: '🔒 寫今天的日記（先完成 10 張自介）',
-    diaryLockedToast: '請先完成「MISSION 01 · 十個片段認識自己」（目前 {n}/10 個），就能解鎖日常日記功能！',
-    diaryLockedNote: '🔒 尚未解鎖日常日記：先完成上方「10 張明信片自我介紹」（目前 {n}/10 個），即可自由上傳每日 moments！',
+    diaryLockedBtn: '🔒 寫今天的日記（先完成 10 張明信片自介）',
+    diaryLockedToast: '請先完成「MISSION 01 · 十張明信片認識自己」（目前 {n}/10 張），就能解鎖日常日記功能！',
+    diaryLockedNote: '🔒 尚未解鎖日常日記：先完成上方「10 張明信片自我介紹」（目前 {n}/10 張），即可自由上傳每日 moments！',
     badgesCompactView: '查看可集哪些章 ↗',
     passportCompactView: '查看集章名單 ▾',
     diaryEmptyUnified: '做 {target} 張最能代表你的明信片，每張可以放 1–6 張照片，也可以用一段 10 秒內的影片代替一張。可以是喜歡的食物、常去的地方、寵物、興趣，或任何讓你想到「這就是我」的瞬間。每張明信片配一句英文描述或介紹。完成後就能解鎖照片日記，開始記錄你的每一天！不用一次完成，可以先存起來，下次再繼續。（目前 {n}/{target} 張）',
@@ -6658,8 +6713,8 @@ window.I18N = {
     briefingSub: '以下是你目前還沒看、還沒留言的作品與待辦任務（關掉後，隨時按右上角的小按鈕就能再打開）',
     briefingTeacherSub: '老師快速總覽：學生自介進度、最新未看與未留言的作品。',
     briefingMyTasks: '📌 我的待辦任務',
-    briefingTaskIntroTodo: 'MISSION 01 · 十個片段認識自己（目前 {n}/10 個，完成即解鎖日常日記）',
-    briefingTaskIntroDone: '✅ MISSION 01 · 十個片段認識自己已完成，日常日記已解鎖！',
+    briefingTaskIntroTodo: 'MISSION 01 · 十張明信片認識自己（目前 {n}/10 張，完成即解鎖日常日記）',
+    briefingTaskIntroDone: '✅ MISSION 01 · 十張明信片認識自己已完成，日常日記已解鎖！',
     briefingTaskRelayTodo: '🎯 本輪友伴信札（Round {r}）輪到你寄信囉！',
     briefingUnviewedTitle: '👀 還沒看的作品（{n}）',
     briefingUncommentedTitle: '💬 還沒留言的作品（{n}）',
@@ -6735,7 +6790,7 @@ window.I18N = {
     rosterGroupTag: '{g}組',
     teamTagTWGroup: '台灣 · {g}組',
     teamTagJP: '日本 · 岩ヶ崎',
-    relayNotStartedHint: '第 1 輪友伴信札尚未開啟——等老師按下「開啟下一輪」完成隨機配對後，輪到的同學就會在這裡看到自己的信札任務卡！現在先到「照片日記」完成你的 10 張照片自我介紹吧。',
+    relayNotStartedHint: '第 1 輪友伴信札尚未開啟——等老師按下「開啟下一輪」完成隨機配對後，輪到的同學就會在這裡看到自己的信札任務卡！現在先到「照片日記」完成你的 10 張明信片自我介紹吧。',
     relayEmptyWaiting: '12/14 起跑後，等老師開啟第 1 輪友伴信札，大家的跨海近況與提問就會陸續出現在這裡！',
     relayCardSlot1Top: 'MON · TW',
     relayCardSlot1Sub: '台灣 A / B 組輪流（12/14 A 組起跑）',
@@ -6911,7 +6966,7 @@ window.I18N = {
     diaryWelcomeTitle: 'Welcome to Photo Diary',
     diaryWelcomeBody: 'Anytime you feel like it — several times a day, once a day, or every few days — upload any moments you want to keep. Together they play like your own 35mm film strip.',
     diaryMissionBadge: 'MISSION 01 · YOUR FIRST TASK',
-    diaryMissionBody: 'Introduce yourself using 10 photos, with one short sentence for each photo — nothing long, just something true about yourself.',
+    diaryMissionBody: 'Introduce yourself with 10 postcards, with one short sentence on each postcard — nothing long, just something true about yourself.',
     diaryMissionHook: 'How well do you really know yourself?',
     textAnimLabel: 'Text Motion Effect (4 styles)',
     textAnims: {
@@ -6921,8 +6976,8 @@ window.I18N = {
       static: 'Clean Static'
     },
     introPhotoCapPh: 'One short sentence about yourself for this photo',
-    introPhotoProgress: 'Pieces of me: {n} / 10 moments collected',
-    introReflection: 'How well do you know yourself? Choose ten photos or video clips of up to five seconds—from your favourite things and daily habits to little moments that move you—to create a portrait of yourself.\n\nThere is no need to be extraordinary. Your everyday life holds what makes you unique. Let new friends get to know you, and discover yourself along the way.\n\nComplete all ten moments and publish your introduction to unlock Photo Diary and start sharing your everyday life.',
+    introPhotoProgress: 'Pieces of me: {n} / 10 postcards done',
+    introReflection: 'How well do you know yourself? Make ten postcards—from your favourite things and daily habits to little moments that move you—to create a portrait of yourself.\n\nThere is no need to be extraordinary. Your everyday life holds what makes you unique. Let new friends get to know you, and discover yourself along the way.\n\nComplete all ten postcards and publish your introduction to unlock Photo Diary and start sharing your everyday life.',
     writeDiaryToday: '+ Add Today’s Diary',
     diaryEntriesCount: '{n} entries · {p} photos',
     diaryEmptyMine: 'Finish this mission first to unlock your Photo Diary.',
@@ -6954,8 +7009,8 @@ window.I18N = {
     sideJP: '🇯🇵 Iwagasaki High Turn',
     sideTW: '🇹🇼 Zhongshan High Turn',
 
-    introTitle: '👋 Meet Us · 10-Photo Intro Wall',
-    introSub: 'Tap any classmate to watch their 10-photo intro movie and say hi!',
+    introTitle: '👋 Meet Us · 10-Postcard Intro Wall',
+    introSub: 'Tap any classmate to watch their 10-postcard intro movie and say hi!',
     makeMyIntro: '🎬 Create / Edit My Intro Movie',
     passportTitle: '🛂 My Friend Passport',
     passportDescTW: 'Watch all 5 Japanese classmates’ intros & leave a hello to earn your badge!',
@@ -7002,7 +7057,7 @@ window.I18N = {
     filterMovie: '🎬 Photo-Movies',
     noPostsYet: 'No posts yet — be the first to share!',
 
-    studioIntroTitle: '🎬 Ten moments, a portrait of me',
+    studioIntroTitle: '🎬 Ten postcards, a portrait of me',
     studioRelayTitle: '📮 Write My Dear Pal Card',
     studioDailyTitle: '📸 Share a Daily Snap',
     step1Photos: 'Upload Photos / ≤10s Videos & Write in English (max 100 words each)',
@@ -7039,10 +7094,20 @@ window.I18N = {
     filmDirVertical: '🎞️ Vertical Film',
     filmDirHorizontal: '🎞️ Horizontal Film',
     diaryFilmTitle: 'Personal Memory Film Roll',
+    diaryAfterIntro: '✨ Self-intro done! Now, record your everyday life with photos. What you ate today, what you saw on your way to or from school, a little thing that made you smile, or a moment you want to keep — any of these can be your diary. You don’t need something special to happen every day, and you don’t have to hunt for interesting topics. Ordinary days are worth remembering too.',
     railReactTip: 'Like & Mood Stickers',
     railCommentTip: 'Tap to read & write comments',
     railTalkTip: 'Want to talk about this online!',
     railSpotlightTip: 'Feature on Cover Spotlight',
+    railDownloadTip: 'Download this post',
+    dlPreparing: 'Getting your download ready…',
+    dlPreparingN: 'Preparing {i} / {n}…',
+    dlRecording: 'Making the video {i} / {n}… (please keep this screen open)',
+    dlSave: '⬇️ Save',
+    dlClose: 'Close',
+    dlTip: 'On a phone: tap “Save”, then choose “Save Image” or “Save Video” to keep it in your photos.',
+    dlFail: 'Download failed. Please try again.',
+    dlNoRec: 'This browser can’t make videos. Please use Chrome or Safari.',
     commentsModalTitle: '💬 Comments & Reactions',
     noCommentsYet: 'No comments yet — be the first to say hi!',
     reactionsSummary: 'Reactions from friends',
@@ -7154,7 +7219,7 @@ window.I18N = {
     adminRosterTitle: '👥 Roster, Avatars & PIN Manager',
     adminSaveRoster: '💾 Save Roster & Settings',
     colStudent: 'Student',
-    colIntro: '10-Photo Intro',
+    colIntro: '10-Postcard Intro',
     colPassport: 'Passport',
     colRelay: 'Dear Pal',
     colDaily: 'Daily Snap',
@@ -7262,7 +7327,7 @@ window.I18N = {
     spotlightUnlocked: '★ Cover Spotlight Unlocked!',
     spotlightLockedHint: 'Complete any advanced goal (5 diaries / 3 Dear Pal cards / 10 interactions) to unlock Cover Spotlight! Now: Diaries {d}/5, Dear Pal {r}/3, Interactions {i}/10',
     badgeDefs: {
-      self: { code: '01', name: 'Self Portrait', desc: 'Completed 10-photo intro' },
+      self: { code: '01', name: 'Self Portrait', desc: 'Completed 10-postcard intro' },
       passport: { code: '02', name: 'Icebreaker', desc: 'Full Friend Passport' },
       diary5: { code: '03', name: 'Film Collector', desc: '5 daily diary entries' },
       relay3: { code: '04', name: 'Pen Pal', desc: '3 Dear Pal rounds' },
@@ -7300,8 +7365,8 @@ window.I18N = {
     briefingSub: 'Here is what you haven’t viewed or commented on yet (tap the small button at the top right to open it again anytime).',
     briefingTeacherSub: 'Teacher quick check: student self-intro progress plus posts you haven’t viewed or commented on yet.',
     briefingMyTasks: '📌 My Tasks',
-    briefingTaskIntroTodo: 'MISSION 01 · 10-Photo Self-Intro ({n}/10 uploaded — finish to unlock Photo Diary)',
-    briefingTaskIntroDone: '✅ MISSION 01 · 10-Photo Self-Intro complete! Photo Diary unlocked.',
+    briefingTaskIntroTodo: 'MISSION 01 · 10-Postcard Self-Intro ({n}/10 done — finish to unlock Photo Diary)',
+    briefingTaskIntroDone: '✅ MISSION 01 · 10-Postcard Self-Intro complete! Photo Diary unlocked.',
     briefingTaskRelayTodo: '🎯 It’s your turn in Dear Pal (Round {r})!',
     briefingUnviewedTitle: '👀 Not Yet Viewed ({n})',
     briefingUncommentedTitle: '💬 Not Yet Commented ({n})',
@@ -7377,7 +7442,7 @@ window.I18N = {
     rosterGroupTag: 'Group {g}',
     teamTagTWGroup: 'Taiwan · Group {g}',
     teamTagJP: 'Japan · Iwagasaki',
-    relayNotStartedHint: 'Round 1 has not started yet. Once a teacher starts Round 1 and matches partners, your mission card will appear right here! Meanwhile, head to Photo Diary to finish your 10-photo self-intro.',
+    relayNotStartedHint: 'Round 1 has not started yet. Once a teacher starts Round 1 and matches partners, your mission card will appear right here! Meanwhile, head to Photo Diary to finish your 10-postcard self-intro.',
     relayEmptyWaiting: 'Kicks off Dec 14! Once Round 1 opens, Dear Pal cards from Japan and Taiwan will appear here.',
     relayCardSlot1Top: 'MON · TW',
     relayCardSlot1Sub: 'Taiwan A / B take turns (A starts Dec 14)',
@@ -7552,7 +7617,7 @@ window.I18N = {
     diaryWelcomeTitle: '「フォト日記 · Photo Diary」へようこそ',
     diaryWelcomeBody: '1日に何回でも、1日1回でも、数日に1回でも——残したい moments をいつでも自由にアップできます。たまった写真は 35mm フィルムのように再生されます。',
     diaryMissionBadge: 'MISSION 01 · さいしょのミッション',
-    diaryMissionBody: 'まずは10枚の写真で自己紹介しよう。1枚ごとに短いひとことを添えてね。長くなくてOK、すべて「自分に関すること」で。',
+    diaryMissionBody: 'まずはポストカード10枚で自己紹介しよう。1枚ごとに短いひとことを添えてね。長くなくてOK、すべて「自分に関すること」で。',
     diaryMissionHook: 'あなたは、自分のことをどれくらい知っていますか？',
     textAnimLabel: 'テキストの動き（4種類）',
     textAnims: {
@@ -7562,8 +7627,8 @@ window.I18N = {
       static: 'シンプル静止'
     },
     introPhotoCapPh: 'この写真と自分についての短いひとこと',
-    introPhotoProgress: 'わたしのかけら：{n} / 10 個',
-    introReflection: '自分のことを、どれくらい知っていますか。好きなもの、毎日の習慣、心が動く小さな瞬間から、写真や10秒以内の動画を十個選び、あなたらしい姿を描いてみましょう。\n\n特別な場面でなくても大丈夫。何気ない日常にも、あなたらしさが隠れています。新しい友だちに自分を伝えながら、自分自身にも出会い直してみませんか。\n\n十個の場面をそろえて自己紹介を公開すると、写真日記が使えるようになります。',
+    introPhotoProgress: 'わたしのかけら：{n} / 10 枚',
+    introReflection: '自分のことを、どれくらい知っていますか。好きなもの、毎日の習慣、心が動く小さな瞬間から、ポストカードを十枚作って、あなたらしい姿を描いてみましょう。\n\n特別な場面でなくても大丈夫。何気ない日常にも、あなたらしさが隠れています。新しい友だちに自分を伝えながら、自分自身にも出会い直してみませんか。\n\nポストカード十枚をそろえて自己紹介を公開すると、写真日記が使えるようになります。',
     writeDiaryToday: '＋ 今日の日記を書く',
     diaryEntriesCount: '日記 {n}件 · 写真 {p}枚',
     diaryEmptyMine: 'このミッションをクリアすると、写真日記が解放されます。',
@@ -7595,8 +7660,8 @@ window.I18N = {
     sideJP: '岩ヶ崎高校の番',
     sideTW: '中山高校の番',
 
-    introTitle: '👋 自己紹介ウォール（写真10枚ムービー）',
-    introSub: '名前をタップすると、写真・動画10個の自己紹介ムービーが見られます！あいさつを送ろう！',
+    introTitle: '👋 自己紹介ウォール（ポストカード10枚ムービー）',
+    introSub: '名前をタップすると、ポストカード10枚の自己紹介ムービーが見られます！あいさつを送ろう！',
     makeMyIntro: '🎬 自分の自己紹介を作る・編集',
     passportTitle: '🛂 ともだちパスポート',
     passportDescTW: '日本の5人の自己紹介を見てあいさつするとバッジがもらえるよ！',
@@ -7643,7 +7708,7 @@ window.I18N = {
     filterMovie: '🎬 写真ムービー',
     noPostsYet: 'まだ投稿がありません。さいしょの1枚をシェアしてみよう！',
 
-    studioIntroTitle: '🎬 十の場面で、わたしを描く',
+    studioIntroTitle: '🎬 ポストカード十枚で、わたしを描く',
     studioRelayTitle: '📮 ともだち便りを書く',
     studioDailyTitle: '📸 まいにち写真をシェア',
     step1Photos: '写真・10秒以内の動画 ＆ 英語メッセージ（1つにつき100語以内）',
@@ -7680,10 +7745,20 @@ window.I18N = {
     filmDirVertical: '🎞️ 縦フィルム',
     filmDirHorizontal: '🎞️ 横フィルム',
     diaryFilmTitle: '個人メモリーフィルム',
+    diaryAfterIntro: '✨ 自己紹介完成！これからは、写真で自分の毎日を記録しよう。今日食べたもの、登下校の道で見たもの、思わず笑った小さなこと、残しておきたい一瞬——どれも日記になります。毎日特別なことがなくても大丈夫。おもしろい話題をわざわざ探さなくてもいいよ。何気ない毎日も、記録する価値があります。',
     railReactTip: 'いいね＆リアクション',
     railCommentTip: 'タップしてコメントを見る・書く',
     railTalkTip: 'オンライン交流会で話したいテーマ',
     railSpotlightTip: '表紙ピックアップ特集へ',
+    railDownloadTip: 'この作品を保存',
+    dlPreparing: 'ダウンロードを準備中…',
+    dlPreparingN: '{i} / {n} 枚目を準備中…',
+    dlRecording: '動画を作成中 {i} / {n}…（画面を閉じないでね）',
+    dlSave: '⬇️ 保存',
+    dlClose: '閉じる',
+    dlTip: 'スマホ：「保存」を押して「画像を保存」か「ビデオを保存」を選ぶと、写真アプリに入ります。',
+    dlFail: 'ダウンロードできませんでした。もう一度試してください。',
+    dlNoRec: 'このブラウザでは動画を作れません。Chrome か Safari を使ってください。',
     commentsModalTitle: '💬 コメント＆リアクション',
     noCommentsYet: 'まだコメントがありません。最初のひとことを送ってみよう！',
     reactionsSummary: 'みんなのリアクション',
@@ -7795,7 +7870,7 @@ window.I18N = {
     adminRosterTitle: '👥 メンバー名・アイコン・PIN管理',
     adminSaveRoster: '💾 名簿と設定を保存',
     colStudent: '生徒',
-    colIntro: '写真自己紹介',
+    colIntro: 'ポストカード自己紹介',
     colPassport: 'パスポート',
     colRelay: 'ともだち便り',
     colDaily: 'まいにち写真',
@@ -7903,7 +7978,7 @@ window.I18N = {
     spotlightUnlocked: '★「特集」への掲載資格をゲット！',
     spotlightLockedHint: '日記5件・ともだち便り3回・交流10回のいずれかを達成すると「表紙の特集」へ投稿を載せられます！（現在：日記{d}/5・便り{r}/3・交流{i}/10）',
     badgeDefs: {
-      self: { code: '01', name: '自分を知る人', desc: '写真・動画10個の自己紹介を完了' },
+      self: { code: '01', name: '自分を知る人', desc: 'ポストカード10枚の自己紹介を完了' },
       passport: { code: '02', name: 'パスポート制覇', desc: '全員の自己紹介にあいさつ' },
       diary5: { code: '03', name: 'フィルム収集家', desc: '日常日記を5件投稿' },
       relay3: { code: '04', name: 'ペンパル名人', desc: 'ともだち便りを3回完了' },
@@ -7941,8 +8016,8 @@ window.I18N = {
     briefingSub: 'まだ見ていない投稿・まだコメントしていない投稿の確認リストです（閉じても、右上の小さなボタンからいつでも開けます）',
     briefingTeacherSub: '先生用クイック確認：自己紹介の進捗と、未確認・未コメントの生徒投稿。',
     briefingMyTasks: '📌 自分のミッション',
-    briefingTaskIntroTodo: 'MISSION 01 · 写真・動画10個の自己紹介（現在 {n}/10枚・完了で日記機能が解放）',
-    briefingTaskIntroDone: '✅ MISSION 01 · 写真・動画10個の自己紹介クリア！日常日記が解放されました！',
+    briefingTaskIntroTodo: 'MISSION 01 · ポストカード10枚の自己紹介（現在 {n}/10枚・完了で日記機能が解放）',
+    briefingTaskIntroDone: '✅ MISSION 01 · ポストカード10枚の自己紹介クリア！日常日記が解放されました！',
     briefingTaskRelayTodo: '🎯 今回のともだち便り（第 {r} 回）はあなたの番です！',
     briefingUnviewedTitle: '👀 まだ見ていない投稿（{n}）',
     briefingUncommentedTitle: '💬 まだコメントしていない投稿（{n}）',
@@ -8018,7 +8093,7 @@ window.I18N = {
     rosterGroupTag: '{g}組',
     teamTagTWGroup: '台湾 · {g}組',
     teamTagJP: '日本 · 岩ヶ崎',
-    relayNotStartedHint: '第1回ともだち便りはまだ開始前です。先生が「次の回を開始」を押してペアが決まると、ここにカードが表示されます！それまでは「フォト日記」で写真・動画10個の自己紹介を完成させよう。',
+    relayNotStartedHint: '第1回ともだち便りはまだ開始前です。先生が「次の回を開始」を押してペアが決まると、ここにカードが表示されます！それまでは「フォト日記」でポストカード10枚の自己紹介を完成させよう。',
     relayEmptyWaiting: '12/14 スタート！先生が第1回を開始すると、みんなのともだち便りがここに並びます。',
     relayCardSlot1Top: 'MON · TW',
     relayCardSlot1Sub: '台湾 A / B 組交代（12/14 A組スタート）',
@@ -9895,6 +9970,10 @@ window.createDemoState = function () {
                 data-stamp="meetup"
                 title="${esc(t('railSpotlightTip'))}">
           <span class="r-ico">★</span>
+        </button>
+
+        <button type="button" class="rail-btn rail-mini" data-action="download-post" data-target="${esc(itemId)}" title="${esc(t('railDownloadTip'))}">
+          <span class="r-ico">⬇️</span>
         </button>
 
         ${canEdit ? `
@@ -11964,27 +12043,6 @@ window.createDemoState = function () {
       };
 
       el.innerHTML = `
-        <!-- 頂部滑動切換其他同學（縮圖＋人名，一滑即切換！） -->
-        <div class="member-quick-strip" aria-label="Switch classmate">
-          ${allStudentsList.map((m) => {
-            const mFrames = collectMemberFilmFrames(m.id);
-            const mImg = mFrames[0]?.src || '';
-            const mName = displayName(m);
-            const mInit = mName.slice(0, 2);
-            const isCur = m.id === u.id;
-            const isSt = myStampedSet.has(m.id);
-            return `
-              <button type="button" class="member-avatar-tile ${isCur ? 'active-member' : ''}" data-action="open-member" data-uid="${esc(m.id)}">
-                <span class="member-avatar-ring">
-                  <span class="member-avatar-img">${mImg ? `<img loading="lazy" decoding="async" src="${esc(mImg)}" alt="">` : esc(mInit)}</span>
-                  ${isSt ? `<span class="member-avatar-dot is-stamped">✓</span>` : ''}
-                </span>
-                <span class="member-avatar-name">${esc(mName)}</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-
         <div class="page-top-bar" style="margin-bottom:14px">
           <div>
             <button type="button" class="back-link" data-action="close-member-diary">${esc(t('backToDiaries'))}</button>
@@ -11997,7 +12055,7 @@ window.createDemoState = function () {
           <div class="diary-hero-actions">
             ${allFrames.length ? `<button type="button" class="btn btn-dark btn-sm" data-action="open-film-reel" data-uid="${esc(u.id)}">${esc(t('playFilmReel'))}</button>` : ''}
             ${isMe && myIntroDone ? `<button type="button" class="btn btn-accent btn-sm" data-action="open-studio" data-mode="daily">${esc(t('writeDiaryToday'))}</button>` : ''}
-            ${isMe && intro ? `<button type="button" class="btn btn-soft btn-sm" data-action="open-studio" data-mode="intro">${esc(t('makeMyIntro'))}</button>` : ''}
+            ${isMe && intro && !myIntroDone ? `<button type="button" class="btn btn-soft btn-sm" data-action="open-studio" data-mode="intro">${esc(t('makeMyIntro'))}</button>` : ''}
           </div>
         </div>
 
@@ -12027,6 +12085,7 @@ window.createDemoState = function () {
               ` : ''}
             </div>
           </div>
+          ${isMe && myIntroDone ? `<p class="diary-after-intro">${esc(t('diaryAfterIntro'))}</p>` : ''}
 
           ${diaryFilmDir === 'horizontal' ? `
           <div class="diary-film-strip horizontal mini">
@@ -12171,8 +12230,7 @@ window.createDemoState = function () {
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             ${hasCompletedIntro(me)
               ? `<button type="button" class="btn btn-accent btn-sm" data-action="open-studio" data-mode="daily">${esc(t('writeDiaryToday'))}</button>`
-              : ''}
-            <button type="button" class="btn btn-dark btn-sm" data-action="open-studio" data-mode="intro">${esc(isClaimed(me) ? t('makeMyIntro') : t('claimNowBtn'))}</button>
+              : `<button type="button" class="btn btn-dark btn-sm" data-action="open-studio" data-mode="intro">${esc(isClaimed(me) ? t('makeMyIntro') : t('claimNowBtn'))}</button>`}
           </div>
         ` : ''}
       </div>
@@ -13513,9 +13571,9 @@ window.createDemoState = function () {
           ${d.nameLocked ? `<div class="input" style="background:var(--surface-alt);font-weight:800">${esc(d.displayName)}</div>` : `<input id="studioDisplayName" class="input" maxlength="32" value="${esc(d.displayName)}" placeholder="${esc(t('claimYourNamePh'))}">`}` : ''}
 
         ${n ? `<div><p class="pms-ph">${esc(T('preview'))}</p><div id="studioPreviewBox" class="pms-preview"></div>
-          <div class="pms-stampc">${esc(T('stampColor'))}
+          ${d.mode === 'relay' ? `<div class="pms-stampc">${esc(T('stampColor'))}
             ${[['', 'auto'], ['red', '#d0102e'], ['blue', '#1d3fbb'], ['black', '#141414'], ['white', '#ffffff'], ['yellow', '#ffd21f']].map(([k, c]) => `<button type="button" class="pms-sw${(d.stampColor || '') === k ? ' on' : ''}" data-stampc="${k}" title="${esc(T('stampC_' + (k || 'auto')))}" style="${k ? `background:${c}` : 'background:linear-gradient(135deg,#d0102e 50%,#1d3fbb 50%);color:#fff'}">${k ? '' : 'A'}</button>`).join('')}
-          </div></div>` : ''}
+          </div>` : ''}</div>` : ''}
 
         <div class="pms-sec">
           <h3>${esc(T('piecesHead'))}</h3>
@@ -14419,6 +14477,198 @@ window.createDemoState = function () {
     $('modalBody').innerHTML = '';
   }
 
+  // ===== 下載作品：一張明信片 → 圖片；只有一段影片 → 原本的影片；好幾張 → 自動播放的影片檔 =====
+  let _h2iP = null, dlBusy = false;
+  function loadHtmlToImage() {
+    if (window.htmlToImage) return Promise.resolve(window.htmlToImage);
+    if (_h2iP) return _h2iP;
+    _h2iP = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';
+      s.onload = () => (window.htmlToImage ? res(window.htmlToImage) : rej(new Error('load')));
+      s.onerror = () => { _h2iP = null; rej(new Error('load')); };
+      document.head.appendChild(s);
+    });
+    return _h2iP;
+  }
+  const dlSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const driveIdOf = (src) => { const m = String(src || '').match(/drive\.google\.com\/(?:thumbnail|uc)\?[^#]*?\bid=([\w-]+)/); return m ? decodeURIComponent(m[1]) : ''; };
+  async function dlDataUrls(ids) {
+    const out = {}, list = [...new Set(ids.filter(Boolean))];
+    if (!list.length || !window.AppUI?.fetchDriveMedia) return out;
+    for (let i = 0; i < list.length; i += 10) Object.assign(out, await window.AppUI.fetchDriveMedia(list.slice(i, i + 10)));
+    return out;
+  }
+  // 雲端照片先換成內嵌圖檔，畫成圖片時才不會被瀏覽器擋下來
+  async function dlInlineMedia(card) {
+    const imgs = [...card.querySelectorAll('img')];
+    const ids = imgs.map((im) => driveIdOf(im.getAttribute('src')));
+    const map = await dlDataUrls(ids);
+    await Promise.all(imgs.map((im, i) => new Promise((res) => {
+      const done = () => res(); const tm = setTimeout(done, 8000);
+      im.loading = 'eager';
+      const d = ids[i] && map[ids[i]];
+      const fin = () => { clearTimeout(tm); done(); };
+      if (d && im.src !== d) { im.onload = fin; im.onerror = fin; im.src = d; }
+      else if (im.complete && im.naturalWidth) fin();
+      else { im.onload = fin; im.onerror = fin; }
+    })));
+    const vids = [...card.querySelectorAll('video')].filter((v) => !/^(data|blob):/.test(v.currentSrc || v.src || ''));
+    const vm = await dlDataUrls(vids.map((v) => v.dataset.driveVideo || driveIdOf(v.getAttribute('src'))));
+    vids.forEach((v) => { const d = vm[v.dataset.driveVideo || driveIdOf(v.getAttribute('src'))]; if (d) v.src = d; });
+    await Promise.all([...card.querySelectorAll('video')].map((v) => v.readyState >= 2 ? 0 : new Promise((res) => { const tm = setTimeout(res, 8000); v.addEventListener('loadeddata', () => { clearTimeout(tm); res(); }, { once: true }); v.load?.(); })));
+  }
+  // 只抓這張明信片用到的字型、用到的字（檔案很小），畫出來的字才會跟網站上一樣
+  async function dlFontCSS(card) {
+    const specs = {};
+    document.querySelectorAll('link[href*="fonts.googleapis.com/css2"]').forEach((l) => {
+      try { new URL(l.href).searchParams.getAll('family').forEach((f) => { specs[f.split(':')[0].replace(/\+/g, ' ')] = f; }); } catch (_) {}
+    });
+    const fams = new Set();
+    card.querySelectorAll('*').forEach((el) => {
+      if (!el.childNodes.length) return;
+      String(getComputedStyle(el).fontFamily || '').split(',').forEach((f) => { const n = f.trim().replace(/^["']|["']$/g, ''); if (specs[n]) fams.add(n); });
+    });
+    const chars = [...new Set((card.textContent || '').replace(/\s+/g, '') + 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.·,')].join('');
+    let css = '';
+    for (const f of fams) {
+      try {
+        let txt = await (await fetch('https://fonts.googleapis.com/css2?family=' + specs[f] + '&text=' + encodeURIComponent(chars) + '&display=swap')).text();
+        const urls = [...new Set([...txt.matchAll(/url\((https:[^)]+)\)/g)].map((m) => m[1]))];
+        for (const u of urls) {
+          const b = await (await fetch(u)).blob();
+          const d = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+          txt = txt.split(u).join(d);
+        }
+        css += txt + '\n';
+      } catch (_) {}
+    }
+    return css;
+  }
+  const dlHideCtl = (n) => !(n.classList && (n.classList.contains('gif-corner-pills') || n.classList.contains('gif-dots')));
+  function dlDrawCover(c, v, r) {
+    const vw = v.videoWidth || r.w, vh = v.videoHeight || r.h, s = Math.max(r.w / vw, r.h / vh);
+    c.save(); c.beginPath(); c.rect(r.x, r.y, r.w, r.h); c.clip();
+    c.drawImage(v, r.x + (r.w - vw * s) / 2, r.y + (r.h - vh * s) / 2, vw * s, vh * s); c.restore();
+  }
+  async function dlRecord(h2i, card, stage, fontEmbedCSS, onStep) {
+    const slides = [...stage.querySelectorAll('.slide-layer')];
+    const cr = card.getBoundingClientRect();
+    const W = Math.round(Math.min(1080, cr.width * 2) / 2) * 2, sc = W / cr.width, H = Math.round(cr.height * sc / 2) * 2;
+    const rel = (r) => ({ x: (r.left - cr.left) * sc, y: (r.top - cr.top) * sc, w: r.width * sc, h: r.height * sc });
+    const types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    const mime = window.MediaRecorder && types.find((x) => { try { return MediaRecorder.isTypeSupported(x); } catch (_) { return false; } });
+    const probe = document.createElement('canvas');
+    if (!mime || !probe.captureStream) throw new Error('norec');
+    stage._setPlaying?.(false);
+    const frames = [];
+    for (let i = 0; i < slides.length; i++) {
+      onStep(i + 1, slides.length, false);
+      stage._showAt?.(i); await dlSleep(950);
+      const vid = slides[i].tagName === 'VIDEO' ? slides[i] : slides[i].querySelector('video');
+      if (vid) {
+        vid.pause();
+        const vr = rel(vid.getBoundingClientRect());
+        const base = await h2i.toCanvas(card, { pixelRatio: sc, filter: (n) => dlHideCtl(n) && n !== vid, fontEmbedCSS });
+        const pg = slides[i].querySelector('.pmg');
+        const over = pg ? await h2i.toCanvas(pg, { pixelRatio: sc, filter: (n) => n.tagName !== 'VIDEO', style: { background: 'transparent' }, fontEmbedCSS }) : null;
+        frames.push({ base, vid, vr, over, or: pg ? rel(pg.getBoundingClientRect()) : null });
+      } else {
+        frames.push({ base: await h2i.toCanvas(card, { pixelRatio: sc, filter: dlHideCtl, fontEmbedCSS }) });
+      }
+    }
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const c = cv.getContext('2d');
+    const rec = new MediaRecorder(cv.captureStream(30), { mimeType: mime, videoBitsPerSecond: 5000000 });
+    const chunks = []; rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    const stopped = new Promise((r) => { rec.onstop = r; });
+    const per = Number(stage.dataset.speed) || 4500, fade = 500;
+    const draw = (f, a) => {
+      c.globalAlpha = a; c.drawImage(f.base, 0, 0, W, H);
+      if (f.vid) { dlDrawCover(c, f.vid, f.vr); if (f.over) c.drawImage(f.over, f.or.x, f.or.y, f.or.w, f.or.h); }
+      c.globalAlpha = 1;
+    };
+    draw(frames[0], 1);
+    rec.start(250);
+    for (let i = 0; i < frames.length; i++) {
+      onStep(i + 1, frames.length, true);
+      const f = frames[i], prev = frames[i - 1];
+      let dur = per;
+      if (f.vid) { f.vid.muted = true; try { f.vid.currentTime = 0; } catch (_) {} await f.vid.play().catch(() => {}); dur = Math.min(10000, (Number(f.vid.duration) || per / 1000) * 1000); }
+      const t0 = performance.now();
+      await new Promise((res) => {
+        const step = () => {
+          const el = performance.now() - t0;
+          c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+          if (prev && el < fade) { draw(prev, 1); draw(f, el / fade); } else draw(f, 1);
+          if (el >= dur) res(); else requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+      if (f.vid) f.vid.pause();
+    }
+    rec.stop(); await stopped;
+    stage._showAt?.(0); stage._setPlaying?.(true);
+    return new Blob(chunks, { type: mime.split(';')[0] });
+  }
+  function dlShowReady(blob, filename) {
+    const url = URL.createObjectURL(blob), isVid = blob.type.startsWith('video/');
+    const box = document.createElement('div');
+    box.className = 'dl-ready';
+    box.innerHTML = `<div class="dl-card">${isVid ? `<video src="${url}" controls playsinline muted loop autoplay></video>` : `<img src="${url}" alt="">`}
+      <div class="dl-acts"><button type="button" class="btn btn-dark" data-dl="save">${esc(t('dlSave'))}</button><button type="button" class="btn btn-soft" data-dl="close">${esc(t('dlClose'))}</button></div>
+      <p class="dl-tip">${esc(t('dlTip'))}</p></div>`;
+    document.body.appendChild(box);
+    const close = () => { box.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); };
+    box.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-dl]');
+      if (!b) { if (e.target === box) close(); return; }
+      if (b.dataset.dl === 'close') { close(); return; }
+      const file = new File([blob], filename, { type: blob.type });
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+      }
+      const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    });
+  }
+  async function downloadPost(btn) {
+    if (dlBusy) return;
+    const item = findItemById(btn.dataset.target);
+    const card = btn.closest('.pc-row')?.querySelector('.postcard');
+    const stage = card?.querySelector('.media-stage');
+    if (!item || !card) { toast(t('dlFail')); return; }
+    dlBusy = true; setLoading(true, t('dlPreparing'));
+    const who = getUser(item.userId);
+    const base = 'BetweenUs_' + String((who && displayName(who)) || item.userId).replace(/[^\w぀-ヿ㐀-鿿-]+/g, '_') + '_' + String(item.createdAt || '').slice(0, 10);
+    try {
+      const slides = stage ? [...stage.querySelectorAll('.slide-layer')] : [];
+      const ph = item.photos || [];
+      if (slides.length <= 1 && ph.length === 1 && window.Studio.isVideoItem(ph[0])) {
+        let src = /^(data|blob):/.test(ph[0].url || '') ? ph[0].url : '';
+        const v = card.querySelector('video');
+        if (!src && v && /^(data|blob):/.test(v.currentSrc || v.src || '')) src = v.currentSrc || v.src;
+        if (!src && ph[0].fileId) src = (await dlDataUrls([ph[0].fileId]))[ph[0].fileId] || '';
+        if (!src) throw new Error('nosrc');
+        const blob = await (await fetch(src)).blob();
+        dlShowReady(blob, base + (/quicktime/.test(blob.type) ? '.mov' : /webm/.test(blob.type) ? '.webm' : '.mp4'));
+        return;
+      }
+      await dlInlineMedia(card);
+      const [h2i, fontEmbedCSS] = await Promise.all([loadHtmlToImage(), dlFontCSS(card)]);
+      if (slides.length <= 1) {
+        const cv = await h2i.toCanvas(card, { pixelRatio: Math.min(3, Math.max(2, 1600 / (card.offsetWidth || 400))), filter: dlHideCtl, fontEmbedCSS });
+        const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+        dlShowReady(blob, base + '.png');
+        return;
+      }
+      const blob = await dlRecord(h2i, card, stage, fontEmbedCSS, (i, n, rec) => setLoading(true, t(rec ? 'dlRecording' : 'dlPreparingN', { i, n })));
+      dlShowReady(blob, base + (/mp4/.test(blob.type) ? '.mp4' : '.webm'));
+    } catch (e) {
+      console.error(e);
+      toast(e && e.message === 'norec' ? t('dlNoRec') : t('dlFail'), 4200);
+    } finally { dlBusy = false; setLoading(false); }
+  }
+
   // 三關「再三再三再三確認」防誤刪保護視窗（第1關雙勾選核對 → 第2關手打 DELETE → 第3關3秒冷靜倒數最終確認！）
   let deleteCountdownTimer = null;
   function openDeleteConfirmModal(postId) {
@@ -15047,6 +15297,10 @@ window.createDemoState = function () {
       }
       if (act === 'delete-post') {
         openDeleteConfirmModal(btn.dataset.target);
+        return;
+      }
+      if (act === 'download-post') {
+        downloadPost(btn);
         return;
       }
       if (act === 'relay-edit-locked-info') {
