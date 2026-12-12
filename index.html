@@ -908,7 +908,7 @@ body.is-cover .member-chips-mini { max-height: none; overflow: visible; }
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 1.14fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 12px;
 }
 
@@ -4099,15 +4099,22 @@ body.is-sandbox .roster-row-6x1 {
 .diary-card .feat-mini-cap { border-top-color: #161618; }
 .tile-diaries.sized .diary-strip { flex: 0 0 auto; align-items: flex-start; }
 /* 封面照片統一：一律 4:3，不再跟著格子剩多少空間變形 */
-.tile-countdown .featured-strip { flex: 0 0 auto; margin-top: auto; }
-body.is-cover .tile-countdown .feat-mini-img { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
-.relay-row { display: flex; flex: 0 0 auto; margin-top: auto; align-items: flex-end; gap: 8px; }
-.relay-row .cover-card { flex: 0 0 auto; width: calc((100% - 16px) / 3); }
-.relay-row .relay-status-box { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; }
-.relay-row .relay-status-box strong { white-space: normal; }
+.tile-countdown .featured-strip { display: flex; gap: 8px; flex: 0 0 auto; margin-top: auto; }
+.tile-countdown .featured-strip .feat-mini { flex: 0 0 auto; width: calc((100% - 24px) / 4); }
+@media (max-width: 767px) {
+  .tile-countdown .featured-strip .feat-mini { width: calc((100% - 16px) / 3); }
+  .tile-countdown .featured-strip .feat-mini:nth-child(n+4) { display: none; }
+}
+body.is-cover .tile-countdown .feat-mini-img { flex: 1; aspect-ratio: auto; min-height: 0; }
+.relay-body { display: flex; gap: 14px; flex: 1; min-height: 0; align-items: flex-end; }
+.relay-left { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.relay-left .relay-status-box { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; }
+.relay-left .relay-status-box strong { white-space: normal; }
+.relay-row { display: flex; flex: 0 0 auto; align-items: flex-end; gap: 8px; }
+.relay-row .cover-card { flex: 0 0 auto; width: 150px; }
 .relay-row .cover-card .feat-mini-img { flex: 1; aspect-ratio: auto; min-height: 0; }
 .relay-row .relay-mini-photo.is-placeholder { height: 100%; }
-@media (max-width: 767px) { .relay-row { flex-wrap: wrap; } .relay-row .relay-status-box { flex: 0 0 100%; } }
+@media (max-width: 767px) { .relay-body { flex-direction: column; align-items: stretch; } }
 .tile-diaries.sized .diary-strip-wrap { flex: 0 0 auto; margin-top: auto; }
 .tile-diaries.sized .diary-card { flex: 0 0 auto; }
 .tile-diaries.sized .diary-card .feat-mini-img { flex: 1; aspect-ratio: auto; min-height: 0; }
@@ -4252,17 +4259,6 @@ body.is-cover .tile-countdown .feat-mini-img { flex: none; aspect-ratio: 4 / 3; 
   .relay-mini-pair { display: none; }
 }
 
-/* 電腦螢幕比較矮：不硬塞進一個畫面（照片會被壓扁），改成卡片照內容長高、整頁可以往下捲 */
-@media (min-width: 768px) and (max-height: 900px) {
-  body.is-cover { height: auto; min-height: 100dvh; overflow: visible; }
-  body.is-cover .main-content { flex: none; overflow: visible; padding-bottom: 32px; }
-  body.is-cover #tab-cover.on { flex: none; display: block; }
-  body.is-cover .mag-grid { flex: none; grid-template-rows: auto auto; gap: 16px; }
-  body.is-cover .mag-tile { justify-content: flex-start; gap: 12px; }
-  body.is-cover .featured-strip { flex: 0 0 auto; }
-  body.is-cover .feat-mini-img { flex: none; aspect-ratio: 4 / 3; }
-  body.is-cover .relay-mini-pair { max-height: none; height: auto; }
-}
 
 /* 平板直拿（螢幕比較高）：卡片高度跟著內容走，不再硬撐滿整個螢幕，避免大塊空白 */
 @media (min-width: 768px) and (orientation: portrait) {
@@ -6135,7 +6131,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 16:15'
+  BUILD_TIME: '2026/12/12 16:24'
 };
 
 </script>
@@ -11196,10 +11192,10 @@ window.createDemoState = function () {
     const allItemsForCover = [...visiblePostsForCover, ...(state.intros || [])];
     const talkCount = allItemsForCover.filter((x) => talkIds.has(x.id)).length;
     let featured = allItemsForCover.filter((p) => talkIds.has(p.id) || starIds.has(p.id));
-    if (featured.length < 3) {
-      featured = [...featured, ...visiblePostsForCover.filter((p) => !talkIds.has(p.id) && !starIds.has(p.id))].slice(0, 3);
+    if (featured.length < 4) {
+      featured = [...featured, ...visiblePostsForCover.filter((p) => !talkIds.has(p.id) && !starIds.has(p.id))].slice(0, 4);
     } else {
-      featured = featured.slice(0, 3);
+      featured = featured.slice(0, 4);
     }
 
     // 照片日記封面：5 張可以左右滑的卡片（最多讚＋留言的 2 張排前面，其餘每次打開網站隨機；盡量一人一張）
@@ -11351,16 +11347,19 @@ window.createDemoState = function () {
             <span>${esc(t('coverBlock3Kicker'))}</span>
             <span class="tile-arrow">↗</span>
           </div>
-          <div>
-            <h2 class="tile-title" style="margin-top:0">${esc(t('coverBlock3Title'))}</h2>
-            <p class="tile-desc">${esc(t('coverBlock3Desc'))}</p>
-          </div>
-          <!-- 跟「精選時刻」用同一種三欄排法 → 照片卡片一樣大 -->
-          <div class="featured-strip relay-row">
+          <!-- 左邊文字、右邊照片卡片（卡片跟精選時刻一樣大） -->
+          <div class="relay-body">
+          <div class="relay-left">
+            <div>
+              <h2 class="tile-title" style="margin-top:0">${esc(t('coverBlock3Title'))}</h2>
+              <p class="tile-desc">${esc(t('coverBlock3Desc'))}</p>
+            </div>
             <div class="relay-status-box rsb-click" data-action="relay-schedule" role="button" tabindex="0">
               <strong>${esc(relaySummary)}</strong>
               <em class="rsb-more">${esc(t(me && me.role === 'student' ? 'schedOpenMine' : 'schedOpenAll'))} ›</em>
             </div>
+          </div>
+          <div class="relay-row">
             ${[0, 1].map((i) => {
               const c = relayThumbs[i];
               if (c) {
@@ -11380,6 +11379,7 @@ window.createDemoState = function () {
                 </div>
               `;
             }).join('')}
+          </div>
           </div>
           <div class="mobile-swipe-cue">${esc(t('swipeCue3'))}</div>
         </div>
@@ -11494,24 +11494,48 @@ window.createDemoState = function () {
 
   // 照片日記封面的卡片：直接量「精選時刻」卡片的寬高，套成一模一樣的大小
   function syncDiaryCardSize() {
-    const ref = document.querySelector('#tab-cover .tile-countdown .featured-strip .feat-mini');
-    const r = ref ? ref.getBoundingClientRect() : null;
-    if (!r || !r.width || !r.height) return;
-    // 友伴信札的卡片：同樣三欄寬，高度也跟精選時刻一樣
-    document.querySelectorAll('#tab-cover .relay-row .cover-card').forEach((c) => { c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; });
-    const tile = document.querySelector('#tab-cover .tile-diaries');
+    // 封面三塊（精選時刻／照片日記／友伴信札）的照片卡片：全部同一個大小。
+    // 電腦：依螢幕高度算出「放得下」的最大尺寸，整個封面一頁看完、不被切掉；手機：照欄寬。
+    const cover = $('tab-cover');
+    if (!cover || !cover.offsetWidth) return;
+    const cards = [...cover.querySelectorAll('.tile-countdown .featured-strip .feat-mini, .diary-card, .relay-row .cover-card')];
+    if (!cards.length) return;
+    const strip = cover.querySelector('.tile-countdown .featured-strip');
+    const phone = innerWidth < 768;
+    const desktopFit = !phone && !matchMedia('(orientation: portrait)').matches;
+    const capEl = cover.querySelector('.feat-mini-cap');
+    const capH = capEl ? capEl.offsetHeight : 26;
+    const cols = phone ? 3 : 4;
+    let W = strip ? (strip.clientWidth - 8 * (cols - 1)) / cols : 160;
+    if (desktopFit) {
+      let H = Infinity;
+      [['.tile-countdown', '.featured-strip'], ['.tile-diaries', '.diary-strip-wrap, .film-preview-bar'], ['.tile-relay', '.relay-body']].forEach(([ts, rs]) => {
+        const tile = cover.querySelector(ts);
+        const row = tile && tile.querySelector(rs);
+        if (!tile || !row) return;
+        const cs = getComputedStyle(tile);
+        let used = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        const kids = [...tile.children].filter((k) => k !== row && k.offsetParent !== null && getComputedStyle(k).position !== 'absolute');
+        kids.forEach((k) => { const ks = getComputedStyle(k); used += k.getBoundingClientRect().height + parseFloat(ks.marginTop) + parseFloat(ks.marginBottom); });
+        used += (parseFloat(cs.rowGap) || 0) * kids.length;
+        H = Math.min(H, tile.clientHeight - used);
+      });
+      if (isFinite(H)) W = Math.min(W, (H - capH - 4) * 4 / 3 + 3);
+    }
+    W = Math.max(80, Math.floor(W));
+    const cardH = Math.round((W - 3) * 3 / 4 + capH + 3);
+    cards.forEach((c) => { c.style.width = W + 'px'; c.style.height = cardH + 'px'; });
+    const tile = cover.querySelector('.tile-diaries');
     if (!tile) return;
-    const cards = tile.querySelectorAll('.diary-card');
-    if (!cards.length) { tile.classList.remove('sized'); return; }
-    cards.forEach((c) => { c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; });
-    tile.classList.add('sized');
+    const dcards = tile.querySelectorAll('.diary-card');
+    tile.classList.toggle('sized', dcards.length > 0);
     // 兩塊並排時，連上下位置也對齊（底邊切齊精選時刻的卡片）
     const wrap = tile.querySelector('.diary-strip-wrap');
-    const refTile = ref.closest('.mag-tile');
-    if (!wrap || !refTile) return;
+    const ref = strip && strip.querySelector('.feat-mini');
+    if (!wrap || !ref || !dcards.length) return;
     wrap.style.marginBottom = '';
-    if (Math.abs(refTile.getBoundingClientRect().top - tile.getBoundingClientRect().top) > 4) return;
-    const diff = ref.getBoundingClientRect().bottom - cards[0].getBoundingClientRect().bottom;
+    if (Math.abs(ref.closest('.mag-tile').getBoundingClientRect().top - tile.getBoundingClientRect().top) > 4) return;
+    const diff = ref.getBoundingClientRect().bottom - dcards[0].getBoundingClientRect().bottom;
     if (Math.abs(diff) > 0.5 && Math.abs(diff) < 40) wrap.style.marginBottom = (-diff) + 'px';
   }
   let diarySizeRaf = 0;
