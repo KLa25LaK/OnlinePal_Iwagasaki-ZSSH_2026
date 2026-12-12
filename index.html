@@ -2086,6 +2086,8 @@ body.is-sandbox .roster-row-6x1 {
 
 /* 自我介紹完成後，個人紀錄膠卷下方的提醒（只有本人看得到） */
 .diary-after-intro{margin:0 0 12px;padding:10px 14px;border:1.5px dashed var(--line,#ccc);border-radius:14px;background:var(--surface-alt,#f6f3ec);font-size:13.5px;line-height:1.7;color:var(--ink,#222)}
+/* 下載製作中：最底下的名字不要斷成兩行 */
+.dl-capturing .pmv-sig{flex-wrap:nowrap;white-space:nowrap}
 /* 點讚貼紙視窗底下的「再按一次取消」說明 */
 .rail-popover-hint{margin:8px 2px 0;font-size:11.5px;color:var(--muted,#777);line-height:1.4}
 /* 下載作品：準備好之後的預覽＋儲存視窗 */
@@ -6224,7 +6226,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 21:22'
+  BUILD_TIME: '2026/12/12 21:28'
 };
 
 </script>
@@ -14594,6 +14596,35 @@ window.createDemoState = function () {
     }
     return css;
   }
+  // 畫成圖片後檢查照片有沒有真的畫出來（Safari 第一次常常只畫出灰色框）；沒有就再畫一次
+  async function dlCap(h2i, node, opts) {
+    const nr = node.getBoundingClientRect();
+    const ims = [...node.querySelectorAll('.pmph img')].filter((im) => {
+      const sl = im.closest('.slide-layer');
+      return (!sl || sl.classList.contains('active')) && (!opts.filter || opts.filter(im));
+    });
+    await Promise.all(ims.map((im) => (im.decode ? im.decode().catch(() => {}) : 0)));
+    const pts = ims.map((im) => {
+      const r = im.closest('.pmph').getBoundingClientRect();
+      return [r.left + r.width / 2 - nr.left, r.top + r.height / 2 - nr.top];
+    }).filter(([x, y]) => x > 0 && y > 0 && x < nr.width && y < nr.height);
+    let cv;
+    for (let k = 0; k < 7; k++) {
+      cv = await h2i.toCanvas(node, opts);
+      if (!pts.length) return cv;
+      let bad = false;
+      try {
+        const c = cv.getContext('2d'), sx = cv.width / nr.width;
+        bad = pts.some(([x, y]) => {
+          const d = c.getImageData(Math.floor(x * sx), Math.floor(y * sx), 1, 1).data;
+          return d[3] < 10 || (Math.abs(d[0] - 201) < 5 && Math.abs(d[1] - 201) < 5 && Math.abs(d[2] - 201) < 5);
+        });
+      } catch (_) { bad = k < 2; }
+      if (!bad) return cv;
+      await dlSleep(250 + 250 * k);
+    }
+    return cv;
+  }
   const dlHideCtl = (n) => !(n.classList && (n.classList.contains('gif-corner-pills') || n.classList.contains('gif-dots')));
   function dlDrawCover(c, v, r) {
     const vw = v.videoWidth || r.w, vh = v.videoHeight || r.h, s = Math.max(r.w / vw, r.h / vh);
@@ -14618,12 +14649,12 @@ window.createDemoState = function () {
       if (vid) {
         vid.pause();
         const vr = rel(vid.getBoundingClientRect());
-        const base = await h2i.toCanvas(card, { pixelRatio: sc, filter: (n) => dlHideCtl(n) && n !== vid, fontEmbedCSS });
+        const base = await dlCap(h2i, card, { pixelRatio: sc, filter: (n) => dlHideCtl(n) && n !== vid, fontEmbedCSS });
         const pg = slides[i].querySelector('.pmg');
-        const over = pg ? await h2i.toCanvas(pg, { pixelRatio: sc, filter: (n) => n.tagName !== 'VIDEO', style: { background: 'transparent' }, fontEmbedCSS }) : null;
+        const over = pg ? await dlCap(h2i, pg, { pixelRatio: sc, filter: (n) => n.tagName !== 'VIDEO', style: { background: 'transparent' }, fontEmbedCSS }) : null;
         frames.push({ base, vid, vr, over, or: pg ? rel(pg.getBoundingClientRect()) : null });
       } else {
-        frames.push({ base: await h2i.toCanvas(card, { pixelRatio: sc, filter: dlHideCtl, fontEmbedCSS }) });
+        frames.push({ base: await dlCap(h2i, card, { pixelRatio: sc, filter: dlHideCtl, fontEmbedCSS }) });
       }
     }
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -14702,11 +14733,12 @@ window.createDemoState = function () {
         dlShowReady(blob, base + (/quicktime/.test(blob.type) ? '.mov' : /webm/.test(blob.type) ? '.webm' : '.mp4'));
         return;
       }
+      card.classList.add('dl-capturing');
       await dlInlineMedia(card);
       const [h2i, fontEmbedCSS] = await Promise.all([loadHtmlToImage(), dlFontCSS(card)]);
       try { await h2i.toCanvas(card, { pixelRatio: 1, filter: dlHideCtl, fontEmbedCSS }); } catch (_) {}
       if (slides.length <= 1) {
-        const cv = await h2i.toCanvas(card, { pixelRatio: Math.min(3, Math.max(2, 1600 / (card.offsetWidth || 400))), filter: dlHideCtl, fontEmbedCSS });
+        const cv = await dlCap(h2i, card, { pixelRatio: Math.min(3, Math.max(2, 1600 / (card.offsetWidth || 400))), filter: dlHideCtl, fontEmbedCSS });
         const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
         dlShowReady(blob, base + '.png');
         return;
@@ -14716,7 +14748,7 @@ window.createDemoState = function () {
     } catch (e) {
       console.error(e);
       toast(e && e.message === 'norec' ? t('dlNoRec') : t('dlFail') + ' (' + String((e && (e.message || e.type)) || 'error').slice(0, 60) + ')', 6000);
-    } finally { dlBusy = false; setLoading(false); }
+    } finally { dlBusy = false; setLoading(false); card.classList.remove('dl-capturing'); }
   }
 
   // 三關「再三再三再三確認」防誤刪保護視窗（第1關雙勾選核對 → 第2關手打 DELETE → 第3關3秒冷靜倒數最終確認！）
