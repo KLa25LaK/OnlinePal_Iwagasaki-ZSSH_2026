@@ -537,6 +537,18 @@ body.is-sandbox .nav-tab.on {
 }
 .rem-open-btn:hover { opacity: 0.86; }
 
+.rem-bell { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 34px; min-width: 34px; padding: 0 10px; border-radius: 99px; border: 1.5px solid var(--ink); background: var(--bg); color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0; justify-content: center; }
+.rem-bell[hidden] { display: none; }
+.rem-bell:hover { background: var(--surface-alt); }
+.rem-bell .rb-ic { font-size: 15px; line-height: 1; }
+.rem-bell.alert { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); animation: rbShake 2.4s ease-in-out infinite; }
+.rem-bell.gold { background: var(--gold-soft); border-color: var(--gold); color: #6B5018; }
+.rem-bell.done { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
+.rem-bell .rb-dot { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+@keyframes rbShake { 0%,80%,100% { transform: rotate(0); } 85% { transform: rotate(-10deg); } 90% { transform: rotate(10deg); } 95% { transform: rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { .rem-bell.alert { animation: none; } }
+@media (max-width: 767px) { .rem-bell { height: 30px; min-width: 30px; padding: 0 8px; font-size: 11.5px; } .rem-bell .rb-ic { font-size: 13px; } }
+
 /* 登入簡報彈窗（未看／未留言／待辦任務） */
 .briefing-wrap { max-width: 680px; margin: 0 auto; }
 .briefing-head {
@@ -5929,6 +5941,8 @@ window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書�
           <button type="button" class="lang-btn" data-lang="ja">日本語</button>
         </div>
 
+        <button id="remBell" class="rem-bell" type="button" data-action="open-briefing" hidden></button>
+
         <button id="userBadgeBtn" class="user-pill" type="button">
           <span class="user-avatar" id="headerAvatar">●</span>
           <span class="user-name" id="headerName">登入</span>
@@ -6096,7 +6110,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 13:25'
+  BUILD_TIME: '2026/12/12 13:31'
 };
 
 </script>
@@ -6542,7 +6556,7 @@ window.I18N = {
     addPhotosShort: '📷 加照片／10秒片',
     briefingKicker: 'YOUR ACTIVITY BRIEFING',
     briefingTitle: '嗨 {name}，歡迎回來！',
-    briefingSub: '以下是你目前還沒看、還沒留言的作品與待辦任務（關掉後上方提醒列會一直保留喔）',
+    briefingSub: '以下是你目前還沒看、還沒留言的作品與待辦任務（關掉後，隨時按右上角的小按鈕就能再打開）',
     briefingTeacherSub: '老師快速總覽：學生自介進度、最新未看與未留言的作品。',
     briefingMyTasks: '📌 我的待辦任務',
     briefingTaskIntroTodo: 'MISSION 01 · 十個片段認識自己（目前 {n}/10 個，完成即解鎖日常日記）',
@@ -7179,7 +7193,7 @@ window.I18N = {
     addPhotosShort: '📷 Add Media',
     briefingKicker: 'YOUR ACTIVITY BRIEFING',
     briefingTitle: 'Welcome back, {name}!',
-    briefingSub: 'Here is what you haven’t viewed or commented on yet (stays pinned in the top bar after you close this).',
+    briefingSub: 'Here is what you haven’t viewed or commented on yet (tap the small button at the top right to open it again anytime).',
     briefingTeacherSub: 'Teacher quick check: student self-intro progress plus posts you haven’t viewed or commented on yet.',
     briefingMyTasks: '📌 My Tasks',
     briefingTaskIntroTodo: 'MISSION 01 · 10-Photo Self-Intro ({n}/10 uploaded — finish to unlock Photo Diary)',
@@ -7815,7 +7829,7 @@ window.I18N = {
     addPhotosShort: '📷 写真を追加',
     briefingKicker: 'YOUR ACTIVITY BRIEFING',
     briefingTitle: 'おかえりなさい、{name}さん！',
-    briefingSub: 'まだ見ていない投稿・まだコメントしていない投稿の確認リストです（閉じても上のバーにずっと表示されます）',
+    briefingSub: 'まだ見ていない投稿・まだコメントしていない投稿の確認リストです（閉じても、右上の小さなボタンからいつでも開けます）',
     briefingTeacherSub: '先生用クイック確認：自己紹介の進捗と、未確認・未コメントの生徒投稿。',
     briefingMyTasks: '📌 自分のミッション',
     briefingTaskIntroTodo: 'MISSION 01 · 写真・動画10個の自己紹介（現在 {n}/10枚・完了で日記機能が解放）',
@@ -10175,10 +10189,11 @@ window.createDemoState = function () {
     if (!me || !state) {
       bar.hidden = true;
       bar.innerHTML = '';
+      if ($('remBell')) $('remBell').hidden = true;
       return;
     }
     const s = computeReminderSummary();
-    if (!s) { bar.hidden = true; return; }
+    if (!s) { bar.hidden = true; if ($('remBell')) $('remBell').hidden = true; return; }
 
     bar.hidden = false;
     const allClear = s.unviewedItems.length === 0 && s.uncommentedItems.length === 0
@@ -10214,12 +10229,29 @@ window.createDemoState = function () {
         : `<button type="button" class="rem-pill" data-action="go-tab" data-tab="admin">📊 ${esc(t('barTeacherSummary', { c: s.claimedCount, t: s.totalStudents }))}</button>`;
     }
 
-    bar.innerHTML = `
-      <div class="reminder-bar-in">
-        <div class="reminder-pills">${pillsHtml}</div>
-        <button type="button" class="rem-open-btn" data-action="open-briefing">${esc(t('barViewList'))} ↗</button>
-      </div>
-    `;
+    // 不再佔一整排：收成標題列右上角的一顆小按鈕（圖示＋數字），點了打開完整清單
+    bar.hidden = true;
+    bar.innerHTML = '';
+    const bell = $('remBell');
+    if (!bell) return;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = pillsHtml;
+    const pill = tmp.querySelector('.rem-pill');
+    const label = pill ? pill.textContent.trim() : t('barViewList');
+    let icon = '🔔', num = '', tone = '';
+    if (s.isStudent) {
+      if (myCoverTasks().length || s.activeRelayTurn) { icon = '✉️'; tone = 'alert'; }
+      else if (!s.introDone) { icon = '✍️'; tone = 'gold'; num = `${s.introPhotos}/10`; }
+      else if (s.newCommentItems.length) { icon = '💬'; tone = 'gold'; num = String(s.newCommentItems.length); }
+      else if (s.unviewedItems.length) { icon = '👀'; num = String(s.unviewedItems.length); }
+      else { icon = '✓'; tone = 'done'; }
+    } else if (myCoverTasks().length) { icon = '✉️'; tone = 'alert'; }
+    else { icon = '📊'; num = `${s.claimedCount}/${s.totalStudents}`; }
+    bell.hidden = false;
+    bell.className = 'rem-bell' + (tone ? ' ' + tone : '');
+    bell.title = label;
+    bell.setAttribute('aria-label', label);
+    bell.innerHTML = `<span class="rb-ic">${icon}</span>${num ? `<span class="rb-n">${esc(num)}</span>` : ''}${tone === 'alert' ? '<span class="rb-dot"></span>' : ''}`;
   }
 
   // 使用者已經打開別的視窗（例如正在編輯）時，不要再自動跳提醒蓋掉它
@@ -11252,7 +11284,6 @@ window.createDemoState = function () {
               <div class="fp-cell">${diaryPhotos[i] ? `<img loading="lazy" decoding="async" src="${esc(diaryPhotos[i])}" alt="">` : ''}</div>
             `).join('')}
           </div>
-          <div class="film-feat-cap">${esc(t('coverDiaryFeatCap'))}</div>
           <div class="mobile-swipe-cue">${esc(t('swipeCue2'))}</div>
         </div>
 
@@ -11275,7 +11306,6 @@ window.createDemoState = function () {
               </div>
               <div class="relay-status-box rsb-click" data-action="relay-schedule" role="button" tabindex="0">
                 <strong>${esc(relaySummary)}</strong>
-                <span style="color:var(--muted)">${esc(relaySub)}</span>
                 <em class="rsb-more">${esc(t(me && me.role === 'student' ? 'schedOpenMine' : 'schedOpenAll'))} ›</em>
               </div>
             </div>
