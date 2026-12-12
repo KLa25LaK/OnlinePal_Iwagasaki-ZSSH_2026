@@ -4090,6 +4090,16 @@ body.is-sandbox .roster-row-6x1 {
 .feat-wall-item > * { width: 100%; max-width: none; }
 .film-preview-bar.film-feat { max-height: none; min-height: 110px; }
 .film-preview-bar.film-feat .fp-cell { aspect-ratio: 4 / 3; height: auto; }
+.diary-strip-wrap { position: relative; min-width: 0; min-height: 0; flex: 1; display: flex; flex-direction: column; }
+.diary-strip { flex: 1; min-height: 0; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 2px; }
+.diary-strip::-webkit-scrollbar { display: none; }
+.diary-card { flex: 0 0 calc((100% - 10px) / 2.25); scroll-snap-align: start; border-color: #F6F4EF; }
+.diary-card .feat-mini-img { flex: 1; min-height: 54px; }
+.diary-card .feat-mini-cap { border-top-color: #161618; }
+.ds-arrow { position: absolute; top: calc(50% - 30px); width: 34px; height: 34px; border-radius: 50%; border: 2px solid #161618; background: #fffdf7; color: #161618; font-size: 22px; font-weight: 900; line-height: 1; display: grid; place-items: center; cursor: pointer; box-shadow: 2px 2px 0 #161618; z-index: 2; }
+.ds-prev { left: -6px; }
+.ds-next { right: -6px; }
+@media (hover: none) { .ds-arrow { display: none; } }
 .film-feat-cap { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #E2BE74; margin-top: 8px; }
 .cover-mail { display: flex; align-items: center; gap: 14px; background: #fffdf7; border: 2px solid #161618; border-radius: 16px; padding: 12px 16px; margin-bottom: 14px; box-shadow: 4px 4px 0 #161618; animation: cmPulse 2.2s ease-in-out infinite; }
 .cm-env { position: relative; width: 54px; height: 38px; background: #F6D7A7; border: 2px solid #161618; border-radius: 5px; flex-shrink: 0; animation: cmBounce 1.4s ease-in-out infinite; overflow: hidden; }
@@ -6110,7 +6120,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 13:31'
+  BUILD_TIME: '2026/12/12 15:43'
 };
 
 </script>
@@ -11174,23 +11184,36 @@ window.createDemoState = function () {
       featured = featured.slice(0, 3);
     }
 
-    // 照片日記封面：今日精選（★ 精選優先，不夠再補最近的作品；每天換一批，每人最多一張）
-    const diaryPhotos = [];
+    // 照片日記封面：5 張可以左右滑的卡片（最多讚＋留言的 2 張排前面，其餘每次打開網站隨機；盡量一人一張）
+    const diaryCards = [];
     (() => {
       const withPhoto = [...(state.posts || []).filter((p) => p.kind === 'daily'), ...(state.intros || [])]
         .filter((x) => x.photos?.[0] && x.photos[0].mediaType !== 'video');
-      const starred = withPhoto.filter((x) => starIds.has(x.id));
-      const rest = withPhoto.filter((x) => !starIds.has(x.id)).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 24);
-      const day = Math.floor((Date.now() + 8 * 3600e3) / 864e5); // 台灣時間的「第幾天」
-      let seed = day * 9301 + 49297;
+      const likeN = {}, cmtN = {};
+      (state.stamps || []).forEach((st) => { likeN[st.targetId] = (likeN[st.targetId] || 0) + 1; });
+      (state.comments || []).forEach((c) => { cmtN[c.targetId] = (cmtN[c.targetId] || 0) + 1; });
+      const score = (x) => (likeN[x.id] || 0) + (cmtN[x.id] || 0);
+      if (window.__diarySeed == null) window.__diarySeed = Math.floor(Math.random() * 233280);
+      let seed = window.__diarySeed;
       const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
       const shuffle = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-      const usedUsers = new Set();
-      [...shuffle(starred), ...shuffle(rest)].forEach((item) => {
-        if (diaryPhotos.length >= 4 || usedUsers.has(item.userId)) return;
-        usedUsers.add(item.userId);
-        diaryPhotos.push(window.Studio.photoSrc(item.photos[0], 480));
-      });
+      const popular = withPhoto.filter((x) => score(x) > 0)
+        .sort((a, b) => score(b) - score(a) || new Date(b.createdAt) - new Date(a.createdAt));
+      const picked = [], usedUsers = new Set(), usedIds = new Set();
+      const take = (x, onePerUser) => {
+        if (picked.length >= 5 || usedIds.has(x.id) || (onePerUser && usedUsers.has(x.userId))) return;
+        picked.push(x); usedIds.add(x.id); usedUsers.add(x.userId);
+      };
+      popular.forEach((x) => { if (picked.length < 2) take(x, true); });
+      const pool = shuffle(withPhoto);
+      pool.forEach((x) => take(x, true));
+      pool.forEach((x) => take(x, false));
+      picked.forEach((x) => diaryCards.push({
+        img: window.Studio.photoSrc(x.photos[0], 480),
+        name: displayName(getUser(x.userId)),
+        likes: likeN[x.id] || 0,
+        cmts: cmtN[x.id] || 0,
+      }));
     })();
 
     // 輪到我寄信：封面友伴信札上一直顯示「You've got mail」，寄出後才消失
@@ -11279,11 +11302,23 @@ window.createDemoState = function () {
             <p class="tile-desc">${esc(t('coverBlock2Desc'))}</p>
           </div>
 
+          ${diaryCards.length ? `
+          <div class="diary-strip-wrap">
+            <div class="diary-strip">
+              ${diaryCards.map((c) => `
+                <div class="feat-mini diary-card">
+                  <div class="feat-mini-img"><img loading="lazy" decoding="async" src="${esc(c.img)}" alt=""></div>
+                  <div class="feat-mini-cap">${esc(c.name)}${c.likes ? ` · 👍 ${c.likes}` : ''}${c.cmts ? ` · 💬 ${c.cmts}` : ''}</div>
+                </div>
+              `).join('')}
+            </div>
+            ${diaryCards.length > 2 ? `
+            <button type="button" class="ds-arrow ds-prev" data-action="diary-strip" data-dir="-1" aria-label="prev">‹</button>
+            <button type="button" class="ds-arrow ds-next" data-action="diary-strip" data-dir="1" aria-label="next">›</button>` : ''}
+          </div>` : `
           <div class="film-preview-bar film-feat">
-            ${[0, 1, 2, 3].map((i) => `
-              <div class="fp-cell">${diaryPhotos[i] ? `<img loading="lazy" decoding="async" src="${esc(diaryPhotos[i])}" alt="">` : ''}</div>
-            `).join('')}
-          </div>
+            ${[0, 1, 2, 3].map(() => '<div class="fp-cell"></div>').join('')}
+          </div>`}
           <div class="mobile-swipe-cue">${esc(t('swipeCue2'))}</div>
         </div>
 
@@ -14915,6 +14950,12 @@ window.createDemoState = function () {
         else saveDemo();
         renderAll();
         toast(t('toastCoverCanceled'));
+        return;
+      }
+      if (act === 'diary-strip') {
+        const strip = btn.parentElement.querySelector('.diary-strip');
+        const card = strip && strip.querySelector('.diary-card');
+        if (strip && card) strip.scrollBy({ left: Number(btn.dataset.dir) * (card.offsetWidth + 10), behavior: 'smooth' });
         return;
       }
       if (act === 'relay-schedule') {
