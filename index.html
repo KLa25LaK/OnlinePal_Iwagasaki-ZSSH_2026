@@ -1021,6 +1021,7 @@ body.is-cover .member-chips-mini { max-height: none; overflow: visible; }
   color: var(--muted);
 }
 .cd-dates-mini b { display: block; color: var(--ink); font-size: 12.5px; }
+.cd-feat-title { flex: 1; margin: 0; text-align: center; white-space: nowrap; align-self: flex-end; }
 
 .featured-strip {
   display: grid;
@@ -4097,7 +4098,17 @@ body.is-sandbox .roster-row-6x1 {
 .diary-card .feat-mini-img { flex: 1; min-height: 54px; }
 .diary-card .feat-mini-cap { border-top-color: #161618; }
 .tile-diaries.sized .diary-strip { flex: 0 0 auto; align-items: flex-start; }
-.tile-diaries.sized .diary-strip-wrap { flex: 0 0 auto; }
+/* 封面照片統一：一律 4:3，不再跟著格子剩多少空間變形 */
+.tile-countdown .featured-strip { flex: 0 0 auto; margin-top: auto; }
+body.is-cover .tile-countdown .feat-mini-img { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
+.relay-row { display: flex; flex: 0 0 auto; margin-top: auto; align-items: flex-end; gap: 8px; }
+.relay-row .cover-card { flex: 0 0 auto; width: calc((100% - 16px) / 3); }
+.relay-row .relay-status-box { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; }
+.relay-row .relay-status-box strong { white-space: normal; }
+.relay-row .cover-card .feat-mini-img { flex: 1; aspect-ratio: auto; min-height: 0; }
+.relay-row .relay-mini-photo.is-placeholder { height: 100%; }
+@media (max-width: 767px) { .relay-row { flex-wrap: wrap; } .relay-row .relay-status-box { flex: 0 0 100%; } }
+.tile-diaries.sized .diary-strip-wrap { flex: 0 0 auto; margin-top: auto; }
 .tile-diaries.sized .diary-card { flex: 0 0 auto; }
 .tile-diaries.sized .diary-card .feat-mini-img { flex: 1; aspect-ratio: auto; min-height: 0; }
 .ds-arrow { position: absolute; top: calc(50% - 30px); width: 34px; height: 34px; border-radius: 50%; border: 2px solid #161618; background: #fffdf7; color: #161618; font-size: 22px; font-weight: 900; line-height: 1; display: grid; place-items: center; cursor: pointer; box-shadow: 2px 2px 0 #161618; z-index: 2; }
@@ -6124,7 +6135,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 15:57'
+  BUILD_TIME: '2026/12/12 16:15'
 };
 
 </script>
@@ -6154,6 +6165,7 @@ window.I18N = {
     coverTagline: '— You, Me, and Every Moment Between',
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: '倒數相見與精選時刻',
+    coverFeatLabel: '精選時刻',
     coverBlock1Desc: '距離 3/17 台灣相見歡倒數、🎙️ 線上見面會話題箱與 ⭐ 精選貼文。',
     coverBlock2Kicker: '02 · PHOTO DIARY · 照片日記',
     coverBlock2Title: '照片日記 · Photo Diary',
@@ -6801,6 +6813,7 @@ window.I18N = {
     coverTagline: '— You, Me, and Every Moment Between',
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: 'Countdown & Highlights',
+    coverFeatLabel: 'Highlights',
     coverBlock1Desc: 'Counting down to Mar 17 in Taiwan, 🎙️ Online Meetup Talk Topics & ⭐ Highlights.',
     coverBlock2Kicker: '02 · PHOTO DIARY',
     coverBlock2Title: 'Photo Diary',
@@ -7437,6 +7450,7 @@ window.I18N = {
     coverTagline: '— You, Me, and Every Moment Between',
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: 'カウントダウン ＆ 特集',
+    coverFeatLabel: 'ハイライト',
     coverBlock1Desc: '3/17 の対面交流までのカウントダウン、🎙️ オンライン交流会テーマ箱 ＆ ⭐ 特集。',
     coverBlock2Kicker: '02 · PHOTO DIARY',
     coverBlock2Title: 'フォト日記 · Photo Diary',
@@ -11238,7 +11252,8 @@ window.createDemoState = function () {
     // 友伴信札狀態（自動拆信箱：第 1 輪現已開放！）
     const relayPosts = (state.posts || []).filter((p) => p.kind === 'relay' && canStudentViewRelayPost(p))
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    const relayThumbs = relayPosts.slice(0, 2).map((p) => p.photos?.[0] ? window.Studio.photoSrc(p.photos[0], 480) : '').filter(Boolean);
+    const relayThumbs = relayPosts.filter((p) => p.photos?.[0] && p.photos[0].mediaType !== 'video').slice(0, 2)
+      .map((p) => ({ img: window.Studio.photoSrc(p.photos[0], 480), name: displayName(getUser(p.userId)), txt: (p.comment || '').slice(0, 26) }));
     const activeRoundNum = getActiveRoundNumber();
 
     let relaySummary = t('autoRelayOpenTitle');
@@ -11271,14 +11286,13 @@ window.createDemoState = function () {
             </div>
             <div class="cd-hero-row">
               <div class="cd-big-num">${daysLeft}<span>${esc(t('daysUnit'))} TO 03.17</span></div>
+              <h2 class="tile-title cd-feat-title">${esc(t('coverFeatLabel'))}</h2>
               <div class="cd-dates-mini">
                 <div><span>ONLINE 01</span><b>${esc(dates.MEETUP_JAN.slice(5))}</b></div>
                 <div><span>ONLINE 02</span><b>${esc(dates.MEETUP_FEB.slice(5))}</b></div>
                 <div><span>TAIWAN</span><b>03-17</b></div>
               </div>
             </div>
-            <h2 class="tile-title">${esc(t('coverBlock1Title'))}</h2>
-            <p class="tile-desc">${esc(t('coverBlock1Desc'))}</p>
           </div>
           <div class="featured-strip">
             ${featured.map((p) => {
@@ -11337,34 +11351,35 @@ window.createDemoState = function () {
             <span>${esc(t('coverBlock3Kicker'))}</span>
             <span class="tile-arrow">↗</span>
           </div>
-          <div class="relay-cover-split">
-            <div>
-              <div>
-                <h2 class="tile-title" style="margin-top:0">${esc(t('coverBlock3Title'))}</h2>
-                <p class="tile-desc">${esc(t('coverBlock3Desc'))}</p>
-              </div>
-              <div class="relay-status-box rsb-click" data-action="relay-schedule" role="button" tabindex="0">
-                <strong>${esc(relaySummary)}</strong>
-                <em class="rsb-more">${esc(t(me && me.role === 'student' ? 'schedOpenMine' : 'schedOpenAll'))} ›</em>
-              </div>
+          <div>
+            <h2 class="tile-title" style="margin-top:0">${esc(t('coverBlock3Title'))}</h2>
+            <p class="tile-desc">${esc(t('coverBlock3Desc'))}</p>
+          </div>
+          <!-- 跟「精選時刻」用同一種三欄排法 → 照片卡片一樣大 -->
+          <div class="featured-strip relay-row">
+            <div class="relay-status-box rsb-click" data-action="relay-schedule" role="button" tabindex="0">
+              <strong>${esc(relaySummary)}</strong>
+              <em class="rsb-more">${esc(t(me && me.role === 'student' ? 'schedOpenMine' : 'schedOpenAll'))} ›</em>
             </div>
-            <div class="relay-mini-pair">
-              ${[0, 1].map((i) => {
-                if (relayThumbs[i]) {
-                  return `<div class="relay-mini-photo"><img loading="lazy" decoding="async" src="${esc(relayThumbs[i])}" alt=""></div>`;
-                }
-                const flag = i === 0 ? '🇹🇼' : '🇯🇵';
-                const topTxt = i === 0 ? t('relayCardSlot1Top') : t('relayCardSlot2Top');
-                const subTxt = i === 0 ? t('relayCardSlot1Sub') : t('relayCardSlot2Sub');
-                return `
-                  <div class="relay-mini-photo is-placeholder">
-                    <span class="rmp-flag">${flag}</span>
-                    <b>${esc(topTxt)}</b>
-                    <small>${esc(subTxt)}</small>
-                  </div>
-                `;
-              }).join('')}
-            </div>
+            ${[0, 1].map((i) => {
+              const c = relayThumbs[i];
+              if (c) {
+                return `<div class="feat-mini cover-card">
+                  <div class="feat-mini-img"><img loading="lazy" decoding="async" src="${esc(c.img)}" alt=""></div>
+                  <div class="feat-mini-cap">✉️ ${esc(c.name)}${c.txt ? ` · ${esc(c.txt)}` : ''}</div>
+                </div>`;
+              }
+              const flag = i === 0 ? '🇹🇼' : '🇯🇵';
+              const topTxt = i === 0 ? t('relayCardSlot1Top') : t('relayCardSlot2Top');
+              const subTxt = i === 0 ? t('relayCardSlot1Sub') : t('relayCardSlot2Sub');
+              return `
+                <div class="relay-mini-photo is-placeholder cover-card">
+                  <span class="rmp-flag">${flag}</span>
+                  <b>${esc(topTxt)}</b>
+                  <small>${esc(subTxt)}</small>
+                </div>
+              `;
+            }).join('')}
           </div>
           <div class="mobile-swipe-cue">${esc(t('swipeCue3'))}</div>
         </div>
@@ -11479,15 +11494,25 @@ window.createDemoState = function () {
 
   // 照片日記封面的卡片：直接量「精選時刻」卡片的寬高，套成一模一樣的大小
   function syncDiaryCardSize() {
-    const ref = document.querySelector('#tab-cover .featured-strip .feat-mini');
+    const ref = document.querySelector('#tab-cover .tile-countdown .featured-strip .feat-mini');
+    const r = ref ? ref.getBoundingClientRect() : null;
+    if (!r || !r.width || !r.height) return;
+    // 友伴信札的卡片：同樣三欄寬，高度也跟精選時刻一樣
+    document.querySelectorAll('#tab-cover .relay-row .cover-card').forEach((c) => { c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; });
     const tile = document.querySelector('#tab-cover .tile-diaries');
     if (!tile) return;
     const cards = tile.querySelectorAll('.diary-card');
-    if (!ref || !cards.length) { tile.classList.remove('sized'); return; }
-    const r = ref.getBoundingClientRect();
-    if (!r.width || !r.height) return;
+    if (!cards.length) { tile.classList.remove('sized'); return; }
     cards.forEach((c) => { c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; });
     tile.classList.add('sized');
+    // 兩塊並排時，連上下位置也對齊（底邊切齊精選時刻的卡片）
+    const wrap = tile.querySelector('.diary-strip-wrap');
+    const refTile = ref.closest('.mag-tile');
+    if (!wrap || !refTile) return;
+    wrap.style.marginBottom = '';
+    if (Math.abs(refTile.getBoundingClientRect().top - tile.getBoundingClientRect().top) > 4) return;
+    const diff = ref.getBoundingClientRect().bottom - cards[0].getBoundingClientRect().bottom;
+    if (Math.abs(diff) > 0.5 && Math.abs(diff) < 40) wrap.style.marginBottom = (-diff) + 'px';
   }
   let diarySizeRaf = 0;
   window.addEventListener('resize', () => {
