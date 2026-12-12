@@ -4810,11 +4810,11 @@ const safeColor=c=>/^#[0-9a-f]{3,8}$/i.test(String(c||''))?c:'#111111';
 const safeBg=c=>/^[#\w\s(),.%\/-]+$/.test(String(c||''))?c:'#ffffff';
 const MAXP=10,MAXPER=6,AR={p:.8,l:1.5};
 const I18N={
-zh:{cancel:'取消',back:'← 回到作品',done:'完成這一份 ✓',undo:'復原',redo:'重做',all:'全部',
- pickTitle:'這一份要放哪些照片？',pickLead:'放 1 到 6 張都可以，只放一張也行。下面會用你的照片顯示適合的版型，點一個就開始編輯。',
- morePhotos:'＋ 再加照片',fromOld:'從已上傳的照片裡挑',tplFor:'適合這 {n} 張照片的版型',pickEmpty:'先選至少 1 張照片，這裡就會出現版型。',pickOver:'一份最多 6 張照片，請拿掉幾張。',
+zh:{cancel:'取消',back:'← 回到作品',done:'完成這一張 ✓',undo:'復原',redo:'重做',all:'全部',
+ pickTitle:'這一張明信片要放哪些照片？',pickLead:'放 1 到 6 張都可以，只放一張也行。下面會用你的照片顯示適合的版型，點一個就開始編輯。',
+ morePhotos:'＋ 再加照片',fromOld:'從已上傳的照片裡挑',tplFor:'適合這 {n} 張照片的版型',pickEmpty:'先選至少 1 張照片，這裡就會出現版型。',pickOver:'一張明信片最多 6 張照片，請拿掉幾張。',
  limit:'整篇最多 {m} 張照片或影片，現在已經用了 {n} 張。',portrait:'直式',landscape:'橫式',
- editing:'正在編輯：第 {n} 份',changeTpl:'換版型（{n} 張照片）',addPhotoHere:'＋ 加照片到這份',perCount:'（{n}/{m} 張）',
+ editing:'正在編輯：第 {n} 張',changeTpl:'換版型（{n} 張照片）',addPhotoHere:'＋ 加照片到這張',perCount:'（{n}/{m} 張）',
  help:'<b>點一下</b>照片、文字或貼紙就能選取。<br><b>拖曳</b>移動，可以拖到任何地方。拉<b>四個角</b>等比例放大縮小；拉<b>四邊的小條</b>只改寬或高。拉<b>上方紅點</b>可以 360 度旋轉。<br>文字<b>再點一下</b>就能直接打字；拉左右小條改變文字框寬度。<br>照片按「調整取景」或<b>雙擊</b>：在框裡自由拖動、放大縮小照片。手機可以兩指縮放旋轉。',
  pageBg:'底色',add:'加入',addText:'＋文字',addSticker:'＋貼紙',text:'文字內容',font:'字體',size:'大小',color:'顏色',style:'樣式',align:'對齊',ls:'字距',lh:'行距',hl:'文字底色',rot:'旋轉',
  vertical:'直排',upper:'大寫',outline:'空心',front:'移到最上',back2:'移到最下',dup:'複製',del2:'刪除',shape:'形狀',filter:'濾鏡',frame:'相框',zoom:'照片縮放',crop:'調整取景',cropOn:'取景中：拖動照片，完成請按這裡',resetCrop:'重設取景',replace:'換一張照片',sticker:'貼紙種類',badgeText:'徽章文字',
@@ -4826,11 +4826,11 @@ zh:{cancel:'取消',back:'← 回到作品',done:'完成這一份 ✓',undo:'復
  tText:'文字',tMore:'排列',tHelp:'說明',more:'更多',recentFonts:'最近使用的字型',allFonts:'所有字型',moreColors:'更多色彩…',noColor:'無（透明）',patterns:'圖樣',pals:{basic:'基本',morandi:'莫蘭迪',cute:'可愛馬卡龍',formal:'莊重經典',vivid:'鮮豔活力',earth:'大地自然'},
  cats:{fashion:'時尚',japan:'日系',minimal:'文青',school:'校刊',cute:'可愛',avant:'前衛',cool:'帥氣',collage:'拼貼'},
  stampColor:'郵戳顏色',stampC_auto:'自動（學校顏色）',stampC_red:'紅',stampC_blue:'藍',stampC_black:'黑',stampC_white:'白',stampC_yellow:'黃', piecesHead:'我的作品',piecesLead:'一張明信片最多拼 6 張照片。全部最多 10 張照片或影片。做 2 張以上的明信片，會自動輪播。',
- stats:'{n} 份 · 照片和影片 {p} / {m}',itemN:'第 {n} 份',photosIn:'{n} 張照片',videoLbl:'影片',edit:'編輯',del:'刪除',
- empty:'還沒有作品。按「選照片做一份」開始。',addCard:'＋ 選照片做一份',reuse:'用已上傳的照片做一份',addVideo:'＋ 加一段影片（10 秒內）',
- preview:'預覽（一份一份播）',myWords:'你自己寫的英文：{n} 字',needWords:'請在明信片上寫下你自己的英文（點版型裡的字就能改）。',full:'已經 {m} 張了，不能再加。',introFull:'自我介紹是 10 張明信片。想再加照片，請按某一張的「編輯」→「＋ 加照片到這份」（一張最多 6 張）。',introEmpty:'第 {n} 張明信片還沒有照片。',tooBig:'內容太多了，請刪掉一些文字或貼紙。',
+ stats:'{n} 張明信片 · 照片和影片 {p} / {m}',itemN:'第 {n} 張',photosIn:'{n} 張照片',videoLbl:'影片',edit:'編輯',del:'刪除',
+ empty:'還沒有明信片。按「選照片做一張明信片」開始。',addCard:'＋ 選照片做一張明信片',reuse:'用已上傳的照片做一張明信片',addVideo:'＋ 加一段影片（10 秒內）',
+ preview:'預覽（一張一張播）',myWords:'你自己寫的英文：{n} 字',needWords:'請在明信片上寫下你自己的英文（點版型裡的字就能改）。',full:'已經 {m} 張了，不能再加。',introFull:'自我介紹是 10 張明信片。想再加照片，請按某一張的「編輯」→「＋ 加照片到這張」（一張最多 6 張照片）。',introEmpty:'第 {n} 張明信片還沒有照片。',tooBig:'內容太多了，請刪掉一些文字或貼紙。',
  introNeed:'自我介紹需要剛好 10 張明信片：每張放 1–6 張照片，或用一段影片代替，每張都要寫一句英文（現在 {n} 張）。',introProg:'自我介紹：{n} / 10 張明信片',addMedia:'＋ 新增照片或影片',reroll:'🎲 換版型',quickPh:'在這裡寫一句英文',introLead:'用 10 張明信片介紹自己：每張可以放 1–6 張照片，也可以用一段 10 秒內影片代替一張。每張都要寫一句英文（短短幾個字也可以）。系統會自動排版，想加照片或自己改，按「編輯」。',quickLead:'一張明信片最多可以放 6 張照片。選好照片，系統會自動排版。寫一句英文就能寄出；想自己改再按「編輯」換版型。',introOne:'自我介紹每一段只能放一張照片或一段影片（第 {n} 段有 {k} 張）。',introText:'第 {n} 段還沒寫英文。',
- pieceWords:'{n} / 100 字',pieceOver:'第 {i} 份超過 100 個英文字（現在 {n} 字），請精簡後再發布。',deskWords:'這一份 {n} / 100 字',vidPh:'在這裡寫影片的英文',vidNeed:'第 {n} 份影片還沒寫英文。請按這一份的「編輯」，把影片上的字改成你自己的英文。',vidTrim:'影片超過 10 秒，已自動保留前 10 秒。',vidWork:'正在處理影片（超過 10 秒會自動剪成 10 秒）…',vidHelp:'影片會照常播放。點影片上的字就能改成你的英文；文字可以拖到影片上的任何地方，也可以按「＋文字」再加一段。'},
+ pieceWords:'{n} / 100 字',pieceOver:'第 {i} 張超過 100 個英文字（現在 {n} 字），請精簡後再發布。',deskWords:'這一張 {n} / 100 字',vidPh:'在這裡寫影片的英文',vidNeed:'第 {n} 張的影片還沒寫英文。請按這一張的「編輯」，把影片上的字改成你自己的英文。',vidTrim:'影片超過 10 秒，已自動保留前 10 秒。',vidWork:'正在處理影片（超過 10 秒會自動剪成 10 秒）…',vidHelp:'影片會照常播放。點影片上的字就能改成你的英文；文字可以拖到影片上的任何地方，也可以按「＋文字」再加一段。'},
 en:{cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',undo:'Undo',redo:'Redo',all:'All',
  pickTitle:'Which photos go on this piece?',pickLead:'Use 1 to 6 photos; one is fine too. Layouts that fit appear below with your photos in them. Tap one to start editing.',
  morePhotos:'＋ More photos',fromOld:'Pick from photos already uploaded',tplFor:'Layouts for these {n} photos',pickEmpty:'Choose at least one photo and layouts appear here.',pickOver:'A piece holds up to 6 photos. Remove a few.',
@@ -4852,11 +4852,11 @@ en:{cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',un
  preview:'Preview (piece by piece)',myWords:'Your own English: {n} words',needWords:'Write your own English on the card (tap any text in the layout to change it).',full:'You already have {m}. No more can be added.',introFull:'Your intro is 10 postcards. To add more photos, tap “Edit” on a postcard → “＋ Add photo here” (up to 6 each).',introEmpty:'Postcard {n} has no photo yet.',tooBig:'Too much on the cards. Please remove some text or stickers.',
  introNeed:'Your self-introduction needs exactly 10 postcards: 1–6 photos each, or one video instead, and each needs one English sentence (now {n}).',introProg:'Self-introduction: {n} / 10 postcards',addMedia:'＋ Add photos or videos',reroll:'🎲 New layout',quickPh:'Write one sentence in English',introLead:'Introduce yourself in 10 postcards: each can hold 1–6 photos, or use one video (up to 10 sec) instead of a postcard. Each needs one English sentence (a few words is fine). The layout is automatic; tap “Edit” to add photos or change it.',quickLead:'One postcard can hold up to 6 photos. Pick photos and the layout is made for you. Write one English sentence and send. Tap “Edit” to change the layout.',introOne:'Each intro piece can have only one photo or video (piece {n} has {k}).',introText:'Piece {n} still needs an English sentence.',
  pieceWords:'{n} / 100 words',pieceOver:'Piece {i} has more than 100 English words (now {n}). Please shorten it before publishing.',deskWords:'This piece {n} / 100 words',vidPh:'Write about this video here',vidNeed:'Piece {n} is a video with no English yet. Tap “Edit” on it and change the words on the video to your own English.',vidTrim:'The video was longer than 10 seconds, so only the first 10 seconds were kept.',vidWork:'Preparing the video (longer ones are cut to 10 seconds)…',vidHelp:'The video plays as normal. Tap the words on the video to change them to your English. Text can go anywhere on the video; tap “＋ Text” to add more.'},
-ja:{cancel:'キャンセル',back:'← 作品一覧へ',done:'この1つを完成 ✓',undo:'元に戻す',redo:'やり直す',all:'すべて',
- pickTitle:'この1つに入れる写真は？',pickLead:'1〜6枚。1枚だけでもOK。下にその写真で合うレイアウトが出るので、選ぶと編集が始まります。',
- morePhotos:'＋ 写真を追加',fromOld:'アップ済みの写真から選ぶ',tplFor:'この写真 {n} 枚に合うレイアウト',pickEmpty:'写真を1枚以上選ぶと、ここにレイアウトが出ます。',pickOver:'1つに入る写真は6枚までです。',
+ja:{cancel:'キャンセル',back:'← 作品一覧へ',done:'この1枚を完成 ✓',undo:'元に戻す',redo:'やり直す',all:'すべて',
+ pickTitle:'このポストカードに入れる写真は？',pickLead:'1〜6枚。1枚だけでもOK。下にその写真で合うレイアウトが出るので、選ぶと編集が始まります。',
+ morePhotos:'＋ 写真を追加',fromOld:'アップ済みの写真から選ぶ',tplFor:'この写真 {n} 枚に合うレイアウト',pickEmpty:'写真を1枚以上選ぶと、ここにレイアウトが出ます。',pickOver:'ポストカード1枚に入る写真は6枚までです。',
  limit:'1つの投稿で写真・動画は{m}まで。いま {n} 使っています。',portrait:'縦',landscape:'横',
- editing:'{n} 個目を編集中',changeTpl:'レイアウト変更（写真 {n} 枚）',addPhotoHere:'＋ ここに写真を追加',perCount:'（{n}/{m} 枚）',
+ editing:'{n} 枚目を編集中',changeTpl:'レイアウト変更（写真 {n} 枚）',addPhotoHere:'＋ ここに写真を追加',perCount:'（{n}/{m} 枚）',
  help:'写真・文字・ステッカーを<b>タップ</b>で選択。<br><b>ドラッグ</b>でどこへでも移動。<b>四隅</b>で比率そのまま拡大縮小、<b>四辺のバー</b>で幅か高さだけ変更。<b>上の赤い点</b>で360度回転。<br>選んだ文字を<b>もう一度タップ</b>で入力。左右のバーで文字枠の幅を変えられます。<br>写真は「構図調整」か<b>ダブルクリック</b>で、枠の中で自由に動かして拡大縮小。スマホは2本指でピンチ。',
  pageBg:'背景色',add:'追加',addText:'＋文字',addSticker:'＋ステッカー',text:'テキスト',font:'フォント',size:'サイズ',color:'色',style:'スタイル',align:'揃え',ls:'字間',lh:'行間',hl:'文字の背景',rot:'回転',
  vertical:'縦書き',upper:'大文字',outline:'袋文字',front:'最前面へ',back2:'最背面へ',dup:'複製',del2:'削除',shape:'形',filter:'フィルター',frame:'フレーム',zoom:'写真の拡大',crop:'構図調整',cropOn:'構図調整中：写真をドラッグ、終わったらここ',resetCrop:'構図をリセット',replace:'写真を差し替え',sticker:'ステッカー',badgeText:'バッジの文字',
@@ -4868,11 +4868,11 @@ ja:{cancel:'キャンセル',back:'← 作品一覧へ',done:'この1つを完�
  tText:'文字',tMore:'並べ替え',tHelp:'使い方',more:'もっと',recentFonts:'最近使ったフォント',allFonts:'すべてのフォント',moreColors:'その他の色…',noColor:'なし（透明）',patterns:'パターン',pals:{basic:'基本',morandi:'くすみ(モランディ)',cute:'パステル',formal:'クラシック',vivid:'ビビッド',earth:'アース'},
  cats:{fashion:'ファッション',japan:'日本の雑誌',minimal:'ミニマル',cute:'かわいい',avant:'アバンギャルド',cool:'クール',collage:'コラージュ',school:'学校'},
  stampColor:'消印の色',stampC_auto:'自動（学校の色）',stampC_red:'赤',stampC_blue:'青',stampC_black:'黒',stampC_white:'白',stampC_yellow:'黄', piecesHead:'わたしの作品',piecesLead:'ポストカード1枚に写真は6枚まで。全部で写真・動画は10個まで。ポストカードを2枚以上作ると、自動でスライドショーになります。',
- stats:'{n} 個 · 写真と動画 {p} / {m}',itemN:'{n} 個目',photosIn:'写真 {n} 枚',videoLbl:'動画',edit:'編集',del:'削除',
- empty:'まだ何もありません。「写真を選んで1つ作る」から始めましょう。',addCard:'＋ 写真を選んで1つ作る',reuse:'アップ済みの写真で作る',addVideo:'＋ 動画を入れる（10秒以内）',
- preview:'プレビュー（1つずつ再生）',myWords:'自分で書いた英語：{n} 語',needWords:'カードに自分の英語を書いてください（レイアウトの文字をタップすると変えられます）。',full:'もう{m}あります。これ以上は入れられません。',introFull:'自己紹介はポストカード10枚です。写真を足すには、どれかの「編集」→「＋ ここに写真を追加」（1枚に6枚まで）。',introEmpty:'{n}枚目のポストカードにまだ写真がありません。',tooBig:'内容が多すぎます。文字やステッカーを少し減らしてください。',
+ stats:'ポストカード {n} 枚 · 写真と動画 {p} / {m}',itemN:'{n} 枚目',photosIn:'写真 {n} 枚',videoLbl:'動画',edit:'編集',del:'削除',
+ empty:'まだポストカードがありません。「写真を選んでポストカードを作る」から始めましょう。',addCard:'＋ 写真を選んでポストカードを作る',reuse:'アップ済みの写真で作る',addVideo:'＋ 動画を入れる（10秒以内）',
+ preview:'プレビュー（1枚ずつ再生）',myWords:'自分で書いた英語：{n} 語',needWords:'カードに自分の英語を書いてください（レイアウトの文字をタップすると変えられます）。',full:'もう{m}あります。これ以上は入れられません。',introFull:'自己紹介はポストカード10枚です。写真を足すには、どれかの「編集」→「＋ ここに写真を追加」（1枚に6枚まで）。',introEmpty:'{n}枚目のポストカードにまだ写真がありません。',tooBig:'内容が多すぎます。文字やステッカーを少し減らしてください。',
  introNeed:'自己紹介はポストカードちょうど10枚です。1枚に写真1〜6枚、または動画1つ。どれにも英語をひとこと（いま {n} 枚）。',introProg:'自己紹介：{n} / 10 枚',addMedia:'＋ 写真・動画を追加',reroll:'🎲 デザインを変える',quickPh:'ここに英語でひとこと',introLead:'ポストカード10枚で自己紹介：1枚に写真を1〜6枚、または10秒以内の動画1つでもOK。どれにも英語をひとこと（短くてもOK）。デザインは自動です。写真を足したり変えたりするときは「編集」。',quickLead:'ポストカード1枚に写真は6枚まで入れられます。写真を選ぶと自動でデザインされます。英語をひとこと書けば送れます。変えたいときは「編集」。',introOne:'自己紹介は1枚に写真か動画を1つだけです（{n}枚目に{k}つ）。',introText:'{n}枚目の英語がまだです。',
- pieceWords:'{n} / 100 語',pieceOver:'{i} 個目が英語100語を超えています（いま {n} 語）。短くしてから投稿してください。',deskWords:'この1つ {n} / 100 語',vidPh:'ここに動画の英語を書こう',vidNeed:'{n} 個目の動画にまだ英語がありません。その1つの「編集」を押して、動画の上の文字を自分の英語に変えてください。',vidTrim:'動画が10秒より長かったので、最初の10秒だけを使います。',vidWork:'動画を準備中（10秒より長い動画は10秒にカット）…',vidHelp:'動画はそのまま再生されます。動画の上の文字をタップして自分の英語に。文字は動画のどこへでも動かせます。「＋文字」で追加もできます。'}};
+ pieceWords:'{n} / 100 語',pieceOver:'{i} 枚目が英語100語を超えています（いま {n} 語）。短くしてから投稿してください。',deskWords:'この1枚 {n} / 100 語',vidPh:'ここに動画の英語を書こう',vidNeed:'{n} 枚目の動画にまだ英語がありません。その1枚の「編集」を押して、動画の上の文字を自分の英語に変えてください。',vidTrim:'動画が10秒より長かったので、最初の10秒だけを使います。',vidWork:'動画を準備中（10秒より長い動画は10秒にカット）…',vidHelp:'動画はそのまま再生されます。動画の上の文字をタップして自分の英語に。文字は動画のどこへでも動かせます。「＋文字」で追加もできます。'}};
 const lang=()=>{const l=window.AppUI?.lang;return I18N[l]?l:'zh'};
 const t=(k,v)=>{let s=(I18N[lang()][k]??I18N.zh[k]??k);if(v&&typeof s==='string')for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const tn=tp=>tp.n[{zh:0,en:1,ja:2}[lang()]];
@@ -6204,7 +6204,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 20:31'
+  BUILD_TIME: '2026/12/12 20:40'
 };
 
 </script>
@@ -6357,13 +6357,13 @@ window.I18N = {
     studioIntroTitle: '🎬 十個片段，拼成我的樣子',
     studioRelayTitle: '📮 寫下本輪友伴信札',
     studioDailyTitle: '📸 隨手拍分享',
-    step1Photos: '上傳照片／10 秒短片 ＋ 寫下英文內容（每一份限 100 英文字）',
+    step1Photos: '上傳照片／10 秒短片 ＋ 寫下英文內容（每一張限 100 英文字）',
     uploadBtnText: '選擇照片或 10 秒內影片（最多 10 個）',
     uploadSubText: '照片與影片皆可；影片超過 10 秒會自動剪成 10 秒',
     videoTooLong: '影片長度為 {sec} 秒，超過 10 秒上限！請剪短至 10 秒內再上傳。',
     videoTooBig: '影片檔案太大，無法處理。請用手機一般畫質重新錄一段。',
     wordCountLabel: '{n} / 100 words',
-    wordLimitOver: '有一份超過 100 個英文單字，請精簡後再發布！',
+    wordLimitOver: '有一張明信片超過 100 個英文單字，請精簡後再發布！',
     deleteModalTitle: '要刪除這一篇嗎？',
     deleteStep1Warn: '刪除後將無法復原，台灣與日本學生都將不再看到這則內容。',
     deleteCheckLabel: '我已再次確認，要永久刪除這則貼文',
