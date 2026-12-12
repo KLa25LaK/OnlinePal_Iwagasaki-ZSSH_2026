@@ -4902,18 +4902,28 @@ const FONTS={
  playfair:{n:'Playfair',css:"'Playfair Display','Noto Serif TC',serif"},
  anton:{n:'Anton',css:"Anton,'Noto Sans TC',sans-serif"},
  archivo:{n:'Archivo Black',css:"'Archivo Black','Noto Sans TC',sans-serif"},
- grotesk:{n:'Space Grotesk',css:"'Space Grotesk','Noto Sans TC',sans-serif"},
+ grotesk:{n:'Space Grotesk',css:"'Space Grotesk','Noto Sans TC',sans-serif",w:700},
  syne:{n:'Syne',css:"Syne,'Noto Sans TC',sans-serif"},
  mincho:{n:'明朝 Mincho',css:"'Zen Old Mincho','Noto Serif TC',serif"},
  serif:{n:'宋體 Serif',css:"'Noto Serif TC','Zen Old Mincho',serif"},
- gothic:{n:'ゴシック Gothic',css:"'Zen Kaku Gothic New','Noto Sans TC',sans-serif"},
- sans:{n:'黑體 Sans',css:"'Noto Sans TC','Zen Kaku Gothic New',sans-serif"},
+ gothic:{n:'ゴシック 粗 Bold',css:"'Zen Kaku Gothic New','Noto Sans TC',sans-serif",w:900},
+ sans:{n:'黑體 粗 Bold',css:"'Noto Sans TC','Zen Kaku Gothic New',sans-serif",w:900},
+ mplus:{n:'M PLUS 粗 Bold',css:"'M PLUS 1p','Noto Sans TC',sans-serif",w:800},
+ montserrat:{n:'Montserrat',css:"Montserrat,'Noto Sans TC',sans-serif",w:800},
+ poppins:{n:'Poppins',css:"Poppins,'Noto Sans TC',sans-serif",w:700},
+ oswald:{n:'Oswald',css:"Oswald,'Noto Sans TC',sans-serif",w:700},
  dela:{n:'Dela Gothic',css:"'Dela Gothic One','Noto Sans TC',sans-serif"},
  hachi:{n:'Hachi Maru',css:"'Hachi Maru Pop','Noto Sans TC',cursive"},
  klee:{n:'Klee 手書き',css:"'Klee One','Noto Sans TC',cursive"},
  caveat:{n:'Caveat',css:"Caveat,'Klee One',cursive"},
  pacifico:{n:'Pacifico',css:"Pacifico,'Hachi Maru Pop',cursive"},
  mono:{n:'DM Mono',css:"'DM Mono','Noto Sans TC',monospace"}};
+// 太細的字型不再使用：舊作品、版型裡用到的會自動換成粗一點的字型
+// 細字、草寫、藝術體都不用：舊作品、版型裡用到的會自動換成粗的字型
+const THIN_FONT={didone:'archivo',playfair:'archivo',mincho:'gothic',serif:'sans',klee:'sans',hachi:'sans',caveat:'poppins',pacifico:'poppins',mono:'grotesk',syne:'montserrat'};
+const fontOf=k=>FONTS[THIN_FONT[k]||k]||FONTS.sans;
+const FONT_KEYS=['sans','gothic','mplus','dela','anton','archivo','montserrat','poppins','oswald','grotesk'].filter(k=>FONTS[k]);
+const fontW=(L,f)=>Math.max(Number(L.weight)||400,(f||fontOf(L.font)).w||0);
 const FILTERS={none:'none',bw:'grayscale(1) contrast(1.12)',warm:'sepia(.28) saturate(1.25) brightness(1.03)',cool:'hue-rotate(-12deg) saturate(.85) brightness(1.05)',fade:'contrast(.82) brightness(1.1) saturate(.75)',pop:'contrast(1.25) saturate(1.45)'};
 const SWATCH=['#111111','#ffffff','#e60012','#ff3b30','#ff4d8d','#ffd400','#c6ff3d','#1d3fbb','#1336ff','#2f6b4f','#8a5a3c','#9a9a9a'];
 const DOTS='radial-gradient(#f7a8c4 1.2px,transparent 1.4px) 0 0/14px 14px,#ffe6ef',LINED='linear-gradient(#0000 96%,#00000012 96%) 0 0/100% 22px,#efe4cf';
@@ -5297,9 +5307,9 @@ const tplCount=tp=>new Set(tp.L.filter(l=>l.type==='photo').map(l=>l.slot)).size
 
 /* ---------- fonts (loaded only when a magazine card or the editor appears) ---------- */
 /* speed: a card loads only the fonts its text uses; the editor loads them all */
-const GF={'Anton':'Anton','Archivo Black':'Archivo+Black','Bodoni Moda':'Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900','Caveat':'Caveat:wght@500;700','DM Mono':'DM+Mono:wght@400;500','Dela Gothic One':'Dela+Gothic+One','Hachi Maru Pop':'Hachi+Maru+Pop','Klee One':'Klee+One:wght@400;600','Noto Sans TC':'Noto+Sans+TC:wght@400;700;900','Noto Serif TC':'Noto+Serif+TC:wght@400;700','Pacifico':'Pacifico','Playfair Display':'Playfair+Display:ital,wght@0,400..900;1,400..900','Space Grotesk':'Space+Grotesk:wght@400;700','Syne':'Syne:wght@700;800','Zen Kaku Gothic New':'Zen+Kaku+Gothic+New:wght@400;700','Zen Old Mincho':'Zen+Old+Mincho:wght@400;700'};
+const GF={'Anton':'Anton','Archivo Black':'Archivo+Black','Bodoni Moda':'Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900','Caveat':'Caveat:wght@500;700','DM Mono':'DM+Mono:wght@400;500','Dela Gothic One':'Dela+Gothic+One','Hachi Maru Pop':'Hachi+Maru+Pop','Klee One':'Klee+One:wght@400;600','Noto Sans TC':'Noto+Sans+TC:wght@400;700;900','Noto Serif TC':'Noto+Serif+TC:wght@400;700','Pacifico':'Pacifico','Playfair Display':'Playfair+Display:ital,wght@0,400..900;1,400..900','Space Grotesk':'Space+Grotesk:wght@400;700','Syne':'Syne:wght@700;800','Zen Kaku Gothic New':'Zen+Kaku+Gothic+New:wght@400;700;900','M PLUS 1p':'M+PLUS+1p:wght@700;800;900','Montserrat':'Montserrat:wght@700;800;900','Poppins':'Poppins:wght@700;800','Oswald':'Oswald:wght@600;700','Zen Old Mincho':'Zen+Old+Mincho:wght@400;700'};
 const fontsLoaded=new Set();
-function famsOf(key){const f=FONTS[key]||FONTS.sans;return f.css.split(',').map(x=>x.trim().replace(/^'|'$/g,'')).filter(x=>GF[x])}
+function famsOf(key){const f=fontOf(key);return f.css.split(',').map(x=>x.trim().replace(/^'|'$/g,'')).filter(x=>GF[x])}
 function ensureFonts(items){
  let want;
  if(Array.isArray(items)){want=new Set();items.forEach(it=>(it.layers||[]).forEach(L=>{if(L.type==='text')famsOf(L.font).forEach(x=>want.add(x))}))}
@@ -5355,8 +5365,8 @@ function layerHTML(L,i,resolve,cropId){
     return `<div class="pml photo${pol?' pol':''}" data-id="${L.id}" style="${box}"><div class="pmphw">${cropId===L.id&&src?`<div class="pmghost">${im}</div>`:''}<div class="pmph pmsh-${esc(sh)}${cls}" style="filter:${FILTERS[L.filter]||'none'}">${im}</div></div></div>`;
   }
   if(L.type==='text'){
-    const c=safeColor(L.color),f=FONTS[L.font]||FONTS.sans,sz=Number(L.size)||3;
-    const st=`font-family:${f.css};font-size:${sz}cqw;font-weight:${Number(L.weight)||400};font-style:${L.italic?'italic':'normal'};color:${L.stroke?'transparent':c};-webkit-text-stroke:${L.stroke?Math.max(.12,sz*.025).toFixed(2)+'cqw '+c:'0'};text-align:${['left','right','center'].includes(L.align)?L.align:'center'};line-height:${Number(L.lh)||1.1};letter-spacing:${Number(L.ls)||0}em;text-transform:${L.upper?'uppercase':'none'};writing-mode:${L.vertical?'vertical-rl':'horizontal-tb'};${isV?'height:100%':''}`;
+    const c=safeColor(L.color),f=fontOf(L.font),sz=Number(L.size)||3;
+    const st=`font-family:${f.css};font-size:${sz}cqw;font-weight:${fontW(L,f)};font-style:${L.italic?'italic':'normal'};color:${L.stroke?'transparent':c};-webkit-text-stroke:${L.stroke?Math.max(.12,sz*.025).toFixed(2)+'cqw '+c:'0'};text-align:${['left','right','center'].includes(L.align)?L.align:'center'};line-height:${Number(L.lh)||1.1};letter-spacing:${Number(L.ls)||0}em;text-transform:${L.upper?'uppercase':'none'};writing-mode:${L.vertical?'vertical-rl':'horizontal-tb'};${isV?'height:100%':''}`;
     const inner=L.bg?`<span class="pmhl" style="background:${safeColor(L.bg)}">${esc(L.text)}</span>`:esc(L.text);
     return `<div class="pml text" data-id="${L.id}" style="${box}"><div class="pmtx" style="${st}">${inner}</div></div>`;
   }
@@ -5540,10 +5550,10 @@ const bgSws=pg=>`<div class="pmd-sws" data-strip="sw-bg">${BGS.filter(b=>!/^#/.t
 /* desktop pop-up colour board (Word style) */
 const colPop=(k,val,none,isBg)=>`${none?`<button type="button" class="pmc-auto${!val?' on':''}" data-set="${k}" data-v="">${esc(t('noColor'))}</button>`:''}${isBg?`<div class="pmc-h">${esc(t('patterns'))}</div><div class="pmc-pat">${BGS.filter(b=>!/^#/.test(b)).map(b=>`<button type="button" class="pmc-sw${val===b?' on':''}" style="background:${b}" data-bg="${esc(b)}" aria-label="pattern"></button>`).join('')}</div>`:''}<div class="pmc-board">${COLCOLS.map(col=>`<div class="pmc-col">${col.map(c=>`<button type="button" class="pmc-sw${String(val).toLowerCase()===c?' on':''}" style="background:${c}" ${isBg?`data-bg="${c}"`:`data-set="${k}" data-v="${c}"`} title="${c}" aria-label="${c}"></button>`).join('')}</div>`).join('')}</div><label class="pmc-more"><span class="pmc-pal">🎨</span>${esc(t('moreColors'))}<input type="color" data-k="${isBg?'pagebg':k}" value="${/^#[0-9a-f]{6}$/i.test(val)?val:'#111111'}"></label>`;
 /* desktop pop-up font list (Word style): each name in its own font, recent ones on top */
-const RECENT_KEY='pm_recent_fonts';const recentFonts=()=>{try{return (JSON.parse(localStorage.getItem(RECENT_KEY))||[]).filter(k=>FONTS[k])}catch(_){return []}};
+const RECENT_KEY='pm_recent_fonts';const recentFonts=()=>{try{return (JSON.parse(localStorage.getItem(RECENT_KEY))||[]).filter(k=>FONTS[k]&&!THIN_FONT[k])}catch(_){return []}};
 const noteFont=k=>{try{localStorage.setItem(RECENT_KEY,JSON.stringify([k,...recentFonts().filter(x=>x!==k)].slice(0,4)))}catch(_){}};
-const fontRow=(k,cur)=>{const f=FONTS[k];return `<button type="button" class="pmf-row${cur===k?' on':''}" data-set="font" data-v="${k}"><span class="pmf-ck">${cur===k?'✓':''}</span><span class="pmf-name" style="font-family:${f.css}">${esc(f.n)}</span><span class="pmf-smp" style="font-family:${f.css}">Aa あ 字</span></button>`};
-const fontPop=cur=>{const rec=recentFonts();return `${rec.length?`<div class="pmc-h">${esc(t('recentFonts'))}</div>${rec.map(k=>fontRow(k,cur)).join('')}<hr class="pmf-hr">`:''}<div class="pmc-h">${esc(t('allFonts'))}</div>${Object.keys(FONTS).map(k=>fontRow(k,cur)).join('')}`};
+const fontRow=(k,cur)=>{const f=fontOf(k);cur=THIN_FONT[cur]||cur;return `<button type="button" class="pmf-row${cur===k?' on':''}" data-set="font" data-v="${k}"><span class="pmf-ck">${cur===k?'✓':''}</span><span class="pmf-name" style="font-family:${f.css};font-weight:${f.w||400}">${esc(f.n)}</span><span class="pmf-smp" style="font-family:${f.css};font-weight:${f.w||400}">Aa あ 字</span></button>`};
+const fontPop=cur=>{const rec=recentFonts();return `${rec.length?`<div class="pmc-h">${esc(t('recentFonts'))}</div>${rec.map(k=>fontRow(k,cur)).join('')}<hr class="pmf-hr">`:''}<div class="pmc-h">${esc(t('allFonts'))}</div>${FONT_KEYS.map(k=>fontRow(k,cur)).join('')}`};
 /* inspector: on a phone the groups become tabs under the photo, so the photo never moves away */
 const tabbed=(key,title,secs)=>{if(!secs.some(x=>x.id===S.tab[key]))S.tab[key]=secs[0].id;const cur=S.tab[key];
  return `${title?`<h2 class="pmd-ttl">${esc(title)}</h2>`:''}<div class="pmd-tabbar" role="tablist" data-strip="tabs-${key}">${secs.map(x=>`<button type="button" role="tab" class="pmd-tab${x.id===cur?' on':''}" data-tab="${x.id}" data-tkey="${key}" aria-selected="${x.id===cur}">${esc(x.label)}</button>`).join('')}</div>${secs.map(x=>`<div class="pmd-sec${x.id===cur?' on':''}" data-sec="${x.id}">${x.head===false?'':`<h3 class="pmd-sech">${esc(x.label)}</h3>`}${x.body}</div>`).join('')}`};
@@ -5560,9 +5570,9 @@ const sheet=(key,title,pop)=>S.dd===key?`<div class="pmd-dd open pmd-sheetwrap">
 const quickRow=(key,k,val,title,none,isBg)=>{const v=String(val||'').toLowerCase();let list=QUICK.slice(0,none?6:7);if(v&&/^#/.test(v)&&!list.includes(v))list=[...list.slice(0,-1),v];
  return `<div class="pmd-qrow">${none?`<button type="button" class="pmd-qsw none${!v?' on':''}" data-set="${k}" data-v="" aria-label="none"></button>`:''}${list.map(c=>`<button type="button" class="pmd-qsw${v===c?' on':''}" style="background:${c}" ${isBg?`data-bg="${c}"`:`data-set="${k}" data-v="${c}"`} aria-label="${c}"></button>`).join('')}<span class="pmd-dd"><button type="button" class="pmd-qmore" data-ddt="${key}">🎨 ${esc(t('more'))}</button></span></div>${sheet(key,title,()=>colPop(k,val,none,isBg))}`};
 const mRow=(label,body)=>`<div class="pmd-mrow"><div class="pmd-mlab">${esc(label)}</div>${body}</div>`;
-function phoneText(L){const f=FONTS[L.font]||FONTS.sans;
+function phoneText(L){const f=fontOf(L.font);
  return `<label class="pmd-note" for="pmd-text">${esc(t('text'))}</label><textarea id="pmd-text" data-k="text">${esc(L.text)}</textarea>
- ${mRow(t('font'),`<span class="pmd-dd"><button type="button" class="pmd-mfont" data-ddt="font"><span class="pmd-ddfont" style="font-family:${f.css}">Aa あ 字</span><span class="pmd-mfn">${esc(f.n)}</span><span class="pmd-ddcaret">▸</span></button></span>${sheet('font',t('font'),()=>fontPop(L.font))}`)}
+ ${mRow(t('font'),`<span class="pmd-dd"><button type="button" class="pmd-mfont" data-ddt="font"><span class="pmd-ddfont" style="font-family:${f.css};font-weight:${f.w||400}">Aa あ 字</span><span class="pmd-mfn">${esc(f.n)}</span><span class="pmd-ddcaret">▸</span></button></span>${sheet('font',t('font'),()=>fontPop(L.font))}`)}
  ${mRow(t('size'),`<div class="pmd-msize"><button type="button" class="pmd-mini" data-act="size-">−</button><b class="pmd-sizev">${(+L.size).toFixed(1)}</b><button type="button" class="pmd-mini" data-act="size+">＋</button></div>`)}
  ${mRow(t('color'),quickRow('color','color',L.color,t('color')))}
  ${mRow(t('hl'),quickRow('hl','bg',L.bg,t('hl'),true))}
@@ -5583,7 +5593,7 @@ function renderInspector(){
   }else if(L.type==='text'){
     h=tabbed('text',t('selText'),[
      {id:'txt',label:t('tText'),body:`<label class="pmd-note" for="pmd-text">${esc(t('text'))}</label><textarea id="pmd-text" data-k="text">${esc(L.text)}</textarea>`},
-     {id:'font',label:t('font'),body:dd('font',`<span class="pmd-ddfont" style="font-family:${(FONTS[L.font]||FONTS.sans).css}">Aa あ 字</span><span>${esc((FONTS[L.font]||FONTS.sans).n)}</span>`,`<div class="pmd-fonts" data-strip="fonts">${Object.entries(FONTS).map(([k,f])=>`<button type="button" class="${L.font===k?'on':''}" data-set="font" data-v="${k}" style="font-family:${f.css}">Aa あ 字<small>${esc(f.n)}</small></button>`).join('')}</div>`,()=>fontPop(L.font))},
+     {id:'font',label:t('font'),body:dd('font',`<span class="pmd-ddfont" style="font-family:${fontOf(L.font).css};font-weight:${fontOf(L.font).w||400}">Aa あ 字</span><span>${esc(fontOf(L.font).n)}</span>`,`<div class="pmd-fonts" data-strip="fonts">${Object.entries(FONTS).map(([k,f])=>`<button type="button" class="${L.font===k?'on':''}" data-set="font" data-v="${k}" style="font-family:${f.css}">Aa あ 字<small>${esc(f.n)}</small></button>`).join('')}</div>`,()=>fontPop(L.font))},
      {id:'size',label:t('size'),body:`<div class="pmd-row"><button type="button" class="pmd-mini" data-act="size-">−</button><input type="range" data-k="size" min="0.6" max="40" step="0.1" value="${L.size}" aria-label="${esc(t('size'))}"><button type="button" class="pmd-mini" data-act="size+">＋</button></div>`},
      {id:'color',label:t('color'),body:dd('color',ddSw(L.color),sws('color',L.color),()=>colPop('color',L.color))},
      {id:'hl',label:t('hl'),body:dd('hl',ddSw(L.bg,t('frames').none),sws('bg',L.bg,true),()=>colPop('bg',L.bg,true))},
@@ -5828,7 +5838,7 @@ function quickTarget(tp){const tl=tp.L.filter(l=>l.type==='text'&&!l.vertical&&!
 let _qmc=null;
 function textLines(L0,text,sz){
   _qmc=_qmc||document.createElement('canvas').getContext('2d');
-  const fam=(FONTS[L0.font]||FONTS.sans).css;_qmc.font=`${L0.italic?'italic ':''}${L0.weight||400} 100px ${fam}`;
+  const fam=fontOf(L0.font).css;_qmc.font=`${L0.italic?'italic ':''}${fontW(L0)} 100px ${fam}`;
   const ls=Number(L0.ls)||0,W=L0.w*.94;
   const meas=s0=>{const x=L0.upper?s0.toUpperCase():s0;return (_qmc.measureText(x).width/100+ls*x.length)*sz};
   let lines=0,widest=0;
@@ -6226,7 +6236,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 21:28'
+  BUILD_TIME: '2026/12/12 22:09'
 };
 
 </script>
@@ -14625,6 +14635,50 @@ window.createDemoState = function () {
     }
     return cv;
   }
+  // 只畫一張照片（Safari 一次只畫一張就畫得出來）；沒畫出來就再試
+  async function dlCapOne(h2i, node, opts) {
+    const im = node.querySelector('img');
+    if (im && im.decode) await im.decode().catch(() => {});
+    let cv;
+    for (let k = 0; k < 7; k++) {
+      cv = await h2i.toCanvas(node, opts);
+      try {
+        const d = cv.getContext('2d').getImageData(Math.floor(cv.width / 2), Math.floor(cv.height / 2), 1, 1).data;
+        if (!(d[3] < 10 || (Math.abs(d[0] - 201) < 5 && Math.abs(d[1] - 201) < 5 && Math.abs(d[2] - 201) < 5))) return cv;
+      } catch (_) { if (k >= 1) return cv; }
+      await dlSleep(250 + 250 * k);
+    }
+    return cv;
+  }
+  // 明信片分三層畫：①底（紙、邊框、照片外框）②每張照片各自畫好貼上 ③文字和貼紙蓋在最上面
+  async function dlCompose(h2i, card, scope, sc, fontEmbedCSS) {
+    const phs = [...scope.querySelectorAll('.pmph')].filter((p) => p.querySelector('img') && p.closest('.pmg'));
+    if (!phs.length) return null;
+    const cr = card.getBoundingClientRect();
+    const isTop = (n) => n.classList && n.classList.contains('pml') && !n.classList.contains('photo');
+    const base = await h2i.toCanvas(card, { pixelRatio: sc, fontEmbedCSS, filter: (n) => dlHideCtl(n) && !isTop(n) && !(n.tagName === 'IMG' && n.closest('.pmph')) });
+    const c = base.getContext('2d'), k = base.width / cr.width;
+    for (const p of phs) {
+      const pml = p.closest('.pml'), pg = p.closest('.pmg');
+      const f = pg.getBoundingClientRect().width / (pg.offsetWidth || 1);
+      const w = p.offsetWidth * f, h = p.offsetHeight * f, r = p.getBoundingClientRect();
+      if (!w || !h) continue;
+      const rot = parseFloat(((pml && pml.style.transform) || '').match(/rotate\(([-\d.]+)deg/)?.[1]) || 0;
+      const pc = await dlCapOne(h2i, p, { pixelRatio: k * f, fontEmbedCSS, style: { transform: 'none', margin: '0' } });
+      c.save();
+      c.translate((r.left + r.width / 2 - cr.left) * k, (r.top + r.height / 2 - cr.top) * k);
+      c.rotate(rot * Math.PI / 180);
+      c.drawImage(pc, -w * k / 2, -h * k / 2, w * k, h * k);
+      c.restore();
+    }
+    for (const pg of new Set(phs.map((p) => p.closest('.pmg')))) {
+      if (!pg.querySelector('.pml:not(.photo)')) continue;
+      const r = pg.getBoundingClientRect(), f = r.width / (pg.offsetWidth || 1);
+      const ov = await h2i.toCanvas(pg, { pixelRatio: k * f, fontEmbedCSS, style: { background: 'transparent', transform: 'none', boxShadow: 'none', border: '0' }, filter: (n) => !(n.classList && n.classList.contains('pml') && n.classList.contains('photo')) && n.tagName !== 'VIDEO' });
+      c.drawImage(ov, (r.left - cr.left) * k, (r.top - cr.top) * k, r.width * k, r.height * k);
+    }
+    return base;
+  }
   const dlHideCtl = (n) => !(n.classList && (n.classList.contains('gif-corner-pills') || n.classList.contains('gif-dots')));
   function dlDrawCover(c, v, r) {
     const vw = v.videoWidth || r.w, vh = v.videoHeight || r.h, s = Math.max(r.w / vw, r.h / vh);
@@ -14654,7 +14708,7 @@ window.createDemoState = function () {
         const over = pg ? await dlCap(h2i, pg, { pixelRatio: sc, filter: (n) => n.tagName !== 'VIDEO', style: { background: 'transparent' }, fontEmbedCSS }) : null;
         frames.push({ base, vid, vr, over, or: pg ? rel(pg.getBoundingClientRect()) : null });
       } else {
-        frames.push({ base: await dlCap(h2i, card, { pixelRatio: sc, filter: dlHideCtl, fontEmbedCSS }) });
+        frames.push({ base: (await dlCompose(h2i, card, slides[i], sc, fontEmbedCSS)) || await dlCap(h2i, card, { pixelRatio: sc, filter: dlHideCtl, fontEmbedCSS }) });
       }
     }
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -14738,7 +14792,8 @@ window.createDemoState = function () {
       const [h2i, fontEmbedCSS] = await Promise.all([loadHtmlToImage(), dlFontCSS(card)]);
       try { await h2i.toCanvas(card, { pixelRatio: 1, filter: dlHideCtl, fontEmbedCSS }); } catch (_) {}
       if (slides.length <= 1) {
-        const cv = await dlCap(h2i, card, { pixelRatio: Math.min(3, Math.max(2, 1600 / (card.offsetWidth || 400))), filter: dlHideCtl, fontEmbedCSS });
+        const pr = Math.min(3, Math.max(2, 1600 / (card.offsetWidth || 400)));
+        const cv = (await dlCompose(h2i, card, card, pr, fontEmbedCSS)) || await dlCap(h2i, card, { pixelRatio: pr, filter: dlHideCtl, fontEmbedCSS });
         const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
         dlShowReady(blob, base + '.png');
         return;
