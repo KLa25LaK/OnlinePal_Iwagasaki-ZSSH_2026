@@ -1508,6 +1508,10 @@ body.is-sandbox .roster-row-6x1 {
 .roster-school-cell.is-tw-b {
   background: linear-gradient(160deg, #ECFDF5, #D1FAE5);
 }
+.intro-mission-card { margin: 18px 4px 6px; }
+.roster-school-cell.is-teach {
+  background: linear-gradient(160deg, #FFFBEB, #FDECC8);
+}
 .roster-school-flag {
   font-size: 10px;
   font-weight: 800;
@@ -2304,6 +2308,32 @@ body.is-sandbox .roster-row-6x1 {
 .diary-film-strip.horizontal.mini { padding: 36px 16px; gap: 10px; scroll-snap-type: x proximity; }
 .film-mini { flex: 0 0 auto; width: 200px; display: flex; flex-direction: column; gap: 5px; background: #121216; border: 1.5px solid #35353F; border-radius: 10px; padding: 6px 7px 7px; cursor: pointer; scroll-snap-align: start; color: #E2BE74; font: 700 10.5px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-align: left; }
 .film-mini:hover { border-color: #E2BE74; }
+/* 自介那一格：金色閃亮框＋小星星 */
+.film-frame-slot.is-intro, .film-mini.is-intro {
+  position: relative;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#121216, #121216) padding-box,
+    linear-gradient(115deg, #f6d365, #fff6c9, #e2be74, #ffb38a, #fff6c9, #f6d365) border-box;
+  background-size: auto, 300% 300%;
+  background-position: 0 0, 0 0;
+  animation: introShine 3.2s linear infinite;
+  box-shadow: 0 0 16px rgba(246, 211, 101, .55), 0 0 2px rgba(255, 246, 201, .9);
+}
+.film-frame-slot.is-intro::before, .film-frame-slot.is-intro::after,
+.film-mini.is-intro::before, .film-mini.is-intro::after {
+  content: '✦'; position: absolute; color: #fff3c4; text-shadow: 0 0 8px #f6d365; pointer-events: none; z-index: 3;
+  animation: introTwinkle 1.8s ease-in-out infinite;
+}
+.film-frame-slot.is-intro::before, .film-mini.is-intro::before { top: -12px; right: 14px; font-size: 20px; }
+.film-frame-slot.is-intro::after, .film-mini.is-intro::after { bottom: -10px; left: 12px; font-size: 14px; animation-delay: .9s; }
+@keyframes introShine { to { background-position: 0 0, 300% 0; } }
+@keyframes introTwinkle { 0%, 100% { opacity: .25; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .film-frame-slot.is-intro, .film-mini.is-intro,
+  .film-frame-slot.is-intro::before, .film-frame-slot.is-intro::after,
+  .film-mini.is-intro::before, .film-mini.is-intro::after { animation: none; }
+}
 .film-mini-date { font-size: 11.5px; }
 .film-mini-no { color: #8A8578; text-align: right; }
 .film-mini-img { display: flex; align-items: center; justify-content: center; height: 150px; background: #222; border-radius: 6px; overflow: hidden; container-type: size; }
@@ -6127,7 +6157,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 16:33'
+  BUILD_TIME: '2026/12/12 17:01'
 };
 
 </script>
@@ -6158,6 +6188,8 @@ window.I18N = {
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: '倒數相見與精選時刻',
     coverFeatLabel: '精選時刻',
+    diaryTeachersRow: '兩校老師',
+    introMissionGo: '開始製作我的自我介紹 →',
     coverBlock1Desc: '距離 3/17 台灣相見歡倒數、🎙️ 線上見面會話題箱與 ⭐ 精選貼文。',
     coverBlock2Kicker: '02 · PHOTO DIARY · 照片日記',
     coverBlock2Title: '照片日記 · Photo Diary',
@@ -6192,7 +6224,7 @@ window.I18N = {
     introReflection: '你有多了解自己？從喜歡的事物、日常習慣，到讓你心動的小小瞬間，挑選十個照片或 10 秒內的影片片段，拼出屬於你的樣子。\n\n不必刻意精彩，平凡的日常也藏著獨一無二的你。讓新朋友認識你，也在挑選之間，重新認識自己。\n\n集齊十個片段並發布自我介紹，就能解鎖照片日記，開始分享往後的生活。',
     writeDiaryToday: '＋ 寫今天的日記',
     diaryEntriesCount: '{n} 篇日記 · {p} 張照片',
-    diaryEmptyMine: '你的日記本還是空的！每天看到有趣的事都能拍一張傳上來，累積成你的專屬膠卷。',
+    diaryEmptyMine: '先完成這個任務，才能解鎖照片日記。',
     diaryEmptyOther: '這位成員還沒開始寫日常日記喔！',
     filmReelTitle: '35mm 膠卷回顧',
     filmReelDownload: '⬇️ 下載膠卷影片',
@@ -6551,7 +6583,7 @@ window.I18N = {
     diaryLockedNote: '🔒 尚未解鎖日常日記：先完成上方「10 張照片自我介紹」（目前 {n}/10 個），即可自由上傳每日 moments！',
     badgesCompactView: '查看可集哪些章 ↗',
     passportCompactView: '查看集章名單 ▾',
-    diaryEmptyUnified: '請先完成第一個任務「用 {target} 張照片介紹自己」（目前 {n}/{target} 張，每張寫一句話），完成後即可解鎖日常日記，隨時記錄生活、累積成專屬 35mm 膠卷！',
+    diaryEmptyUnified: '挑 {target} 張最能代表你的照片，可以是喜歡的食物、常去的地方、寵物、興趣，或任何讓你想到「這就是我」的瞬間。每張配一句英文描述或介紹。完成後就能解鎖照片日記，開始記錄你的每一天！（目前 {n}/{target} 張）',
     draftRestoredBanner: '💾 已自動還原您上次編輯中的草稿（文字與照片皆已保留）',
     draftClearBtn: '🗑️ 清空草稿重寫',
     draftClearedToast: '已清空草稿，重新開始編輯！',
@@ -6806,6 +6838,8 @@ window.I18N = {
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: 'Countdown & Highlights',
     coverFeatLabel: 'Highlights',
+    diaryTeachersRow: 'Our Teachers',
+    introMissionGo: 'Start my introduction →',
     coverBlock1Desc: 'Counting down to Mar 17 in Taiwan, 🎙️ Online Meetup Talk Topics & ⭐ Highlights.',
     coverBlock2Kicker: '02 · PHOTO DIARY',
     coverBlock2Title: 'Photo Diary',
@@ -6840,7 +6874,7 @@ window.I18N = {
     introReflection: 'How well do you know yourself? Choose ten photos or video clips of up to five seconds—from your favourite things and daily habits to little moments that move you—to create a portrait of yourself.\n\nThere is no need to be extraordinary. Your everyday life holds what makes you unique. Let new friends get to know you, and discover yourself along the way.\n\nComplete all ten moments and publish your introduction to unlock Photo Diary and start sharing your everyday life.',
     writeDiaryToday: '+ Add Today’s Diary',
     diaryEntriesCount: '{n} entries · {p} photos',
-    diaryEmptyMine: 'Your diary is ready! Share a photo & thought any day to build your own film reel.',
+    diaryEmptyMine: 'Finish this mission first to unlock your Photo Diary.',
     diaryEmptyOther: 'No daily diary entries yet.',
     filmReelTitle: '35mm Film Strip Replay',
     filmReelDownload: '⬇️ Download Film Video',
@@ -7189,7 +7223,7 @@ window.I18N = {
     diaryLockedNote: '🔒 Daily Diary Locked: Finish your 10-photo self-intro above ({n}/10 so far) to unlock posting daily moments anytime!',
     badgesCompactView: 'View Badges ↗',
     passportCompactView: 'View Stamp List ▾',
-    diaryEmptyUnified: 'Start with Mission 01: share {target} photos to introduce yourself ({n}/{target} done, one short line each). Once finished, Daily Diary unlocks so you can build your personal 35mm film roll!',
+    diaryEmptyUnified: 'Pick {target} photos that show who you are: your favorite food, places you often go, your pet, your hobbies, or any moment that makes you think "this is me." Add one English sentence to each photo to describe or introduce it. Once you finish, your Photo Diary unlocks and you can start recording your everyday life! ({n}/{target} done)',
     draftRestoredBanner: '💾 Restored your unfinished draft automatically (photos & text saved!)',
     draftClearBtn: '🗑️ Discard Draft',
     draftClearedToast: 'Draft cleared — starting fresh!',
@@ -7443,6 +7477,8 @@ window.I18N = {
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: 'カウントダウン ＆ 特集',
     coverFeatLabel: 'ハイライト',
+    diaryTeachersRow: '両校の先生',
+    introMissionGo: '自己紹介を作りはじめる →',
     coverBlock1Desc: '3/17 の対面交流までのカウントダウン、🎙️ オンライン交流会テーマ箱 ＆ ⭐ 特集。',
     coverBlock2Kicker: '02 · PHOTO DIARY',
     coverBlock2Title: 'フォト日記 · Photo Diary',
@@ -7477,7 +7513,7 @@ window.I18N = {
     introReflection: '自分のことを、どれくらい知っていますか。好きなもの、毎日の習慣、心が動く小さな瞬間から、写真や10秒以内の動画を十個選び、あなたらしい姿を描いてみましょう。\n\n特別な場面でなくても大丈夫。何気ない日常にも、あなたらしさが隠れています。新しい友だちに自分を伝えながら、自分自身にも出会い直してみませんか。\n\n十個の場面をそろえて自己紹介を公開すると、写真日記が使えるようになります。',
     writeDiaryToday: '＋ 今日の日記を書く',
     diaryEntriesCount: '日記 {n}件 · 写真 {p}枚',
-    diaryEmptyMine: 'まだ日記がありません。毎日のちょっとした写真を投稿してフィルムを作ろう！',
+    diaryEmptyMine: 'このミッションをクリアすると、写真日記が解放されます。',
     diaryEmptyOther: 'まだ日常日記が投稿されていません。',
     filmReelTitle: '35mm フィルム再生',
     filmReelDownload: '⬇️ フィルム動画を保存',
@@ -7826,7 +7862,7 @@ window.I18N = {
     diaryLockedNote: '🔒 日常日記はロック中：上の「写真・動画10個の自己紹介」（現在 {n}/10枚）を完了すると解放されます！',
     badgesCompactView: 'バッジ一覧を見る ↗',
     passportCompactView: 'スタンプ一覧 ▾',
-    diaryEmptyUnified: 'まずは最初のミッション「写真{target}枚で自己紹介」（現在 {n}/{target}枚・各1フレーズ）から始めよう！完了すると日常日記が解放され、35mmフィルムに記録できます！',
+    diaryEmptyUnified: 'あなたらしさが伝わる写真を{target}枚選ぼう。好きな食べ物、よく行く場所、ペット、趣味、「これが私！」と思える瞬間なら何でもOK。1枚ごとに英語で一言、説明や紹介を添えてね。完成すると写真日記が解放され、毎日の記録を始められます！（現在 {n}/{target}枚）',
     draftRestoredBanner: '💾 編集中の下書きを自動復元しました（写真と文章を保持しています）',
     draftClearBtn: '🗑️ 下書きを消す',
     draftClearedToast: '下書きを消去して新しく始めます！',
@@ -10095,7 +10131,7 @@ window.createDemoState = function () {
   // 只有已發布的十個照片／短影片自我介紹片段可以解鎖日記；草稿不計入，正式與測試區規則一致。
   function hasCompletedIntro(u) {
     if (!u) return false;
-    if (u.role === 'teacher') return true;
+    // 老師也一樣：發布 10 段自我介紹才解鎖日記
     // 老師測試區：跟學生一樣要 10 段
     if (sandboxMode) return getIntroPhotoCount(u) === 10;
     const minNeeded = 10;
@@ -10477,6 +10513,12 @@ window.createDemoState = function () {
       }
       return (a.name || a.id).localeCompare(b.name || b.id);
     });
+  }
+
+  // 照片日記：兩位老師也有自己的一格（日本老師、台灣老師）
+  function getDiaryTeachers() {
+    return (state?.users || []).filter((u) => u.role === 'teacher')
+      .sort((a, b) => (a.team === b.team ? 0 : a.team === 'JP' ? -1 : 1));
   }
 
   function getStudents(team) {
@@ -11847,10 +11889,10 @@ window.createDemoState = function () {
       }
 
       const introTarget = 10;
-      const allStudentsList = [...getStudents('JP'), ...getStudents('TW')];
+      const allStudentsList = [...getStudents('JP'), ...getStudents('TW'), ...getDiaryTeachers()];
       const myStampedSet = new Set((state.passports || []).filter((p) => p.viewerId === me?.id).map((p) => p.targetUserId));
       const filmItems = [
-        ...(intro ? [{ item: intro, label: `INTRO${intro.createdAt ? ' · ' + new Date(intro.createdAt).toLocaleDateString() : ''}`, date: intro.createdAt ? new Date(intro.createdAt).toLocaleDateString() : 'INTRO' }] : []),
+        ...(intro ? [{ isIntro: true, item: intro, label: `INTRO${intro.createdAt ? ' · ' + new Date(intro.createdAt).toLocaleDateString() : ''}`, date: intro.createdAt ? new Date(intro.createdAt).toLocaleDateString() : 'INTRO' }] : []),
         ...diaries.map((d, idx) => ({
           item: d,
           label: `${String(idx + (intro ? 2 : 1)).padStart(2, '0')}A · DIARY · ${d.createdAt ? new Date(d.createdAt).toLocaleDateString() : ''}`,
@@ -11943,7 +11985,7 @@ window.createDemoState = function () {
           ${diaryFilmDir === 'horizontal' ? `
           <div class="diary-film-strip horizontal mini">
             ${filmItems.map((entry, fi) => `
-              <button type="button" class="film-mini" data-action="open-post-modal" data-target="${esc(entry.item.id)}">
+              <button type="button" class="film-mini${entry.isIntro ? ' is-intro' : ''}" data-action="open-post-modal" data-target="${esc(entry.item.id)}">
                 <span class="film-mini-date">${esc(entry.date)}</span>
                 <span class="film-mini-img">${filmThumb(entry.item)}</span>
                 <span class="film-mini-no">▸ ${String(fi + 1).padStart(2, '0')}</span>
@@ -11953,7 +11995,7 @@ window.createDemoState = function () {
           ` : `
           <div class="diary-film-strip ${diaryFilmDir}">
             ${filmItems.map((entry, fi) => `
-              <div class="film-frame-slot">
+              <div class="film-frame-slot${entry.isIntro ? ' is-intro' : ''}">
                 <div class="film-frame-code">
                   <span>BETWEEN US 35MM</span>
                   <span>${esc(entry.label)}</span>
@@ -12021,8 +12063,8 @@ window.createDemoState = function () {
 
     const renderGroupRow = (schoolName, list, teamCode, groupLetter) => {
       const myStamped = new Set((state.passports || []).filter((p) => p.viewerId === me?.id).map((p) => p.targetUserId));
-      const cellTint = teamCode === 'JP' ? 'is-jp' : (groupLetter === 'B' ? 'is-tw-b' : 'is-tw-a');
-      const flagLabel = teamCode === 'JP' ? '🇯🇵 JAPAN' : '🇹🇼 TAIWAN';
+      const cellTint = teamCode === 'TEACH' ? 'is-teach' : teamCode === 'JP' ? 'is-jp' : (groupLetter === 'B' ? 'is-tw-b' : 'is-tw-a');
+      const flagLabel = teamCode === 'TEACH' ? '🍎 TEACHERS' : teamCode === 'JP' ? '🇯🇵 JAPAN' : '🇹🇼 TAIWAN';
       const groupBadge = groupLetter ? `<span class="roster-group-pill">${esc(t('rosterGroupTag', { g: groupLetter }))}</span>` : '';
 
       return `
@@ -12065,6 +12107,7 @@ window.createDemoState = function () {
 
     const twSchool = state.settings.schoolTW?.[lang] || '基隆市立中山高中';
     const jpSchool = state.settings.schoolJP?.[lang] || '日本岩ヶ崎高校';
+    const teacherList = getDiaryTeachers();
     const twGroupA = twList.filter((u) => getTwGroup(u) === 'A');
     const twGroupB = twList.filter((u) => getTwGroup(u) === 'B');
     const twRowsHtml = (!sandboxMode && twGroupA.length && twGroupB.length)
@@ -12078,7 +12121,7 @@ window.createDemoState = function () {
           <h2>${esc(t('coverBlock2Title'))}</h2>
           <p class="section-sub">${esc(t('coverBlock2Desc'))}</p>
         </div>
-        ${isStudent ? `
+        ${me && (isStudent || me.role === 'teacher') ? `
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             ${hasCompletedIntro(me)
               ? `<button type="button" class="btn btn-accent btn-sm" data-action="open-studio" data-mode="daily">${esc(t('writeDiaryToday'))}</button>`
@@ -12091,6 +12134,7 @@ window.createDemoState = function () {
       ${passportHtml}
       ${renderGroupRow(jpSchool, jpList, 'JP', '')}
       ${twRowsHtml}
+      ${teacherList.length ? renderGroupRow(t('diaryTeachersRow'), teacherList, 'TEACH', '') : ''}
     `;
   }
 
@@ -13090,9 +13134,22 @@ window.createDemoState = function () {
     const ownerUser = getUser(ownerUid) || me;
 
     // 日常日記必須先完成「MISSION 01 · 十個片段認識自己」才能解鎖！
-    if (mode === 'daily' && me.role === 'student' && !hasCompletedIntro(me)) {
+    if (mode === 'daily' && !hasCompletedIntro(me)) {
       toast(t('diaryLockedToast', { n: getIntroPhotoCount(me) }), 4400);
       openStudioModal('intro');
+      return;
+    }
+
+    // 打開自己的自我介紹編輯前，先出現第一個任務的說明（只有還沒完成的人看到）
+    if (mode === 'intro' && ownerUid === me.id && !opts.missionSeen && !hasCompletedIntro(me)) {
+      openModal(`
+        <div class="diary-empty-unified intro-mission-card">
+          <div style="font-size:11px;letter-spacing:0.14em;color:var(--accent);font-weight:800">${esc(t('diaryMissionBadge'))} · ${esc(t('diaryMissionHook'))}</div>
+          <h3>${esc(t('diaryEmptyMine'))}</h3>
+          <p>${esc(t('diaryEmptyUnified', { n: getIntroPhotoCount(me), target: 10 }))}</p>
+          <button type="button" class="btn btn-dark" data-action="intro-mission-go">${esc(t('introMissionGo'))}</button>
+        </div>
+      `);
       return;
     }
 
@@ -13577,13 +13634,13 @@ window.createDemoState = function () {
 
   async function publishMagDraft() {
     const d = studioDraft, T = window.PalMag.t;
-    if (d.mode === 'daily' && me.role === 'student' && !hasCompletedIntro(me)) { toast(t('diaryLockedToast', { n: getIntroPhotoCount(me) }), 4200); return; }
+    if (d.mode === 'daily' && !hasCompletedIntro(me)) { toast(t('diaryLockedToast', { n: getIntroPhotoCount(me) }), 4200); return; }
     if (d.mode === 'intro' && !d.displayName.trim()) { toast(t('toastNeedName')); return; }
     const built = magBuild(d);
     if (!built.photos.length) { toast(t('toastNeedPhoto')); return; }
     if (built.photos.length > 10) { toast(dt('max10')); return; }
-    // 學生（含測試區的學生身分）自我介紹要剛好 10 段；老師自己的不必
-    if (d.mode === 'intro' && me.role !== 'teacher') {
+    // 每個人（學生、老師、測試區）自我介紹都要剛好 10 段
+    if (d.mode === 'intro') {
       // 自我介紹：剛好 10 段，每段一張照片或一段影片，每段都要有一句英文
       if (d.mag.length !== 10 || built.photos.length !== 10) { toast(T('introNeed', { n: d.mag.length }), 4600); return; }
       const multi = d.mag.findIndex((it) => it.kind === 'page' && window.PalMag.pageIds(it).length !== 1);
@@ -14736,6 +14793,10 @@ window.createDemoState = function () {
       }
       if (act === 'open-teacher-login') {
         openLoginModal('TEACHER');
+        return;
+      }
+      if (act === 'intro-mission-go') {
+        openStudioModal('intro', null, null, false, { missionSeen: true });
         return;
       }
       if (act === 'open-studio') {
