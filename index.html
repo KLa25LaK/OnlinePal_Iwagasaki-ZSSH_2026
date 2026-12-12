@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ONLINE PAL — You, Me, and Every Moment Between · 岩ヶ崎 × 中山</title>
+  <title>Between Us — You, Me, and Every Moment Between · 岩ヶ崎 × 中山</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -243,9 +243,9 @@ img { max-width: 100%; display: block; }
 }
 .brand strong {
   font-family: var(--font-serif);
-  font-size: clamp(19px, 2vw, 25px);
+  font-size: clamp(21px, 2.15vw, 27px);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.005em;
   line-height: 1.05;
   color: var(--ink);
   flex-shrink: 0;
@@ -284,7 +284,7 @@ img { max-width: 100%; display: block; }
   .topbar-meta-in { font-size: 9.5px; letter-spacing: 0.02em; gap: 6px; }
   .meta-issue { display: none; }
   .build-ver-tag { font-size: 9.5px; padding: 1px 6px; }
-  .brand strong { font-size: 17px; }
+  .brand strong { font-size: 19px; }
   .sandbox-brand-badge { font-size: 10px; padding: 1.5px 7px; }
 }
 
@@ -4061,6 +4061,11 @@ body.is-sandbox .roster-row-6x1 {
 .pass-both .pb { display: inline-block; width: 16px; color: var(--muted); }
 .pass-both .pb.on { color: var(--ink); font-weight: 800; }
 .pass-both td.pb-full { background: #E3F4EA; }
+.rsb-click { cursor: pointer; }
+.rsb-more { display: block; margin-top: 4px; font-style: normal; font-size: 12px; font-weight: 800; color: var(--accent); }
+.rsb-click:hover .rsb-more { text-decoration: underline; }
+.sched-table tr.sched-now td { background: #FFF6DC; }
+.sched-table tr.sched-done td { color: var(--muted); }
 .trash-row { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1.5px solid var(--line-strong); border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap; }
 .trash-thumb { width: 64px; height: 64px; border-radius: 8px; overflow: hidden; background: var(--surface-alt); display: grid; place-items: center; flex-shrink: 0; }
 .trash-thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -4208,6 +4213,18 @@ body.is-sandbox .roster-row-6x1 {
   .tile-admin, .tile-admin-split, .tile-student-badges { grid-column: 8 / span 5; }
   .relay-cover-split { grid-template-columns: 1fr; }
   .relay-mini-pair { display: none; }
+}
+
+/* 電腦螢幕比較矮：不硬塞進一個畫面（照片會被壓扁），改成卡片照內容長高、整頁可以往下捲 */
+@media (min-width: 768px) and (max-height: 900px) {
+  body.is-cover { height: auto; min-height: 100dvh; overflow: visible; }
+  body.is-cover .main-content { flex: none; overflow: visible; padding-bottom: 32px; }
+  body.is-cover #tab-cover.on { flex: none; display: block; }
+  body.is-cover .mag-grid { flex: none; grid-template-rows: auto auto; gap: 16px; }
+  body.is-cover .mag-tile { justify-content: flex-start; gap: 12px; }
+  body.is-cover .featured-strip { flex: 0 0 auto; }
+  body.is-cover .feat-mini-img { flex: none; aspect-ratio: 4 / 3; }
+  body.is-cover .relay-mini-pair { max-height: none; height: auto; }
 }
 
 /* 平板直拿（螢幕比較高）：卡片高度跟著內容走，不再硬撐滿整個螢幕，避免大塊空白 */
@@ -4422,7 +4439,7 @@ window.PalStamp = (() => {
       <defs><path id="${id}t" d="M89 62 A49 49 0 0 1 187 62"/><path id="${id}b" d="M85 62 A53 53 0 0 0 191 62"/></defs>
       <text font-family="Archivo Black, Noto Sans TC, sans-serif" font-size="${fs}" fill="currentColor" letter-spacing="1"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">${e(nm)}</textPath></text>
       <text font-family="DM Mono, monospace" font-size="8.6" font-weight="700" fill="currentColor" letter-spacing="1"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${e(school)}</textPath></text>
-      <text x="138" y="52" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" font-weight="700" fill="currentColor" letter-spacing="2">ONLINE PAL</text>
+      <text x="138" y="52" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" font-weight="700" fill="currentColor" letter-spacing="2">BETWEEN US</text>
       <text x="138" y="71" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="15" fill="currentColor">${e(ds)}</text>
       <text x="138" y="85" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" font-weight="700" fill="currentColor" letter-spacing="2">${jp ? 'JP ✈ TW' : 'TW ✈ JP'}</text>
     </svg></div>`;
@@ -4825,7 +4842,7 @@ const TPLS=[
 /* ---- portrait, 1 photo ---- */
 {id:'cover',o:'p',cat:'fashion',bg:'#111111',n:['封面明星','Cover Star','カバースター'],L:[
  P(0,50,50,100,100),
- T('masthead','ONLINE PAL',50,10.5,98,15,'didone',{color:W,weight:800,lh:.9,ls:-.02}),
+ T('masthead','Between Us',50,10.5,98,15,'didone',{color:W,weight:800,lh:.9,ls:-.02}),
  T('issue','ISSUE 01 · DECEMBER 2026',50,19.5,70,2.1,'mono',{color:W,ls:.2}),
  T('headline','You, Me &\nEvery Moment',33,62,58,7.6,'didone',{color:W,italic:true,align:'left',lh:.95}),
  T('lines','Keelung × Iwagasaki\nThe photo diary issue',27,80,46,2.3,'grotesk',{color:W,align:'left',weight:700,lh:1.4,upper:true}),
@@ -4833,7 +4850,7 @@ const TPLS=[
 {id:'noir',o:'p',cat:'fashion',bg:'#0d0d0d',n:['黑白大片','Noir','ノワール'],L:[
  P(0,64,50,72,100,{filter:'bw'}),
  T('headline','Moments',15,52,92,14,'didone',{color:W,italic:true,rot:-90,lh:1}),
- T('masthead','ONLINE PAL',64,6.5,66,3.4,'grotesk',{color:W,weight:700,ls:.4}),
+ T('masthead','BETWEEN US',64,6.5,66,3.4,'grotesk',{color:W,weight:700,ls:.4}),
  T('sub','A quiet story\nfrom the harbour',64,86,60,3.4,'playfair',{color:W,italic:true,lh:1.15}),
  D('rule',64,93.5,24,.35,{color:W})]},
 {id:'red',o:'p',cat:'fashion',bg:'#ffffff',n:['紅色特刊','Red Issue','レッド特集'],L:[
@@ -4851,7 +4868,7 @@ const TPLS=[
  T('lines','01 Keelung night market\n02 Harbour walk\n03 After-school snacks',30,94,52,2,'gothic',{align:'left',weight:700,lh:1.35}),
  D('badge',84,80,19,15.2,{color:'#ffd400',text:'SPECIAL'})]},
 {id:'tokushu',o:'p',cat:'japan',bg:'#ffd400',n:['大字特集','Big Feature','大特集'],L:[
- T('masthead','ONLINE PAL',50,5.5,90,3,'grotesk',{weight:700,ls:.45}),
+ T('masthead','BETWEEN US',50,5.5,90,3,'grotesk',{weight:700,ls:.45}),
  T('headline','台湾と日本の\nいいもの。',50,23,96,11,'dela',{lh:1.05}),
  P(0,50,65,84,46),
  T('caption','Good things from Taiwan & Japan',50,94.5,86,2.4,'gothic',{weight:700})]},
@@ -4959,12 +4976,12 @@ const TPLS=[
 {id:'five',o:'p',cat:'collage',bg:'#ffffff',n:['五格雜誌','Five Frames','5コマ誌面'],L:[
  P(0,50,33,92,44),P(1,14,68,21,20),P(2,38,68,21,20),P(3,62,68,21,20),P(4,86,68,21,20),
  T('headline','Five moments of us',50,86,92,4.4,'didone',{italic:true}),
- T('issue','ONLINE PAL — No.01',50,94.5,90,1.8,'mono',{color:'#777777'})]},
+ T('issue','BETWEEN US — No.01',50,94.5,90,1.8,'mono',{color:'#777777'})]},
 {id:'five2',o:'p',cat:'avant',bg:'#f0f0f0',n:['撕貼拼貼','Cut & Paste','切り貼り'],L:[
  P(0,35,26,56,36,{rot:-4,shape:'torn'}),P(1,74,44,44,30,{rot:6,shape:'torn',filter:'bw'}),P(2,28,58,46,30,{rot:3,shape:'torn'}),P(3,70,78,46,28,{rot:-5,shape:'torn',filter:'bw'}),P(4,26,86,36,22,{rot:-2,shape:'torn'}),
  T('headline','cut\n& paste',76,12,44,8,'syne',{weight:800,color:'#1336ff',lh:.85})]},
 {id:'contact',o:'p',cat:'collage',bg:'#161616',n:['底片印樣','Contact Sheet','コンタクトシート'],L:[
- T('masthead','CONTACT SHEET — ONLINE PAL',50,4.5,92,2.2,'mono',{color:'#ffb000',ls:.15}),
+ T('masthead','CONTACT SHEET — BETWEEN US',50,4.5,92,2.2,'mono',{color:'#ffb000',ls:.15}),
  P(0,27,20,42,26),P(1,73,20,42,26),P(2,27,48,42,26),P(3,73,48,42,26),P(4,27,76,42,26),P(5,73,76,42,26),
  D('circle',73,48,50,32,{color:'#ff2d2d'}),
  T('caption','this one!',86,64,30,4,'caveat',{color:'#ff2d2d',rot:-8,weight:700}),
@@ -4977,14 +4994,14 @@ const TPLS=[
 /* ---- landscape ---- */
 {id:'l-pano',o:'l',cat:'fashion',bg:'#111111',n:['全景封面','Panorama','パノラマ'],L:[
  P(0,50,50,100,100),
- T('masthead','ONLINE PAL',24,12,44,6,'didone',{color:W,weight:800,align:'left',lh:.9}),
+ T('masthead','Between Us',24,12,44,6,'didone',{color:W,weight:800,align:'left',lh:.9}),
  T('issue','NO. 01 — THE PANORAMA ISSUE',80,9,36,1.3,'mono',{color:W,align:'right',ls:.15}),
  T('headline','Wide Open\nWorld',30,74,56,7.5,'didone',{color:W,italic:true,align:'left',lh:.95}),
  T('lines','Keelung × Iwagasaki',85,91,26,1.4,'grotesk',{color:W,align:'right',weight:700,upper:true})]},
 {id:'l-cinema',o:'l',cat:'cool',bg:'#000000',n:['電影寬銀幕','Cinema','シネマ'],L:[
  P(0,50,50,100,72),
  T('issue','SCENE 01',20,7,36,1.4,'mono',{color:'#ffd400',align:'left',ls:.2}),
- T('tag','ONLINE PAL PICTURES',80,7,36,1.4,'mono',{color:W,align:'right'}),
+ T('tag','BETWEEN US PICTURES',80,7,36,1.4,'mono',{color:W,align:'right'}),
  T('headline','“Let’s meet at the harbour.”',50,79,80,2.6,'sans',{color:W,weight:700}),
  T('caption','— Keelung, 5 pm',50,93,80,1.6,'mono',{color:'#aaaaaa'})]},
 {id:'l-feature',o:'l',cat:'minimal',bg:'#f4f1ea',n:['專題內頁','Feature','特集ページ'],L:[
@@ -5009,7 +5026,7 @@ const TPLS=[
 {id:'l-spread',o:'l',cat:'fashion',bg:'#ffffff',n:['跨頁對開','Spread','見開き'],L:[
  P(0,25,50,50,100),P(1,75,50,50,100),
  D('rule',50,50,.3,100,{color:W}),
- T('masthead','ONLINE PAL',50,8,60,2,'grotesk',{color:W,weight:700,ls:.4}),
+ T('masthead','BETWEEN US',50,8,60,2,'grotesk',{color:W,weight:700,ls:.4}),
  T('headline','Two Cities,\nOne Story',50,80,90,6.5,'didone',{color:W,italic:true,lh:.95})]},
 {id:'l-duo',o:'l',cat:'minimal',bg:'#efece6',n:['同一個早晨','Same Morning','同じ朝'],L:[
  P(0,27,44,34,70),P(1,73,44,34,70),
@@ -5056,7 +5073,7 @@ const TPLS=[
 /* ---- bold shaped photos: the photo stays big, the shape only cuts its edge ---- */
 {id:'s-archhero',o:'p',cat:'fashion',bg:'#efe6da',n:['大拱門封面','Grand Arch','大アーチ表紙'],L:[
  P(0,50,58,96,84,{shape:'arch'}),
- T('masthead','ONLINE PAL',50,8,96,11,'didone',{weight:800,lh:.9,ls:-.02,color:'#2e2117'}),
+ T('masthead','Between Us',50,8,96,11,'didone',{weight:800,lh:.9,ls:-.02,color:'#2e2117'}),
  T('issue','ISSUE 02 · THE ARCH ISSUE',50,14.3,80,1.8,'mono',{color:'#7a5c3e',ls:.2}),
  T('headline','Through\nthe Window',30,78,52,7,'didone',{color:W,italic:true,align:'left',lh:.95}),
  T('lines','Keelung × Iwagasaki',30,92,52,2.2,'grotesk',{color:W,align:'left',weight:700,upper:true,ls:.1})]},
@@ -5104,7 +5121,7 @@ const TPLS=[
 {id:'s-duo-inset',o:'p',cat:'fashion',bg:'#111111',n:['封面＋小圓','Cover + Circle','表紙＋丸'],L:[
  P(0,50,50,100,100),
  P(1,74,70,44,35.2,{shape:'circle',frame:'white'}),
- T('masthead','ONLINE PAL',50,9,96,12,'didone',{color:W,weight:800,lh:.9}),
+ T('masthead','Between Us',50,9,96,12,'didone',{color:W,weight:800,lh:.9}),
  T('issue','ISSUE 03 · TWO OF US',50,17,70,2,'mono',{color:W,ls:.2}),
  T('headline','You &\nMe',24,76,44,10,'didone',{color:W,italic:true,align:'left',lh:.9}),
  T('lines','Keelung × Iwagasaki',30,94,56,2,'grotesk',{color:W,align:'left',weight:700,upper:true})]},
@@ -5120,7 +5137,7 @@ const TPLS=[
 {id:'s-tri-inset',o:'p',cat:'fashion',bg:'#f2ede4',n:['主照＋雙圓','Hero + Two Circles','メイン＋丸2'],L:[
  P(0,50,38,100,76),
  P(1,30,78,40,32,{shape:'circle',frame:'white'}),P(2,74,84,30,24,{shape:'circle',frame:'white'}),
- T('masthead','ONLINE PAL',50,8,96,12,'didone',{color:W,weight:800,lh:.9}),
+ T('masthead','Between Us',50,8,96,12,'didone',{color:W,weight:800,lh:.9}),
  T('issue','THE COLLAGE ISSUE',50,15.5,60,1.9,'mono',{color:W,ls:.2}),
  T('headline','Weekend\nMix',78,54,40,7,'didone',{color:W,italic:true,align:'right',lh:.9})]},
 {id:'s-tri-arches',o:'p',cat:'cool',bg:'#111111',n:['三扇大門','Three Doors','3つのドア'],L:[
@@ -5134,7 +5151,7 @@ const TPLS=[
 {id:'s-four-hero',o:'p',cat:'fashion',bg:'#111111',n:['主照＋三圓','Hero + Three','メイン＋丸3'],L:[
  P(0,50,33,100,66),
  P(1,18,77,28,22.4,{shape:'circle',frame:'white'}),P(2,50,77,28,22.4,{shape:'circle',frame:'white'}),P(3,82,77,28,22.4,{shape:'circle',frame:'white'}),
- T('masthead','ONLINE PAL',50,8,96,12,'didone',{color:W,weight:800,lh:.9}),
+ T('masthead','Between Us',50,8,96,12,'didone',{color:W,weight:800,lh:.9}),
  T('headline','Four Small Things',50,57,90,5,'didone',{color:W,italic:true}),
  T('lines','pencil case · bus ticket · shell · letter',50,95,90,1.9,'mono',{color:'#bbbbbb'})]},
 {id:'s-four-quad',o:'p',cat:'cool',bg:'#ffffff',n:['四格滿版','Four Corners','4分割'],L:[
@@ -5145,7 +5162,7 @@ const TPLS=[
 {id:'s-five-hero',o:'p',cat:'collage',bg:'#111111',n:['主照＋四格','Hero + Four','メイン＋4'],L:[
  P(0,50,37,100,74),
  P(1,12.5,86.4,24,19.2),P(2,37.5,86.4,24,19.2),P(3,62.5,86.4,24,19.2),P(4,87.5,86.4,24,19.2),
- T('masthead','ONLINE PAL',50,8,96,12,'didone',{color:W,weight:800,lh:.9}),
+ T('masthead','Between Us',50,8,96,12,'didone',{color:W,weight:800,lh:.9}),
  T('headline','Five Moments of Us',50,66,90,5,'didone',{color:W,italic:true})]},
 {id:'s-five-mosaic',o:'p',cat:'fashion',bg:'#ffffff',n:['五格無縫','Five Mosaic','モザイク5'],L:[
  P(0,30,32,59,63),P(1,80,16,39,31),P(2,80,48,39,31),P(3,25,82,49,35),P(4,75,82,49,35),
@@ -5154,7 +5171,7 @@ const TPLS=[
 {id:'s-six-mosaic',o:'p',cat:'fashion',bg:'#ffffff',n:['六格主照','Six Mosaic','モザイク6'],L:[
  P(0,35,35,69,69),P(1,85,17.5,29,34),P(2,85,52.5,29,34),
  P(3,16.75,85,32.5,29),P(4,50,85,32,29),P(5,83.25,85,32.5,29),
- T('masthead','ONLINE PAL',35,7,66,7,'didone',{color:W,weight:800,lh:.9}),
+ T('masthead','Between Us',35,7,66,7,'didone',{color:W,weight:800,lh:.9}),
  T('headline','Six Days in\nDecember',23,58,42,6,'didone',{color:W,italic:true,align:'left',lh:.95})]},
 {id:'s-six-grid',o:'p',cat:'cool',bg:'#ffffff',n:['六格滿版','Six Grid','6分割'],L:[
  P(0,25,16.67,49.4,32.8),P(1,75,16.67,49.4,32.8),P(2,25,50,49.4,32.8),P(3,75,50,49.4,32.8),P(4,25,83.33,49.4,32.8),P(5,75,83.33,49.4,32.8),
@@ -5178,7 +5195,7 @@ const TPLS=[
 {id:'s-l-hero3',o:'l',cat:'fashion',bg:'#f2ede4',n:['橫式主照＋雙圓','Hero + Circles','メイン＋丸 横'],L:[
  P(0,34,50,68,100),
  P(1,78,30,24,36,{shape:'circle',frame:'white'}),P(2,86,72,20,30,{shape:'circle',frame:'white'}),
- T('masthead','ONLINE PAL',24,12,44,4.4,'didone',{color:W,weight:800,align:'left'}),
+ T('masthead','Between Us',24,12,44,4.4,'didone',{color:W,weight:800,align:'left'}),
  T('headline','Weekend\nMix',18,76,30,5,'didone',{color:W,italic:true,align:'left',lh:.9})]},
 {id:'s-l-arches4',o:'l',cat:'minimal',bg:'#111111',n:['四扇大門','Four Doors Wide','4つのドア 横'],L:[
  P(0,12.8,60,23.6,80,{shape:'arch'}),P(1,37.6,60,23.6,80,{shape:'arch'}),P(2,62.4,60,23.6,80,{shape:'arch'}),P(3,87.2,60,23.6,80,{shape:'arch'}),
@@ -5881,7 +5898,7 @@ window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書�
     <div class="container topbar-in">
       <button class="brand" id="brandBtn" type="button">
         <span class="brand-main-row">
-          <strong id="siteTitleText">ONLINE PAL</strong>
+          <strong id="siteTitleText">Between Us</strong>
           <span class="sandbox-brand-badge" id="sandboxBrandBadge" hidden>🧪 測試區</span>
           <span class="brand-tagline" id="brandTaglineText">— You, Me, and Every Moment Between</span>
         </span>
@@ -6052,7 +6069,7 @@ window.APP_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbyX1r26VjmF5wuT6qfsaiZ24aKDBogRyd-kiHupiGOc5ErI9WM6gY9H7irIcJ7Ubam4/exec',
 
   // 網站標題與學校名稱（老師登入後台也可隨時修改）
-  SITE_TITLE: 'ONLINE PAL',
+  SITE_TITLE: 'Between Us',
   SCHOOL_TW: {
     zh: '基隆市立中山高中',
     en: 'Keelung Zhongshan High School',
@@ -6079,7 +6096,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 13:03'
+  BUILD_TIME: '2026/12/12 13:25'
 };
 
 </script>
@@ -6105,7 +6122,7 @@ window.I18N = {
     backToCover: '← 返回雜誌封面',
     backToDiaries: '← 返回所有成員',
 
-    coverTitle: 'ONLINE PAL',
+    coverTitle: 'Between Us',
     coverTagline: '— You, Me, and Every Moment Between',
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: '倒數相見與精選時刻',
@@ -6149,7 +6166,7 @@ window.I18N = {
     filmReelDownload: '⬇️ 下載膠卷影片',
     teacherPinPrompt: '請先以「老師身分」登入後台喔！',
 
-    loginTitle: '歡迎來到 ONLINE PAL！',
+    loginTitle: '歡迎來到 Between Us！',
     loginSub: '選你的名字，再輸入 4 位數 PIN 碼',
     teamTW: '台灣（中山）',
     teamJP: '日本（岩ヶ崎）',
@@ -6466,7 +6483,7 @@ window.I18N = {
     toastPurged: '已永久刪除',
     trashDeletedBy: '{who} 刪除 · {when}',
     mailFirstSub: '第一封信由你開始！快來寫信 ✉️',
-    coverDiaryFeatCap: '⭐ 今日精選 · 每天換一批',
+    coverDiaryFeatCap: '⭐ 今日精選',
     mailTitle: "You've got mail!",
     mailSub: '有一封友伴信札在等你回覆 ✉️',
     mailCoverSub: '老師請你幫忙補寫一封信 ✉️',
@@ -6627,6 +6644,22 @@ window.I18N = {
     studentQuickLinksTitle: '🚀 快速前往完成任務',
     studentJumpBriefing: '📋 查看未看／未留言清單',
     autoRelayOpenTitle: '📮 友伴信札開放中（自動接棒）',
+    schedOpenMine: '點開看我接下來的寄信時間',
+    schedOpenAll: '點開看全部寄信時間表',
+    schedTitleMine: '📅 我的寄信時間表',
+    schedTitleAll: '📅 全部寄信時間表',
+    schedNote: '照「週一台灣、週四日本」排的預定日；來不及的話，最晚可以到週二／週五 23:59（台灣時間）。老師如果暫停，日期會往後延。',
+    schedPausedNote: '⏸ 現在暫停中，恢復後日期會往後延。',
+    schedColRound: '輪次',
+    schedColSend: '預定寄信日',
+    schedColLast: '最晚',
+    schedColStatus: '狀態',
+    schedColWho: '誰寫',
+    schedDone: '已寄出',
+    schedNow: '現在輪到你',
+    schedWhoJP: '🇯🇵 日本',
+    schedWhoTWA: '🇹🇼 台灣 A 組',
+    schedWhoTWB: '🇹🇼 台灣 B 組',
     autoRelayOpenSub: '12/14（一）台灣 A 組起跑 → 12/17（四）日本 → 12/21（一）台灣 B 組 → 日本 … 自動配對，不用等老師開輪！',
     batchLabelA: '台灣第一批（A組）',
     batchLabelB: '台灣第二批（B組）',
@@ -6736,7 +6769,7 @@ window.I18N = {
     backToCover: '← Back to Cover',
     backToDiaries: '← All Members',
 
-    coverTitle: 'ONLINE PAL',
+    coverTitle: 'Between Us',
     coverTagline: '— You, Me, and Every Moment Between',
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: 'Countdown & Highlights',
@@ -6780,7 +6813,7 @@ window.I18N = {
     filmReelDownload: '⬇️ Download Film Video',
     teacherPinPrompt: 'Please sign in as Teacher to open the Editor’s Desk.',
 
-    loginTitle: 'Welcome to ONLINE PAL!',
+    loginTitle: 'Welcome to Between Us!',
     loginSub: 'Pick your name and enter your 4-digit PIN',
     teamTW: 'Taiwan (Zhongshan)',
     teamJP: 'Japan (Iwagasaki)',
@@ -7087,7 +7120,7 @@ window.I18N = {
     toastPurged: 'Deleted forever',
     trashDeletedBy: 'Deleted by {who} · {when}',
     mailFirstSub: 'You get to write the very first letter! ✉️',
-    coverDiaryFeatCap: '⭐ TODAY’S PICKS · new every day',
+    coverDiaryFeatCap: '⭐ TODAY’S PICKS',
     mailTitle: "You've got mail!",
     mailSub: 'A Dear Pal letter is waiting for your reply ✉️',
     mailCoverSub: 'Your teacher asked you to write a cover letter ✉️',
@@ -7248,6 +7281,22 @@ window.I18N = {
     studentQuickLinksTitle: '🚀 Quick Actions',
     studentJumpBriefing: '📋 Open Unread / Uncommented List',
     autoRelayOpenTitle: '📮 Dear Pal Open (Auto-Matching)',
+    schedOpenMine: 'Tap to see my letter schedule',
+    schedOpenAll: 'Tap to see the full schedule',
+    schedTitleMine: '📅 My Letter Schedule',
+    schedTitleAll: '📅 Full Letter Schedule',
+    schedNote: 'Planned days: Taiwan on Mondays, Japan on Thursdays. If you need more time, you can still send by Tue / Fri 23:59 (Taiwan time). If the teacher pauses, the dates move later.',
+    schedPausedNote: '⏸ Paused right now — dates will move later when it resumes.',
+    schedColRound: 'Round',
+    schedColSend: 'Planned day',
+    schedColLast: 'Latest',
+    schedColStatus: 'Status',
+    schedColWho: 'Who writes',
+    schedDone: 'Sent',
+    schedNow: 'Your turn now',
+    schedWhoJP: '🇯🇵 Japan',
+    schedWhoTWA: '🇹🇼 Taiwan A',
+    schedWhoTWB: '🇹🇼 Taiwan B',
     autoRelayOpenSub: 'Mon Dec 14 Taiwan Group A starts → Thu Dec 17 Japan → Mon Dec 21 Taiwan Group B → Japan … automatically — reply anytime once a letter arrives!',
     batchLabelA: 'Taiwan Batch 1 (Group A)',
     batchLabelB: 'Taiwan Batch 2 (Group B)',
@@ -7356,7 +7405,7 @@ window.I18N = {
     backToCover: '← 表紙にもどる',
     backToDiaries: '← メンバー一覧へ',
 
-    coverTitle: 'ONLINE PAL',
+    coverTitle: 'Between Us',
     coverTagline: '— You, Me, and Every Moment Between',
     coverBlock1Kicker: '01 · COUNTDOWN & HIGHLIGHTS',
     coverBlock1Title: 'カウントダウン ＆ 特集',
@@ -7400,7 +7449,7 @@ window.I18N = {
     filmReelDownload: '⬇️ フィルム動画を保存',
     teacherPinPrompt: '先生アカウントでログインしてください。',
 
-    loginTitle: 'ONLINE PAL へようこそ！',
+    loginTitle: 'Between Us へようこそ！',
     loginSub: '自分の名前を選んで、4けたのPINを入力してね',
     teamTW: '台湾（中山高校）',
     teamJP: '日本（岩ヶ崎高校）',
@@ -7707,7 +7756,7 @@ window.I18N = {
     toastPurged: '完全に削除しました',
     trashDeletedBy: '{who} が削除 · {when}',
     mailFirstSub: '最初の手紙はあなたから！書いてみよう ✉️',
-    coverDiaryFeatCap: '⭐ 今日のピックアップ · 毎日入れかわり',
+    coverDiaryFeatCap: '⭐ 今日のピックアップ',
     mailTitle: "You've got mail!",
     mailSub: 'ともだち便りがあなたの返事を待っています ✉️',
     mailCoverSub: '先生から代わりの手紙のお願いが届いています ✉️',
@@ -7868,6 +7917,22 @@ window.I18N = {
     studentQuickLinksTitle: '🚀 ミッションへすぐ移動',
     studentJumpBriefing: '📋 未閲覧・未コメント一覧を見る',
     autoRelayOpenTitle: '📮 ともだち便り受付中（自動ペアリング）',
+    schedOpenMine: 'タップして自分のお便りスケジュールを見る',
+    schedOpenAll: 'タップして全体のスケジュールを見る',
+    schedTitleMine: '📅 わたしのお便りスケジュール',
+    schedTitleAll: '📅 全体のお便りスケジュール',
+    schedNote: '「月曜・台湾、木曜・日本」の予定日です。間に合わないときは、火曜／金曜 23:59（台湾時間）までに送ればOK。先生が一時停止すると、日にちは後ろにずれます。',
+    schedPausedNote: '⏸ ただいま一時停止中です。再開すると日にちが後ろにずれます。',
+    schedColRound: '回',
+    schedColSend: '予定日',
+    schedColLast: 'しめきり',
+    schedColStatus: '状態',
+    schedColWho: '書く人',
+    schedDone: '送信ずみ',
+    schedNow: 'いまあなたの番',
+    schedWhoJP: '🇯🇵 日本',
+    schedWhoTWA: '🇹🇼 台湾A組',
+    schedWhoTWB: '🇹🇼 台湾B組',
     autoRelayOpenSub: '12/14（月）台湾A組スタート → 12/17（木）日本 → 12/21（月）台湾B組 → 日本 … と自動でつながります！お便りが届き次第いつでも返信OK！',
     batchLabelA: '台湾 第1グループ（A組）',
     batchLabelB: '台湾 第2グループ（B組）',
@@ -9111,7 +9176,7 @@ window.createDemoState = function () {
         ctx.fillStyle = hasSideText && !isDarkCard ? 'rgba(22,22,24,0.65)' : 'rgba(255,255,255,0.85)';
         ctx.font = 'bold 16px sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText(`ONLINE PAL · Iwagasaki × ZSSH (${idx + 1}/${timeline.length})`, W - 22, H - 18);
+        ctx.fillText(`Between Us · Iwagasaki × ZSSH (${idx + 1}/${timeline.length})`, W - 22, H - 18);
       };
 
       rec.start();
@@ -10483,6 +10548,67 @@ window.createDemoState = function () {
     }
     return arrival ? relayDeadlineAfter(arrival, u.team) : null;
   }
+  // ===== 寄信時間表：照「週一台灣、週四日本」排的預定日（最晚到週二／週五 23:59），老師暫停幾週就往後延幾週 =====
+  const SCHED_FIRST_MONDAY = '2026-12-14';
+  function relayPlannedDates(roundNo) {
+    const DAY = 864e5, WEEK = 7 * DAY;
+    const k = Math.floor((roundNo - 1) / 2), jp = roundNo % 2 === 0;
+    const base = new Date(SCHED_FIRST_MONDAY + 'T00:00:00+08:00').getTime() + k * WEEK;
+    let send = base + (jp ? 3 : 0) * DAY;
+    const pauses = (Array.isArray(state?.settings?.pauses) ? state.settings.pauses : [])
+      .map((p) => ({ f: new Date(p.from).getTime(), t: new Date(p.to).getTime() }))
+      .filter((p) => Number.isFinite(p.f) && Number.isFinite(p.t) && p.t > p.f)
+      .sort((a, b) => a.f - b.f);
+    pauses.forEach((p) => { if (p.f < send + DAY) send += Math.max(1, Math.round((p.t - p.f) / WEEK)) * WEEK; });
+    return { send: new Date(send), last: new Date(send + DAY + (23 * 3600 + 59 * 60) * 1000), jp };
+  }
+  function relayRoundsOf(u) {
+    const end = new Date((state?.settings?.dates?.MEETUP_FINAL || '2027-03-17') + 'T00:00:00+08:00').getTime();
+    const out = [];
+    for (let r = 1; r < 80; r++) {
+      const d = relayPlannedDates(r);
+      if (d.send.getTime() >= end) break;
+      if (!u) { out.push(r); continue; }
+      if (u.team === 'JP' ? r % 2 === 0 : (r % 2 === 1 && ((getTwGroup(u) === 'B') === (r % 4 === 3)))) out.push(r);
+    }
+    return out;
+  }
+  function fmtDay(d, withTime) {
+    const w = new Date(d.getTime() + 8 * 3600 * 1000);
+    const wd = String(t('wd')).split(',')[w.getUTCDay()] || '';
+    return lang === 'en'
+      ? `${wd} ${w.getUTCMonth() + 1}/${w.getUTCDate()}${withTime ? ' 23:59' : ''}`
+      : `${w.getUTCMonth() + 1}/${w.getUTCDate()}（${wd}）${withTime ? '23:59' : ''}`;
+  }
+  function openRelaySchedule() {
+    const isStu = me && me.role === 'student';
+    const rounds = relayRoundsOf(isStu ? me : null);
+    let done = new Set(), info = null;
+    if (isStu) {
+      (state.posts || []).filter((p) => p.kind === 'relay' && p.userId === me.id && !isCoverPost(p)).forEach((p) => done.add(Number(p.roundNo)));
+      getCovers().forEach((c) => { if (c.lateUid === me.id) done.add(Number(c.roundNo)); });
+      info = getStudentAutoRelayInfo(me);
+    }
+    const who = (r) => r % 2 === 0 ? t('schedWhoJP') : (r % 4 === 1 ? t('schedWhoTWA') : t('schedWhoTWB'));
+    const rows = rounds.map((r) => {
+      const d = relayPlannedDates(r);
+      const isNow = isStu && info && Number(info.roundNo) === r && !done.has(r) && !['paused_global', 'paused_student'].includes(info.status);
+      let last = fmtDay(d.last, true);
+      if (isNow) { const real = relayDeadlineFor(me, info); if (real) last = fmtDeadline(real); }
+      const tag = isStu ? (done.has(r) ? `<span class="pill pill-mint">✓ ${esc(t('schedDone'))}</span>` : isNow ? `<span class="pill pill-butter">✉️ ${esc(t('schedNow'))}</span>` : '') : esc(who(r));
+      return `<tr class="${isNow ? 'sched-now' : ''}${done.has(r) ? ' sched-done' : ''}"><td><b>R${r}</b></td><td>${esc(fmtDay(d.send))}</td><td>${esc(last)}</td><td>${tag}</td></tr>`;
+    }).join('');
+    openModal(`<div style="max-width:560px;margin:0 auto">
+      <h2 style="margin:0 0 6px;font-family:var(--font-serif)">${esc(t(isStu ? 'schedTitleMine' : 'schedTitleAll'))}</h2>
+      <p class="section-sub" style="margin-bottom:6px">${esc(t('schedNote'))}</p>
+      ${state.settings.paused ? `<p class="section-sub" style="color:var(--accent);font-weight:800">${esc(t('schedPausedNote'))}</p>` : ''}
+      <div style="overflow-x:auto"><table class="nice-table sched-table">
+        <thead><tr><th>${esc(t('schedColRound'))}</th><th>${esc(t('schedColSend'))}</th><th>${esc(t('schedColLast'))}</th><th>${esc(t(isStu ? 'schedColStatus' : 'schedColWho'))}</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </div>`);
+  }
+
   function fmtDeadline(d) {
     if (!d) return '';
     const w = new Date(d.getTime() + 8 * 3600 * 1000);
@@ -10924,7 +11050,7 @@ window.createDemoState = function () {
       btn.classList.toggle('on', btn.dataset.lang === lang);
     });
     if (state?.settings) {
-      $('siteTitleText').textContent = t('coverTitle') || state.settings.siteTitle || 'ONLINE PAL';
+      $('siteTitleText').textContent = t('coverTitle') || state.settings.siteTitle || 'Between Us';
       const jpSchool = state.settings.schoolJP?.[lang] || '日本岩ヶ崎高校';
       const twSchool = state.settings.schoolTW?.[lang] || '基隆市立中山高中';
       const schoolsEl = $('brandSchoolsText');
@@ -11147,9 +11273,10 @@ window.createDemoState = function () {
                 <h2 class="tile-title" style="margin-top:0">${esc(t('coverBlock3Title'))}</h2>
                 <p class="tile-desc">${esc(t('coverBlock3Desc'))}</p>
               </div>
-              <div class="relay-status-box">
+              <div class="relay-status-box rsb-click" data-action="relay-schedule" role="button" tabindex="0">
                 <strong>${esc(relaySummary)}</strong>
                 <span style="color:var(--muted)">${esc(relaySub)}</span>
+                <em class="rsb-more">${esc(t(me && me.role === 'student' ? 'schedOpenMine' : 'schedOpenAll'))} ›</em>
               </div>
             </div>
             <div class="relay-mini-pair">
@@ -11725,7 +11852,7 @@ window.createDemoState = function () {
             ${filmItems.map((entry, fi) => `
               <div class="film-frame-slot">
                 <div class="film-frame-code">
-                  <span>ONLINE PAL 35MM</span>
+                  <span>BETWEEN US 35MM</span>
                   <span>${esc(entry.label)}</span>
                   <span>▸ ${String(fi + 1).padStart(2, '0')}</span>
                 </div>
@@ -14760,6 +14887,10 @@ window.createDemoState = function () {
         toast(t('toastCoverCanceled'));
         return;
       }
+      if (act === 'relay-schedule') {
+        openRelaySchedule();
+        return;
+      }
       if (act === 'open-trash') {
         if (me && me.role === 'teacher') openTrashModal();
         return;
@@ -14798,7 +14929,7 @@ window.createDemoState = function () {
           .filter((u) => !rPosts.some((p) => p.userId === u.id))
           .map((u) => displayName(u));
         const text = missing.length
-          ? `ONLINE PAL Round ${activeR} 尚未交件：${missing.join('、')}`
+          ? `Between Us Round ${activeR} 尚未交件：${missing.join('、')}`
           : `Round ${activeR} 全員皆已完成！`;
         navigator.clipboard?.writeText(text).then(() => toast(t('toastCopiedMissing'))).catch(() => alert(text));
         return;
@@ -14808,7 +14939,7 @@ window.createDemoState = function () {
           const st = computeStudentStats(u);
           return `${u.id} ${isClaimed(u) ? u.name : '(未填名字)'}: 自介${st.intro ? '✓' : '✗'} | 護照 ${st.passportDone}/${st.passportTotal} | 接龍 ${st.relayDone}/${st.relayAssigned} | 日記 ${st.dailyCount} | 留言 ${st.commentCount}`;
         });
-        const report = `ONLINEPAL ZSSH × Iwagasaki 完成度報告\n` + lines.join('\n');
+        const report = `Between Us ZSSH × Iwagasaki 完成度報告\n` + lines.join('\n');
         navigator.clipboard?.writeText(report).then(() => toast(t('toastCopiedReport'))).catch(() => alert(report));
         return;
       }
