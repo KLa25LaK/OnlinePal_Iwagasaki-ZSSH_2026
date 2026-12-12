@@ -4096,6 +4096,10 @@ body.is-sandbox .roster-row-6x1 {
 .diary-card { flex: 0 0 calc((100% - 10px) / 2.25); scroll-snap-align: start; border-color: #F6F4EF; }
 .diary-card .feat-mini-img { flex: 1; min-height: 54px; }
 .diary-card .feat-mini-cap { border-top-color: #161618; }
+.tile-diaries.sized .diary-strip { flex: 0 0 auto; align-items: flex-start; }
+.tile-diaries.sized .diary-strip-wrap { flex: 0 0 auto; }
+.tile-diaries.sized .diary-card { flex: 0 0 auto; }
+.tile-diaries.sized .diary-card .feat-mini-img { flex: 1; aspect-ratio: auto; min-height: 0; }
 .ds-arrow { position: absolute; top: calc(50% - 30px); width: 34px; height: 34px; border-radius: 50%; border: 2px solid #161618; background: #fffdf7; color: #161618; font-size: 22px; font-weight: 900; line-height: 1; display: grid; place-items: center; cursor: pointer; box-shadow: 2px 2px 0 #161618; z-index: 2; }
 .ds-prev { left: -6px; }
 .ds-next { right: -6px; }
@@ -6120,7 +6124,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 15:43'
+  BUILD_TIME: '2026/12/12 15:57'
 };
 
 </script>
@@ -11470,7 +11474,26 @@ window.createDemoState = function () {
         `}
       </div>
     `;
+    syncDiaryCardSize();
   }
+
+  // 照片日記封面的卡片：直接量「精選時刻」卡片的寬高，套成一模一樣的大小
+  function syncDiaryCardSize() {
+    const ref = document.querySelector('#tab-cover .featured-strip .feat-mini');
+    const tile = document.querySelector('#tab-cover .tile-diaries');
+    if (!tile) return;
+    const cards = tile.querySelectorAll('.diary-card');
+    if (!ref || !cards.length) { tile.classList.remove('sized'); return; }
+    const r = ref.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    cards.forEach((c) => { c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; });
+    tile.classList.add('sized');
+  }
+  let diarySizeRaf = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(diarySizeRaf);
+    diarySizeRaf = requestAnimationFrame(syncDiaryCardSize);
+  });
 
   // ===== 1. 精選與倒數（見面會話題箱 + 5×8 連線圖）=====
   function renderHighlightsTab() {
