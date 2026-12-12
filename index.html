@@ -908,7 +908,7 @@ body.is-cover .member-chips-mini { max-height: none; overflow: visible; }
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: 12px;
 }
 
@@ -4106,15 +4106,11 @@ body.is-sandbox .roster-row-6x1 {
   .tile-countdown .featured-strip .feat-mini:nth-child(n+4) { display: none; }
 }
 body.is-cover .tile-countdown .feat-mini-img { flex: 1; aspect-ratio: auto; min-height: 0; }
-.relay-body { display: flex; gap: 14px; flex: 1; min-height: 0; align-items: flex-end; }
-.relay-left { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-.relay-left .relay-status-box { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; }
-.relay-left .relay-status-box strong { white-space: normal; }
-.relay-row { display: flex; flex: 0 0 auto; align-items: flex-end; gap: 8px; }
-.relay-row .cover-card { flex: 0 0 auto; width: 150px; }
-.relay-row .cover-card .feat-mini-img { flex: 1; aspect-ratio: auto; min-height: 0; }
-.relay-row .relay-mini-photo.is-placeholder { height: 100%; }
-@media (max-width: 767px) { .relay-body { flex-direction: column; align-items: stretch; } }
+.relay-body { display: flex; gap: 18px; align-items: center; }
+.relay-left { flex: 1 1 60%; min-width: 0; }
+.relay-body .relay-status-box { flex: 0 1 40%; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; }
+.relay-body .relay-status-box strong { white-space: normal; }
+@media (max-width: 767px) { .relay-body { flex-direction: column; align-items: stretch; } .relay-body .relay-status-box { flex: none; } }
 .tile-diaries.sized .diary-strip-wrap { flex: 0 0 auto; margin-top: auto; }
 .tile-diaries.sized .diary-card { flex: 0 0 auto; }
 .tile-diaries.sized .diary-card .feat-mini-img { flex: 1; aspect-ratio: auto; min-height: 0; }
@@ -6131,7 +6127,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 16:24'
+  BUILD_TIME: '2026/12/12 16:33'
 };
 
 </script>
@@ -11248,8 +11244,6 @@ window.createDemoState = function () {
     // 友伴信札狀態（自動拆信箱：第 1 輪現已開放！）
     const relayPosts = (state.posts || []).filter((p) => p.kind === 'relay' && canStudentViewRelayPost(p))
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    const relayThumbs = relayPosts.filter((p) => p.photos?.[0] && p.photos[0].mediaType !== 'video').slice(0, 2)
-      .map((p) => ({ img: window.Studio.photoSrc(p.photos[0], 480), name: displayName(getUser(p.userId)), txt: (p.comment || '').slice(0, 26) }));
     const activeRoundNum = getActiveRoundNumber();
 
     let relaySummary = t('autoRelayOpenTitle');
@@ -11347,10 +11341,9 @@ window.createDemoState = function () {
             <span>${esc(t('coverBlock3Kicker'))}</span>
             <span class="tile-arrow">↗</span>
           </div>
-          <!-- 左邊文字、右邊照片卡片（卡片跟精選時刻一樣大） -->
+          <!-- 左邊標題說明、右邊「點開看寄信時間」 -->
           <div class="relay-body">
-          <div class="relay-left">
-            <div>
+            <div class="relay-left">
               <h2 class="tile-title" style="margin-top:0">${esc(t('coverBlock3Title'))}</h2>
               <p class="tile-desc">${esc(t('coverBlock3Desc'))}</p>
             </div>
@@ -11358,28 +11351,6 @@ window.createDemoState = function () {
               <strong>${esc(relaySummary)}</strong>
               <em class="rsb-more">${esc(t(me && me.role === 'student' ? 'schedOpenMine' : 'schedOpenAll'))} ›</em>
             </div>
-          </div>
-          <div class="relay-row">
-            ${[0, 1].map((i) => {
-              const c = relayThumbs[i];
-              if (c) {
-                return `<div class="feat-mini cover-card">
-                  <div class="feat-mini-img"><img loading="lazy" decoding="async" src="${esc(c.img)}" alt=""></div>
-                  <div class="feat-mini-cap">✉️ ${esc(c.name)}${c.txt ? ` · ${esc(c.txt)}` : ''}</div>
-                </div>`;
-              }
-              const flag = i === 0 ? '🇹🇼' : '🇯🇵';
-              const topTxt = i === 0 ? t('relayCardSlot1Top') : t('relayCardSlot2Top');
-              const subTxt = i === 0 ? t('relayCardSlot1Sub') : t('relayCardSlot2Sub');
-              return `
-                <div class="relay-mini-photo is-placeholder cover-card">
-                  <span class="rmp-flag">${flag}</span>
-                  <b>${esc(topTxt)}</b>
-                  <small>${esc(subTxt)}</small>
-                </div>
-              `;
-            }).join('')}
-          </div>
           </div>
           <div class="mobile-swipe-cue">${esc(t('swipeCue3'))}</div>
         </div>
@@ -11398,15 +11369,6 @@ window.createDemoState = function () {
                   <span class="tile-arrow">↗</span>
                 </div>
                 <h2 class="tile-title">${esc(t('studentBlock4Title'))}</h2>
-                <p class="tile-desc">${esc(t('studentBlock4Desc'))}</p>
-              </div>
-              <div class="badge-mini-dots">
-                ${bKeys.map((k, idx) => `<span class="bdot ${myBd.badges[k] ? 'earned' : ''}">${myBd.badges[k] ? '★' : (idx + 1)}</span>`).join('')}
-              </div>
-              <div class="admin-mini-stat">
-                <div><b>${myBd.count}/6</b><span>${esc(t('statBadgesEarned'))}</span></div>
-                <div><b>${mySt.passportDone}/${mySt.passportTotal}</b><span>${esc(t('statPassportShort'))}</span></div>
-                <div><b>${myIntroN}/10</b><span>${esc(t('statIntrosDone'))}</span></div>
               </div>
               <div class="mobile-swipe-cue">${esc(t('swipeCue4'))}</div>
             </div>
@@ -11498,18 +11460,17 @@ window.createDemoState = function () {
     // 電腦：依螢幕高度算出「放得下」的最大尺寸，整個封面一頁看完、不被切掉；手機：照欄寬。
     const cover = $('tab-cover');
     if (!cover || !cover.offsetWidth) return;
-    const cards = [...cover.querySelectorAll('.tile-countdown .featured-strip .feat-mini, .diary-card, .relay-row .cover-card')];
+    const cards = [...cover.querySelectorAll('.tile-countdown .featured-strip .feat-mini, .diary-card')];
     if (!cards.length) return;
     const strip = cover.querySelector('.tile-countdown .featured-strip');
     const phone = innerWidth < 768;
     const desktopFit = !phone && !matchMedia('(orientation: portrait)').matches;
     const capEl = cover.querySelector('.feat-mini-cap');
     const capH = capEl ? capEl.offsetHeight : 26;
-    const cols = phone ? 3 : 4;
-    let W = strip ? (strip.clientWidth - 8 * (cols - 1)) / cols : 160;
+    let W = strip ? (strip.clientWidth - 16) / 3 : 160;
     if (desktopFit) {
       let H = Infinity;
-      [['.tile-countdown', '.featured-strip'], ['.tile-diaries', '.diary-strip-wrap, .film-preview-bar'], ['.tile-relay', '.relay-body']].forEach(([ts, rs]) => {
+      [['.tile-countdown', '.featured-strip'], ['.tile-diaries', '.diary-strip-wrap, .film-preview-bar']].forEach(([ts, rs]) => {
         const tile = cover.querySelector(ts);
         const row = tile && tile.querySelector(rs);
         if (!tile || !row) return;
@@ -11525,6 +11486,11 @@ window.createDemoState = function () {
     W = Math.max(80, Math.floor(W));
     const cardH = Math.round((W - 3) * 3 / 4 + capH + 3);
     cards.forEach((c) => { c.style.width = W + 'px'; c.style.height = cardH + 'px'; });
+    // 精選時刻：照片大就放 3 張，螢幕矮、照片變小時放得下 4 張就放 4 張
+    if (strip) {
+      const fitN = phone ? 3 : Math.min(4, Math.max(3, Math.floor((strip.clientWidth + 8) / (W + 8))));
+      [...strip.querySelectorAll('.feat-mini')].forEach((c, i) => { c.style.display = i < fitN ? '' : 'none'; });
+    }
     const tile = cover.querySelector('.tile-diaries');
     if (!tile) return;
     const dcards = tile.querySelectorAll('.diary-card');
