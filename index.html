@@ -4203,6 +4203,11 @@ body.is-cover .tile-countdown .feat-mini-img { flex: 1; aspect-ratio: auto; min-
 .dl-card .dl-row > span:first-child { min-width: 150px; }
 .dl-card .dl-row.over { background: #fdecec; border: 1.5px solid #e04848; }
 .dl-card .dl-over { background: #e04848; color: #fff; }
+.relay-deadline.over { color: #d93636; }
+.nav-od { display: inline-block; margin-left: 6px; min-width: 18px; padding: 1px 6px; border-radius: 999px; background: #e04848; color: #fff; font-size: 11px; font-weight: 800; line-height: 1.5; text-align: center; vertical-align: middle; }
+.nav-od[hidden] { display: none; }
+.mnav-tab { position: relative; }
+.mnav-tab .nav-od { position: absolute; top: 2px; left: calc(50% + 6px); margin: 0; }
 .dl-card .dl-acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .dl-card .dl-pick { width: auto; min-width: 150px; padding: 5px 8px; }
 .dl-card .dl-cover { color: var(--sage); font-weight: 700; }
@@ -6236,7 +6241,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/12 22:09'
+  BUILD_TIME: '2026/12/13 21:41'
 };
 
 </script>
@@ -6553,11 +6558,12 @@ window.I18N = {
     modeTwoWeekdays: '每輪 2 個上課日（自動跳過週末）',
     adminPauseBtn: '☕ 切換休兵狀態（過年／段考）',
     deadlineLine: '⏰ 寄信期限：{d}',
+    deadlineOverLine: '⏰ 已過期限（{d}），還是可以寄，對方在等你的信！',
     coverTaskTitle: '🙋 老師請你幫 {name} 補寫第 {r} 輪的信',
     coverTaskSub: '這封信會寄給下一位同學，請照樣回答問題、再問一個新問題。',
     coverTaskBtn: '✍️ 開始補寫',
     adminDeadlineTitle: '⏰ 寄信期限與補位',
-    adminDeadlineSub: '台灣收到信後到週二 23:59，日本收到信後到週五 23:59（台灣時間）。過了期限的人會變紅色，可以指派一位已寄完的同學補位，或老師自己代寫。',
+    adminDeadlineSub: '台灣收到信後到週二 23:59，日本收到信後到週五 23:59（台灣時間）。過了期限的人會變紅色，可以指派一位同學補位（台灣 A、B 組都可以），或老師自己代寫。',
     adminNoPending: '目前沒有人正在等著寄信。',
     overdueBadge: '已過期限',
     coverPick: '選補位的同學…',
@@ -7210,11 +7216,12 @@ window.I18N = {
     modeTwoWeekdays: '2 Weekdays per Round (Auto-skip Weekends)',
     adminPauseBtn: '☕ Toggle Holiday Pause',
     deadlineLine: '⏰ Send by: {d}',
+    deadlineOverLine: '⏰ Past the deadline ({d}) — you can still send it. Your pal is waiting for your letter!',
     coverTaskTitle: '🙋 Your teacher asked you to write Round {r} for {name}',
     coverTaskSub: 'This letter goes to the next classmate. Answer the question and ask a new one.',
     coverTaskBtn: '✍️ Start writing',
     adminDeadlineTitle: '⏰ Deadlines & Cover',
-    adminDeadlineSub: 'Taiwan: until Tue 23:59 after the letter arrives. Japan: until Fri 23:59 (Taiwan time). Overdue students turn red — assign a classmate who already sent, or write it yourself.',
+    adminDeadlineSub: 'Taiwan: until Tue 23:59 after the letter arrives. Japan: until Fri 23:59 (Taiwan time). Overdue students turn red — assign any classmate (Taiwan: group A or B), or write it yourself.',
     adminNoPending: 'Nobody is waiting to send right now.',
     overdueBadge: 'Overdue',
     coverPick: 'Choose a classmate…',
@@ -7863,11 +7870,12 @@ window.I18N = {
     modeTwoWeekdays: '平日2日ごと（土日を自動スキップ）',
     adminPauseBtn: '☕ お休みモード切替（冬休み・テスト）',
     deadlineLine: '⏰ 送る期限：{d}',
+    deadlineOverLine: '⏰ 期限（{d}）を過ぎています。まだ送れます。相手があなたの手紙を待っています！',
     coverTaskTitle: '🙋 先生から：{name}さんの代わりに第 {r} ラウンドの手紙を書いてください',
     coverTaskSub: 'この手紙は次の人に届きます。質問に答えて、新しい質問をしてね。',
     coverTaskBtn: '✍️ 書きはじめる',
     adminDeadlineTitle: '⏰ 期限と代わりの人',
-    adminDeadlineSub: '台湾は手紙が届いてから火曜 23:59 まで、日本は金曜 23:59（台湾時間）まで。期限を過ぎた人は赤くなります。送り終わった生徒を代わりに指名するか、先生が代わりに書けます。',
+    adminDeadlineSub: '台湾は手紙が届いてから火曜 23:59 まで、日本は金曜 23:59（台湾時間）まで。期限を過ぎた人は赤くなります。同じ国の生徒（台湾はA・B組どちらでも）を代わりに指名するか、先生が代わりに書けます。',
     adminNoPending: 'いま手紙を待っている人はいません。',
     overdueBadge: '期限切れ',
     coverPick: '代わりの生徒を選ぶ…',
@@ -10406,6 +10414,7 @@ window.createDemoState = function () {
   }
 
   function renderReminderBar() {
+    updateAdminOverdueBadge();
     const bar = $('reminderBar');
     if (!bar) return;
     if (!me || !state) {
@@ -10869,6 +10878,30 @@ window.createDemoState = function () {
     </div>`);
   }
 
+  // 學生畫面的期限那一行：過期了變紅色，但還是可以寄
+  function relayDeadlineP(u, info) {
+    const dl = relayDeadlineFor(u, info);
+    if (!dl) return '';
+    const over = Date.now() > dl.getTime();
+    return `<p class="relay-deadline${over ? ' over' : ''}">${esc(t(over ? 'deadlineOverLine' : 'deadlineLine', { d: fmtDeadline(dl) }))}</p>`;
+  }
+  // 老師：目前過期還沒寄的人數（後台按鈕上的紅色數字）
+  function overdueCount() {
+    if (!me || me.role !== 'teacher' || !state || sandboxMode) return 0;
+    const now = Date.now();
+    return getStudents().filter((u) => { const dl = relayDeadlineFor(u, getStudentAutoRelayInfo(u)); return dl && now > dl.getTime(); }).length;
+  }
+  function updateAdminOverdueBadge() {
+    let n = 0;
+    try { n = overdueCount(); } catch (_) { n = 0; }
+    document.querySelectorAll('.nav-tab[data-tab="admin"], .mnav-tab[data-tab="admin"]').forEach((b) => {
+      let el = b.querySelector('.nav-od');
+      if (!el) { el = document.createElement('span'); el.className = 'nav-od'; b.appendChild(el); }
+      el.textContent = n ? String(n) : '';
+      el.hidden = !n;
+      el.title = n ? t('overdueBadge') : '';
+    });
+  }
   function fmtDeadline(d) {
     if (!d) return '';
     const w = new Date(d.getTime() + 8 * 3600 * 1000);
@@ -12501,7 +12534,7 @@ window.createDemoState = function () {
               <span class="pill ${me.team === 'JP' ? 'pill-jp' : 'pill-tw'}">${esc(batchBadge)} · ${esc(t('roundLabel', { n: 1 }))}</span>
             </div>
             <p class="section-sub" style="margin:10px 0 14px">${esc(t(sandboxMode ? 'autoRound1ReadySubSandbox' : 'autoRound1ReadySub'))}</p>
-            ${(() => { const dl = relayDeadlineFor(me, info); return dl ? `<p class="relay-deadline">${esc(t('deadlineLine', { d: fmtDeadline(dl) }))}</p>` : ''; })()}
+            ${relayDeadlineP(me, info)}
             <button type="button" class="btn btn-dark" data-action="open-studio" data-mode="relay">${esc(t('replyNowBtn'))}</button>
           </div>
         `;
@@ -12512,7 +12545,7 @@ window.createDemoState = function () {
               <span class="pill pill-butter">${esc(t('yourTurnBadge'))}</span>
               <span class="pill ${me.team === 'TW' ? 'pill-tw' : 'pill-jp'}">${esc(batchBadge)} · ${esc(t('roundLabel', { n: info.roundNo }))}</span>
             </div>
-            ${(() => { const dl = relayDeadlineFor(me, info); return dl ? `<p class="relay-deadline">${esc(t('deadlineLine', { d: fmtDeadline(dl) }))}</p>` : ''; })()}
+            ${relayDeadlineP(me, info)}
             <div class="flip-stage">
               <button type="button" class="lucky-card" data-action="claim-auto-letter">
                 <span class="big-ico">✉️</span>
@@ -12536,7 +12569,7 @@ window.createDemoState = function () {
               <div style="font-size:12.5px;color:var(--muted);margin-top:3px">${esc(t('questionToAnswer'))}</div>
               <div class="q-big">“${esc(info.targetPost.question)}”</div>
             </div>
-            ${(() => { const dl = relayDeadlineFor(me, info); return dl ? `<p class="relay-deadline">${esc(t('deadlineLine', { d: fmtDeadline(dl) }))}</p>` : ''; })()}
+            ${relayDeadlineP(me, info)}
             <button type="button" class="btn btn-dark" data-action="open-studio" data-mode="relay">${esc(t('replyNowBtn'))}</button>
             ${lastDoneBar}
           </div>
@@ -12643,13 +12676,15 @@ window.createDemoState = function () {
         ${done ? '' : `<button type="button" class="btn btn-soft btn-sm" data-action="cover-cancel" data-round="${esc(c.roundNo)}" data-late="${esc(c.lateUid)}">${esc(t('coverCancelBtn'))}</button>`}</div>`;
     }).join('');
     const body = rows.length ? rows.map(({ u, info, dl, over }) => {
-      const cands = getStudents(u.team).filter((x) => x.id !== u.id
-        && (state.posts || []).some((p) => p.kind === 'relay' && p.userId === x.id && Number(p.roundNo) === Number(info.roundNo) && !isCoverPost(p)));
+      // 同一國的學生都可以補位（台灣 A、B 組都可以），名字旁標出組別、這輪寄了沒
+      const cands = getStudents(u.team).filter((x) => x.id !== u.id && x.active !== false);
+      const candLbl = (x) => displayName(x) + (u.team === 'TW' ? ` (${getTwGroup(x)})` : '')
+        + ((state.posts || []).some((p) => p.kind === 'relay' && p.userId === x.id && Number(p.roundNo) === Number(info.roundNo) && !isCoverPost(p)) ? ' ✓' : '');
       return `<div class="dl-row ${over ? 'over' : ''}">
         <span><b>${esc(displayName(u))}</b> · ${u.team === 'JP' ? '🇯🇵' : '🇹🇼'} R${esc(info.roundNo)}</span>
         <span>${esc(fmtDeadline(dl))}${over ? ` <span class="pill dl-over">${esc(t('overdueBadge'))}</span>` : ''}</span>
         ${over ? `<span class="dl-acts">
-          <select class="select dl-pick" data-late="${esc(u.id)}"><option value="">${esc(t('coverPick'))}</option>${cands.map((x) => `<option value="${esc(x.id)}">${esc(displayName(x))}</option>`).join('')}</select>
+          <select class="select dl-pick" data-late="${esc(u.id)}"><option value="">${esc(t('coverPick'))}</option>${cands.map((x) => `<option value="${esc(x.id)}">${esc(candLbl(x))}</option>`).join('')}</select>
           <button type="button" class="btn btn-dark btn-sm" data-action="cover-assign" data-late="${esc(u.id)}">${esc(t('coverAssignBtn'))}</button>
           <button type="button" class="btn btn-soft btn-sm" data-action="cover-self" data-late="${esc(u.id)}">${esc(t('coverSelfBtn'))}</button>
         </span>` : ''}
