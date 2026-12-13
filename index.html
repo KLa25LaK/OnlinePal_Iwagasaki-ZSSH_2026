@@ -4204,6 +4204,15 @@ body.is-cover .tile-countdown .feat-mini-img { flex: 1; aspect-ratio: auto; min-
 .dl-card .dl-row.over { background: #fdecec; border: 1.5px solid #e04848; }
 .dl-card .dl-over { background: #e04848; color: #fff; }
 .relay-deadline.over { color: #d93636; }
+.relay-deadline.soon { color: #d97a00; }
+.act-pop { max-width: 620px; margin: 0 auto; }
+.act-title { margin: 0 0 4px; font-family: var(--font-serif); }
+.act-h { margin: 18px 0 6px; font-size: 15px; border-bottom: 1px dashed var(--line-strong); padding-bottom: 4px; }
+.act-list { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+.act-list li { display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px solid rgba(0,0,0,.05); }
+.act-t { flex: 0 0 auto; min-width: 74px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.act-none, .act-note { color: var(--muted); font-size: 12.5px; margin: 2px 0; }
+.act-line { margin: 2px 0; font-size: 13.5px; }
 .nav-od { display: inline-block; margin-left: 6px; min-width: 18px; padding: 1px 6px; border-radius: 999px; background: #e04848; color: #fff; font-size: 11px; font-weight: 800; line-height: 1.5; text-align: center; vertical-align: middle; }
 .nav-od[hidden] { display: none; }
 .mnav-tab { position: relative; }
@@ -6241,7 +6250,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/13 21:41'
+  BUILD_TIME: '2026/12/13 21:57'
 };
 
 </script>
@@ -6558,12 +6567,17 @@ window.I18N = {
     modeTwoWeekdays: '每輪 2 個上課日（自動跳過週末）',
     adminPauseBtn: '☕ 切換休兵狀態（過年／段考）',
     deadlineLine: '⏰ 寄信期限：{d}',
-    deadlineOverLine: '⏰ 已過期限（{d}），還是可以寄，對方在等你的信！',
+    deadlineOverLine: '⏰ 已逾期 {t}（期限 {d}），還是可以寄，對方在等你的信！',
+    deadlineCountLine: '⏳ 倒數 {t}（期限 {d}）',
+    overdueFor: '已逾期 {t}',
+    durDHM: '{d} 天 {h} 小時 {m} 分',
+    durHM: '{h} 小時 {m} 分',
+    durM: '{m} 分鐘',
     coverTaskTitle: '🙋 老師請你幫 {name} 補寫第 {r} 輪的信',
     coverTaskSub: '這封信會寄給下一位同學，請照樣回答問題、再問一個新問題。',
     coverTaskBtn: '✍️ 開始補寫',
     adminDeadlineTitle: '⏰ 寄信期限與補位',
-    adminDeadlineSub: '台灣收到信後到週二 23:59，日本收到信後到週五 23:59（台灣時間）。過了期限的人會變紅色，可以指派一位同學補位（台灣 A、B 組都可以），或老師自己代寫。',
+    adminDeadlineSub: '期限是輪到的那一天晚上 11:59（台灣用台灣時間，日本用日本時間）；信晚到的話，期限改成收到信的隔天晚上 11:59。過了期限的人會變紅色，並顯示逾期多久。可以指派一位同學補位（台灣 A、B 組都可以），或老師自己代寫。',
     adminNoPending: '目前沒有人正在等著寄信。',
     overdueBadge: '已過期限',
     coverPick: '選補位的同學…',
@@ -6780,6 +6794,26 @@ window.I18N = {
     notCreatedYet: '尚未建立',
     missingPrefix: '缺',
     entriesUnit: '篇',
+    actTitle: '{name} 的活動紀錄',
+    actOpenPage: '看他的個人頁 →',
+    actIntro: '📸 自我介紹',
+    actIntroDone: '已發布（{n} 張明信片）',
+    actIntroNot: '還沒完成（已發布 {n}/10）',
+    actDiary: '📔 照片日記（{n} 篇，不含自我介紹）',
+    actRelay: '✉️ Dear Pal（{n} 封）',
+    actRelayTo: '回覆 {name}',
+    actCover: '幫 {name} 補位',
+    actComments: '💬 留言（{n}）',
+    actStamps: '👍 按讚・貼紙（{n}）',
+    actPassport: '🛂 護照蓋章（{n}）',
+    actViews: '👀 看過的文章（{n}）',
+    actViewsLoading: '讀取中…',
+    actViewsNA: '「看過的文章」要更新 Code.gs 之後才會開始記錄。',
+    actViewsNote: '從 Code.gs 更新之後開始記錄，時間是第一次看的時間。',
+    actNone: '（沒有）',
+    actDeleted: '（已刪除的文章）',
+    actKindIntro: '自我介紹',
+    actKindDaily: '照片日記',
     photosUnit: '張',
     spotlightBadgeTag: '★精選權',
     nextRoundPrep: '(12/14 起跑準備中)',
@@ -6838,7 +6872,7 @@ window.I18N = {
     schedOpenAll: '點開看全部寄信時間表',
     schedTitleMine: '📅 我的寄信時間表',
     schedTitleAll: '📅 全部寄信時間表',
-    schedNote: '照「週一台灣、週四日本」排的預定日；來不及的話，最晚可以到週二／週五 23:59（台灣時間）。老師如果暫停，日期會往後延。',
+    schedNote: '照「週一台灣、週四日本」排的日子，當天晚上 11:59 前寄出（台灣用台灣時間，日本用日本時間）。信晚到的話，期限是收到信的隔天晚上 11:59。老師如果暫停，日期會往後延。',
     schedPausedNote: '⏸ 現在暫停中，恢復後日期會往後延。',
     schedColRound: '輪次',
     schedColSend: '預定寄信日',
@@ -7216,12 +7250,17 @@ window.I18N = {
     modeTwoWeekdays: '2 Weekdays per Round (Auto-skip Weekends)',
     adminPauseBtn: '☕ Toggle Holiday Pause',
     deadlineLine: '⏰ Send by: {d}',
-    deadlineOverLine: '⏰ Past the deadline ({d}) — you can still send it. Your pal is waiting for your letter!',
+    deadlineOverLine: '⏰ Overdue by {t} (due {d}) — you can still send it. Your pal is waiting for your letter!',
+    deadlineCountLine: '⏳ {t} left (due {d})',
+    overdueFor: 'Overdue {t}',
+    durDHM: '{d}d {h}h {m}m',
+    durHM: '{h}h {m}m',
+    durM: '{m} min',
     coverTaskTitle: '🙋 Your teacher asked you to write Round {r} for {name}',
     coverTaskSub: 'This letter goes to the next classmate. Answer the question and ask a new one.',
     coverTaskBtn: '✍️ Start writing',
     adminDeadlineTitle: '⏰ Deadlines & Cover',
-    adminDeadlineSub: 'Taiwan: until Tue 23:59 after the letter arrives. Japan: until Fri 23:59 (Taiwan time). Overdue students turn red — assign any classmate (Taiwan: group A or B), or write it yourself.',
+    adminDeadlineSub: 'Due 23:59 on the scheduled day (Taiwan time for Taiwan, Japan time for Japan). If the letter arrives late, it is due 23:59 the day after it arrives. Overdue students turn red and show how late they are — assign any classmate (Taiwan: group A or B), or write it yourself.',
     adminNoPending: 'Nobody is waiting to send right now.',
     overdueBadge: 'Overdue',
     coverPick: 'Choose a classmate…',
@@ -7435,6 +7474,26 @@ window.I18N = {
     notCreatedYet: 'Pending',
     missingPrefix: 'Missing',
     entriesUnit: 'entries',
+    actTitle: "{name}'s activity",
+    actOpenPage: 'Open profile →',
+    actIntro: '📸 Self-intro',
+    actIntroDone: 'Published ({n} postcards)',
+    actIntroNot: 'Not finished ({n}/10 published)',
+    actDiary: '📔 Photo Diary ({n}, not counting the self-intro)',
+    actRelay: '✉️ Dear Pal ({n})',
+    actRelayTo: 'reply to {name}',
+    actCover: 'cover for {name}',
+    actComments: '💬 Comments ({n})',
+    actStamps: '👍 Reactions ({n})',
+    actPassport: '🛂 Passport stamps ({n})',
+    actViews: '👀 Posts viewed ({n})',
+    actViewsLoading: 'Loading…',
+    actViewsNA: 'Viewed posts are recorded only after Code.gs is updated.',
+    actViewsNote: 'Recorded since Code.gs was updated; the time is the first view.',
+    actNone: '(none)',
+    actDeleted: '(deleted post)',
+    actKindIntro: 'Self-intro',
+    actKindDaily: 'Photo Diary',
     photosUnit: 'photos',
     spotlightBadgeTag: '★Spotlight',
     nextRoundPrep: '(Ready for Dec 14 kickoff)',
@@ -7493,7 +7552,7 @@ window.I18N = {
     schedOpenAll: 'Tap to see the full schedule',
     schedTitleMine: '📅 My Letter Schedule',
     schedTitleAll: '📅 Full Letter Schedule',
-    schedNote: 'Planned days: Taiwan on Mondays, Japan on Thursdays. If you need more time, you can still send by Tue / Fri 23:59 (Taiwan time). If the teacher pauses, the dates move later.',
+    schedNote: 'Taiwan sends on Mondays, Japan on Thursdays, by 23:59 that day (Taiwan time for Taiwan, Japan time for Japan). If the letter arrives late, you have until 23:59 the day after it arrives. If the teacher pauses, the dates move later.',
     schedPausedNote: '⏸ Paused right now — dates will move later when it resumes.',
     schedColRound: 'Round',
     schedColSend: 'Planned day',
@@ -7870,12 +7929,17 @@ window.I18N = {
     modeTwoWeekdays: '平日2日ごと（土日を自動スキップ）',
     adminPauseBtn: '☕ お休みモード切替（冬休み・テスト）',
     deadlineLine: '⏰ 送る期限：{d}',
-    deadlineOverLine: '⏰ 期限（{d}）を過ぎています。まだ送れます。相手があなたの手紙を待っています！',
+    deadlineOverLine: '⏰ 期限（{d}）を {t} 過ぎています。まだ送れます。相手があなたの手紙を待っています！',
+    deadlineCountLine: '⏳ のこり {t}（期限 {d}）',
+    overdueFor: '{t} 遅れ',
+    durDHM: '{d}日{h}時間{m}分',
+    durHM: '{h}時間{m}分',
+    durM: '{m}分',
     coverTaskTitle: '🙋 先生から：{name}さんの代わりに第 {r} ラウンドの手紙を書いてください',
     coverTaskSub: 'この手紙は次の人に届きます。質問に答えて、新しい質問をしてね。',
     coverTaskBtn: '✍️ 書きはじめる',
     adminDeadlineTitle: '⏰ 期限と代わりの人',
-    adminDeadlineSub: '台湾は手紙が届いてから火曜 23:59 まで、日本は金曜 23:59（台湾時間）まで。期限を過ぎた人は赤くなります。同じ国の生徒（台湾はA・B組どちらでも）を代わりに指名するか、先生が代わりに書けます。',
+    adminDeadlineSub: '期限は予定日の夜 23:59（台湾は台湾時間、日本は日本時間）。手紙が遅れて届いたときは、届いた次の日の 23:59 まで。期限を過ぎた人は赤くなり、どれだけ遅れているか表示されます。同じ国の生徒（台湾はA・B組どちらでも）を代わりに指名するか、先生が代わりに書けます。',
     adminNoPending: 'いま手紙を待っている人はいません。',
     overdueBadge: '期限切れ',
     coverPick: '代わりの生徒を選ぶ…',
@@ -8089,6 +8153,26 @@ window.I18N = {
     notCreatedYet: '未投稿',
     missingPrefix: '未',
     entriesUnit: '件',
+    actTitle: '{name} の活動記録',
+    actOpenPage: 'プロフィールを見る →',
+    actIntro: '📸 自己紹介',
+    actIntroDone: '公開済み（はがき {n} 枚）',
+    actIntroNot: '未完成（公開 {n}/10）',
+    actDiary: '📔 フォト日記（{n} 件・自己紹介は含まない）',
+    actRelay: '✉️ Dear Pal（{n} 通）',
+    actRelayTo: '{name} への返信',
+    actCover: '{name} の代わり',
+    actComments: '💬 コメント（{n}）',
+    actStamps: '👍 リアクション（{n}）',
+    actPassport: '🛂 パスポート（{n}）',
+    actViews: '👀 見た投稿（{n}）',
+    actViewsLoading: '読み込み中…',
+    actViewsNA: '「見た投稿」は Code.gs を更新してから記録されます。',
+    actViewsNote: 'Code.gs 更新後から記録。時間は初めて見た時間です。',
+    actNone: '（なし）',
+    actDeleted: '（削除された投稿）',
+    actKindIntro: '自己紹介',
+    actKindDaily: 'フォト日記',
     photosUnit: '枚',
     spotlightBadgeTag: '★特集権',
     nextRoundPrep: '(12/14 スタート準備中)',
@@ -8147,7 +8231,7 @@ window.I18N = {
     schedOpenAll: 'タップして全体のスケジュールを見る',
     schedTitleMine: '📅 わたしのお便りスケジュール',
     schedTitleAll: '📅 全体のお便りスケジュール',
-    schedNote: '「月曜・台湾、木曜・日本」の予定日です。間に合わないときは、火曜／金曜 23:59（台湾時間）までに送ればOK。先生が一時停止すると、日にちは後ろにずれます。',
+    schedNote: '「月曜・台湾、木曜・日本」の日の 23:59 までに送ってね（台湾は台湾時間、日本は日本時間）。手紙が遅れて届いたら、届いた次の日の 23:59 まで。先生が一時停止すると、日にちは後ろにずれます。',
     schedPausedNote: '⏸ ただいま一時停止中です。再開すると日にちが後ろにずれます。',
     schedColRound: '回',
     schedColSend: '予定日',
@@ -10342,9 +10426,25 @@ window.createDemoState = function () {
     });
     if (changed) {
       try { localStorage.setItem(seenKey(me.id), JSON.stringify([...set])); } catch (_) {}
+      queueViewLog(list);
       if (!silent) renderReminderBar();
     }
   }
+  // 學生看過的文章送到雲端（另外一張分頁，只給老師看），幾秒內的一起送
+  let _viewQ = [], _viewT = null;
+  function flushViewLog() {
+    clearTimeout(_viewT); _viewT = null;
+    if (!_viewQ.length) return;
+    const ids = [...new Set(_viewQ)]; _viewQ = [];
+    apiCall('logViews', { ids }).catch(() => {});
+  }
+  function queueViewLog(ids) {
+    if (!LIVE || !me || me.role !== 'student' || !ids.length) return;
+    _viewQ.push(...ids);
+    clearTimeout(_viewT);
+    _viewT = setTimeout(flushViewLog, 2500);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flushViewLog(); });
 
   function getItemStatusForMe(item) {
     if (!me || !item || item.userId === me.id) {
@@ -10768,27 +10868,21 @@ window.createDemoState = function () {
     return Math.max(1, Number(state?.settings?.currentRound || 0), maxPostR);
   }
 
-  // ===== 寄信期限（台灣：收到信後的週二 23:59；日本：週五 23:59，都是台灣時間）＋ 老師指派補位 =====
+  // ===== 寄信期限：輪到的那一天晚上 23:59（台灣用台灣時間、日本用日本時間）；信晚到的話，改成收到信的隔天 23:59 ＋ 老師指派補位 =====
   const RELAY_START = '2026-12-12T00:00:00+08:00'; // 第 1 輪（台灣 A 組）開放的時間
-  function relayDeadlineAfter(arrivalIso, team) {
-    const H8 = 8 * 3600 * 1000, ms = new Date(arrivalIso || RELAY_START).getTime();
-    if (!Number.isFinite(ms)) return null;
-    const w = new Date(ms + H8); // 台灣牆上時間（用 UTC 欄位讀）
-    const target = team === 'JP' ? 5 : 2;
-    const days = (target - w.getUTCDay() + 7) % 7;
-    let dl = Date.UTC(w.getUTCFullYear(), w.getUTCMonth(), w.getUTCDate() + days, 23, 59, 59) - H8;
-    if (dl - ms < 12 * 3600 * 1000) dl += 7 * 24 * 3600 * 1000; // 剩不到半天就算到下一週
-    // 老師按過暫停：信到之後、期限之前的暫停，暫停幾週就順延幾週（四捨五入，至少一週），不算逾期
-    const WEEK = 7 * 24 * 3600 * 1000;
-    const pauses = (Array.isArray(state?.settings?.pauses) ? state.settings.pauses : [])
-      .map((p) => ({ f: new Date(p.from).getTime(), t: new Date(p.to).getTime() }))
-      .filter((p) => Number.isFinite(p.f) && Number.isFinite(p.t) && p.t > p.f)
-      .sort((a, b) => a.f - b.f);
-    pauses.forEach((p) => {
-      if (p.t <= ms || p.f >= dl) return;
-      const len = p.t - Math.max(p.f, ms);
-      dl += Math.max(1, Math.round(len / WEEK)) * WEEK;
-    });
+  function relayDeadlineAfter(arrivalIso, team, roundNo) {
+    const off = (team === 'JP' ? 9 : 8) * 3600 * 1000;
+    const arr = new Date(arrivalIso || RELAY_START).getTime();
+    if (!Number.isFinite(arr)) return null;
+    // 預定日（已含老師暫停的順延）
+    const pw = new Date(relayPlannedDates(Number(roundNo) || 1).send.getTime() + 8 * 3600 * 1000);
+    const dayStart = Date.UTC(pw.getUTCFullYear(), pw.getUTCMonth(), pw.getUTCDate()) - off;
+    let dl = dayStart + (23 * 3600 + 59 * 60 + 59) * 1000;
+    // 信在預定日當天或更晚才到：期限改成收到信的隔天 23:59
+    if (arr >= dayStart) {
+      const aw = new Date(arr + off);
+      dl = Date.UTC(aw.getUTCFullYear(), aw.getUTCMonth(), aw.getUTCDate() + 1, 23, 59, 59) - off;
+    }
     return new Date(dl);
   }
   function getCovers() { return Array.isArray(state?.settings?.covers) ? state.settings.covers : []; }
@@ -10815,9 +10909,9 @@ window.createDemoState = function () {
     else if (info.status === 'can_claim' && info.availablePosts?.length) {
       arrival = info.availablePosts.map((p) => p.createdAt).filter(Boolean).sort()[0] || null;
     }
-    return arrival ? relayDeadlineAfter(arrival, u.team) : null;
+    return arrival ? relayDeadlineAfter(arrival, u.team, info.roundNo) : null;
   }
-  // ===== 寄信時間表：照「週一台灣、週四日本」排的預定日（最晚到週二／週五 23:59），老師暫停幾週就往後延幾週 =====
+  // ===== 寄信時間表：照「週一台灣、週四日本」排的預定日（當天 23:59 前寄出），老師暫停幾週就往後延幾週 =====
   const SCHED_FIRST_MONDAY = '2026-12-14';
   function relayPlannedDates(roundNo) {
     const DAY = 864e5, WEEK = 7 * DAY;
@@ -10829,7 +10923,7 @@ window.createDemoState = function () {
       .filter((p) => Number.isFinite(p.f) && Number.isFinite(p.t) && p.t > p.f)
       .sort((a, b) => a.f - b.f);
     pauses.forEach((p) => { if (p.f < send + DAY) send += Math.max(1, Math.round((p.t - p.f) / WEEK)) * WEEK; });
-    return { send: new Date(send), last: new Date(send + DAY + (23 * 3600 + 59 * 60) * 1000), jp };
+    return { send: new Date(send), last: new Date(send + (23 * 3600 + 59 * 60) * 1000), jp };
   }
   function relayRoundsOf(u) {
     const end = new Date((state?.settings?.dates?.MEETUP_FINAL || '2027-03-17') + 'T00:00:00+08:00').getTime();
@@ -10863,7 +10957,7 @@ window.createDemoState = function () {
       const d = relayPlannedDates(r);
       const isNow = isStu && info && Number(info.roundNo) === r && !done.has(r) && !['paused_global', 'paused_student'].includes(info.status);
       let last = fmtDay(d.last, true);
-      if (isNow) { const real = relayDeadlineFor(me, info); if (real) last = fmtDeadline(real); }
+      if (isNow) { const real = relayDeadlineFor(me, info); if (real) last = fmtDeadline(real, me.team); }
       const tag = isStu ? (done.has(r) ? `<span class="pill pill-mint">✓ ${esc(t('schedDone'))}</span>` : isNow ? `<span class="pill pill-butter">✉️ ${esc(t('schedNow'))}</span>` : '') : esc(who(r));
       return `<tr class="${isNow ? 'sched-now' : ''}${done.has(r) ? ' sched-done' : ''}"><td><b>R${r}</b></td><td>${esc(fmtDay(d.send))}</td><td>${esc(last)}</td><td>${tag}</td></tr>`;
     }).join('');
@@ -10882,8 +10976,8 @@ window.createDemoState = function () {
   function relayDeadlineP(u, info) {
     const dl = relayDeadlineFor(u, info);
     if (!dl) return '';
-    const over = Date.now() > dl.getTime();
-    return `<p class="relay-deadline${over ? ' over' : ''}">${esc(t(over ? 'deadlineOverLine' : 'deadlineLine', { d: fmtDeadline(dl) }))}</p>`;
+    const st = deadlineState(dl.getTime(), u.team);
+    return `<p class="relay-deadline${st.cls ? ' ' + st.cls : ''}" data-dl="${dl.getTime()}" data-team="${esc(u.team)}">${esc(st.text)}</p>`;
   }
   // 老師：目前過期還沒寄的人數（後台按鈕上的紅色數字）
   function overdueCount() {
@@ -10902,15 +10996,42 @@ window.createDemoState = function () {
       el.title = n ? t('overdueBadge') : '';
     });
   }
-  function fmtDeadline(d) {
+  function fmtDeadline(d, team) {
     if (!d) return '';
-    const w = new Date(d.getTime() + 8 * 3600 * 1000);
+    const w = new Date(d.getTime() + (team === 'JP' ? 9 : 8) * 3600 * 1000);
     const wd = String(t('wd')).split(',')[w.getUTCDay()] || '';
     const pad = (n) => String(n).padStart(2, '0');
+    const hm = `${pad(w.getUTCHours())}:${pad(w.getUTCMinutes())}`;
     return lang === 'en'
-      ? `${wd} ${w.getUTCMonth() + 1}/${w.getUTCDate()} 23:59`
-      : `${w.getUTCMonth() + 1}/${w.getUTCDate()}（${wd}）${pad(w.getUTCHours())}:${pad(w.getUTCMinutes())}`;
+      ? `${wd} ${w.getUTCMonth() + 1}/${w.getUTCDate()} ${hm}`
+      : `${w.getUTCMonth() + 1}/${w.getUTCDate()}（${wd}）${hm}`;
   }
+  // 幾天幾小時幾分
+  function durText(ms) {
+    const m = Math.max(1, Math.floor(Math.abs(ms) / 60000));
+    const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+    return d ? t('durDHM', { d, h, m: mm }) : h ? t('durHM', { h, m: mm }) : t('durM', { m: mm });
+  }
+  // 期限那一行的文字：平常顯示期限；剩 24 小時內倒數；過了就顯示逾期多久
+  function deadlineState(dlMs, team) {
+    const left = dlMs - Date.now(), d = fmtDeadline(new Date(dlMs), team);
+    if (left < 0) return { cls: 'over', text: t('deadlineOverLine', { t: durText(left), d }) };
+    if (left <= 24 * 3600 * 1000) return { cls: 'soon', text: t('deadlineCountLine', { t: durText(left), d }) };
+    return { cls: '', text: t('deadlineLine', { d }) };
+  }
+  // 每 30 秒更新畫面上的倒數／逾期時間
+  setInterval(() => {
+    document.querySelectorAll('.relay-deadline[data-dl]').forEach((p) => {
+      const st = deadlineState(Number(p.dataset.dl), p.dataset.team);
+      p.textContent = st.text;
+      p.classList.toggle('over', st.cls === 'over');
+      p.classList.toggle('soon', st.cls === 'soon');
+    });
+    document.querySelectorAll('.dl-od[data-dl]').forEach((el) => {
+      el.textContent = t('overdueFor', { t: durText(Number(el.dataset.dl) - Date.now()) });
+    });
+    try { updateAdminOverdueBadge(); } catch (_) {}
+  }, 30000);
 
   function getStudentAutoRelayInfo(u) {
     if (!u || u.role !== 'student' || !state) return null;
@@ -12657,6 +12778,88 @@ window.createDemoState = function () {
     }
   }
 
+  // 老師後台：點學生名字 → 他做過的每一件事（只讀，不會動到任何文章）
+  function actTime(iso) {
+    const ms = new Date(iso || '').getTime();
+    if (!Number.isFinite(ms)) return '';
+    const w = new Date(ms + 8 * 3600 * 1000), pad = (n) => String(n).padStart(2, '0');
+    return `${w.getUTCMonth() + 1}/${w.getUTCDate()} ${pad(w.getUTCHours())}:${pad(w.getUTCMinutes())}`;
+  }
+  function actItemLabel(id) {
+    const it = findItemById(id);
+    if (!it) return t('actDeleted');
+    const kind = !it.kind ? t('actKindIntro') : it.kind === 'relay' ? `Dear Pal R${it.roundNo}` : t('actKindDaily');
+    return `${displayName(getUser(it.userId))} · ${kind}`;
+  }
+  function actList(items) {
+    return items.length
+      ? `<ul class="act-list">${items.map((x) => `<li><span class="act-t">${esc(x.time || '')}</span><span>${x.html}</span></li>`).join('')}</ul>`
+      : `<p class="act-none">${esc(t('actNone'))}</p>`;
+  }
+  function actViewsHTML(uid, views) {
+    if (!views) return `<p class="act-none">${esc(t('actViewsNA'))}</p>`;
+    const first = new Map();
+    views.filter((v) => v.viewerId === uid).forEach((v) => {
+      const it = findItemById(v.targetId);
+      if (it && it.userId === uid) return;
+      const cur = first.get(v.targetId);
+      if (!cur || String(v.viewedAt) < String(cur.viewedAt)) first.set(v.targetId, v);
+    });
+    const list = [...first.values()].sort((a, b) => String(b.viewedAt).localeCompare(String(a.viewedAt)));
+    return `<h4 class="act-h">${esc(t('actViews', { n: list.length }))}</h4>${actList(list.map((v) => ({ time: actTime(v.viewedAt), html: esc(actItemLabel(v.targetId)) })))}
+      <p class="act-note">${esc(t('actViewsNote'))}</p>`;
+  }
+  async function openStudentActivity(uid) {
+    const u = getUser(uid);
+    if (!u) return;
+    const byTime = (a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    const intro = (state.intros || []).find((i) => i.userId === uid);
+    const introN = getIntroPhotoCount(u);
+    const diaries = (state.posts || []).filter((p) => p.kind === 'daily' && p.userId === uid).sort(byTime);
+    const relays = (state.posts || []).filter((p) => p.kind === 'relay' && p.userId === uid).sort(byTime);
+    const comments = (state.comments || []).filter((c) => c.userId === uid).sort(byTime);
+    const stamps = (state.stamps || []).filter((x) => x.userId === uid);
+    const passports = (state.passports || []).filter((p) => p.viewerId === uid)
+      .sort((a, b) => String(b.stampedAt || '').localeCompare(String(a.stampedAt || '')));
+    const defs = (window.I18N[lang] && window.I18N[lang].stamps) || {};
+    const snip = (txt) => { const x = String(txt || '').replace(/\s+/g, ' ').trim(); return x.length > 60 ? x.slice(0, 60) + '…' : x; };
+    const introDone = hasCompletedIntro(u);
+    const html = `<div class="act-pop">
+      <h2 class="act-title">${esc(t('actTitle', { name: displayName(u) }))}</h2>
+      <p class="section-sub">${esc(u.team === 'JP' ? t('teamTagJP') : t('teamTagTWGroup', { g: getTwGroup(u) }))}
+        · <button type="button" class="btn btn-soft btn-sm" data-action="open-member" data-uid="${esc(uid)}">${esc(t('actOpenPage'))}</button></p>
+      <h4 class="act-h">${esc(t('actIntro'))}</h4>
+      <p class="act-line">${intro && introDone ? `✓ ${esc(t('actIntroDone', { n: introN }))} <span class="act-t">${esc(actTime(intro.createdAt || intro.updatedAt))}</span>` : esc(t('actIntroNot', { n: introN }))}</p>
+      <h4 class="act-h">${esc(t('actDiary', { n: diaries.length }))}</h4>
+      ${actList(diaries.map((p) => ({ time: actTime(p.createdAt), html: esc(snip(p.comment) || '📷') })))}
+      <h4 class="act-h">${esc(t('actRelay', { n: relays.length }))}</h4>
+      ${actList(relays.map((p) => {
+        const cov = isCoverPost(p) ? (coverOfPost(p) || {}) : null;
+        const to = p.replyToUserId ? getUser(p.replyToUserId) : (p.replyToPostId ? getUser((findItemById(p.replyToPostId) || {}).userId) : null);
+        const bits = [`R${p.roundNo}`];
+        if (to) bits.push(t('actRelayTo', { name: displayName(to) }));
+        if (cov) bits.push(t('actCover', { name: displayName(getUser(cov.lateUid || p.coverFor)) }));
+        return { time: actTime(p.createdAt), html: esc(bits.join(' · ')) };
+      }))}
+      <h4 class="act-h">${esc(t('actComments', { n: comments.length }))}</h4>
+      ${actList(comments.map((c) => ({ time: actTime(c.createdAt), html: `${esc(actItemLabel(c.targetId))}：「${esc(snip(c.text))}」` })))}
+      <h4 class="act-h">${esc(t('actStamps', { n: stamps.length }))}</h4>
+      ${actList(stamps.map((x) => ({ time: '', html: `${esc((defs[x.stamp] && defs[x.stamp].ico) || x.stamp)} ${esc(actItemLabel(x.targetId))}` })))}
+      <h4 class="act-h">${esc(t('actPassport', { n: passports.length }))}</h4>
+      ${actList(passports.map((p) => ({ time: actTime(p.stampedAt), html: esc(displayName(getUser(p.targetUserId))) })))}
+      <div id="actViewsBox"><h4 class="act-h">${esc(t('actViews', { n: '…' }))}</h4><p class="act-none">${esc(t('actViewsLoading'))}</p></div>
+    </div>`;
+    openModal(html);
+    let views = null;
+    if (LIVE) {
+      try { const r = await apiCall('viewLog'); views = Array.isArray(r && r.views) ? r.views : null; } catch (_) { views = null; }
+    } else {
+      views = [...getSeenSet(uid)].map((id) => ({ viewerId: uid, targetId: id, viewedAt: '' }));
+    }
+    const box = $('actViewsBox');
+    if (box) box.innerHTML = actViewsHTML(uid, views);
+  }
+
   // 老師後台：誰正在等著寄信、期限、逾期補位
   function adminDeadlineHTML() {
     const now = Date.now();
@@ -12682,7 +12885,7 @@ window.createDemoState = function () {
         + ((state.posts || []).some((p) => p.kind === 'relay' && p.userId === x.id && Number(p.roundNo) === Number(info.roundNo) && !isCoverPost(p)) ? ' ✓' : '');
       return `<div class="dl-row ${over ? 'over' : ''}">
         <span><b>${esc(displayName(u))}</b> · ${u.team === 'JP' ? '🇯🇵' : '🇹🇼'} R${esc(info.roundNo)}</span>
-        <span>${esc(fmtDeadline(dl))}${over ? ` <span class="pill dl-over">${esc(t('overdueBadge'))}</span>` : ''}</span>
+        <span>${esc(fmtDeadline(dl, u.team))}${over ? ` <span class="pill dl-over dl-od" data-dl="${dl.getTime()}">${esc(t('overdueFor', { t: durText(dl.getTime() - Date.now()) }))}</span>` : ''}</span>
         ${over ? `<span class="dl-acts">
           <select class="select dl-pick" data-late="${esc(u.id)}"><option value="">${esc(t('coverPick'))}</option>${cands.map((x) => `<option value="${esc(x.id)}">${esc(candLbl(x))}</option>`).join('')}</select>
           <button type="button" class="btn btn-dark btn-sm" data-action="cover-assign" data-late="${esc(u.id)}">${esc(t('coverAssignBtn'))}</button>
@@ -12975,7 +13178,7 @@ window.createDemoState = function () {
                 return `
                   <tr>
                     <td>
-                      <button type="button" class="author-chip" data-action="open-member" data-uid="${esc(u.id)}">
+                      <button type="button" class="author-chip" data-action="open-activity" data-uid="${esc(u.id)}">
                         <span><strong>${isClaimed(u) ? esc(u.name) : esc(t('unclaimedSlot'))}</strong><small>${esc(u.team === 'JP' ? t('teamTagJP') : t('teamTagTWGroup', { g: getTwGroup(u) }))}</small></span>
                       </button>
                     </td>
@@ -15269,6 +15472,7 @@ window.createDemoState = function () {
       if (act === 'sandbox-reset') { await resetSandboxData(); return; }
       if (act === 'sandbox-role') { await switchSandboxRole(btn.dataset.role); return; }
       if (act === 'sandbox-open-admin') { await switchSandboxRole('teacher', 'admin'); return; }
+      if (act === 'open-activity') { openStudentActivity(btn.dataset.uid); return; }
       if (act === 'open-member') {
         closeModal();
         switchTab('diaries', btn.dataset.uid);
