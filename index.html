@@ -4206,6 +4206,16 @@ body.is-cover .tile-countdown .feat-mini-img { flex: 1; aspect-ratio: auto; min-
 .relay-deadline.over { color: #d93636; }
 .relay-deadline.soon { color: #d97a00; }
 .act-pop { max-width: 620px; margin: 0 auto; }
+.mc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; }
+.mc-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper, #fff); cursor: pointer; font: inherit; color: inherit; }
+.mc-card:hover { border-color: var(--ink); }
+.mc-card.over { border-color: #e04848; }
+.mc-name strong { font-size: 14.5px; margin-right: 6px; }
+.mc-name small { color: var(--muted); font-size: 11.5px; }
+.mc-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.mc-pills .pill { font-size: 11px; padding: 2px 7px; }
+.mc-over { background: #e04848; color: #fff; }
+.mc-wait { background: #eee; color: #888; }
 .act-title { margin: 0 0 4px; font-family: var(--font-serif); }
 .act-h { margin: 18px 0 6px; font-size: 15px; border-bottom: 1px dashed var(--line-strong); padding-bottom: 4px; }
 .act-list { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
@@ -6250,7 +6260,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/13 21:57'
+  BUILD_TIME: '2026/12/13 22:04'
 };
 
 </script>
@@ -6795,6 +6805,13 @@ window.I18N = {
     missingPrefix: '缺',
     entriesUnit: '篇',
     actTitle: '{name} 的活動紀錄',
+    mcHint: '點名字看他做過的每一件事。',
+    mcIntroOk: '自介 ✓',
+    mcIntroN: '自介 {n}/10',
+    mcTodo: '未寄',
+    mcOver: '逾期',
+    mcSent: '已寄 {n} 封 ✓',
+    mcNotYet: '還沒輪到',
     actOpenPage: '看他的個人頁 →',
     actIntro: '📸 自我介紹',
     actIntroDone: '已發布（{n} 張明信片）',
@@ -7475,6 +7492,13 @@ window.I18N = {
     missingPrefix: 'Missing',
     entriesUnit: 'entries',
     actTitle: "{name}'s activity",
+    mcHint: 'Tap a name to see everything they did.',
+    mcIntroOk: 'Intro ✓',
+    mcIntroN: 'Intro {n}/10',
+    mcTodo: 'to send',
+    mcOver: 'overdue',
+    mcSent: 'Sent {n} ✓',
+    mcNotYet: 'Not their turn yet',
     actOpenPage: 'Open profile →',
     actIntro: '📸 Self-intro',
     actIntroDone: 'Published ({n} postcards)',
@@ -8154,6 +8178,13 @@ window.I18N = {
     missingPrefix: '未',
     entriesUnit: '件',
     actTitle: '{name} の活動記録',
+    mcHint: '名前を押すと、その人がしたことが全部見られます。',
+    mcIntroOk: '自己紹介 ✓',
+    mcIntroN: '自己紹介 {n}/10',
+    mcTodo: '未送信',
+    mcOver: '期限切れ',
+    mcSent: '{n} 通 送信 ✓',
+    mcNotYet: 'まだ順番前',
     actOpenPage: 'プロフィールを見る →',
     actIntro: '📸 自己紹介',
     actIntroDone: '公開済み（はがき {n} 枚）',
@@ -12828,6 +12859,7 @@ window.createDemoState = function () {
       <h2 class="act-title">${esc(t('actTitle', { name: displayName(u) }))}</h2>
       <p class="section-sub">${esc(u.team === 'JP' ? t('teamTagJP') : t('teamTagTWGroup', { g: getTwGroup(u) }))}
         · <button type="button" class="btn btn-soft btn-sm" data-action="open-member" data-uid="${esc(uid)}">${esc(t('actOpenPage'))}</button></p>
+      ${(() => { const st = computeStudentStats(u), bd = computeUserBadges(uid); return `<p class="act-line">🛂 ${esc(t('colPassport'))} ${st.passportDone}/${st.passportTotal}${st.passportMissing.length ? ` <span class="act-t">（${esc(t('missingPrefix'))}: ${esc(st.passportMissing.join(', '))}）</span>` : ''} · 🏅 ${esc(t('colBadgesSpotlight'))} ${bd.count}/6</p>`; })()}
       <h4 class="act-h">${esc(t('actIntro'))}</h4>
       <p class="act-line">${intro && introDone ? `✓ ${esc(t('actIntroDone', { n: introN }))} <span class="act-t">${esc(actTime(intro.createdAt || intro.updatedAt))}</span>` : esc(t('actIntroNot', { n: introN }))}</p>
       <h4 class="act-h">${esc(t('actDiary', { n: diaries.length }))}</h4>
@@ -13158,50 +13190,30 @@ window.createDemoState = function () {
             <button type="button" class="btn btn-soft btn-sm" data-action="copy-missing">${esc(t('adminCopyMissing'))}</button>
           </div>
         </div>
-        <div style="overflow-x:auto">
-          <table class="nice-table">
-            <thead>
-              <tr>
-                <th>${esc(t('colStudent'))}</th>
-                <th>${esc(t('colNameIntro'))}</th>
-                <th>${esc(t('colPassport'))}</th>
-                <th>${esc(t('colRelay'))}</th>
-                <th>${esc(t('colDailyDiary'))}</th>
-                <th>${esc(t('colInteract'))}</th>
-                <th>${esc(t('colBadgesSpotlight'))}</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows.map((u) => {
-                const st = computeStudentStats(u);
-                const bd = computeUserBadges(u.id);
-                return `
-                  <tr>
-                    <td>
-                      <button type="button" class="author-chip" data-action="open-activity" data-uid="${esc(u.id)}">
-                        <span><strong>${isClaimed(u) ? esc(u.name) : esc(t('unclaimedSlot'))}</strong><small>${esc(u.team === 'JP' ? t('teamTagJP') : t('teamTagTWGroup', { g: getTwGroup(u) }))}</small></span>
-                      </button>
-                    </td>
-                    <td>${st.intro && isClaimed(u) ? `<span class="pill pill-mint">✓ ${(st.intro.photos || []).length} ${esc(t('photosUnit'))}</span>` : `<span class="pill pill-butter">${esc(t('notCreatedYet'))}</span>`}</td>
-                    <td>
-                      <span class="pill ${st.passportDone >= st.passportTotal ? 'pill-mint' : 'pill-butter'}">${st.passportDone} / ${st.passportTotal}</span>
-                      ${st.passportMissing.length ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(t('missingPrefix'))}: ${esc(st.passportMissing.join(', '))}</div>` : ''}
-                    </td>
-                    <td>
-                      <span class="pill ${st.relayDone === st.relayAssigned ? 'pill-mint' : 'pill-butter'}">${st.relayDone} / ${st.relayAssigned}</span>
-                      <div style="font-size:11px;margin-top:2px">${st.relayDetails.map((d) => `R${d.roundNo}${d.done ? '✓' : '…'}`).join(' ')}</div>
-                      ${thisRoundPill(u)}
-                    </td>
-                    <td><b>${st.dailyCount}</b> ${esc(t('entriesUnit'))}</td>
-                    <td>💬 ${st.commentCount} · 🏷 ${st.stampCount}</td>
-                    <td>
-                      <span class="pill ${bd.canFeature ? 'pill-butter' : 'pill-lav'}">${bd.count}/6 ${bd.canFeature ? esc(t('spotlightBadgeTag')) : ''}</span>
-                    </td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
+        <p class="section-sub" style="margin:0 0 10px">${esc(t('mcHint'))}</p>
+        <div class="mc-grid">
+          ${rows.map((u) => {
+            const introN = getIntroPhotoCount(u);
+            const introOk = hasCompletedIntro(u);
+            const info = getStudentAutoRelayInfo(u);
+            const pending = !!(info && ['ready_round1', 'can_claim', 'claimed'].includes(info.status));
+            const dl = pending ? relayDeadlineFor(u, info) : null;
+            const over = !!(dl && Date.now() > dl.getTime());
+            const sent = (state.posts || []).filter((p) => p.kind === 'relay' && p.userId === u.id && !isCoverPost(p)).length;
+            const relayPill = pending
+              ? `<span class="pill ${over ? 'mc-over' : 'pill-butter'}">✉️ R${esc(info.roundNo)} ${esc(t(over ? 'mcOver' : 'mcTodo'))}</span>`
+              : sent
+                ? `<span class="pill pill-mint">✉️ ${esc(t('mcSent', { n: sent }))}</span>`
+                : `<span class="pill mc-wait">✉️ ${esc(t('mcNotYet'))}</span>`;
+            return `
+              <button type="button" class="mc-card ${over ? 'over' : ''}" data-action="open-activity" data-uid="${esc(u.id)}">
+                <span class="mc-name"><strong>${isClaimed(u) ? esc(u.name) : esc(t('unclaimedSlot'))}</strong><small>${esc(u.team === 'JP' ? t('teamTagJP') : t('teamTagTWGroup', { g: getTwGroup(u) }))}</small></span>
+                <span class="mc-pills">
+                  <span class="pill ${introOk ? 'pill-mint' : 'pill-butter'}">📸 ${introOk ? esc(t('mcIntroOk')) : esc(t('mcIntroN', { n: introN }))}</span>
+                  ${relayPill}
+                </span>
+              </button>`;
+          }).join('')}
         </div>
       </div>
 
