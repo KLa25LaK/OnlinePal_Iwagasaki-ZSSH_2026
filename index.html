@@ -4532,6 +4532,7 @@ window.PalStamp = (() => {
     const jp = team === 'JP';
     const d = date ? new Date(date) : new Date();
     const ds = isNaN(d) ? '' : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    const ts = isNaN(d) ? '' : `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     const nm = String(name || '').trim() || '—';
     const fs = /[^\x00-\x7f]/.test(nm) && nm.length <= 6 ? 16 : nm.length > 16 ? 8.5 : nm.length > 10 ? 10 : 12;
     const school = jp ? 'IWAGASAKI HIGH · JAPAN' : 'ZSSH · KEELUNG · TAIWAN';
@@ -4543,9 +4544,10 @@ window.PalStamp = (() => {
       <defs><path id="${id}t" d="M89 62 A49 49 0 0 1 187 62"/><path id="${id}b" d="M85 62 A53 53 0 0 0 191 62"/></defs>
       <text font-family="Archivo Black, Noto Sans TC, sans-serif" font-size="${fs}" fill="currentColor" letter-spacing="1"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">${e(nm)}</textPath></text>
       <text font-family="DM Mono, monospace" font-size="8.6" font-weight="700" fill="currentColor" letter-spacing="1"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${e(school)}</textPath></text>
-      <text x="138" y="52" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" font-weight="700" fill="currentColor" letter-spacing="2">BETWEEN US</text>
-      <text x="138" y="71" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="15" fill="currentColor">${e(ds)}</text>
-      <text x="138" y="85" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" font-weight="700" fill="currentColor" letter-spacing="2">${jp ? 'JP ✈ TW' : 'TW ✈ JP'}</text>
+      <text x="138" y="46" text-anchor="middle" font-family="DM Mono, monospace" font-size="7.5" font-weight="700" fill="currentColor" letter-spacing="2">BETWEEN US</text>
+      <text x="138" y="64" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="15" fill="currentColor">${e(ds)}</text>
+      <text x="138" y="78" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="10" fill="currentColor" letter-spacing="1">${e(ts)}</text>
+      <text x="138" y="91" text-anchor="middle" font-family="DM Mono, monospace" font-size="7.5" font-weight="700" fill="currentColor" letter-spacing="2">${jp ? 'JP ✈ TW' : 'TW ✈ JP'}</text>
     </svg></div>`;
   };
 })();
@@ -5448,7 +5450,7 @@ const pmTime=iso=>{const d=iso?new Date(iso):new Date();if(isNaN(d))return {date
 const posSt=(x,y,rot)=>x==null||y==null?'':` style="left:${x}%;top:${y}%;right:auto;bottom:auto;transform:translate(-50%,-50%) rotate(${rot}deg)"`;
 const stampOf=(item,who)=>{if(item?.kind!=='relay'||!window.PalStamp)return '';const q=normQ(readQ(item.effect)||{});const tm=pmTime(item.createdAt);const jp=who?.team==='JP';const nm=who?.name||item.userId;
   const red=window.PalStamp(nm,who?.team,item.createdAt,item.stampColor).replace('<div class="pal-stamp',`<div${posSt(q.sx,q.sy,-8)} class="pal-stamp`);
-  return red+`<div class="pmpm ${jp?'jp':'tw'}"${posSt(q.px,q.py,-9)}><span class="pm-ring">${jp?'IWAGASAKI · JAPAN':'KEELUNG · TAIWAN'}</span><b class="pm-name">${esc(nm)}</b><span class="pm-date">${esc(tm.date)}</span><span class="pm-time">${esc(tm.time)}</span></div>`};
+  return red};
 const newVideoPiece=(src,ar)=>({kind:'video',id:uid(),src,ar:Number(ar)||16/9,layers:[Object.assign(T('cap',t('vidPh'),50,84,84,(Number(ar)||16/9)>=1?3.6:5.4,'sans',{color:'#ffffff',bg:'#111111',weight:700}),{id:uid()})]});
 
 /* ---------- a finished post: plays piece by piece through the site's movie player ---------- */
@@ -6312,7 +6314,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 17:29'
+  BUILD_TIME: '2026/12/14 17:32'
 };
 
 </script>
@@ -12591,12 +12593,6 @@ window.createDemoState = function () {
     return `
       <div class="rl-art ${extraClass}" data-rl-id="${esc(post.id)}"${tappable ? ' data-action="relay-tap"' : ''}>
         ${card}
-        ${window.PalMag && window.PalMag.isMag(post) ? '' : `<div class="rl-postmark ${u.team === 'JP' ? 'jp' : 'tw'}" aria-label="${esc(u.name)} · ${esc(s.date)} ${esc(s.time)}">
-          <span class="pm-ring">${u.team === 'JP' ? 'IWAGASAKI · JAPAN' : 'KEELUNG · TAIWAN'}</span>
-          <b class="pm-name">${esc(u.name)}</b>
-          <span class="pm-date">${esc(s.date)}</span>
-          <span class="pm-time">${esc(s.time)}</span>
-        </div>`}
       </div>`;
   }
 
