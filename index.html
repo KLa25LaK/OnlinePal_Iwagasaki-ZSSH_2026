@@ -4488,6 +4488,7 @@ body.is-cover .tile-countdown .feat-mini-img { flex: 1; aspect-ratio: auto; min-
 .rl-art{position:relative;min-width:0}
 .rl-art.is-tap{cursor:pointer}
 .rl-art .pc-row,.rl-art .postcard{margin:0!important}
+.rl-edit{display:block;margin:8px 0 0 auto;padding:6px 14px;border-radius:999px;border:1.5px solid var(--ink,#111);background:#fff;font:800 12.5px/1.2 inherit;cursor:pointer}
 .rl-art.rl-in{animation:rlIn .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rlIn{from{opacity:0;transform:translateY(12px) scale(.988)}to{opacity:1;transform:none}}
 .rl-art .op-question{font-family:"Zen Maru Gothic","Klee One",cursive!important;font-style:italic;border-top:1px dashed currentColor!important}
@@ -6314,7 +6315,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 17:32'
+  BUILD_TIME: '2026/12/14 17:36'
 };
 
 </script>
@@ -6929,6 +6930,7 @@ window.I18N = {
     teamTagJP: '日本 · 岩ヶ崎',
     relayNotStartedHint: '第 1 輪友伴信札尚未開啟——等老師按下「開啟下一輪」完成隨機配對後，輪到的同學就會在這裡看到自己的信札任務卡！現在先到「照片日記」完成你的 10 張明信片自我介紹吧。',
     relayEmptyWaiting: '還沒有信，第一封寄出後就會出現在這裡！',
+    rlEditBtn: '修改這封信',
     relayCardSlot1Top: 'MON · TW',
     relayCardSlot1Sub: '台灣 A / B 組輪流（12/14 A 組起跑）',
     relayCardSlot2Top: 'THU · JP',
@@ -7626,6 +7628,7 @@ window.I18N = {
     teamTagJP: 'Japan · Iwagasaki',
     relayNotStartedHint: 'Round 1 has not started yet. Once a teacher starts Round 1 and matches partners, your mission card will appear right here! Meanwhile, head to Photo Diary to finish your 10-postcard self-intro.',
     relayEmptyWaiting: 'No letters yet. The first one will appear here once it is sent!',
+    rlEditBtn: 'Edit this letter',
     relayCardSlot1Top: 'MON · TW',
     relayCardSlot1Sub: 'Taiwan A / B take turns (A starts Dec 14)',
     relayCardSlot2Top: 'THU · JP',
@@ -8322,6 +8325,7 @@ window.I18N = {
     teamTagJP: '日本 · 岩ヶ崎',
     relayNotStartedHint: '第1回ともだち便りはまだ開始前です。先生が「次の回を開始」を押してペアが決まると、ここにカードが表示されます！それまでは「フォト日記」でポストカード10枚の自己紹介を完成させよう。',
     relayEmptyWaiting: 'まだ手紙はありません。最初の1通が届くと、ここに表示されます！',
+    rlEditBtn: 'この手紙を編集',
     relayCardSlot1Top: 'MON · TW',
     relayCardSlot1Sub: '台湾 A / B 組交代（12/14 A組スタート）',
     relayCardSlot2Top: 'THU · JP',
@@ -12593,6 +12597,7 @@ window.createDemoState = function () {
     return `
       <div class="rl-art ${extraClass}" data-rl-id="${esc(post.id)}"${tappable ? ' data-action="relay-tap"' : ''}>
         ${card}
+        ${canEditItem(post) ? `<button type="button" class="rl-edit" data-action="edit-item" data-target="${esc(post.id)}" data-mode="relay" data-uid="${esc(post.userId)}">✏️ ${esc(t('rlEditBtn'))}</button>` : ''}
       </div>`;
   }
 
