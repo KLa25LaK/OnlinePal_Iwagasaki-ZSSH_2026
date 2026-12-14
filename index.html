@@ -6421,7 +6421,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 19:03'
+  BUILD_TIME: '2026/12/14 19:25'
 };
 
 </script>
@@ -6730,6 +6730,22 @@ window.I18N = {
     adminTitle: '⚙️ 老師管理與完成度總覽',
     adminSub: '不用審核貼文，但每位學生完成了什麼、漏交什麼，這裡一目了然！',
     adminMasterTitle: '📊 全體學生「誰完成了什麼」總表',
+    wipTitle: '🧩 做一半的作品（還沒發布）',
+    wipSub: '自我介紹：學生關掉編輯頁時存到雲端的草稿，可以點開看。Dear Pal：只顯示做到哪裡，看不到內容。',
+    wipLoad: '🔄 重新整理',
+    wipLoading: '讀取中…',
+    wipFail: '讀不到做一半的作品。請確認 Code.gs 已經更新成新版本。',
+    wipNone: '目前沒有做一半的作品。',
+    wipIntroH: '📸 自我介紹',
+    wipRelayH: '✉️ Dear Pal（還沒寄出）',
+    wipIntroLine: '{n} / 10 張明信片',
+    wipRelayLine: 'R{r} · {p} 張明信片、{ph} 張照片',
+    wipRelayOpened: 'R{r} · 打開了寫信頁，還沒放照片',
+    wipQYes: '問題已寫',
+    wipQNo: '問題還沒寫',
+    wipLast: '最後編輯 {t}',
+    wipView: '看草稿',
+    wipViewTitle: '{name} 的自我介紹草稿（還沒發布）',
     adminFilterAll: '全部 15 人',
     adminFilterIncomplete: '⚠️ 只看有缺項的同學',
     adminCopySummary: '📋 複製進度摘要（可貼 LINE）',
@@ -7434,6 +7450,22 @@ window.I18N = {
     adminTitle: '⚙️ Teacher Desk & Completion Tracker',
     adminSub: 'Instant publishing with full visibility — see exactly who completed what at a glance!',
     adminMasterTitle: '📊 Who Completed What (All 15 Students)',
+    wipTitle: '🧩 Work in Progress (not published yet)',
+    wipSub: 'Self-intro: drafts saved to the cloud when a student closes the editor — tap to view. Dear Pal: shows progress only, not the content.',
+    wipLoad: '🔄 Refresh',
+    wipLoading: 'Loading…',
+    wipFail: 'Could not load work in progress. Please make sure Code.gs has been updated to the new version.',
+    wipNone: 'No work in progress right now.',
+    wipIntroH: '📸 Self-intro',
+    wipRelayH: '✉️ Dear Pal (not sent yet)',
+    wipIntroLine: '{n} / 10 postcards',
+    wipRelayLine: 'R{r} · {p} postcards, {ph} photos',
+    wipRelayOpened: 'R{r} · opened the writing page, no photos yet',
+    wipQYes: 'question written',
+    wipQNo: 'no question yet',
+    wipLast: 'last edited {t}',
+    wipView: 'View draft',
+    wipViewTitle: '{name}’s self-intro draft (not published)',
     adminFilterAll: 'All 15 Students',
     adminFilterIncomplete: '⚠️ Incomplete Only',
     adminCopySummary: '📋 Copy Progress Report',
@@ -8134,6 +8166,22 @@ window.I18N = {
     adminTitle: '⚙️ 先生用ダッシュボード（達成状況）',
     adminSub: '承認なしで即時公開されますが、だれが何を完了したか一目でわかります！',
     adminMasterTitle: '📊 全員15名の達成状況まとめ',
+    wipTitle: '🧩 作りかけの作品（未投稿）',
+    wipSub: '自己紹介：編集画面を閉じたときにクラウドに保存された下書きを見られます。Dear Pal：どこまで進んだかだけ表示し、内容は見えません。',
+    wipLoad: '🔄 更新',
+    wipLoading: '読み込み中…',
+    wipFail: '作りかけの作品を読み込めません。Code.gs が新しいバージョンになっているか確認してください。',
+    wipNone: '作りかけの作品は今ありません。',
+    wipIntroH: '📸 自己紹介',
+    wipRelayH: '✉️ Dear Pal（まだ送っていない）',
+    wipIntroLine: 'ポストカード {n} / 10 枚',
+    wipRelayLine: 'R{r} · ポストカード {p} 枚・写真 {ph} 枚',
+    wipRelayOpened: 'R{r} · 書く画面を開いたが、写真はまだ',
+    wipQYes: '質問あり',
+    wipQNo: '質問まだ',
+    wipLast: '最終編集 {t}',
+    wipView: '下書きを見る',
+    wipViewTitle: '{name} の自己紹介下書き（未投稿）',
     adminFilterAll: '全員 15名',
     adminFilterIncomplete: '⚠️ 未完了がある生徒のみ',
     adminCopySummary: '📋 進捗まとめをコピー',
@@ -11328,10 +11376,13 @@ window.createDemoState = function () {
     const prevPosts = relayPosts.filter((p) => Number(p.roundNo) === prevRoundNo && (sandboxMode || p.userId !== u.id));
     const takenIds = new Set();
     relayPosts.filter((p) => Number(p.roundNo) === nextRoundNo && p.replyToPostId).forEach((p) => takenIds.add(p.replyToPostId));
-    (roundRec?.assignments || []).forEach((a) => {
-      if (a.userId !== u.id && a.targetPostId) takenIds.add(a.targetPostId);
-    });
-    getCovers().forEach((c) => { if (Number(c.roundNo) === nextRoundNo && c.targetPostId) takenIds.add(c.targetPostId); });
+    // 測試區：兩位老師共用，別人「拆開了但還沒回」的信，你也可以拆（只有真的回信了才算被拿走）
+    if (!sandboxMode) {
+      (roundRec?.assignments || []).forEach((a) => {
+        if (a.userId !== u.id && a.targetPostId) takenIds.add(a.targetPostId);
+      });
+      getCovers().forEach((c) => { if (Number(c.roundNo) === nextRoundNo && c.targetPostId) takenIds.add(c.targetPostId); });
+    }
     const availablePosts = prevPosts.filter((p) => !takenIds.has(p.id));
 
     if (availablePosts.length > 0) {
@@ -13058,6 +13109,50 @@ window.createDemoState = function () {
   }
 
   // 老師後台：點學生名字 → 他做過的每一件事（只讀，不會動到任何文章）
+  // ===== 老師後台：做一半的作品 =====
+  let wipData = null, wipState = '', wipFor = '';
+  function wipBoxHTML() {
+    const key = (sandboxMode ? 'sb' : 'live') + ':' + (me?.id || '');
+    if (wipFor !== key) { wipData = null; wipState = ''; wipFor = key; }
+    if (!wipData && !wipState) setTimeout(loadWip, 0);
+    if (wipState === 'loading' || (!wipData && wipState !== 'fail')) return `<p class="act-none">${esc(t('wipLoading'))}</p>`;
+    if (wipState === 'fail') return `<p class="act-none">${esc(t('wipFail'))}</p>`;
+    const posts = state.posts || [];
+    const intros = (wipData.introDrafts || []).filter((d) => { const u = getUser(d.userId); return u && u.role === 'student' && !hasCompletedIntro(u) && introPieceCount(d) > 0; })
+      .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+    const relays = (wipData.relay || []).filter((r) => { const u = getUser(r.userId); return u && u.role === 'student' && !posts.some((p) => p.kind === 'relay' && p.userId === r.userId && Number(p.roundNo) >= Number(r.roundNo)); })
+      .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+    if (!intros.length && !relays.length) return `<p class="act-none">${esc(t('wipNone'))}</p>`;
+    const who = (uid) => { const u = getUser(uid); return `${u.team === 'JP' ? '🇯🇵' : '🇹🇼'} <b>${esc(displayName(u))}</b>`; };
+    const row = (left, mid, right) => `<div class="dl-row"><span>${left}</span><span>${mid}</span>${right || ''}</div>`;
+    return (intros.length ? `<h4 class="act-h">${esc(t('wipIntroH'))}</h4>` + intros.map((d) => row(who(d.userId),
+      `${esc(t('wipIntroLine', { n: introPieceCount(d) }))} · <small>${esc(t('wipLast', { t: actTime(d.updatedAt) }))}</small>`,
+      `<button type="button" class="btn btn-soft btn-sm" data-action="wip-view" data-uid="${esc(d.userId)}">${esc(t('wipView'))}</button>`)).join('') : '')
+      + (relays.length ? `<h4 class="act-h">${esc(t('wipRelayH'))}</h4>` + relays.map((r) => row(who(r.userId),
+      `${esc(r.pieces ? t('wipRelayLine', { r: r.roundNo, p: r.pieces, ph: r.photos }) : t('wipRelayOpened', { r: r.roundNo }))} · ${esc(t(r.hasQuestion ? 'wipQYes' : 'wipQNo'))} · <small>${esc(t('wipLast', { t: actTime(r.updatedAt) }))}</small>`)).join('') : '');
+  }
+  async function loadWip() {
+    if (wipState === 'loading') return;
+    const key = wipFor;
+    wipState = 'loading';
+    let data = null;
+    if (LIVE) {
+      try { const r = await apiCall('wipList'); data = (r && r.wip) || null; } catch (_) { data = null; }
+    } else {
+      data = state.wipDemo || { introDrafts: state.introDrafts || [], relay: [] };
+    }
+    if (key !== wipFor) return;
+    wipData = data; wipState = data ? 'ok' : 'fail';
+    const box = $('wipBox');
+    if (box) box.innerHTML = wipBoxHTML();
+  }
+  function openWipIntro(uid) {
+    const d = (wipData?.introDrafts || []).find((x) => x.userId === uid);
+    if (!d) return;
+    const item = { id: 'wip_' + uid, kind: 'intro', userId: uid, effect: d.effect, photos: d.photos || [], comment: '', createdAt: d.updatedAt };
+    openModal(`<h3 style="margin:0 0 12px">${esc(t('wipViewTitle', { name: displayName(getUser(uid)) }))}</h3>${window.Studio.renderPostcardHTML(item, { t, getUser: getDisplayUser, me, preview: true })}`);
+  }
+
   function actTime(iso) {
     const ms = new Date(iso || '').getTime();
     if (!Number.isFinite(ms)) return '';
@@ -13426,6 +13521,16 @@ window.createDemoState = function () {
         <button type="button" class="btn btn-dark btn-sm" data-action="copy-progress-report">${esc(t('adminCopySummary'))}</button>
       </div>
 
+      <!-- 0. 做一半的作品（還沒發布） -->
+      <div class="card" style="margin-bottom:20px">
+        <div class="section-head">
+          <h3>${esc(t('wipTitle'))}</h3>
+          <button type="button" class="btn btn-soft btn-sm" data-action="wip-load">${esc(t('wipLoad'))}</button>
+        </div>
+        <p class="section-sub" style="margin:0 0 10px">${esc(t('wipSub'))}</p>
+        <div id="wipBox">${wipBoxHTML()}</div>
+      </div>
+
       <!-- 1. 全體學生「誰完成了什麼」總表 -->
       <div class="card" style="margin-bottom:20px">
         <div class="section-head">
@@ -13718,6 +13823,28 @@ window.createDemoState = function () {
     clearTimeout(draftSaveTimer);
     if (immediate) doWrite();
     else draftSaveTimer = setTimeout(doWrite, 220);
+    pushRelayStatus(studioDraft);
+  }
+
+  // ===== 做一半的作品：學生寫 Dear Pal 時，把進度（只有張數，不傳照片）回報給老師 =====
+  let relayStatusTimer = null, relayStatusSig = '';
+  function pushRelayStatus(d, now = false) {
+    if (!LIVE || !d || d.mode !== 'relay' || d.editId || d._published || !me || me.role !== 'student' || d.userId !== me.id) return;
+    clearTimeout(relayStatusTimer);
+    const send = () => {
+      if (d._published) return;
+      const st = {
+        roundNo: Number(d.roundNo) || 0,
+        pieces: Array.isArray(d.mag) ? d.mag.length : 0,
+        photos: (d.photos || []).filter((p) => p.url || p.fileId).length,
+        hasQuestion: !!String(d.question || '').trim()
+      };
+      const sig = (sandboxMode ? 'sb:' : '') + me.id + ':' + JSON.stringify(st);
+      if (sig === relayStatusSig) return;
+      relayStatusSig = sig;
+      apiCall('relayStatus', { status: st }).catch(() => { relayStatusSig = ''; });
+    };
+    if (now) send(); else relayStatusTimer = setTimeout(send, 6000);
   }
 
   window.addEventListener('beforeunload', (e) => {
@@ -13904,6 +14031,7 @@ window.createDemoState = function () {
     studioDraft.mag = mag;
 
     renderStudioModal();
+    pushRelayStatus(studioDraft, true);
   }
 
   function ensureDesignGroups(d) {
@@ -15116,6 +15244,7 @@ window.createDemoState = function () {
     const closingDraft = studioDraft;
     studioDraft = null;
     if (closingDraft && closingDraft.mode === 'intro') pushIntroDraftCloud(closingDraft);
+    if (closingDraft && closingDraft.mode === 'relay') pushRelayStatus(closingDraft, true);
     activeCommentsPostId = null;
     $('modalBackdrop').hidden = true;
     $('modalBody').innerHTML = '';
@@ -16188,6 +16317,8 @@ window.createDemoState = function () {
         toast(state.settings.paused ? t('toastPausedOn') : t('toastPausedOff'));
         return;
       }
+      if (act === 'wip-load') { wipData = null; wipState = ''; const box = $('wipBox'); if (box) box.innerHTML = wipBoxHTML(); return; }
+      if (act === 'wip-view') { openWipIntro(btn.dataset.uid); return; }
       if (act === 'copy-missing') {
         const activeR = getActiveRoundNumber();
         const rPosts = state.posts.filter((p) => p.kind === 'relay' && Number(p.roundNo) === activeR);
