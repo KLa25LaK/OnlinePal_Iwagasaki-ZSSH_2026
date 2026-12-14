@@ -5417,7 +5417,7 @@ function readQ(effect){const raw=String(effect||'').split('|q=')[1];if(!raw)retu
 function packQ(q){if(!q)return '';const n=normQ(q);['x','y','w','s','sx','sy','px','py'].forEach(k=>{if(n[k]==null)delete n[k];else n[k]=+n[k].toFixed(2)});return '|q='+b64e(JSON.stringify(n))}
 function qHTML(text,q,ghost,edit){const n=normQ(q);const f=n.font?fontOf(n.font):null;if(n.font)ensureFonts([{layers:[{type:'text',font:n.font}]}]);
   const st=`left:${n.x}%;top:${n.y}%;width:${n.w}%;font-size:${n.s}cqw;--qbg:${n.bg};background:${n.bg};color:${n.fg};${n.bd?`border:.12em solid ${n.bd};`:''}${f?`font-family:${f.css};font-weight:${f.w||800};`:''}`;
-  return `<div class="pmq pmqs-${n.shape}${n.bg==='transparent'?' pmq-clear':''}${ghost?' ghost':''}" style="${st}"><b>Q.</b> ${esc(text)}${edit?'<i class="pmq-rs" aria-hidden="true"></i>':''}</div>`}
+  return `<div class="pmq pmqs-${n.shape}${n.bg==='transparent'?' pmq-clear':''}${ghost?' ghost':''}" style="${st}"><b>Q.</b> <span class="pmq-t">${esc(text)}</span>${edit?'<i class="pmq-rs" aria-hidden="true"></i>':''}</div>`}
 const qFontList=()=>FONT_KEYS.map(k=>[k,FONTS[k].n||k,FONTS[k].css,FONTS[k].w||400]);
 const NO_STICKER=['star','heart','badge','barcode','circle','tape'];
 function instantiate(tp,ids,aspect,texts={}){
@@ -5601,6 +5601,15 @@ function renderPage(){const pg=S.pg;if(!pg)return;const el=q('#pmdPage'),pw=q('#
   el.innerHTML=pageHTML(pg,purl,S.crop)+qNoteHTML();renderOverlay()}
 function qNoteHTML(){const qn=ctx?.qnote;if(!qn)return '';const v=qn.get();const st=v.who?stampOf({kind:'relay',effect:packQ(v.q),createdAt:v.createdAt,stampColor:v.stampColor},v.who):'';return st+qHTML(v.text||v.ghost,v.q,!v.text,!!S.qsel).replace('class="pmq','data-qn="1" class="pmq'+(S.qsel?' pmq-on':''))}
 function renderQ(){const pg=q('#pmdPage');if(!pg)return;pg.querySelectorAll(':scope > .pmq, :scope > .pal-stamp').forEach(x=>x.remove());pg.insertAdjacentHTML('beforeend',qNoteHTML())}
+/* 問題紙條：在明信片上直接打字（第二次點、或點兩下） */
+function startQEdit(){const qn=ctx?.qnote;if(!qn)return;const v=qn.get();if(v.locked){ctx.toast?.(v.lockedMsg||'');return}
+  const note=q('#pmdPage')?.querySelector(':scope > .pmq'),sp=note?.querySelector('.pmq-t');if(!sp)return;
+  note.classList.remove('ghost');if(!v.text)sp.textContent='';
+  try{sp.contentEditable='plaintext-only'}catch(_){}if(sp.contentEditable!=='plaintext-only')sp.contentEditable='true';
+  sp.style.outline='none';sp.style.cursor='text';sp.focus();const r=document.createRange();r.selectNodeContents(sp);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+  sp.oninput=()=>{const t=sp.innerText.replace(/\n/g,' ');qn.setText(t);const ta=q('#pmd-qtext');if(ta)ta.value=t};
+  sp.onkeydown=ev=>{if(ev.key==='Enter'||ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();sp.blur()}};
+  sp.onblur=()=>{sp.contentEditable='false';renderQ()}}
 function refresh(){if(root&&ctx&&S.pg&&S.view==='edit'&&root.isConnected){renderQ();if(S.qsel)renderInspector()}}
 function ensureVid(pg){
   let v=q('#pmdVid');if(v&&v.dataset.src===String(pg.src))return;v?.remove();
@@ -5762,7 +5771,9 @@ function bindDesk(){
       addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);return}
     const qn=e.target.closest('.pmq');
     if(!qn||!ctx?.qnote||e.button>0)return;
+    if(e.target.closest('.pmq-t[contenteditable=true],.pmq-t[contenteditable=plaintext-only]')){e.stopImmediatePropagation();return}
     e.stopImmediatePropagation();e.preventDefault();
+    const wasSel=!!S.qsel;
     const R=pageEl.getBoundingClientRect(),o=ctx.qnote.get().q,ox=o.x,oy=o.y,rs=!!e.target.closest('.pmq-rs'),sx=e.clientX,sy=e.clientY;let moved=false;
     if(!S.qsel){S.qsel=true;S.sel=null;const had=S.crop;S.crop=null;if(had)renderPage();else renderQ();renderOverlay();renderInspector()}
     const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;if(!moved)return;
@@ -5770,7 +5781,7 @@ function bindDesk(){
       if(rs){const cx=R.left+o.x/100*R.width;const w=Math.min(95,Math.max(15,2*Math.abs(ev.clientX-cx)/R.width*100));o.w=w;el.style.width=w+'%'}
       else{o.x=Math.min(95,Math.max(5,ox+dx/R.width*100));o.y=Math.min(95,Math.max(5,oy+dy/R.height*100));el.style.left=o.x+'%';el.style.top=o.y+'%'}};
     const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
-      if(!moved){const ta=q('#pmd-qtext');if(ta&&!ta.readOnly)ta.focus();return}
+      if(!moved){if(wasSel)startQEdit();return}
       ctx.qnote.move(rs?{w:o.w}:{x:o.x,y:o.y});
       renderQ()};
     addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
@@ -6105,6 +6116,8 @@ window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書�
 .pms-preview .pmqs-sticky,.pms-preview .pmqs-torn,.pms-preview .pmqs-ticket{outline-offset:1px}
 .pms-qsw{border:1px solid #bbb!important}
 .q-hint{margin:2px 0 6px;font-size:12.5px;color:var(--muted,#777);line-height:1.5}
+.q-warn{margin:6px 0 0;font-size:13px;font-weight:800;color:#d0102e}
+.q-warn[hidden]{display:none}
 .pms-qhint{flex-basis:100%;font-weight:600;font-size:12px}
 .pms-stampc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--muted,#666)}
 .pms-sw{width:30px;height:30px;border-radius:50%;border:2px solid #ccc;cursor:pointer;padding:0;display:grid;place-items:center;font-size:11px;font-weight:800}
@@ -6402,7 +6415,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 18:25'
+  BUILD_TIME: '2026/12/14 18:39'
 };
 
 </script>
@@ -6959,7 +6972,8 @@ window.I18N = {
     qBgLbl: '底色', qBdLbl: '邊框', qFgLbl: '字的顏色', qFontLbl: '字型', qFontDefault: '預設', qNone: '無',
     qGhost: '你的問題會寫在這裡',
     inlinePage: '第 {i} 張 / 共 {n} 張',
-    inlineHint: '直接點明信片上的字、照片、問題紙條或郵戳就能改；拖動可以換位置，點兩下字可以直接打字。',
+    inlineHint: '直接點明信片上的字、照片、問題紙條或郵戳就能改；拖動可以換位置，點兩下字或紙條可以直接打字。',
+    qEmptyWarn: '⚠️ 還沒寫問題：點兩下明信片上的紙條，或在這裡打一個問題給下一位同學。',
     mcIntroOk: '自介 ✓',
     mcIntroN: '自介 {n}/10',
     mcTodo: '未寄',
@@ -7659,7 +7673,8 @@ window.I18N = {
     qBgLbl: 'Background', qBdLbl: 'Border', qFgLbl: 'Text color', qFontLbl: 'Font', qFontDefault: 'Default', qNone: 'None',
     qGhost: 'Your question goes here',
     inlinePage: 'Piece {i} of {n}',
-    inlineHint: 'Tap any text, photo, the question note or the postmark on the card to change it. Drag to move; double-tap text to type on the card.',
+    inlineHint: 'Tap any text, photo, the question note or the postmark on the card to change it. Drag to move; double-tap text or the note to type on the card.',
+    qEmptyWarn: '⚠️ No question yet: double-tap the note on the card, or type a question for the next classmate here.',
     mcIntroOk: 'Intro ✓',
     mcIntroN: 'Intro {n}/10',
     mcTodo: 'to send',
@@ -8358,7 +8373,8 @@ window.I18N = {
     qBgLbl: '背景色', qBdLbl: '枠', qFgLbl: '文字の色', qFontLbl: 'フォント', qFontDefault: 'デフォルト', qNone: 'なし',
     qGhost: 'ここに質問が入ります',
     inlinePage: '{n} 枚中 {i} 枚目',
-    inlineHint: 'カードの文字・写真・質問メモ・消印をタップすると、その場で変えられます。ドラッグで移動、文字をダブルタップで直接入力。',
+    inlineHint: 'カードの文字・写真・質問メモ・消印をタップすると、その場で変えられます。ドラッグで移動、文字やメモをダブルタップで直接入力。',
+    qEmptyWarn: '⚠️ まだ質問がありません：カードのメモをダブルタップするか、ここに次の人への質問を書いてください。',
     mcIntroOk: '自己紹介 ✓',
     mcIntroN: '自己紹介 {n}/10',
     mcTodo: '未送信',
@@ -14026,10 +14042,10 @@ window.createDemoState = function () {
         get: () => {
           const u = getUser(d.userId) || {};
           const nm = String(d.displayName || '').trim() || displayName(u) || d.userId;
-          return { text: String(d.question || '').trim(), ghost: t('qGhost'), q: window.PalMag.normQ(d.q), who: { name: nm, team: u.team }, createdAt: d.createdAt || new Date().toISOString(), stampColor: d.stampColor || '' };
+          return { text: String(d.question || '').trim(), ghost: t('qGhost'), locked: !!d.qLocked, lockedMsg: t('qLockedNote'), q: window.PalMag.normQ(d.q), who: { name: nm, team: u.team }, createdAt: d.createdAt || new Date().toISOString(), stampColor: d.stampColor || '' };
         },
         move: (patch) => { d.q = { ...window.PalMag.normQ(d.q), ...patch }; saveCurrentStudioDraft(); },
-        sync: () => { const qi = $('studioQuestion'); if (qi && qi.value !== (d.question || '')) qi.value = d.question || ''; },
+        setText: (v) => { if (d.qLocked) return; d.question = v; saveCurrentStudioDraft(); const qi = $('studioQuestion'); if (qi && qi.value !== v) qi.value = v; syncQWarn(); },
         panel: () => `<label class="pmd-note" for="pmd-qtext">${esc(t('questionLabel'))}</label>
           ${d.qLocked ? `<p class="pmd-note">${esc(t('qLockedNote'))}</p>` : ''}
           <textarea id="pmd-qtext" data-qtext rows="2" placeholder="${esc(t('questionPh'))}"${d.qLocked ? ' readonly' : ''}>${esc(d.question || '')}</textarea>
@@ -14121,6 +14137,7 @@ window.createDemoState = function () {
             <label class="field-lbl" for="studioQuestion">${esc(t('questionLabel'))}</label>
             <p class="q-hint">${esc(t(d.qLocked ? 'qLockedNote' : 'questionHint'))}</p>
             <input id="studioQuestion" class="input" style="width:100%" value="${esc(d.question)}" placeholder="${esc(t('questionPh'))}"${d.qLocked ? ' readonly' : ''}>
+            <p id="studioQWarn" class="q-warn"${d.qLocked || String(d.question || '').trim() ? ' hidden' : ''}>${esc(t('qEmptyWarn'))}</p>
           </div>` : ''}
 
         <div class="studio-bottom-bar">
@@ -14235,6 +14252,8 @@ window.createDemoState = function () {
   }
 
   // 問題紙條的設定（形狀、底色、邊框、字色、字型、大小）：寫信頁和編輯頁共用
+  // 問題還沒寫才出現提醒；寫了就消失
+  function syncQWarn() { const w = $('studioQWarn'), d = studioDraft; if (w && d) w.hidden = !!d.qLocked || !!String(d.question || '').trim(); }
   function qPanelRowsHTML(d) {
     const n = window.PalMag.normQ(d.q);
     const sw = (attr, list, cur) => list.map((c) => `<button type="button" class="pms-sw pms-qsw${cur === c ? ' on' : ''}" ${attr}="${c}" style="background:${c === 'transparent' ? 'repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/8px 8px' : c}"></button>`).join('');
@@ -14260,7 +14279,7 @@ window.createDemoState = function () {
     const qfgc = box.querySelector('[data-qfgc]'); if (qfgc) qfgc.oninput = () => { markOn('[data-qfg]', null); setQ({ fg: qfgc.value }); };
     const qfont = box.querySelector('[data-qfont]'); if (qfont) qfont.onchange = () => setQ({ font: qfont.value });
     const qsize = box.querySelector('[data-qsize]'); if (qsize) qsize.oninput = () => setQ({ s: Number(qsize.value) });
-    const qtext = box.querySelector('[data-qtext]'); if (qtext && !d.qLocked) qtext.oninput = () => { d.question = qtext.value; after(); saveCurrentStudioDraft(); const qi = $('studioQuestion'); if (qi && qi !== qtext) qi.value = d.question; };
+    const qtext = box.querySelector('[data-qtext]'); if (qtext && !d.qLocked) qtext.oninput = () => { d.question = qtext.value; after(); saveCurrentStudioDraft(); const qi = $('studioQuestion'); if (qi && qi !== qtext) qi.value = d.question; syncQWarn(); };
   }
 
   function bindMagEvents() {
@@ -14730,7 +14749,7 @@ window.createDemoState = function () {
     if (cmt) cmt.oninput = () => { studioDraft.comment = cmt.value; syncWordCount(); saveCurrentStudioDraft(); renderStudioPreview(); };
     syncWordCount();
     const qIn = $('studioQuestion');
-    if (qIn) qIn.oninput = () => { studioDraft.question = qIn.value; saveCurrentStudioDraft(); renderStudioPreview(); if ($('studioInlineDesk')) window.PalMag.refresh(); };
+    if (qIn) qIn.oninput = () => { studioDraft.question = qIn.value; saveCurrentStudioDraft(); renderStudioPreview(); if ($('studioInlineDesk')) window.PalMag.refresh(); syncQWarn(); };
 
     const insBtn = $('inspireQBtn');
     if (insBtn) {
