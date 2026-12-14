@@ -6421,7 +6421,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 19:25'
+  BUILD_TIME: '2026/12/14 19:42'
 };
 
 </script>
@@ -6998,6 +6998,7 @@ window.I18N = {
     qEmptyWarn: '⚠️ 還沒寫問題：點兩下明信片上的紙條，或在這裡打一個問題給下一位同學。',
     mcIntroOk: '自介 ✓',
     mcIntroN: '自介 {n}/10',
+    mcIntroDraft: '（草稿 {n} 張）',
     mcTodo: '未寄',
     mcOver: '逾期',
     mcSent: '已寄 {n} 封 ✓',
@@ -7715,6 +7716,7 @@ window.I18N = {
     qEmptyWarn: '⚠️ No question yet: double-tap the note on the card, or type a question for the next classmate here.',
     mcIntroOk: 'Intro ✓',
     mcIntroN: 'Intro {n}/10',
+    mcIntroDraft: ' (draft: {n})',
     mcTodo: 'to send',
     mcOver: 'overdue',
     mcSent: 'Sent {n} ✓',
@@ -8431,6 +8433,7 @@ window.I18N = {
     qEmptyWarn: '⚠️ まだ質問がありません：カードのメモをダブルタップするか、ここに次の人への質問を書いてください。',
     mcIntroOk: '自己紹介 ✓',
     mcIntroN: '自己紹介 {n}/10',
+    mcIntroDraft: '（下書き {n} 枚）',
     mcTodo: '未送信',
     mcOver: '期限切れ',
     mcSent: '{n} 通 送信 ✓',
@@ -13131,6 +13134,12 @@ window.createDemoState = function () {
       + (relays.length ? `<h4 class="act-h">${esc(t('wipRelayH'))}</h4>` + relays.map((r) => row(who(r.userId),
       `${esc(r.pieces ? t('wipRelayLine', { r: r.roundNo, p: r.pieces, ph: r.photos }) : t('wipRelayOpened', { r: r.roundNo }))} · ${esc(t(r.hasQuestion ? 'wipQYes' : 'wipQNo'))} · <small>${esc(t('wipLast', { t: actTime(r.updatedAt) }))}</small>`)).join('') : '');
   }
+  // 總表的「自介 0/10」後面加上雲端草稿張數（讀到「做一半的作品」後才有）
+  function mcIntroText(u, introN) {
+    const d = (wipData?.introDrafts || []).find((x) => x.userId === u.id);
+    const n = d ? introPieceCount(d) : 0;
+    return t('mcIntroN', { n: introN }) + (n > 0 ? t('mcIntroDraft', { n }) : '');
+  }
   async function loadWip() {
     if (wipState === 'loading') return;
     const key = wipFor;
@@ -13145,6 +13154,10 @@ window.createDemoState = function () {
     wipData = data; wipState = data ? 'ok' : 'fail';
     const box = $('wipBox');
     if (box) box.innerHTML = wipBoxHTML();
+    document.querySelectorAll('[data-mc-intro]').forEach((el) => {
+      const u = getUser(el.dataset.mcIntro);
+      if (u) el.textContent = '📸 ' + mcIntroText(u, getIntroPhotoCount(u));
+    });
   }
   function openWipIntro(uid) {
     const d = (wipData?.introDrafts || []).find((x) => x.userId === uid);
@@ -13562,7 +13575,7 @@ window.createDemoState = function () {
               <button type="button" class="mc-card ${over ? 'over' : ''}" data-action="open-activity" data-uid="${esc(u.id)}">
                 <span class="mc-name"><strong>${isClaimed(u) ? esc(u.name) : esc(t('unclaimedSlot'))}</strong><small>${esc(u.team === 'JP' ? t('teamTagJP') : t('teamTagTWGroup', { g: getTwGroup(u) }))}</small></span>
                 <span class="mc-pills">
-                  <span class="pill ${introOk ? 'pill-mint' : 'pill-butter'}">📸 ${introOk ? esc(t('mcIntroOk')) : esc(t('mcIntroN', { n: introN }))}</span>
+                  <span class="pill ${introOk ? 'pill-mint' : 'pill-butter'}"${introOk ? '' : ` data-mc-intro="${esc(u.id)}"`}>📸 ${introOk ? esc(t('mcIntroOk')) : esc(mcIntroText(u, introN))}</span>
                   ${relayPill}
                 </span>
               </button>`;
