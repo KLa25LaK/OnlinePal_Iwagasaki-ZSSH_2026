@@ -5362,11 +5362,17 @@ function read(effect){
 /* Dear Pal 的問題：寫在明信片上的一張小紙條（位置／大小／樣式另外存在 |q= 裡，不動文章本身） */
 const QDEF={x:30,y:86,w:52,s:3.6,st:'paper'};
 const QST={paper:['#fffdf6','#1d1d1f'],dark:['#141414','#ffffff'],yellow:['#ffe066','#1d1d1f'],clear:['transparent','#ffffff']};
+const QSHAPES=['rect','round','sticky','torn','bubble','ticket'];
 const qN=(v,a,b,d)=>{v=Number(v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
-function readQ(effect){const raw=String(effect||'').split('|q=')[1];if(!raw)return null;try{return {...QDEF,...JSON.parse(b64d(raw.split('|')[0]))}}catch(_){return null}}
-function packQ(q){if(!q)return '';const o={x:+qN(q.x,5,95,QDEF.x).toFixed(2),y:+qN(q.y,5,95,QDEF.y).toFixed(2),w:+qN(q.w,20,95,QDEF.w).toFixed(2),s:+qN(q.s,2,8,QDEF.s).toFixed(2),st:QST[q.st]?q.st:'paper'};return '|q='+b64e(JSON.stringify(o))}
-function qHTML(text,q,ghost){q={...QDEF,...(q||{})};const st=QST[q.st]?q.st:'paper',[bg,fg]=QST[st];
-  return `<div class="pmq pmq-${st}${ghost?' ghost':''}" style="left:${qN(q.x,5,95,QDEF.x)}%;top:${qN(q.y,5,95,QDEF.y)}%;width:${qN(q.w,20,95,QDEF.w)}%;font-size:${qN(q.s,2,8,QDEF.s)}cqw;background:${bg};color:${fg}"><b>Q.</b> ${esc(text)}</div>`}
+const qC=v=>(v==='transparent'||/^#[0-9a-f]{6}$/i.test(String(v||'')))?v:'';
+function normQ(q){q=q||{};const b=QST[q.st]||QST.paper;
+  return {x:qN(q.x,5,95,QDEF.x),y:qN(q.y,5,95,QDEF.y),w:qN(q.w,15,95,QDEF.w),s:qN(q.s,1.5,10,QDEF.s),shape:QSHAPES.includes(q.shape)?q.shape:'round',bg:qC(q.bg)||b[0],fg:qC(q.fg)||b[1],bd:qC(q.bd)&&q.bd!=='transparent'?q.bd:'',font:FONT_KEYS.includes(q.font)?q.font:'',sx:q.sx==null?null:qN(q.sx,5,95,80),sy:q.sy==null?null:qN(q.sy,5,95,80),px:q.px==null?null:qN(q.px,5,95,85),py:q.py==null?null:qN(q.py,5,95,15)}}
+function readQ(effect){const raw=String(effect||'').split('|q=')[1];if(!raw)return null;try{return JSON.parse(b64d(raw.split('|')[0]))}catch(_){return null}}
+function packQ(q){if(!q)return '';const n=normQ(q);['x','y','w','s','sx','sy','px','py'].forEach(k=>{if(n[k]==null)delete n[k];else n[k]=+n[k].toFixed(2)});return '|q='+b64e(JSON.stringify(n))}
+function qHTML(text,q,ghost,edit){const n=normQ(q);const f=n.font?fontOf(n.font):null;if(n.font)ensureFonts([{layers:[{type:'text',font:n.font}]}]);
+  const st=`left:${n.x}%;top:${n.y}%;width:${n.w}%;font-size:${n.s}cqw;--qbg:${n.bg};background:${n.bg};color:${n.fg};${n.bd?`border:.12em solid ${n.bd};`:''}${f?`font-family:${f.css};font-weight:${f.w||800};`:''}`;
+  return `<div class="pmq pmqs-${n.shape}${n.bg==='transparent'?' pmq-clear':''}${ghost?' ghost':''}" style="${st}"><b>Q.</b> ${esc(text)}${edit?'<i class="pmq-rs" aria-hidden="true"></i>':''}</div>`}
+const qFontList=()=>FONT_KEYS.map(k=>[k,FONTS[k].n||k,FONTS[k].css,FONTS[k].w||400]);
 const NO_STICKER=['star','heart','badge','barcode','circle','tape'];
 function instantiate(tp,ids,aspect,texts={}){
   const L=JSON.parse(JSON.stringify(tp.L)).filter(l=>!(l.type==='deco'&&NO_STICKER.includes(l.kind)));
@@ -5437,7 +5443,12 @@ const pageBox=(pg,resolve,extra='',over='')=>pg.kind==='video'
  ?`<div class="pmg pmvid${extra}" style="aspect-ratio:${arOf(pg)};--ar:${arOf(pg)}">${vidTag(resolve(pg.src,true),'pmbgv')}${pageHTML(pg,resolve)}${over}</div>`
  :`<div class="pmg${pg.o==='l'?' l':''}${extra}" style="background:${safeBg(pg.bg)};--ar:${AR[pg.o]||.8}">${pageHTML(pg,resolve)}${over}</div>`;
 // 郵戳只蓋在友伴信札（Dear Pal）上；照片日記、自我介紹都不蓋
-const stampOf=(item,who)=>item?.kind==='relay'&&window.PalStamp?window.PalStamp(who?.name||item.userId,who?.team,item.createdAt,item.stampColor):'';
+// 兩個郵戳都蓋在明信片裡面（不會跑出卡片），位置可以在寫信時拖動，存在 |q= 裡
+const pmTime=iso=>{const d=iso?new Date(iso):new Date();if(isNaN(d))return {date:'',time:''};const p=n=>String(n).padStart(2,'0');return {date:`${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())}`,time:`${p(d.getHours())}:${p(d.getMinutes())}`}};
+const posSt=(x,y,rot)=>x==null||y==null?'':` style="left:${x}%;top:${y}%;right:auto;bottom:auto;transform:translate(-50%,-50%) rotate(${rot}deg)"`;
+const stampOf=(item,who)=>{if(item?.kind!=='relay'||!window.PalStamp)return '';const q=normQ(readQ(item.effect)||{});const tm=pmTime(item.createdAt);const jp=who?.team==='JP';const nm=who?.name||item.userId;
+  const red=window.PalStamp(nm,who?.team,item.createdAt,item.stampColor).replace('<div class="pal-stamp',`<div${posSt(q.sx,q.sy,-8)} class="pal-stamp`);
+  return red+`<div class="pmpm ${jp?'jp':'tw'}"${posSt(q.px,q.py,-9)}><span class="pm-ring">${jp?'IWAGASAKI · JAPAN':'KEELUNG · TAIWAN'}</span><b class="pm-name">${esc(nm)}</b><span class="pm-date">${esc(tm.date)}</span><span class="pm-time">${esc(tm.time)}</span></div>`};
 const newVideoPiece=(src,ar)=>({kind:'video',id:uid(),src,ar:Number(ar)||16/9,layers:[Object.assign(T('cap',t('vidPh'),50,84,84,(Number(ar)||16/9)>=1?3.6:5.4,'sans',{color:'#ffffff',bg:'#111111',weight:700}),{id:uid()})]});
 
 /* ---------- a finished post: plays piece by piece through the site's movie player ---------- */
@@ -5447,7 +5458,7 @@ function renderCard(item,opts,photoSrc){
   const ph=item.photos||[];const resolve=(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)};
   const shown=items.filter(it=>it.kind==='page'||ph[it.src]);
   const allL=shown.length&&shown.every(it=>it.kind==='video'?arOf(it)>=1:it.o==='l');
-  const author=opts.getUser?.(item.userId)||{name:item.userId};const qt=item.kind==='relay'?String(item.question||item._qGhost||'').trim():'';const st=stampOf(item,author)+(qt?qHTML(qt,readQ(item.effect),!String(item.question||'').trim()):'');
+  const author=opts.getUser?.(item.userId)||{name:item.userId};const qt=item.kind==='relay'?String(item.question||item._qGhost||'').trim():'';const st=stampOf(item,author)+(qt?qHTML(qt,readQ(item.effect),!String(item.question||'').trim(),item.id==='studio_preview'):'');
   const slides=shown.map((it,i)=>{
     return `<div class="slide-layer pmv-slide${i?'':' active'}">${pageBox(it,resolve,'',st)}</div>`}).join('');const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';
   const many=shown.length>1||shown.some(it=>it.kind==='video');
@@ -5947,7 +5958,7 @@ function autoPage(ids,asp,text,avoid){
   if(txt)applyQuickText(pg,txt);
   return pg;
 }
-return {isMag,read,pack,readQ,packQ,QDEF,renderCard,reelFrames,cover,open,close,t,pageIds,ownTexts,pieceWords,fromPhotos,thumb,ensureFonts,pieceMs,newVideoPiece,MAXP,autoPage,applyQuickText,quickText};
+return {isMag,read,pack,readQ,packQ,normQ,qFontList,QDEF,renderCard,reelFrames,cover,open,close,t,pageIds,ownTexts,pieceWords,fromPhotos,thumb,ensureFonts,pieceMs,newVideoPiece,MAXP,autoPage,applyQuickText,quickText};
 })();
 </script>
 <script>
@@ -5969,6 +5980,12 @@ window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書�
 .op-v2 .op-copy.vertical-text .op-message{writing-mode:vertical-rl;margin-inline:auto!important;max-height:65cqi!important;overflow:auto!important}
 .pal-stamp{position:absolute;bottom:4%;right:2.5%;width:34%;max-width:200px;z-index:950;pointer-events:none;transform:rotate(-8deg);transform-origin:70% 50%;color:#c8102e;opacity:.86;filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 2px rgba(255,255,255,.5))}
 .pal-stamp.jp{color:#1d3fbb}
+.pmpm{position:absolute;top:13%;right:3%;z-index:945;width:19cqw;height:19cqw;border-radius:50%;border:.45cqw solid currentColor;outline:.25cqw solid currentColor;outline-offset:.7cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-9deg);background:color-mix(in srgb,#fffdf6 84%,transparent);pointer-events:none;font-family:"Courier New",monospace;line-height:1.15;box-sizing:border-box}
+.pmpm.tw{color:var(--tw,#1d3fbb)}.pmpm.jp{color:var(--jp,#c8102e)}
+.pmpm .pm-ring{font-size:1.45cqw;letter-spacing:.08em;font-weight:700;opacity:.85}
+.pmpm .pm-name{font:700 2.5cqw/1.1 var(--font-serif,serif);max-width:15.5cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:.3cqw 0}
+.pmpm .pm-date{font-size:2.1cqw;font-weight:700}.pmpm .pm-time{font-size:2cqw}
+.pms-preview .pal-stamp,.pms-preview .pmpm{pointer-events:auto;cursor:move;touch-action:none}
 .pal-stamp.c-red{color:#d0102e}.pal-stamp.c-blue{color:#1d3fbb}.pal-stamp.c-black{color:#141414}
 .pal-stamp.c-white,.pal-stamp.c-yellow{opacity:.95;filter:drop-shadow(0 0 1px rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.45))}
 .pal-stamp.c-white{color:#fff}.pal-stamp.c-yellow{color:#ffd21f}
@@ -5977,7 +5994,25 @@ window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書�
 .pmq-dark b,.pmq-clear b{color:#ffd21f}
 .pmq-clear{box-shadow:none;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .pmq.ghost{opacity:.6;font-style:italic}
-.pms-preview .pmq{pointer-events:auto;cursor:move;touch-action:none;outline:2px dashed rgba(224,72,72,.65);outline-offset:2px}
+.pmqs-rect{border-radius:0}
+.pmqs-round{border-radius:.55em}
+.pmqs-sticky{border-radius:0;padding-right:1.1em;padding-bottom:.75em;clip-path:polygon(0 0,100% 0,100% calc(100% - .8em),calc(100% - .8em) 100%,0 100%)}
+.pmqs-sticky::after{content:"";position:absolute;right:0;bottom:0;width:.8em;height:.8em;background:linear-gradient(135deg,rgba(0,0,0,.22) 50%,transparent 50%)}
+.pmqs-torn{border-radius:0;padding-bottom:.95em;box-shadow:none;clip-path:polygon(0 0,100% 0,100% 100%, 95% 90%, 90% 100%, 85% 90%, 80% 100%, 75% 90%, 70% 100%, 65% 90%, 60% 100%, 55% 90%, 50% 100%, 45% 90%, 40% 100%, 35% 90%, 30% 100%, 25% 90%, 20% 100%, 15% 90%, 10% 100%, 5% 90%, 0% 100%, 0 90%)}
+.pmqs-bubble{border-radius:.9em;margin-bottom:.6em}
+.pmqs-bubble::after{content:"";position:absolute;left:1.3em;bottom:-.6em;border-left:.45em solid transparent;border-right:.45em solid transparent;border-top:.65em solid var(--qbg)}
+.pmqs-ticket{border-radius:.2em;padding-left:1em;padding-right:1em;box-shadow:none;-webkit-mask:radial-gradient(circle at 0 50%,transparent .45em,#000 .47em) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent .45em,#000 .47em) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,transparent .45em,#000 .47em) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent .45em,#000 .47em) right/51% 100% no-repeat}
+.pmq-rs{position:absolute;right:-.55em;bottom:-.55em;width:1.1em;height:1.1em;min-width:14px;min-height:14px;border-radius:50%;background:#e04848;border:2px solid #fff;cursor:ew-resize;touch-action:none;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.pmqs-sticky .pmq-rs,.pmqs-torn .pmq-rs,.pmqs-ticket .pmq-rs{right:.15em;top:.15em;bottom:auto}
+.pms-qpanel{margin-top:8px;border:1px solid var(--line-strong,#ddd);border-radius:12px;padding:6px 10px;font-size:12.5px}
+.pms-qpanel summary{cursor:pointer;font-weight:800;padding:4px 0}
+.pms-qrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:7px 0}
+.pms-qrow>span:first-child{min-width:64px;font-weight:800;color:var(--muted,#666)}
+.pms-qrow input[type=color]{width:30px;height:26px;padding:0;border:1px solid #bbb;border-radius:6px;background:none}
+.pms-qrow input[type=range]{flex:1;min-width:120px}
+.pms-qrow select{max-width:200px}
+.pms-preview .pmq{pointer-events:auto;cursor:move;touch-action:none;outline:2px dashed rgba(224,72,72,.65);outline-offset:3px;overflow:visible}
+.pms-preview .pmqs-sticky,.pms-preview .pmqs-torn,.pms-preview .pmqs-ticket{outline-offset:1px}
 .pms-qsw{border:1px solid #bbb!important}
 .q-hint{margin:2px 0 6px;font-size:12.5px;color:var(--muted,#777);line-height:1.5}
 .pms-qhint{flex-basis:100%;font-weight:600;font-size:12px}
@@ -6277,7 +6312,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 17:11'
+  BUILD_TIME: '2026/12/14 17:29'
 };
 
 </script>
@@ -6550,6 +6585,7 @@ window.I18N = {
     questionLabel: '❓ Next Question（拋給下一位同學的新問題）',
     questionPh: '例如：What do you usually eat after school?',
     questionHint: '從你這張明信片的內容出發，問一個對方也能用照片回答的問題。',
+    qLockedNote: '🔒 對方已經回答這個問題了，問題不能再改；照片、文字和版型都可以改。',
     inspireBtn: '💡 給我問題靈感',
     previewTitle: '👀 即時預覽（就是別人看到的樣子！）',
     publishBtn: '🚀 馬上發布！',
@@ -6757,7 +6793,7 @@ window.I18N = {
     draftClearedToast: '已清空草稿，重新開始編輯！',
     draftSavedStatus: '💾 已自動暫存',
     relayEditLockedBadge: '🔒 對方已拆信，此篇已鎖定',
-    relayEditLockedToast: '🔒 這篇友伴信札已被對方同學點開準備回覆，為避免影響對方作答已鎖定無法修改（照片日記仍可隨時編輯喔！）',
+    relayEditLockedToast: '🔒 這篇友伴信札已被對方同學點開準備回覆，不能刪除，但還是可以修改內容。',
     deleteStep1Badge: '第 1 / 3 關 · 核對對象與作品',
     deleteStep2Badge: '第 2 / 3 關 · 關鍵字驗證',
     deleteStep3Badge: '第 3 / 3 關 · 最終不可逆確認',
@@ -6827,7 +6863,10 @@ window.I18N = {
     qStyleLbl: '問題紙條',
     qSt_paper: '白紙', qSt_dark: '黑底', qSt_yellow: '黃色便條', qSt_clear: '透明',
     qSizeLbl: '大小', qSize_s: '小', qSize_m: '中', qSize_l: '大',
-    qDragHint: '在預覽上直接拖動問題紙條，可以換位置。',
+    qDragHint: '在預覽上拖動紙條或郵戳可以換位置；拖紙條角落的紅點可以拉寬、拉窄。',
+    qPanelBtn: '🎨 調整問題紙條',
+    qShapeLbl: '形狀', qShape_rect: '長方形', qShape_round: '圓角', qShape_sticky: '便利貼', qShape_torn: '撕紙邊', qShape_bubble: '對話框', qShape_ticket: '票券',
+    qBgLbl: '底色', qBdLbl: '邊框', qFgLbl: '字的顏色', qFontLbl: '字型', qFontDefault: '預設', qNone: '無',
     qGhost: '你的問題會寫在這裡',
     mcIntroOk: '自介 ✓',
     mcIntroN: '自介 {n}/10',
@@ -6887,7 +6926,7 @@ window.I18N = {
     teamTagTWGroup: '台灣 · {g}組',
     teamTagJP: '日本 · 岩ヶ崎',
     relayNotStartedHint: '第 1 輪友伴信札尚未開啟——等老師按下「開啟下一輪」完成隨機配對後，輪到的同學就會在這裡看到自己的信札任務卡！現在先到「照片日記」完成你的 10 張明信片自我介紹吧。',
-    relayEmptyWaiting: '12/14 起跑後，等老師開啟第 1 輪友伴信札，大家的跨海近況與提問就會陸續出現在這裡！',
+    relayEmptyWaiting: '還沒有信，第一封寄出後就會出現在這裡！',
     relayCardSlot1Top: 'MON · TW',
     relayCardSlot1Sub: '台灣 A / B 組輪流（12/14 A 組起跑）',
     relayCardSlot2Top: 'THU · JP',
@@ -7249,6 +7288,7 @@ window.I18N = {
     questionLabel: '❓ Next Question (for the next classmate)',
     questionPh: 'e.g. What do you usually eat after school?',
     questionHint: 'Ask a question about what you shared on this postcard, one your pal can answer with a photo.',
+    qLockedNote: '🔒 Your pal already answered this question, so it can’t be changed. You can still change photos, text and layout.',
     inspireBtn: '💡 Question Idea',
     previewTitle: '👀 Live Preview',
     publishBtn: '🚀 Publish Now!',
@@ -7450,7 +7490,7 @@ window.I18N = {
     draftClearedToast: 'Draft cleared — starting fresh!',
     draftSavedStatus: '💾 Draft auto-saved',
     relayEditLockedBadge: '🔒 Opened by partner · Locked',
-    relayEditLockedToast: '🔒 A classmate has already opened this Dear Pal letter to reply, so it is locked from editing (you can still edit your Photo Diary anytime!).',
+    relayEditLockedToast: '🔒 A classmate has already opened this Dear Pal letter to reply, so it can’t be deleted, but you can still edit it.',
     deleteStep1Badge: 'STEP 1 OF 3 · VERIFY POST & AUTHOR',
     deleteStep2Badge: 'STEP 2 OF 3 · KEYWORD CHECK',
     deleteStep3Badge: 'STEP 3 OF 3 · FINAL PERMANENT DELETE',
@@ -7520,7 +7560,10 @@ window.I18N = {
     qStyleLbl: 'Question note',
     qSt_paper: 'White paper', qSt_dark: 'Dark', qSt_yellow: 'Yellow note', qSt_clear: 'Clear',
     qSizeLbl: 'Size', qSize_s: 'S', qSize_m: 'M', qSize_l: 'L',
-    qDragHint: 'Drag the question note on the preview to move it.',
+    qDragHint: 'Drag the note or the postmarks on the preview to move them; drag the red dot on the note’s corner to make it wider or narrower.',
+    qPanelBtn: '🎨 Customize the question note',
+    qShapeLbl: 'Shape', qShape_rect: 'Rectangle', qShape_round: 'Rounded', qShape_sticky: 'Sticky note', qShape_torn: 'Torn paper', qShape_bubble: 'Speech bubble', qShape_ticket: 'Ticket',
+    qBgLbl: 'Background', qBdLbl: 'Border', qFgLbl: 'Text color', qFontLbl: 'Font', qFontDefault: 'Default', qNone: 'None',
     qGhost: 'Your question goes here',
     mcIntroOk: 'Intro ✓',
     mcIntroN: 'Intro {n}/10',
@@ -7580,7 +7623,7 @@ window.I18N = {
     teamTagTWGroup: 'Taiwan · Group {g}',
     teamTagJP: 'Japan · Iwagasaki',
     relayNotStartedHint: 'Round 1 has not started yet. Once a teacher starts Round 1 and matches partners, your mission card will appear right here! Meanwhile, head to Photo Diary to finish your 10-postcard self-intro.',
-    relayEmptyWaiting: 'Kicks off Dec 14! Once Round 1 opens, Dear Pal cards from Japan and Taiwan will appear here.',
+    relayEmptyWaiting: 'No letters yet. The first one will appear here once it is sent!',
     relayCardSlot1Top: 'MON · TW',
     relayCardSlot1Sub: 'Taiwan A / B take turns (A starts Dec 14)',
     relayCardSlot2Top: 'THU · JP',
@@ -7941,6 +7984,7 @@ window.I18N = {
     questionLabel: '❓ Next Question（次の人への質問）',
     questionPh: '例：What do you usually eat after school?',
     questionHint: 'このはがきの内容から、相手も写真で答えられる質問をしよう。',
+    qLockedNote: '🔒 相手がもうこの質問に答えたので、質問は変えられません。写真・文字・レイアウトは変えられます。',
     inspireBtn: '💡 質問のヒント',
     previewTitle: '👀 プレビュー',
     publishBtn: '🚀 投稿する！',
@@ -8142,7 +8186,7 @@ window.I18N = {
     draftClearedToast: '下書きを消去して新しく始めます！',
     draftSavedStatus: '💾 自動保存済み',
     relayEditLockedBadge: '🔒 相手が開封済み・編集ロック',
-    relayEditLockedToast: '🔒 このともだち便りは相手が返信のため開封済みなので編集できません（フォト日記はいつでも編集できます！）',
+    relayEditLockedToast: '🔒 このともだち便りは相手が開封済みなので削除できませんが、内容の編集はできます。',
     deleteStep1Badge: 'ステップ 1 / 3 · 投稿者と内容の確認',
     deleteStep2Badge: 'ステップ 2 / 3 · キーワード確認',
     deleteStep3Badge: 'ステップ 3 / 3 · 最終確認（復元不可）',
@@ -8212,7 +8256,10 @@ window.I18N = {
     qStyleLbl: '質問メモ',
     qSt_paper: '白い紙', qSt_dark: '黒', qSt_yellow: '黄色いメモ', qSt_clear: '透明',
     qSizeLbl: '大きさ', qSize_s: '小', qSize_m: '中', qSize_l: '大',
-    qDragHint: 'プレビューの質問メモをドラッグすると、場所を動かせます。',
+    qDragHint: 'プレビューのメモや消印をドラッグすると動かせます。メモの角の赤い点をドラッグすると幅を変えられます。',
+    qPanelBtn: '🎨 質問メモをカスタマイズ',
+    qShapeLbl: '形', qShape_rect: '長方形', qShape_round: '角丸', qShape_sticky: '付せん', qShape_torn: 'ちぎった紙', qShape_bubble: 'ふきだし', qShape_ticket: 'チケット',
+    qBgLbl: '背景色', qBdLbl: '枠', qFgLbl: '文字の色', qFontLbl: 'フォント', qFontDefault: 'デフォルト', qNone: 'なし',
     qGhost: 'ここに質問が入ります',
     mcIntroOk: '自己紹介 ✓',
     mcIntroN: '自己紹介 {n}/10',
@@ -8272,7 +8319,7 @@ window.I18N = {
     teamTagTWGroup: '台湾 · {g}組',
     teamTagJP: '日本 · 岩ヶ崎',
     relayNotStartedHint: '第1回ともだち便りはまだ開始前です。先生が「次の回を開始」を押してペアが決まると、ここにカードが表示されます！それまでは「フォト日記」でポストカード10枚の自己紹介を完成させよう。',
-    relayEmptyWaiting: '12/14 スタート！先生が第1回を開始すると、みんなのともだち便りがここに並びます。',
+    relayEmptyWaiting: 'まだ手紙はありません。最初の1通が届くと、ここに表示されます！',
     relayCardSlot1Top: 'MON · TW',
     relayCardSlot1Sub: '台湾 A / B 組交代（12/14 A組スタート）',
     relayCardSlot2Top: 'THU · JP',
@@ -11287,14 +11334,18 @@ window.createDemoState = function () {
       const author = getUser(item.userId);
       return !!(author && author.team === me.team);
     }
-    if (me.id !== item.userId) return false;
-    if (item.kind === 'relay' && isRelayPostOpenedByPartner(item)) return false;
-    return true;
+    // 友伴信札被拆信之後也可以修改（改錯字、換版型）；已被回覆的話只鎖「問題」
+    return me.id === item.userId;
+  }
+  function relayQuestionLocked(post) {
+    return !!(post && post.kind === 'relay' && (state?.posts || []).some((p) => p.kind === 'relay' && p.replyToPostId === post.id));
   }
 
   // 刪除權限：本校老師隨時可刪（需三關再三再三再三確認）；學生本人日記隨時可刪，友伴信札僅在被對方點開前可刪
   function canDeleteItem(item) {
-    return canEditItem(item);
+    if (!canEditItem(item)) return false;
+    if (me.role !== 'teacher' && item.kind === 'relay' && isRelayPostOpenedByPartner(item)) return false;
+    return true;
   }
 
   function findItemById(id) {
@@ -12540,12 +12591,12 @@ window.createDemoState = function () {
     return `
       <div class="rl-art ${extraClass}" data-rl-id="${esc(post.id)}"${tappable ? ' data-action="relay-tap"' : ''}>
         ${card}
-        <div class="rl-postmark ${u.team === 'JP' ? 'jp' : 'tw'}" aria-label="${esc(u.name)} · ${esc(s.date)} ${esc(s.time)}">
+        ${window.PalMag && window.PalMag.isMag(post) ? '' : `<div class="rl-postmark ${u.team === 'JP' ? 'jp' : 'tw'}" aria-label="${esc(u.name)} · ${esc(s.date)} ${esc(s.time)}">
           <span class="pm-ring">${u.team === 'JP' ? 'IWAGASAKI · JAPAN' : 'KEELUNG · TAIWAN'}</span>
           <b class="pm-name">${esc(u.name)}</b>
           <span class="pm-date">${esc(s.date)}</span>
           <span class="pm-time">${esc(s.time)}</span>
-        </div>
+        </div>`}
       </div>`;
   }
 
@@ -13662,7 +13713,8 @@ window.createDemoState = function () {
       activeTool: 'style', // 'style' (選排版) | 'text' (選字) | 'anim' (選動畫)
       previewCollapsed: false,
       comment: savedDraft?.comment ?? (existing?.comment || ''),
-      question: savedDraft?.question ?? (existing?.question || ''),
+      question: (mode === 'relay' && relayQuestionLocked(existing)) ? (existing.question || '') : (savedDraft?.question ?? (existing?.question || '')),
+      qLocked: mode === 'relay' && relayQuestionLocked(existing),
       q: savedDraft?.q || window.PalMag.readQ(existing?.effect) || null,
       interests: Array.isArray(savedDraft?.interests) ? [...savedDraft.interests] : (cloudIntro?.interests?.length ? [...cloudIntro.interests] : [...(ownerUser.interests || [])]),
       photos: restoredPhotos
@@ -13882,11 +13934,20 @@ window.createDemoState = function () {
           ${d.mode === 'relay' ? `<div class="pms-stampc">${esc(T('stampColor'))}
             ${[['', 'auto'], ['red', '#d0102e'], ['blue', '#1d3fbb'], ['black', '#141414'], ['white', '#ffffff'], ['yellow', '#ffd21f']].map(([k, c]) => `<button type="button" class="pms-sw${(d.stampColor || '') === k ? ' on' : ''}" data-stampc="${k}" title="${esc(T('stampC_' + (k || 'auto')))}" style="${k ? `background:${c}` : 'background:linear-gradient(135deg,#d0102e 50%,#1d3fbb 50%);color:#fff'}">${k ? '' : 'A'}</button>`).join('')}
           </div>
-          <div class="pms-stampc">${esc(t('qStyleLbl'))}
-            ${[['paper', '#fffdf6'], ['dark', '#141414'], ['yellow', '#ffe066'], ['clear', 'repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/8px 8px']].map(([k, c]) => `<button type="button" class="pms-sw pms-qsw${((d.q && d.q.st) || 'paper') === k ? ' on' : ''}" data-qst="${k}" title="${esc(t('qSt_' + k))}" style="background:${c}"></button>`).join('')}
-            <span style="margin-left:6px">${esc(t('qSizeLbl'))}</span>
-            ${[['s', 2.8], ['m', 3.6], ['l', 4.8]].map(([k, v]) => `<button type="button" class="pmd-chip${Math.abs(((d.q && d.q.s) || 3.6) - v) < 0.01 ? ' on' : ''}" data-qsz="${v}">${esc(t('qSize_' + k))}</button>`).join('')}
-            <span class="pms-qhint">${esc(t('qDragHint'))}</span>
+          ${(() => {
+            const n = window.PalMag.normQ(d.q);
+            const sw = (attr, list, cur) => list.map((c) => `<button type="button" class="pms-sw pms-qsw${cur === c ? ' on' : ''}" ${attr}="${c}" style="background:${c === 'transparent' ? 'repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/8px 8px' : c}"></button>`).join('');
+            const hex = (c, dflt) => /^#[0-9a-f]{6}$/i.test(c) ? c : dflt;
+            return `<details class="pms-qpanel" id="pmsQPanel"${d._qOpen ? ' open' : ''}><summary>${esc(t('qPanelBtn'))}</summary>
+              <div class="pms-qrow"><span>${esc(t('qShapeLbl'))}</span>${['rect', 'round', 'sticky', 'torn', 'bubble', 'ticket'].map((k) => `<button type="button" class="pmd-chip${n.shape === k ? ' on' : ''}" data-qshape="${k}">${esc(t('qShape_' + k))}</button>`).join('')}</div>
+              <div class="pms-qrow"><span>${esc(t('qBgLbl'))}</span>${sw('data-qbg', ['#fffdf6', '#ffffff', '#ffe066', '#ffc8dd', '#bde0fe', '#caffbf', '#141414', 'transparent'], n.bg)}<input type="color" data-qbgc value="${hex(n.bg, '#fffdf6')}"></div>
+              <div class="pms-qrow"><span>${esc(t('qBdLbl'))}</span><button type="button" class="pmd-chip${n.bd ? '' : ' on'}" data-qbd="">${esc(t('qNone'))}</button>${sw('data-qbd', ['#1d1d1f', '#e04848', '#1d3fbb', '#ffd21f', '#ffffff'], n.bd)}<input type="color" data-qbdc value="${hex(n.bd, '#1d1d1f')}"></div>
+              <div class="pms-qrow"><span>${esc(t('qFgLbl'))}</span>${sw('data-qfg', ['#1d1d1f', '#ffffff', '#e04848', '#1d3fbb', '#2f7d32'], n.fg)}<input type="color" data-qfgc value="${hex(n.fg, '#1d1d1f')}"></div>
+              <div class="pms-qrow"><span>${esc(t('qFontLbl'))}</span><select class="select" data-qfont><option value="">${esc(t('qFontDefault'))}</option>${window.PalMag.qFontList().map(([k, name]) => `<option value="${k}"${n.font === k ? ' selected' : ''}>${esc(name)}</option>`).join('')}</select></div>
+              <div class="pms-qrow"><span>${esc(t('qSizeLbl'))}</span><input type="range" min="2" max="8" step="0.1" value="${n.s}" data-qsize></div>
+            </details>
+            <p class="pms-qhint" style="margin-top:6px">${esc(t('qDragHint'))}</p>`;
+          })()}
           </div>` : ''}</div>` : ''}
 
         <div class="pms-sec">
@@ -13915,8 +13976,8 @@ window.createDemoState = function () {
         ${d.mode === 'relay' ? `
           <div>
             <label class="field-lbl" for="studioQuestion">${esc(t('questionLabel'))}</label>
-            <p class="q-hint">${esc(t('questionHint'))}</p>
-            <input id="studioQuestion" class="input" style="width:100%" value="${esc(d.question)}" placeholder="${esc(t('questionPh'))}">
+            <p class="q-hint">${esc(t(d.qLocked ? 'qLockedNote' : 'questionHint'))}</p>
+            <input id="studioQuestion" class="input" style="width:100%" value="${esc(d.question)}" placeholder="${esc(t('questionPh'))}"${d.qLocked ? ' readonly' : ''}>
           </div>` : ''}
 
         <div class="studio-bottom-bar">
@@ -13964,15 +14025,33 @@ window.createDemoState = function () {
     magShowFocus();
     // 在預覽上拖動問題紙條換位置
     box.onpointerdown = (e) => {
-      const el = e.target.closest('.pmq');
+      const el = e.target.closest('.pmq, .pal-stamp, .pmpm');
       if (!el || d.mode !== 'relay') return;
+      const kind = el.classList.contains('pmq') ? 'q' : el.classList.contains('pmpm') ? 'pm' : 'st';
       const pg = el.closest('.pmg');
       if (!pg) return;
       e.preventDefault(); e.stopPropagation();
       const r = pg.getBoundingClientRect();
-      d.q = { ...window.PalMag.QDEF, ...(d.q || {}) };
+      const resize = !!e.target.closest('.pmq-rs');
+      d.q = window.PalMag.normQ(d.q);
       try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      const cx = r.left + r.width * d.q.x / 100;
       const mv = (ev) => {
+        if (resize) {
+          d.q.w = Math.min(95, Math.max(15, Math.abs(ev.clientX - cx) * 2 / r.width * 100));
+          el.style.width = d.q.w + '%';
+          return;
+        }
+        if (kind !== 'q') {
+          // 郵戳：只能待在明信片裡面
+          const bb = el.getBoundingClientRect(), hw = Math.min(45, bb.width / 2 / r.width * 100 + 1), hh = Math.min(45, bb.height / 2 / r.height * 100 + 1);
+          const x = Math.min(100 - hw, Math.max(hw, (ev.clientX - r.left) / r.width * 100));
+          const y = Math.min(100 - hh, Math.max(hh, (ev.clientY - r.top) / r.height * 100));
+          if (kind === 'pm') { d.q.px = x; d.q.py = y; } else { d.q.sx = x; d.q.sy = y; }
+          el.style.left = x + '%'; el.style.top = y + '%'; el.style.right = 'auto'; el.style.bottom = 'auto';
+          el.style.transform = `translate(-50%,-50%) rotate(${kind === 'pm' ? -9 : -8}deg)`;
+          return;
+        }
         d.q.x = Math.min(95, Math.max(5, (ev.clientX - r.left) / r.width * 100));
         d.q.y = Math.min(95, Math.max(5, (ev.clientY - r.top) / r.height * 100));
         el.style.left = d.q.x + '%'; el.style.top = d.q.y + '%';
@@ -13987,17 +14066,20 @@ window.createDemoState = function () {
 
   function bindMagEvents() {
     const body = $('modalBody'), d = studioDraft, T = window.PalMag.t;
-    body.querySelectorAll('[data-qst]').forEach((b) => b.onclick = () => {
-      d.q = { ...window.PalMag.QDEF, ...(d.q || {}), st: b.dataset.qst };
-      body.querySelectorAll('[data-qst]').forEach((x) => x.classList.toggle('on', x === b));
-      renderMagPreview(); saveCurrentStudioDraft();
-    });
-    body.querySelectorAll('[data-qsz]').forEach((b) => b.onclick = () => {
-      const sz = Number(b.dataset.qsz);
-      d.q = { ...window.PalMag.QDEF, ...(d.q || {}), s: sz, w: Math.min(90, Math.round(sz * 14.5)) };
-      body.querySelectorAll('[data-qsz]').forEach((x) => x.classList.toggle('on', x === b));
-      renderMagPreview(); saveCurrentStudioDraft();
-    });
+    // 問題紙條：形狀、底色、邊框、字色、字型、大小
+    const setQ = (patch) => { d.q = { ...window.PalMag.normQ(d.q), ...patch }; renderMagPreview(); saveCurrentStudioDraft(); };
+    const markOn = (sel, el) => body.querySelectorAll(sel).forEach((x) => x.classList.toggle('on', x === el));
+    const qp = body.querySelector('#pmsQPanel');
+    if (qp) qp.ontoggle = () => { d._qOpen = qp.open; };
+    body.querySelectorAll('[data-qshape]').forEach((b) => b.onclick = () => { markOn('[data-qshape]', b); setQ({ shape: b.dataset.qshape }); });
+    body.querySelectorAll('[data-qbg]').forEach((b) => b.onclick = () => { markOn('[data-qbg]', b); setQ({ bg: b.dataset.qbg }); });
+    body.querySelectorAll('[data-qbd]').forEach((b) => b.onclick = () => { markOn('[data-qbd]', b); setQ({ bd: b.dataset.qbd }); });
+    body.querySelectorAll('[data-qfg]').forEach((b) => b.onclick = () => { markOn('[data-qfg]', b); setQ({ fg: b.dataset.qfg }); });
+    const qbgc = body.querySelector('[data-qbgc]'); if (qbgc) qbgc.oninput = () => { markOn('[data-qbg]', null); setQ({ bg: qbgc.value }); };
+    const qbdc = body.querySelector('[data-qbdc]'); if (qbdc) qbdc.oninput = () => { markOn('[data-qbd]', null); setQ({ bd: qbdc.value }); };
+    const qfgc = body.querySelector('[data-qfgc]'); if (qfgc) qfgc.oninput = () => { markOn('[data-qfg]', null); setQ({ fg: qfgc.value }); };
+    const qfont = body.querySelector('[data-qfont]'); if (qfont) qfont.onchange = () => setQ({ font: qfont.value });
+    const qsize = body.querySelector('[data-qsize]'); if (qsize) qsize.oninput = () => setQ({ s: Number(qsize.value) });
     body.querySelectorAll('[data-stampc]').forEach((b) => b.onclick = () => {
       d.stampColor = b.dataset.stampc;
       body.querySelectorAll('[data-stampc]').forEach((x) => x.classList.toggle('on', x === b));
@@ -14158,7 +14240,8 @@ window.createDemoState = function () {
       question: d.mode === 'relay' ? d.question.trim() : '',
       interests: d.interests,
       photos: built.photos,
-      createdAt: new Date().toISOString()
+      // 修改友伴信札時保留原本寄出的時間（郵戳日期、下一位的期限都不會跑掉）
+      createdAt: (d.mode === 'relay' && d.editId && findItemById(d.editId)?.createdAt) || new Date().toISOString()
     };
     await saveStudioItem(d, itemPayload, targetOwnerId);
   }
