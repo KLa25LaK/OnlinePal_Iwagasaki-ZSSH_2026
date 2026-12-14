@@ -4169,6 +4169,27 @@ body.is-cover .tile-countdown .feat-mini-img { flex: 1; aspect-ratio: auto; min-
 .ds-prev { left: -6px; }
 .ds-next { right: -6px; }
 @media (hover: none) { .ds-arrow { display: none; } }
+.relay-strip-wrap { flex: 0 0 auto; margin-top: auto; }
+.pmd-qh { margin: 0 0 10px; font-size: 15px; }
+.pmd-qpanel textarea { width: 100%; min-height: 64px; box-sizing: border-box; margin: 4px 0 12px; }
+.pmd-qrows .pms-qrow { flex-wrap: wrap; }
+.pmd-qrows .select { max-width: 100%; color: #161618; background: #fff; }
+.pmq.pmq-on { outline: 2px dashed #e04848; outline-offset: 3px; }
+.relay-strip-wrap .diary-strip { flex: 0 0 auto; align-items: flex-start; }
+.relay-card { flex: 0 0 auto; border-color: var(--ink); }
+.relay-card .feat-mini-cap { border-top-color: var(--ink); }
+.relay-card .feat-mini-img { flex: 1; aspect-ratio: auto; min-height: 0; }
+.cb-count { font: 800 13px/1 var(--font-sans); color: var(--sage); margin-left: 4px; }
+.cb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.cb-badge { display: flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 12px; border: 1.5px dashed rgba(0,0,0,.22); background: rgba(255,255,255,.55); opacity: .6; min-width: 0; }
+.cb-badge.on { opacity: 1; border: 1.5px solid var(--ink); background: #fff7d6; }
+.cb-ico { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: rgba(0,0,0,.06); }
+.cb-badge.on .cb-ico { background: #f6c945; color: #161618; font-weight: 900; }
+.cb-txt { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.cb-txt b { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cb-txt small { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 電腦橫式：徽章格不撐高下面那排，內容多就在格子裡捲 */
+@media (min-width: 768px) and (orientation: landscape) { body.is-cover .tile-student-badges { contain: size; } }
 .film-feat-cap { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #E2BE74; margin-top: 8px; }
 .cover-mail { display: flex; align-items: center; gap: 14px; background: #fffdf7; border: 2px solid #161618; border-radius: 16px; padding: 12px 16px; margin-bottom: 14px; box-shadow: 4px 4px 0 #161618; animation: cmPulse 2.2s ease-in-out infinite; }
 .cm-env { position: relative; width: 54px; height: 38px; background: #F6D7A7; border: 2px solid #161618; border-radius: 5px; flex-shrink: 0; animation: cmBounce 1.4s ease-in-out infinite; overflow: hidden; }
@@ -4858,7 +4879,7 @@ const safeColor=c=>/^#[0-9a-f]{3,8}$/i.test(String(c||''))?c:'#111111';
 const safeBg=c=>/^[#\w\s(),.%\/-]+$/.test(String(c||''))?c:'#ffffff';
 const MAXP=10,MAXPER=6,AR={p:.8,l:1.5};
 const I18N={
-zh:{cancel:'取消',back:'← 回到作品',done:'完成這一張 ✓',undo:'復原',redo:'重做',all:'全部',
+zh:{qNote:'問題紙條',cancel:'取消',back:'← 回到作品',done:'完成這一張 ✓',undo:'復原',redo:'重做',all:'全部',
  pickTitle:'這一張明信片要放哪些照片？',pickLead:'放 1 到 6 張都可以，只放一張也行。下面會用你的照片顯示適合的版型，點一個就開始編輯。',
  morePhotos:'＋ 再加照片',fromOld:'從已上傳的照片裡挑',tplFor:'適合這 {n} 張照片的版型',pickEmpty:'先選至少 1 張照片，這裡就會出現版型。',pickOver:'一張明信片最多 6 張照片，請拿掉幾張。',
  limit:'整篇最多 {m} 張照片或影片，現在已經用了 {n} 張。',portrait:'直式',landscape:'橫式',
@@ -4879,7 +4900,7 @@ zh:{cancel:'取消',back:'← 回到作品',done:'完成這一張 ✓',undo:'復
  preview:'預覽（一張一張播）',myWords:'你自己寫的英文：{n} 字',needWords:'請在明信片上寫下你自己的英文（點版型裡的字就能改）。',full:'已經 {m} 張了，不能再加。',introFull:'自我介紹是 10 張明信片。想再加照片，請按某一張的「編輯」→「＋ 加照片到這張」（一張最多 6 張照片）。',introEmpty:'第 {n} 張明信片還沒有照片。',tooBig:'內容太多了，請刪掉一些文字或貼紙。',
  introNeed:'自我介紹需要剛好 10 張明信片：每張放 1–6 張照片，或用一段影片代替，每張都要寫一句英文（現在 {n} 張）。',introProg:'自我介紹：{n} / 10 張明信片',addMedia:'＋ 新增照片或影片',reroll:'🎲 換版型',quickPh:'在這裡寫一句英文',introLead:'用 10 張明信片介紹自己：每張可以放 1–6 張照片，也可以用一段 10 秒內影片代替一張。每張都要寫一句英文（短短幾個字也可以）。系統會自動排版，想加照片或自己改，按「編輯」。',quickLead:'一張明信片最多可以放 6 張照片。選好照片，系統會自動排版。寫一句英文就能寄出；想自己改再按「編輯」換版型。',introOne:'自我介紹每一段只能放一張照片或一段影片（第 {n} 段有 {k} 張）。',introText:'第 {n} 段還沒寫英文。',
  pieceWords:'{n} / 100 字',pieceOver:'第 {i} 張超過 100 個英文字（現在 {n} 字），請精簡後再發布。',deskWords:'這一張 {n} / 100 字',vidPh:'在這裡寫影片的英文',vidNeed:'第 {n} 張的影片還沒寫英文。請按這一張的「編輯」，把影片上的字改成你自己的英文。',vidTrim:'影片超過 10 秒，已自動保留前 10 秒。',vidWork:'正在處理影片（超過 10 秒會自動剪成 10 秒）…',vidHelp:'影片會照常播放。點影片上的字就能改成你的英文；文字可以拖到影片上的任何地方，也可以按「＋文字」再加一段。'},
-en:{cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',undo:'Undo',redo:'Redo',all:'All',
+en:{qNote:'Question note',cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',undo:'Undo',redo:'Redo',all:'All',
  pickTitle:'Which photos go on this piece?',pickLead:'Use 1 to 6 photos; one is fine too. Layouts that fit appear below with your photos in them. Tap one to start editing.',
  morePhotos:'＋ More photos',fromOld:'Pick from photos already uploaded',tplFor:'Layouts for these {n} photos',pickEmpty:'Choose at least one photo and layouts appear here.',pickOver:'A piece holds up to 6 photos. Remove a few.',
  limit:'One post holds up to {m} photos or videos; {n} are used.',portrait:'Portrait',landscape:'Landscape',
@@ -4900,7 +4921,7 @@ en:{cancel:'Cancel',back:'← Back to my pieces',done:'Finish this piece ✓',un
  preview:'Preview (piece by piece)',myWords:'Your own English: {n} words',needWords:'Write your own English on the card (tap any text in the layout to change it).',full:'You already have {m}. No more can be added.',introFull:'Your intro is 10 postcards. To add more photos, tap “Edit” on a postcard → “＋ Add photo here” (up to 6 each).',introEmpty:'Postcard {n} has no photo yet.',tooBig:'Too much on the cards. Please remove some text or stickers.',
  introNeed:'Your self-introduction needs exactly 10 postcards: 1–6 photos each, or one video instead, and each needs one English sentence (now {n}).',introProg:'Self-introduction: {n} / 10 postcards',addMedia:'＋ Add photos or videos',reroll:'🎲 New layout',quickPh:'Write one sentence in English',introLead:'Introduce yourself in 10 postcards: each can hold 1–6 photos, or use one video (up to 10 sec) instead of a postcard. Each needs one English sentence (a few words is fine). The layout is automatic; tap “Edit” to add photos or change it.',quickLead:'One postcard can hold up to 6 photos. Pick photos and the layout is made for you. Write one English sentence and send. Tap “Edit” to change the layout.',introOne:'Each intro piece can have only one photo or video (piece {n} has {k}).',introText:'Piece {n} still needs an English sentence.',
  pieceWords:'{n} / 100 words',pieceOver:'Piece {i} has more than 100 English words (now {n}). Please shorten it before publishing.',deskWords:'This piece {n} / 100 words',vidPh:'Write about this video here',vidNeed:'Piece {n} is a video with no English yet. Tap “Edit” on it and change the words on the video to your own English.',vidTrim:'The video was longer than 10 seconds, so only the first 10 seconds were kept.',vidWork:'Preparing the video (longer ones are cut to 10 seconds)…',vidHelp:'The video plays as normal. Tap the words on the video to change them to your English. Text can go anywhere on the video; tap “＋ Text” to add more.'},
-ja:{cancel:'キャンセル',back:'← 作品一覧へ',done:'この1枚を完成 ✓',undo:'元に戻す',redo:'やり直す',all:'すべて',
+ja:{qNote:'質問メモ',cancel:'キャンセル',back:'← 作品一覧へ',done:'この1枚を完成 ✓',undo:'元に戻す',redo:'やり直す',all:'すべて',
  pickTitle:'このポストカードに入れる写真は？',pickLead:'1〜6枚。1枚だけでもOK。下にその写真で合うレイアウトが出るので、選ぶと編集が始まります。',
  morePhotos:'＋ 写真を追加',fromOld:'アップ済みの写真から選ぶ',tplFor:'この写真 {n} 枚に合うレイアウト',pickEmpty:'写真を1枚以上選ぶと、ここにレイアウトが出ます。',pickOver:'ポストカード1枚に入る写真は6枚までです。',
  limit:'1つの投稿で写真・動画は{m}まで。いま {n} 使っています。',portrait:'縦',landscape:'横',
@@ -5503,7 +5524,7 @@ function build(){
   bindDesk();
 }
 function open(o){
-  ensureFonts();if(!root)build();root.classList.remove('tplopen');ctx=o;S.sel=null;S.crop=null;S.ori='all';S.cat='all';S.eori='all';
+  ensureFonts();if(!root)build();root.classList.remove('tplopen');ctx=o;S.qsel=false;S.sel=null;S.crop=null;S.ori='all';S.cat='all';S.eori='all';
   if(o.page){S.pg=o.page;S.view='edit';if(tidyTexts(o.page))o.onChange?.()}else{S.pg=null;S.draft=[...(o.draft||[])];S.view='pick'}
   hist=[];hi=-1;if(S.pg)commit(true);
   root.hidden=false;document.documentElement.classList.add('pmd-lock');renderDesk();root.scrollTop=0;
@@ -5552,7 +5573,9 @@ function renderPage(){const pg=S.pg;if(!pg)return;const el=q('#pmdPage'),pw=q('#
   root.toggleAttribute('data-vid',vid);
   if(vid){const ar=arOf(pg);el.className='pmg pmvid';el.style.aspectRatio=ar;pw.className=ar>=1?'l':'';pw.style.aspectRatio=ar;pw.style.width=`min(100%, ${ar>=1?900:560}px, ${innerWidth<1000?`calc((42svh - 84px) * ${ar})`:`calc((100svh - 240px) * ${ar})`})`;el.style.background='transparent';ensureVid(pg)}
   else{el.className='pmg'+(pg.o==='l'?' l':'');el.style.aspectRatio='';pw.className=pg.o==='l'?'l':'';pw.style.aspectRatio='';pw.style.width='';el.style.background=safeBg(pg.bg);q('#pmdVid')?.remove()}
-  el.innerHTML=pageHTML(pg,purl,S.crop);renderOverlay()}
+  el.innerHTML=pageHTML(pg,purl,S.crop)+qNoteHTML();renderOverlay()}
+function qNoteHTML(){const qn=ctx?.qnote;if(!qn)return '';const v=qn.get();return qHTML(v.text||v.ghost,v.q,!v.text,!!S.qsel).replace('class="pmq','data-qn="1" class="pmq'+(S.qsel?' pmq-on':''))}
+function renderQ(){const old=q('#pmdPage')?.querySelector('.pmq');const h=qNoteHTML();if(old){if(h)old.outerHTML=h;else old.remove()}}
 function ensureVid(pg){
   let v=q('#pmdVid');if(v&&v.dataset.src===String(pg.src))return;v?.remove();
   const info=ctx.resolve(pg.src,true)||{};v=document.createElement('video');v.id='pmdVid';v.dataset.src=String(pg.src);v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');
@@ -5630,7 +5653,9 @@ function renderInspector(){
   const L=selL(),el=q('#pmdInsp'),pg=S.pg;if(!pg)return;let h='';
   const addBtns=`<div class="pmd-chips"><button type="button" class="pmd-mini" data-act="addText">${esc(t('addText'))}</button></div>`;
   const rot=L?rng('rot',t('rot'),-180,180,1,Math.round(L.rot||0)):'';
-  if(!L&&pg.kind==='video'){
+  if(S.qsel&&ctx.qnote){
+    h=`<div class="pmd-qpanel"><h3 class="pmd-qh">Q. ${esc(t('qNote'))}</h3>${ctx.qnote.panel()}</div>`;
+  }else if(!L&&pg.kind==='video'){
     h=tabbed('vnone','',[{id:'add',label:t('add'),body:addBtns},{id:'help',label:t('tHelp'),head:false,body:`<div class="pmd-help">${esc(t('vidHelp'))}</div>`}]);
   }else if(!L){
     h=tabbed('none','',[{id:'add',label:t('add'),body:addBtns},{id:'bg',label:t('pageBg'),body:isPhone()?quickRow('pagebg','pagebg',pg.bg,t('pageBg'),false,true):dd('pagebg',ddSw(pg.bg),bgSws(pg),()=>colPop('pagebg',pg.bg,false,true))},{id:'help',label:t('tHelp'),head:false,body:`<div class="pmd-help">${t('help')}</div>`}]);
@@ -5662,6 +5687,7 @@ function renderInspector(){
   }
   const keep={};el.querySelectorAll('[data-strip]').forEach(x=>keep[x.dataset.strip]=x.scrollLeft);const top=el.scrollTop;
   el.innerHTML=h;
+  if(S.qsel&&ctx.qnote)ctx.qnote.bind(el,renderQ);
   el.querySelectorAll('[data-strip]').forEach(x=>{if(keep[x.dataset.strip])x.scrollLeft=keep[x.dataset.strip]});el.scrollTop=top;showOn(el);placePop(el);S.rt=Date.now();
   const sb=q('#pmdSelBar');if(sb)sb.innerHTML=L?`<button type="button" class="pmd-selb" data-sel="dup">⧉ ${esc(t('dup'))}</button><button type="button" class="pmd-selb del" data-sel="del">🗑 ${esc(t('del2'))}</button>`:'';
   markPw();
@@ -5672,7 +5698,7 @@ function placePop(el){const pop=el.querySelector('.pmd-dd.open .pmd-ddpop');if(!
 function showOn(el){el.querySelectorAll('.pmd-tabbar,.pmd-sec.on [data-strip]').forEach(x=>{if(x.scrollLeft||x.scrollWidth<=x.clientWidth)return;const on=x.querySelector('.on');if(on&&on.offsetLeft+on.offsetWidth>x.clientWidth)x.scrollLeft=on.offsetLeft-12})}
 function deskWords(){const el=q('#pmdTitle');if(!el||!S.pg)return;const n=pieceWords(S.pg);el.innerHTML=`${esc(t('editing',{n:ctx.indexOf(S.pg)+1}))}<span class="pmd-wc${n>100?' over':''}">${esc(t('deskWords',{n}))}</span>`}
 function renderEdit(){renderPage();renderInspector();renderEditGal();chrome()}
-function go(v){root.classList.remove('tplopen');S.view=v;S.sel=null;S.crop=null;renderDesk();root.scrollTop=0}
+function go(v){root.classList.remove('tplopen');S.view=v;S.qsel=false;S.sel=null;S.crop=null;renderDesk();root.scrollTop=0}
 
 /* history: the page being edited is changed in place, so the site's draft always holds the latest version */
 let hist=[],hi=-1;
@@ -5693,6 +5719,23 @@ function bindDesk(){
   q('.pmd-stagecol').addEventListener('pointerdown',e=>{if(pw.contains(e.target)||e.target.closest('button'))return;const L0=selL();if(!L0||ptrs.size<1||ptrs.has(e.pointerId)||e.pointerType==='mouse')return;
     ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});try{pw.setPointerCapture(e.pointerId)}catch(_){}startPinch(L0);e.preventDefault()});
   root.addEventListener('gesturestart',e=>e.preventDefault());
+  /* 問題紙條：點一下選取（右邊出現設定），拖動換位置，拖紅點改寬度 */
+  pw.addEventListener('pointerdown',e=>{
+    const qn=e.target.closest('.pmq');
+    if(!qn||!ctx?.qnote||e.button>0)return;
+    e.stopImmediatePropagation();e.preventDefault();
+    const R=pageEl.getBoundingClientRect(),o=ctx.qnote.get().q,ox=o.x,oy=o.y,rs=!!e.target.closest('.pmq-rs'),sx=e.clientX,sy=e.clientY;let moved=false;
+    if(!S.qsel){S.qsel=true;S.sel=null;const had=S.crop;S.crop=null;if(had)renderPage();else renderQ();renderOverlay();renderInspector()}
+    const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;if(!moved)return;
+      const el=pageEl.querySelector('.pmq');if(!el)return;
+      if(rs){const cx=R.left+o.x/100*R.width;const w=Math.min(95,Math.max(15,2*Math.abs(ev.clientX-cx)/R.width*100));o.w=w;el.style.width=w+'%'}
+      else{o.x=Math.min(95,Math.max(5,ox+dx/R.width*100));o.y=Math.min(95,Math.max(5,oy+dy/R.height*100));el.style.left=o.x+'%';el.style.top=o.y+'%'}};
+    const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+      if(!moved){const ta=q('#pmd-qtext');if(ta&&!ta.readOnly)ta.focus();return}
+      ctx.qnote.move(rs?{w:o.w}:{x:o.x,y:o.y});
+      renderQ()};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  },true);
   pw.addEventListener('pointerdown',e=>{
     if(e.button>0)return;
     if(e.target.closest('.pmtx[contenteditable=true],.pmtx[contenteditable=plaintext-only]'))return;
@@ -5702,6 +5745,7 @@ function bindDesk(){
     const L0=selL();
     if(ptrs.size>=2&&L0){startPinch(L0);e.preventDefault();return}
     const hd=e.target.closest('[data-h]'),ly=e.target.closest('.pml');
+    if(S.qsel){S.qsel=false;renderQ()}
     if(hd&&L0)startGesture(hd.dataset.h==='rot'?'rot':'resize',L0,e,{h:hd.dataset.h});
     else if(ly){const id=ly.dataset.id,was=S.sel===id;if(!was){S.sel=id;if(S.crop!==id){S.crop=null;renderPage()}renderOverlay();renderInspector()}
       startGesture(S.crop===id?'pan':'move',findL(id),e,{was});}
@@ -6315,7 +6359,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 17:36'
+  BUILD_TIME: '2026/12/14 17:53'
 };
 
 </script>
@@ -11730,6 +11774,15 @@ window.createDemoState = function () {
     const relayPosts = (state.posts || []).filter((p) => p.kind === 'relay' && canStudentViewRelayPost(p))
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     const activeRoundNum = getActiveRoundNumber();
+    // 封面友伴信札：最新一輪寄出的信（最多 5 張），在格子裡左右滑
+    const relayCards = (() => {
+      const lastR = relayPosts.reduce((m, p) => Math.max(m, Number(p.roundNo) || 0), 0);
+      if (!lastR) return [];
+      return relayPosts.filter((p) => (Number(p.roundNo) || 0) === lastR).slice(0, 5).reverse().map((p) => {
+        const ph = (p.photos || []).find((x) => x && x.mediaType !== 'video');
+        return { img: ph ? window.Studio.photoSrc(ph, 480) : '', name: displayName(getUser(p.userId)), r: lastR };
+      });
+    })();
 
     let relaySummary = t('autoRelayOpenTitle');
     let relaySub = t('autoRelayOpenSub');
@@ -11837,6 +11890,19 @@ window.createDemoState = function () {
               <em class="rsb-more">${esc(t(me && me.role === 'student' ? 'schedOpenMine' : 'schedOpenAll'))} ›</em>
             </div>
           </div>
+          ${relayCards.length ? `
+          <div class="diary-strip-wrap relay-strip-wrap">
+            <div class="diary-strip">
+              ${relayCards.map((c) => `
+                <div class="feat-mini diary-card relay-card">
+                  <div class="feat-mini-img">${c.img ? `<img loading="lazy" decoding="async" src="${esc(c.img)}" alt="">` : ''}</div>
+                  <div class="feat-mini-cap">✉️ ${esc(c.name)} · R${c.r}</div>
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" class="ds-arrow ds-prev" data-action="diary-strip" data-dir="-1" aria-label="prev">‹</button>
+            <button type="button" class="ds-arrow ds-next" data-action="diary-strip" data-dir="1" aria-label="next">›</button>
+          </div>` : ''}
           <div class="mobile-swipe-cue">${esc(t('swipeCue3'))}</div>
         </div>
 
@@ -11853,7 +11919,14 @@ window.createDemoState = function () {
                   <span>${esc(t('studentBlock4Kicker'))}</span>
                   <span class="tile-arrow">↗</span>
                 </div>
-                <h2 class="tile-title">${esc(t('studentBlock4Title'))}</h2>
+                <h2 class="tile-title">${esc(t('studentBlock4Title'))} <small class="cb-count">${myBd.count}/6</small></h2>
+              </div>
+              <div class="cb-grid">
+                ${bKeys.map((k) => { const dd = (window.I18N[lang]?.badgeDefs || window.I18N.zh.badgeDefs)[k]; const on = !!myBd.badges[k]; return `
+                  <div class="cb-badge${on ? ' on' : ''}" title="${esc(dd.desc)}">
+                    <span class="cb-ico">${on ? '★' : '🔒'}</span>
+                    <span class="cb-txt"><b>${esc(dd.name)}</b><small>${esc(dd.desc)}</small></span>
+                  </div>`; }).join('')}
               </div>
               <div class="mobile-swipe-cue">${esc(t('swipeCue4'))}</div>
             </div>
@@ -11926,6 +11999,7 @@ window.createDemoState = function () {
     const cover = $('tab-cover');
     if (!cover || !cover.offsetWidth) return;
     const cards = [...cover.querySelectorAll('.tile-countdown .featured-strip .feat-mini, .diary-card')];
+    cards.forEach((c) => { c.style.width = ''; c.style.height = ''; });
     if (!cards.length) return;
     const strip = cover.querySelector('.tile-countdown .featured-strip');
     const phone = innerWidth < 768;
@@ -11934,19 +12008,35 @@ window.createDemoState = function () {
     const capH = capEl ? capEl.offsetHeight : 26;
     let W = strip ? (strip.clientWidth - 16) / 3 : 160;
     if (desktopFit) {
-      let H = Infinity;
-      [['.tile-countdown', '.featured-strip'], ['.tile-diaries', '.diary-strip-wrap, .film-preview-bar']].forEach(([ts, rs]) => {
+      // 每一格「卡片以外」要用掉的高度（標題、說明、內距、框線）
+      const overhead = (ts, rs) => {
         const tile = cover.querySelector(ts);
         const row = tile && tile.querySelector(rs);
-        if (!tile || !row) return;
+        if (!tile || !row) return null;
         const cs = getComputedStyle(tile);
-        let used = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        let used = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + tile.clientTop * 2;
         const kids = [...tile.children].filter((k) => k !== row && k.offsetParent !== null && getComputedStyle(k).position !== 'absolute');
         kids.forEach((k) => { const ks = getComputedStyle(k); used += k.getBoundingClientRect().height + parseFloat(ks.marginTop) + parseFloat(ks.marginBottom); });
         used += (parseFloat(cs.rowGap) || 0) * kids.length;
-        H = Math.min(H, tile.clientHeight - used);
-      });
-      if (isFinite(H)) W = Math.min(W, (H - capH - 4) * 4 / 3 + 3);
+        return used;
+      };
+      const top = [overhead('.tile-countdown', '.featured-strip'), overhead('.tile-diaries', '.diary-strip-wrap, .film-preview-bar')].filter((x) => x != null);
+      const bot = overhead('.tile-relay', '.relay-strip-wrap');
+      const grid = cover.querySelector('.mag-grid');
+      if (top.length && grid) {
+        const gs = getComputedStyle(grid);
+        const gap = parseFloat(gs.rowGap) || 0;
+        let cardH;
+        if (bot != null) {
+          // 上下兩排都有卡片：兩排的卡片一樣高，剛好塞滿一個螢幕
+          cardH = (grid.clientHeight - gap - Math.max(...top) - bot) / 2;
+        } else {
+          const relay = cover.querySelector('.tile-relay');
+          cardH = grid.clientHeight - gap - Math.max(...top) - (relay ? relay.offsetHeight : 0);
+        }
+        cardH -= 4;
+        W = Math.min(W, (cardH - capH - 3) * 4 / 3 + 3);
+      }
     }
     W = Math.max(80, Math.floor(W));
     const cardH = Math.round((W - 3) * 3 / 4 + capH + 3);
@@ -13883,6 +13973,15 @@ window.createDemoState = function () {
       onCreate: (pg) => d.mag.push(pg),
       onChange: () => saveCurrentStudioDraft(),
       toast: (m) => toast(m, 3600),
+      qnote: d.mode === 'relay' ? {
+        get: () => ({ text: String(d.question || '').trim(), ghost: t('qGhost'), q: window.PalMag.normQ(d.q) }),
+        move: (patch) => { d.q = { ...window.PalMag.normQ(d.q), ...patch }; saveCurrentStudioDraft(); },
+        panel: () => `<label class="pmd-note" for="pmd-qtext">${esc(t('questionLabel'))}</label>
+          ${d.qLocked ? `<p class="pmd-note">${esc(t('qLockedNote'))}</p>` : ''}
+          <textarea id="pmd-qtext" data-qtext rows="2" placeholder="${esc(t('questionPh'))}"${d.qLocked ? ' readonly' : ''}>${esc(d.question || '')}</textarea>
+          <div class="pmd-qrows">${qPanelRowsHTML(d)}</div>`,
+        bind: (box, after) => bindQPanel(box, d, after)
+      } : null,
       onClose: () => { if (studioDraft === d) { saveCurrentStudioDraft(true); renderStudioModal(); } }
     });
   }
@@ -13936,16 +14035,8 @@ window.createDemoState = function () {
             ${[['', 'auto'], ['red', '#d0102e'], ['blue', '#1d3fbb'], ['black', '#141414'], ['white', '#ffffff'], ['yellow', '#ffd21f']].map(([k, c]) => `<button type="button" class="pms-sw${(d.stampColor || '') === k ? ' on' : ''}" data-stampc="${k}" title="${esc(T('stampC_' + (k || 'auto')))}" style="${k ? `background:${c}` : 'background:linear-gradient(135deg,#d0102e 50%,#1d3fbb 50%);color:#fff'}">${k ? '' : 'A'}</button>`).join('')}
           </div>
           ${(() => {
-            const n = window.PalMag.normQ(d.q);
-            const sw = (attr, list, cur) => list.map((c) => `<button type="button" class="pms-sw pms-qsw${cur === c ? ' on' : ''}" ${attr}="${c}" style="background:${c === 'transparent' ? 'repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/8px 8px' : c}"></button>`).join('');
-            const hex = (c, dflt) => /^#[0-9a-f]{6}$/i.test(c) ? c : dflt;
             return `<details class="pms-qpanel" id="pmsQPanel"${d._qOpen ? ' open' : ''}><summary>${esc(t('qPanelBtn'))}</summary>
-              <div class="pms-qrow"><span>${esc(t('qShapeLbl'))}</span>${['rect', 'round', 'sticky', 'torn', 'bubble', 'ticket'].map((k) => `<button type="button" class="pmd-chip${n.shape === k ? ' on' : ''}" data-qshape="${k}">${esc(t('qShape_' + k))}</button>`).join('')}</div>
-              <div class="pms-qrow"><span>${esc(t('qBgLbl'))}</span>${sw('data-qbg', ['#fffdf6', '#ffffff', '#ffe066', '#ffc8dd', '#bde0fe', '#caffbf', '#141414', 'transparent'], n.bg)}<input type="color" data-qbgc value="${hex(n.bg, '#fffdf6')}"></div>
-              <div class="pms-qrow"><span>${esc(t('qBdLbl'))}</span><button type="button" class="pmd-chip${n.bd ? '' : ' on'}" data-qbd="">${esc(t('qNone'))}</button>${sw('data-qbd', ['#1d1d1f', '#e04848', '#1d3fbb', '#ffd21f', '#ffffff'], n.bd)}<input type="color" data-qbdc value="${hex(n.bd, '#1d1d1f')}"></div>
-              <div class="pms-qrow"><span>${esc(t('qFgLbl'))}</span>${sw('data-qfg', ['#1d1d1f', '#ffffff', '#e04848', '#1d3fbb', '#2f7d32'], n.fg)}<input type="color" data-qfgc value="${hex(n.fg, '#1d1d1f')}"></div>
-              <div class="pms-qrow"><span>${esc(t('qFontLbl'))}</span><select class="select" data-qfont><option value="">${esc(t('qFontDefault'))}</option>${window.PalMag.qFontList().map(([k, name]) => `<option value="${k}"${n.font === k ? ' selected' : ''}>${esc(name)}</option>`).join('')}</select></div>
-              <div class="pms-qrow"><span>${esc(t('qSizeLbl'))}</span><input type="range" min="2" max="8" step="0.1" value="${n.s}" data-qsize></div>
+              ${qPanelRowsHTML(d)}
             </details>
             <p class="pms-qhint" style="margin-top:6px">${esc(t('qDragHint'))}</p>`;
           })()}
@@ -14065,22 +14156,40 @@ window.createDemoState = function () {
     };
   }
 
+  // 問題紙條的設定（形狀、底色、邊框、字色、字型、大小）：寫信頁和編輯頁共用
+  function qPanelRowsHTML(d) {
+    const n = window.PalMag.normQ(d.q);
+    const sw = (attr, list, cur) => list.map((c) => `<button type="button" class="pms-sw pms-qsw${cur === c ? ' on' : ''}" ${attr}="${c}" style="background:${c === 'transparent' ? 'repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/8px 8px' : c}"></button>`).join('');
+    const hex = (c, dflt) => /^#[0-9a-f]{6}$/i.test(c) ? c : dflt;
+    return `
+              <div class="pms-qrow"><span>${esc(t('qShapeLbl'))}</span>${['rect', 'round', 'sticky', 'torn', 'bubble', 'ticket'].map((k) => `<button type="button" class="pmd-chip${n.shape === k ? ' on' : ''}" data-qshape="${k}">${esc(t('qShape_' + k))}</button>`).join('')}</div>
+              <div class="pms-qrow"><span>${esc(t('qBgLbl'))}</span>${sw('data-qbg', ['#fffdf6', '#ffffff', '#ffe066', '#ffc8dd', '#bde0fe', '#caffbf', '#141414', 'transparent'], n.bg)}<input type="color" data-qbgc value="${hex(n.bg, '#fffdf6')}"></div>
+              <div class="pms-qrow"><span>${esc(t('qBdLbl'))}</span><button type="button" class="pmd-chip${n.bd ? '' : ' on'}" data-qbd="">${esc(t('qNone'))}</button>${sw('data-qbd', ['#1d1d1f', '#e04848', '#1d3fbb', '#ffd21f', '#ffffff'], n.bd)}<input type="color" data-qbdc value="${hex(n.bd, '#1d1d1f')}"></div>
+              <div class="pms-qrow"><span>${esc(t('qFgLbl'))}</span>${sw('data-qfg', ['#1d1d1f', '#ffffff', '#e04848', '#1d3fbb', '#2f7d32'], n.fg)}<input type="color" data-qfgc value="${hex(n.fg, '#1d1d1f')}"></div>
+              <div class="pms-qrow"><span>${esc(t('qFontLbl'))}</span><select class="select" data-qfont><option value="">${esc(t('qFontDefault'))}</option>${window.PalMag.qFontList().map(([k, name]) => `<option value="${k}"${n.font === k ? ' selected' : ''}>${esc(name)}</option>`).join('')}</select></div>
+              <div class="pms-qrow"><span>${esc(t('qSizeLbl'))}</span><input type="range" min="2" max="8" step="0.1" value="${n.s}" data-qsize></div>
+    `;
+  }
+  function bindQPanel(box, d, after) {
+    const setQ = (patch) => { d.q = { ...window.PalMag.normQ(d.q), ...patch }; after(); saveCurrentStudioDraft(); };
+    const markOn = (sel, el) => box.querySelectorAll(sel).forEach((x) => x.classList.toggle('on', x === el));
+    box.querySelectorAll('[data-qshape]').forEach((b) => b.onclick = () => { markOn('[data-qshape]', b); setQ({ shape: b.dataset.qshape }); });
+    box.querySelectorAll('[data-qbg]').forEach((b) => b.onclick = () => { markOn('[data-qbg]', b); setQ({ bg: b.dataset.qbg }); });
+    box.querySelectorAll('[data-qbd]').forEach((b) => b.onclick = () => { markOn('[data-qbd]', b); setQ({ bd: b.dataset.qbd }); });
+    box.querySelectorAll('[data-qfg]').forEach((b) => b.onclick = () => { markOn('[data-qfg]', b); setQ({ fg: b.dataset.qfg }); });
+    const qbgc = box.querySelector('[data-qbgc]'); if (qbgc) qbgc.oninput = () => { markOn('[data-qbg]', null); setQ({ bg: qbgc.value }); };
+    const qbdc = box.querySelector('[data-qbdc]'); if (qbdc) qbdc.oninput = () => { markOn('[data-qbd]', null); setQ({ bd: qbdc.value }); };
+    const qfgc = box.querySelector('[data-qfgc]'); if (qfgc) qfgc.oninput = () => { markOn('[data-qfg]', null); setQ({ fg: qfgc.value }); };
+    const qfont = box.querySelector('[data-qfont]'); if (qfont) qfont.onchange = () => setQ({ font: qfont.value });
+    const qsize = box.querySelector('[data-qsize]'); if (qsize) qsize.oninput = () => setQ({ s: Number(qsize.value) });
+    const qtext = box.querySelector('[data-qtext]'); if (qtext && !d.qLocked) qtext.oninput = () => { d.question = qtext.value; after(); saveCurrentStudioDraft(); };
+  }
+
   function bindMagEvents() {
     const body = $('modalBody'), d = studioDraft, T = window.PalMag.t;
     // 問題紙條：形狀、底色、邊框、字色、字型、大小
-    const setQ = (patch) => { d.q = { ...window.PalMag.normQ(d.q), ...patch }; renderMagPreview(); saveCurrentStudioDraft(); };
-    const markOn = (sel, el) => body.querySelectorAll(sel).forEach((x) => x.classList.toggle('on', x === el));
     const qp = body.querySelector('#pmsQPanel');
-    if (qp) qp.ontoggle = () => { d._qOpen = qp.open; };
-    body.querySelectorAll('[data-qshape]').forEach((b) => b.onclick = () => { markOn('[data-qshape]', b); setQ({ shape: b.dataset.qshape }); });
-    body.querySelectorAll('[data-qbg]').forEach((b) => b.onclick = () => { markOn('[data-qbg]', b); setQ({ bg: b.dataset.qbg }); });
-    body.querySelectorAll('[data-qbd]').forEach((b) => b.onclick = () => { markOn('[data-qbd]', b); setQ({ bd: b.dataset.qbd }); });
-    body.querySelectorAll('[data-qfg]').forEach((b) => b.onclick = () => { markOn('[data-qfg]', b); setQ({ fg: b.dataset.qfg }); });
-    const qbgc = body.querySelector('[data-qbgc]'); if (qbgc) qbgc.oninput = () => { markOn('[data-qbg]', null); setQ({ bg: qbgc.value }); };
-    const qbdc = body.querySelector('[data-qbdc]'); if (qbdc) qbdc.oninput = () => { markOn('[data-qbd]', null); setQ({ bd: qbdc.value }); };
-    const qfgc = body.querySelector('[data-qfgc]'); if (qfgc) qfgc.oninput = () => { markOn('[data-qfg]', null); setQ({ fg: qfgc.value }); };
-    const qfont = body.querySelector('[data-qfont]'); if (qfont) qfont.onchange = () => setQ({ font: qfont.value });
-    const qsize = body.querySelector('[data-qsize]'); if (qsize) qsize.oninput = () => setQ({ s: Number(qsize.value) });
+    if (qp) { qp.ontoggle = () => { d._qOpen = qp.open; }; bindQPanel(qp, d, renderMagPreview); }
     body.querySelectorAll('[data-stampc]').forEach((b) => b.onclick = () => {
       d.stampColor = b.dataset.stampc;
       body.querySelectorAll('[data-stampc]').forEach((x) => x.classList.toggle('on', x === b));
