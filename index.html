@@ -4188,6 +4188,12 @@ body.is-cover .tile-countdown .feat-mini-img { flex: 1; aspect-ratio: auto; min-
 #pmDesk.pmd-inline .pmd-desk { padding: 14px 0 6px; }
 #pmDesk.pmd-inline #pmdPw { width: min(100%, 520px, calc(42svh * .8)); }
 #pmDesk.pmd-inline #pmdPw.l { width: min(100%, calc(42svh * 1.5)); }
+/* 手機：明信片區高度跟著明信片，不要蓋到上面的「加照片」和下面的「換版型」 */
+#pmDesk.pmd-inline[data-v=edit] .pmd-stagecol { height: auto !important; }
+@media (max-width: 999px) {
+  #pmDesk.pmd-inline #pmdPw { width: min(100%, calc(36svh * .8)); }
+  #pmDesk.pmd-inline #pmdPw.l { width: min(100%, calc(36svh * 1.5)); }
+}
 .pms-pgnav { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px 0 6px; }
 .pms-pgb { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #161618; background: #fff; font-size: 20px; font-weight: 900; cursor: pointer; }
 .pms-pgb:disabled { opacity: .3; cursor: default; }
@@ -6415,7 +6421,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 18:56'
+  BUILD_TIME: '2026/12/14 19:03'
 };
 
 </script>
