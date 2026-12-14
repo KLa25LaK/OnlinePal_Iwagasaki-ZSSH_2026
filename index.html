@@ -6421,7 +6421,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 19:42'
+  BUILD_TIME: '2026/12/14 19:50'
 };
 
 </script>
@@ -6992,7 +6992,7 @@ window.I18N = {
     qPanelBtn: '🎨 調整問題紙條',
     qShapeLbl: '形狀', qShape_rect: '長方形', qShape_round: '圓角', qShape_sticky: '便利貼', qShape_torn: '撕紙邊', qShape_bubble: '對話框', qShape_ticket: '票券',
     qBgLbl: '底色', qBdLbl: '邊框', qFgLbl: '字的顏色', qFontLbl: '字型', qFontDefault: '預設', qNone: '無',
-    qGhost: '你的問題會寫在這裡',
+    qGhost: '請把你的問題寫在這裡',
     inlinePage: '第 {i} 張 / 共 {n} 張',
     inlineHint: '直接點明信片上的字、照片、問題紙條或郵戳就能改；拖動可以換位置，點兩下字或紙條可以直接打字。',
     qEmptyWarn: '⚠️ 還沒寫問題：點兩下明信片上的紙條，或在這裡打一個問題給下一位同學。',
@@ -7710,7 +7710,7 @@ window.I18N = {
     qPanelBtn: '🎨 Customize the question note',
     qShapeLbl: 'Shape', qShape_rect: 'Rectangle', qShape_round: 'Rounded', qShape_sticky: 'Sticky note', qShape_torn: 'Torn paper', qShape_bubble: 'Speech bubble', qShape_ticket: 'Ticket',
     qBgLbl: 'Background', qBdLbl: 'Border', qFgLbl: 'Text color', qFontLbl: 'Font', qFontDefault: 'Default', qNone: 'None',
-    qGhost: 'Your question goes here',
+    qGhost: 'Write your question here',
     inlinePage: 'Piece {i} of {n}',
     inlineHint: 'Tap any text, photo, the question note or the postmark on the card to change it. Drag to move; double-tap text or the note to type on the card.',
     qEmptyWarn: '⚠️ No question yet: double-tap the note on the card, or type a question for the next classmate here.',
@@ -8427,7 +8427,7 @@ window.I18N = {
     qPanelBtn: '🎨 質問メモをカスタマイズ',
     qShapeLbl: '形', qShape_rect: '長方形', qShape_round: '角丸', qShape_sticky: '付せん', qShape_torn: 'ちぎった紙', qShape_bubble: 'ふきだし', qShape_ticket: 'チケット',
     qBgLbl: '背景色', qBdLbl: '枠', qFgLbl: '文字の色', qFontLbl: 'フォント', qFontDefault: 'デフォルト', qNone: 'なし',
-    qGhost: 'ここに質問が入ります',
+    qGhost: 'ここに質問を書いてください',
     inlinePage: '{n} 枚中 {i} 枚目',
     inlineHint: 'カードの文字・写真・質問メモ・消印をタップすると、その場で変えられます。ドラッグで移動、文字やメモをダブルタップで直接入力。',
     qEmptyWarn: '⚠️ まだ質問がありません：カードのメモをダブルタップするか、ここに次の人への質問を書いてください。',
@@ -13819,6 +13819,8 @@ window.createDemoState = function () {
       comment: studioDraft.comment,
       question: studioDraft.question,
       q: studioDraft.q || null,
+      forRound: studioDraft.mode === 'relay' && !studioDraft.editId ? (Number(studioDraft.roundNo) || 0) : undefined,
+      forReply: studioDraft.mode === 'relay' && !studioDraft.editId ? (studioDraft.replyToPostId || '') : undefined,
       interests: [...(studioDraft.interests || [])],
       mag: studioDraft.mag ? JSON.parse(JSON.stringify(studioDraft.mag)) : undefined,
       photos: (studioDraft.photos || []).map((p) => ({ ...p }))
@@ -13979,6 +13981,11 @@ window.createDemoState = function () {
     let savedDraft = null;
     if (!skipDraftRestore) {
       savedDraft = await DraftStore.load(draftKey);
+      // Dear Pal 新信：草稿是寫給「別封信／別輪」的，就不要帶進這一封（舊草稿沒有記錄，照舊帶入）
+      if (savedDraft && mode === 'relay' && !existing && savedDraft.forRound != null
+        && (Number(savedDraft.forRound) !== (Number(replyInfo.roundNo) || 0) || String(savedDraft.forReply || '') !== String(replyInfo.replyToPostId || ''))) {
+        savedDraft = null;
+      }
       if (savedDraft) {
         const hasSavedContent = (savedDraft.mag || []).length
           || (savedDraft.comment || '').trim()
