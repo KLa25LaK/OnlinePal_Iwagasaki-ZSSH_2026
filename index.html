@@ -6425,7 +6425,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 22:41'
+  BUILD_TIME: '2026/12/14 22:58'
 };
 
 </script>
@@ -14959,12 +14959,21 @@ window.createDemoState = function () {
     return publishMagDraft();
   }
 
+  // 上傳時每張照片只送一份：有 base64 就不要再附同一張的 data: 網址（以前每張送兩份，4G 容易 Load failed）
+  function slimPhotosForUpload(photos) {
+    return (photos || []).map((p) => {
+      if (!p || !p.base64) return p;
+      const { url: _u, ...rest } = p;
+      return rest;
+    });
+  }
+
   async function saveStudioItem(d, itemPayload, targetOwnerId) {
     let syncWarn = false;
     if (LIVE) {
       setLoading(true, 'Uploading to Google Drive…');
       try {
-        const saved = await apiCall(d.mode === 'intro' ? 'saveIntro' : 'savePost', { item: itemPayload });
+        const saved = await apiCall(d.mode === 'intro' ? 'saveIntro' : 'savePost', { item: { ...itemPayload, photos: slimPhotosForUpload(itemPayload.photos) } });
         try {
           await syncFromServer(true);
         } catch (_) {
@@ -15669,7 +15678,7 @@ window.createDemoState = function () {
     const sig = effect.length + ':' + effect.slice(-300) + ':' + photos.map((p) => p.mid + (p.fileId || '')).join(',') + ':' + (d.interests || []).join(',');
     try { if (localStorage.getItem(sigKey) === sig) return; } catch (_) {}
     const draftKey = d.draftKey;
-    apiCall('saveIntroDraft', { item: { userId: d.userId, effect, photos, interests: d.interests || [] } }).then(async (res) => {
+    apiCall('saveIntroDraft', { item: { userId: d.userId, effect, photos: slimPhotosForUpload(photos), interests: d.interests || [] } }).then(async (res) => {
       const rec = res && res.draft;
       if (!rec) return;
       try { localStorage.setItem(sigKey, sig); } catch (_) {}
