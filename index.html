@@ -4171,7 +4171,8 @@ body.is-cover .tile-countdown .feat-mini-img { flex: 1; aspect-ratio: auto; min-
 @media (hover: none) { .ds-arrow { display: none; } }
 .relay-strip-wrap { flex: 0 0 auto; margin-top: auto; }
 .pmd-qh { margin: 0 0 10px; font-size: 15px; }
-#pmDesk .pal-stamp { pointer-events: auto; cursor: move; touch-action: none; }
+#pmDesk .pal-stamp, #pmDesk .pmq { pointer-events: auto; cursor: move; touch-action: none; }
+#pmDesk .pmq .pmq-rs { pointer-events: auto; cursor: ew-resize; }
 #pmDesk.pmd-inline { position: relative; inset: auto; z-index: 1; overflow: visible; border-radius: 16px; margin-top: 6px; }
 #pmDesk.pmd-inline[data-v=edit] { display: block; overflow: visible; }
 #pmDesk.pmd-inline .pmd-head { position: static; border-radius: 16px 16px 0 0; }
@@ -5744,6 +5745,9 @@ function bindDesk(){
   q('.pmd-stagecol').addEventListener('pointerdown',e=>{if(pw.contains(e.target)||e.target.closest('button'))return;const L0=selL();if(!L0||ptrs.size<1||ptrs.has(e.pointerId)||e.pointerType==='mouse')return;
     ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});try{pw.setPointerCapture(e.pointerId)}catch(_){}startPinch(L0);e.preventDefault()});
   root.addEventListener('gesturestart',e=>e.preventDefault());
+  /* 寫信頁裡：點明信片旁邊的空白處＝取消選取，下面就會出現「＋文字」和底色 */
+  q('.pmd-stagecol').addEventListener('pointerdown',e=>{if(!root.classList.contains('pmd-inline')||pw.contains(e.target)||e.target.closest('button,label,input'))return;if(ptrs.size>0||(!S.sel&&!S.qsel))return;
+    S.sel=null;S.qsel=false;S.crop=null;renderPage();renderInspector()});
   /* 問題紙條：點一下選取（右邊出現設定），拖動換位置，拖紅點改寬度 */
   pw.addEventListener('pointerdown',e=>{
     const sp=e.target.closest('.pal-stamp');
@@ -5909,6 +5913,9 @@ function bindDesk(){
     renderPage();renderInspector();commit();renderEditGal()});
   q('#pmdTplBtn').addEventListener('click',()=>{S.dd=null;renderInspector();markPw();root.classList.add('tplopen')});
   q('#pmdGalX').addEventListener('click',()=>root.classList.remove('tplopen'));
+  /* 寫信頁裡：版型清單打開時，點版型清單以外的任何地方就收起來，直接換去編輯別的東西 */
+  document.addEventListener('pointerdown',e=>{if(!root.classList.contains('pmd-inline')||!root.classList.contains('tplopen')||!root.isConnected)return;
+    if(e.target.closest('.pmd-gal,#pmdTplBtn'))return;root.classList.remove('tplopen')},true);
   q('#pmdEOri').addEventListener('click',e=>{const b=e.target.closest('[data-ori]');if(b){S.eori=b.dataset.ori;renderEditGal()}});
   q('#pmdEGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tpl]');if(!b)return;const tp=TPLS.find(x=>x.id===b.dataset.tpl),old=S.pg;
     const qt=quickText(old),n=instantiate(tp,pageIds(old),aspect,pageTexts(old));tidyTexts(n);if(qt&&!n.layers.some(l=>l.type==='text'&&l._edited))applyQuickText(n,qt);Object.assign(old,{tpl:n.tpl,o:n.o,bg:n.bg,layers:n.layers});S.sel=null;S.crop=null;commit();renderEdit()});
@@ -6395,7 +6402,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 18:08'
+  BUILD_TIME: '2026/12/14 18:14'
 };
 
 </script>
