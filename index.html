@@ -5359,6 +5359,14 @@ function read(effect){
   const raw=String(effect||'').split('|mag=')[1];if(!raw)return null;
   try{const o=JSON.parse(b64d(raw.split('|')[0]));return (o.i||[]).map(x=>x.v!==undefined?{kind:'video',id:uid(),src:x.v,ar:Number(x.ar)||0,layers:(x.L||[]).map(fat)}:{kind:'page',id:uid(),tpl:x.t,o:x.o==='l'?'l':'p',bg:x.bg||'#ffffff',layers:(x.L||[]).map(fat)})}catch(_){return null}
 }
+/* Dear Pal 的問題：寫在明信片上的一張小紙條（位置／大小／樣式另外存在 |q= 裡，不動文章本身） */
+const QDEF={x:30,y:86,w:52,s:3.6,st:'paper'};
+const QST={paper:['#fffdf6','#1d1d1f'],dark:['#141414','#ffffff'],yellow:['#ffe066','#1d1d1f'],clear:['transparent','#ffffff']};
+const qN=(v,a,b,d)=>{v=Number(v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
+function readQ(effect){const raw=String(effect||'').split('|q=')[1];if(!raw)return null;try{return {...QDEF,...JSON.parse(b64d(raw.split('|')[0]))}}catch(_){return null}}
+function packQ(q){if(!q)return '';const o={x:+qN(q.x,5,95,QDEF.x).toFixed(2),y:+qN(q.y,5,95,QDEF.y).toFixed(2),w:+qN(q.w,20,95,QDEF.w).toFixed(2),s:+qN(q.s,2,8,QDEF.s).toFixed(2),st:QST[q.st]?q.st:'paper'};return '|q='+b64e(JSON.stringify(o))}
+function qHTML(text,q,ghost){q={...QDEF,...(q||{})};const st=QST[q.st]?q.st:'paper',[bg,fg]=QST[st];
+  return `<div class="pmq pmq-${st}${ghost?' ghost':''}" style="left:${qN(q.x,5,95,QDEF.x)}%;top:${qN(q.y,5,95,QDEF.y)}%;width:${qN(q.w,20,95,QDEF.w)}%;font-size:${qN(q.s,2,8,QDEF.s)}cqw;background:${bg};color:${fg}"><b>Q.</b> ${esc(text)}</div>`}
 const NO_STICKER=['star','heart','badge','barcode','circle','tape'];
 function instantiate(tp,ids,aspect,texts={}){
   const L=JSON.parse(JSON.stringify(tp.L)).filter(l=>!(l.type==='deco'&&NO_STICKER.includes(l.kind)));
@@ -5439,11 +5447,11 @@ function renderCard(item,opts,photoSrc){
   const ph=item.photos||[];const resolve=(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)};
   const shown=items.filter(it=>it.kind==='page'||ph[it.src]);
   const allL=shown.length&&shown.every(it=>it.kind==='video'?arOf(it)>=1:it.o==='l');
-  const author=opts.getUser?.(item.userId)||{name:item.userId};const st=stampOf(item,author);
+  const author=opts.getUser?.(item.userId)||{name:item.userId};const qt=item.kind==='relay'?String(item.question||item._qGhost||'').trim():'';const st=stampOf(item,author)+(qt?qHTML(qt,readQ(item.effect),!String(item.question||'').trim()):'');
   const slides=shown.map((it,i)=>{
     return `<div class="slide-layer pmv-slide${i?'':' active'}">${pageBox(it,resolve,'',st)}</div>`}).join('');const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';
   const many=shown.length>1||shown.some(it=>it.kind==='video');
-  return `<article class="postcard pmv-card" data-post-id="${esc(item.id||'preview')}"><div class="media-stage pmv-stage" data-movie="1" data-speed="${pieceMs(item.speed)}" style="--pmv-ar:${allL?1.5:.8}">${slides||'<div class="pmv-empty">＋</div>'}<div class="gif-corner-pills">${many?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}${shown.some(it=>it.kind==='video')?'<button type="button" class="gif-mini-btn pmv-fsbtn" data-pmfs aria-label="Full screen">⛶</button>':''}</div><div class="gif-dots">${shown.length>1?shown.map((_,i)=>`<span class="gif-dot${i?'':' on'}"></span>`).join(''):''}</div></div>${item.question?`<div class="pmv-foot"><div class="op-question pmv-q">${esc(item.question)}</div></div>`:''}<div class="pmv-sig"><span>${esc(author.name||'')}</span><span>${esc(school)}</span></div></article>`;
+  return `<article class="postcard pmv-card" data-post-id="${esc(item.id||'preview')}"><div class="media-stage pmv-stage" data-movie="1" data-speed="${pieceMs(item.speed)}" style="--pmv-ar:${allL?1.5:.8}">${slides||'<div class="pmv-empty">＋</div>'}<div class="gif-corner-pills">${many?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}${shown.some(it=>it.kind==='video')?'<button type="button" class="gif-mini-btn pmv-fsbtn" data-pmfs aria-label="Full screen">⛶</button>':''}</div><div class="gif-dots">${shown.length>1?shown.map((_,i)=>`<span class="gif-dot${i?'':' on'}"></span>`).join(''):''}</div></div><div class="pmv-sig"><span>${esc(author.name||'')}</span><span>${esc(school)}</span></div></article>`;
 }
 function cover(item,photoSrc,who){const items=read(item.effect);if(items)ensureFonts(items);const ph=item.photos||[];const pg=items&&(items.find(it=>it.kind==='page')||items.find(it=>it.kind==='video'&&ph[it.src]));if(!pg)return '';return pageBox(pg,(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)},'',who?stampOf(item,who):'')}
 /* film reel: one frame per piece */
@@ -5939,7 +5947,7 @@ function autoPage(ids,asp,text,avoid){
   if(txt)applyQuickText(pg,txt);
   return pg;
 }
-return {isMag,read,pack,renderCard,reelFrames,cover,open,close,t,pageIds,ownTexts,pieceWords,fromPhotos,thumb,ensureFonts,pieceMs,newVideoPiece,MAXP,autoPage,applyQuickText,quickText};
+return {isMag,read,pack,readQ,packQ,QDEF,renderCard,reelFrames,cover,open,close,t,pageIds,ownTexts,pieceWords,fromPhotos,thumb,ensureFonts,pieceMs,newVideoPiece,MAXP,autoPage,applyQuickText,quickText};
 })();
 </script>
 <script>
@@ -5964,6 +5972,15 @@ window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書�
 .pal-stamp.c-red{color:#d0102e}.pal-stamp.c-blue{color:#1d3fbb}.pal-stamp.c-black{color:#141414}
 .pal-stamp.c-white,.pal-stamp.c-yellow{opacity:.95;filter:drop-shadow(0 0 1px rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.45))}
 .pal-stamp.c-white{color:#fff}.pal-stamp.c-yellow{color:#ffd21f}
+.pmq{position:absolute;transform:translate(-50%,-50%) rotate(-1.5deg);z-index:940;padding:.45em .7em;border-radius:.35em;font-family:"Zen Kaku Gothic New","Noto Sans TC",sans-serif;font-weight:800;line-height:1.3;text-align:left;box-shadow:0 .15em .5em rgba(0,0,0,.18);pointer-events:none;word-break:break-word;box-sizing:border-box}
+.pmq b{font-family:"Archivo Black","Noto Sans TC",sans-serif;margin-right:.2em;color:#e04848}
+.pmq-dark b,.pmq-clear b{color:#ffd21f}
+.pmq-clear{box-shadow:none;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.pmq.ghost{opacity:.6;font-style:italic}
+.pms-preview .pmq{pointer-events:auto;cursor:move;touch-action:none;outline:2px dashed rgba(224,72,72,.65);outline-offset:2px}
+.pms-qsw{border:1px solid #bbb!important}
+.q-hint{margin:2px 0 6px;font-size:12.5px;color:var(--muted,#777);line-height:1.5}
+.pms-qhint{flex-basis:100%;font-weight:600;font-size:12px}
 .pms-stampc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--muted,#666)}
 .pms-sw{width:30px;height:30px;border-radius:50%;border:2px solid #ccc;cursor:pointer;padding:0;display:grid;place-items:center;font-size:11px;font-weight:800}
 .pms-sw.on{outline:3px solid var(--ink,#222);outline-offset:2px}
@@ -6260,7 +6277,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/13 22:04'
+  BUILD_TIME: '2026/12/14 17:11'
 };
 
 </script>
@@ -6531,7 +6548,8 @@ window.I18N = {
     commentPhRelay: 'Write your English answer & feelings about your photo(s)...',
     commentPhDaily: 'Share what you saw or how you feel today in English...',
     questionLabel: '❓ Next Question（拋給下一位同學的新問題）',
-    questionPh: 'What would you like to ask your classmate next?',
+    questionPh: '例如：What do you usually eat after school?',
+    questionHint: '從你這張明信片的內容出發，問一個對方也能用照片回答的問題。',
     inspireBtn: '💡 給我問題靈感',
     previewTitle: '👀 即時預覽（就是別人看到的樣子！）',
     publishBtn: '🚀 馬上發布！',
@@ -6806,6 +6824,11 @@ window.I18N = {
     entriesUnit: '篇',
     actTitle: '{name} 的活動紀錄',
     mcHint: '點名字看他做過的每一件事。',
+    qStyleLbl: '問題紙條',
+    qSt_paper: '白紙', qSt_dark: '黑底', qSt_yellow: '黃色便條', qSt_clear: '透明',
+    qSizeLbl: '大小', qSize_s: '小', qSize_m: '中', qSize_l: '大',
+    qDragHint: '在預覽上直接拖動問題紙條，可以換位置。',
+    qGhost: '你的問題會寫在這裡',
     mcIntroOk: '自介 ✓',
     mcIntroN: '自介 {n}/10',
     mcTodo: '未寄',
@@ -7224,7 +7247,8 @@ window.I18N = {
     commentPhRelay: 'Write your English answer & feelings about your photo(s)...',
     commentPhDaily: 'Share what you saw or how you feel today in English...',
     questionLabel: '❓ Next Question (for the next classmate)',
-    questionPh: 'What would you like to ask next?',
+    questionPh: 'e.g. What do you usually eat after school?',
+    questionHint: 'Ask a question about what you shared on this postcard, one your pal can answer with a photo.',
     inspireBtn: '💡 Question Idea',
     previewTitle: '👀 Live Preview',
     publishBtn: '🚀 Publish Now!',
@@ -7493,6 +7517,11 @@ window.I18N = {
     entriesUnit: 'entries',
     actTitle: "{name}'s activity",
     mcHint: 'Tap a name to see everything they did.',
+    qStyleLbl: 'Question note',
+    qSt_paper: 'White paper', qSt_dark: 'Dark', qSt_yellow: 'Yellow note', qSt_clear: 'Clear',
+    qSizeLbl: 'Size', qSize_s: 'S', qSize_m: 'M', qSize_l: 'L',
+    qDragHint: 'Drag the question note on the preview to move it.',
+    qGhost: 'Your question goes here',
     mcIntroOk: 'Intro ✓',
     mcIntroN: 'Intro {n}/10',
     mcTodo: 'to send',
@@ -7910,7 +7939,8 @@ window.I18N = {
     commentPhRelay: 'Write your English answer & feelings about your photo(s)...',
     commentPhDaily: 'Share what you saw or how you feel today in English...',
     questionLabel: '❓ Next Question（次の人への質問）',
-    questionPh: 'What would you like to ask next?',
+    questionPh: '例：What do you usually eat after school?',
+    questionHint: 'このはがきの内容から、相手も写真で答えられる質問をしよう。',
     inspireBtn: '💡 質問のヒント',
     previewTitle: '👀 プレビュー',
     publishBtn: '🚀 投稿する！',
@@ -8179,6 +8209,11 @@ window.I18N = {
     entriesUnit: '件',
     actTitle: '{name} の活動記録',
     mcHint: '名前を押すと、その人がしたことが全部見られます。',
+    qStyleLbl: '質問メモ',
+    qSt_paper: '白い紙', qSt_dark: '黒', qSt_yellow: '黄色いメモ', qSt_clear: '透明',
+    qSizeLbl: '大きさ', qSize_s: '小', qSize_m: '中', qSize_l: '大',
+    qDragHint: 'プレビューの質問メモをドラッグすると、場所を動かせます。',
+    qGhost: 'ここに質問が入ります',
     mcIntroOk: '自己紹介 ✓',
     mcIntroN: '自己紹介 {n}/10',
     mcTodo: '未送信',
@@ -13452,6 +13487,7 @@ window.createDemoState = function () {
       textMode: studioDraft.textMode,
       comment: studioDraft.comment,
       question: studioDraft.question,
+      q: studioDraft.q || null,
       interests: [...(studioDraft.interests || [])],
       mag: studioDraft.mag ? JSON.parse(JSON.stringify(studioDraft.mag)) : undefined,
       photos: (studioDraft.photos || []).map((p) => ({ ...p }))
@@ -13627,6 +13663,7 @@ window.createDemoState = function () {
       previewCollapsed: false,
       comment: savedDraft?.comment ?? (existing?.comment || ''),
       question: savedDraft?.question ?? (existing?.question || ''),
+      q: savedDraft?.q || window.PalMag.readQ(existing?.effect) || null,
       interests: Array.isArray(savedDraft?.interests) ? [...savedDraft.interests] : (cloudIntro?.interests?.length ? [...cloudIntro.interests] : [...(ownerUser.interests || [])]),
       photos: restoredPhotos
     };
@@ -13747,7 +13784,7 @@ window.createDemoState = function () {
       if (i < 0) { order.push(mid); i = order.length - 1; }
       return i;
     };
-    const effect = 'cinema|static' + window.PalMag.pack(d.mag, srcOf);
+    const effect = 'cinema|static' + window.PalMag.pack(d.mag, srcOf) + (d.mode === 'relay' && d.q ? window.PalMag.packQ(d.q) : '');
     const photos = order.map((mid) => {
       const { mid: _m, a: _a, isVideo: _v, ...rest } = d.photos.find((p) => p.mid === mid);
       return { ...rest, caption: '' };
@@ -13844,6 +13881,12 @@ window.createDemoState = function () {
         ${n ? `<div><p class="pms-ph">${esc(T('preview'))}</p><div id="studioPreviewBox" class="pms-preview"></div>
           ${d.mode === 'relay' ? `<div class="pms-stampc">${esc(T('stampColor'))}
             ${[['', 'auto'], ['red', '#d0102e'], ['blue', '#1d3fbb'], ['black', '#141414'], ['white', '#ffffff'], ['yellow', '#ffd21f']].map(([k, c]) => `<button type="button" class="pms-sw${(d.stampColor || '') === k ? ' on' : ''}" data-stampc="${k}" title="${esc(T('stampC_' + (k || 'auto')))}" style="${k ? `background:${c}` : 'background:linear-gradient(135deg,#d0102e 50%,#1d3fbb 50%);color:#fff'}">${k ? '' : 'A'}</button>`).join('')}
+          </div>
+          <div class="pms-stampc">${esc(t('qStyleLbl'))}
+            ${[['paper', '#fffdf6'], ['dark', '#141414'], ['yellow', '#ffe066'], ['clear', 'repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/8px 8px']].map(([k, c]) => `<button type="button" class="pms-sw pms-qsw${((d.q && d.q.st) || 'paper') === k ? ' on' : ''}" data-qst="${k}" title="${esc(t('qSt_' + k))}" style="background:${c}"></button>`).join('')}
+            <span style="margin-left:6px">${esc(t('qSizeLbl'))}</span>
+            ${[['s', 2.8], ['m', 3.6], ['l', 4.8]].map(([k, v]) => `<button type="button" class="pmd-chip${Math.abs(((d.q && d.q.s) || 3.6) - v) < 0.01 ? ' on' : ''}" data-qsz="${v}">${esc(t('qSize_' + k))}</button>`).join('')}
+            <span class="pms-qhint">${esc(t('qDragHint'))}</span>
           </div>` : ''}</div>` : ''}
 
         <div class="pms-sec">
@@ -13872,10 +13915,8 @@ window.createDemoState = function () {
         ${d.mode === 'relay' ? `
           <div>
             <label class="field-lbl" for="studioQuestion">${esc(t('questionLabel'))}</label>
-            <div style="display:flex;gap:6px;align-items:center">
-              <input id="studioQuestion" class="input" style="flex:1" value="${esc(d.question)}" placeholder="${esc(t('questionPh'))}">
-              <button type="button" class="btn-chip" id="inspireQBtn" style="white-space:nowrap">${esc(t('inspireBtn'))}</button>
-            </div>
+            <p class="q-hint">${esc(t('questionHint'))}</p>
+            <input id="studioQuestion" class="input" style="width:100%" value="${esc(d.question)}" placeholder="${esc(t('questionPh'))}">
           </div>` : ''}
 
         <div class="studio-bottom-bar">
@@ -13914,16 +13955,49 @@ window.createDemoState = function () {
       id: 'studio_preview', kind: d.mode === 'intro' ? null : d.mode, userId: d.userId,
       effect: built.effect, speed: d.speed, bgm: d.bgm, comment: built.comment,
       question: d.mode === 'relay' ? (d.question || '') : '', photos: built.photos, createdAt: new Date().toISOString(),
-      stampColor: d.stampColor || ''
+      stampColor: d.stampColor || '',
+      _qGhost: d.mode === 'relay' && !String(d.question || '').trim() ? t('qGhost') : ''
     };
     box.classList.toggle('l', d.mag.length > 0 && d.mag.every((it) => it.kind === 'video' || it.o === 'l'));
     box.innerHTML = window.Studio.renderPostcardHTML(item, { t, getUser: previewUser, me, preview: true });
     window.Studio.mountMoviePlayers(box);
     magShowFocus();
+    // 在預覽上拖動問題紙條換位置
+    box.onpointerdown = (e) => {
+      const el = e.target.closest('.pmq');
+      if (!el || d.mode !== 'relay') return;
+      const pg = el.closest('.pmg');
+      if (!pg) return;
+      e.preventDefault(); e.stopPropagation();
+      const r = pg.getBoundingClientRect();
+      d.q = { ...window.PalMag.QDEF, ...(d.q || {}) };
+      try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      const mv = (ev) => {
+        d.q.x = Math.min(95, Math.max(5, (ev.clientX - r.left) / r.width * 100));
+        d.q.y = Math.min(95, Math.max(5, (ev.clientY - r.top) / r.height * 100));
+        el.style.left = d.q.x + '%'; el.style.top = d.q.y + '%';
+      };
+      const up = () => {
+        el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+        saveCurrentStudioDraft(); renderMagPreview();
+      };
+      el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    };
   }
 
   function bindMagEvents() {
     const body = $('modalBody'), d = studioDraft, T = window.PalMag.t;
+    body.querySelectorAll('[data-qst]').forEach((b) => b.onclick = () => {
+      d.q = { ...window.PalMag.QDEF, ...(d.q || {}), st: b.dataset.qst };
+      body.querySelectorAll('[data-qst]').forEach((x) => x.classList.toggle('on', x === b));
+      renderMagPreview(); saveCurrentStudioDraft();
+    });
+    body.querySelectorAll('[data-qsz]').forEach((b) => b.onclick = () => {
+      const sz = Number(b.dataset.qsz);
+      d.q = { ...window.PalMag.QDEF, ...(d.q || {}), s: sz, w: Math.min(90, Math.round(sz * 14.5)) };
+      body.querySelectorAll('[data-qsz]').forEach((x) => x.classList.toggle('on', x === b));
+      renderMagPreview(); saveCurrentStudioDraft();
+    });
     body.querySelectorAll('[data-stampc]').forEach((b) => b.onclick = () => {
       d.stampColor = b.dataset.stampc;
       body.querySelectorAll('[data-stampc]').forEach((x) => x.classList.toggle('on', x === b));
@@ -15137,7 +15211,7 @@ window.createDemoState = function () {
       if (i < 0) { order.push(mid); i = order.length - 1; }
       return i;
     };
-    const effect = 'cinema|static' + window.PalMag.pack(d.mag, srcOf);
+    const effect = 'cinema|static' + window.PalMag.pack(d.mag, srcOf) + (d.mode === 'relay' && d.q ? window.PalMag.packQ(d.q) : '');
     const photos = order.map((mid) => { const { isVideo: _v, ...rest } = d.photos.find((p) => p.mid === mid); return { ...rest, caption: '' }; });
     const sigKey = 'onlinepal_introcloud_sig_' + d.userId;
     const sig = effect.length + ':' + effect.slice(-300) + ':' + photos.map((p) => p.mid + (p.fileId || '')).join(',') + ':' + (d.interests || []).join(',');
