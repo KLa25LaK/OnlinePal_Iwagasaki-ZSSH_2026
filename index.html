@@ -4177,17 +4177,17 @@ body.is-cover .tile-countdown .feat-mini-img { flex: 1; aspect-ratio: auto; min-
 #pmDesk.pmd-inline[data-v=edit] { display: block; overflow: visible; }
 #pmDesk.pmd-inline .pmd-head { position: static; border-radius: 16px 16px 0 0; }
 #pmDesk.pmd-inline [data-d=back], #pmDesk.pmd-inline [data-d=done] { display: none; }
-#pmDesk.pmd-inline[data-v=edit] .pmd-edit { display: grid; grid-template-columns: minmax(0, 1fr) !important; }
+#pmDesk.pmd-inline[data-v=edit] .pmd-edit { display: grid; grid-template-columns: minmax(0, 1fr) !important; overflow: visible !important; }
 #pmDesk.pmd-inline .pmd-edit > section { overflow: visible; }
-#pmDesk.pmd-inline .pmd-stagecol { order: 0; }
+#pmDesk.pmd-inline .pmd-stagecol { order: 0; position: sticky !important; top: 0; z-index: 6; background: var(--d-desk); border-bottom: 1px solid var(--d-line); }
 #pmDesk.pmd-inline .pmd-gal { order: 1; border: 0; border-top: 1px solid var(--d-line); }
 #pmDesk.pmd-inline .pmd-gal .pmd-tgrid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)) !important; max-height: 360px; overflow-y: auto; overscroll-behavior: contain; }
 #pmDesk.pmd-inline .pmd-galx { display: inline-grid !important; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #55555c; background: #2a2a30; color: #fff; cursor: pointer; }
 #pmDesk.pmd-inline .pmd-galtop { display: flex; align-items: center; justify-content: space-between; }
 #pmDesk.pmd-inline .pmd-insp { order: 2; border: 0; border-top: 1px solid var(--d-line); }
 #pmDesk.pmd-inline .pmd-desk { padding: 14px 0 6px; }
-#pmDesk.pmd-inline #pmdPw { width: min(100%, 520px, calc(58svh * .8)); }
-#pmDesk.pmd-inline #pmdPw.l { width: min(100%, calc(58svh * 1.5)); }
+#pmDesk.pmd-inline #pmdPw { width: min(100%, 520px, calc(42svh * .8)); }
+#pmDesk.pmd-inline #pmdPw.l { width: min(100%, calc(42svh * 1.5)); }
 .pms-pgnav { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px 0 6px; }
 .pms-pgb { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #161618; background: #fff; font-size: 20px; font-weight: 900; cursor: pointer; }
 .pms-pgb:disabled { opacity: .3; cursor: default; }
@@ -6402,7 +6402,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 18:14'
+  BUILD_TIME: '2026/12/14 18:25'
 };
 
 </script>
