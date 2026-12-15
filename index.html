@@ -1046,6 +1046,13 @@ body.is-cover .member-chips-mini { max-height: none; overflow: visible; }
   background: var(--surface-alt);
 }
 .feat-mini-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+/* 影片等待中的提示（蓋在影片上） */
+.vid-wait { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 950; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: rgba(0,0,0,.62); color: #fff; font: 700 13px/1.2 var(--font-sans, sans-serif); white-space: nowrap; pointer-events: none; }
+/* 輪播：影片那一頁還沒輪到時，不要把提示蓋在照片上 */
+.slide-layer:not(.active) + .vid-wait { display: none; }
+.vid-wait.fail { white-space: normal; max-width: 80%; text-align: center; border-radius: 12px; }
+.vid-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: vidspin .8s linear infinite; flex: none; }
+@keyframes vidspin { to { transform: rotate(360deg); } }
 /* 影片的小圖：深色底＋▶（有縮圖就蓋在縮圖上） */
 .feat-mini-img.mini-isvid { position: relative; background: #26262b; }
 .feat-mini-img .mini-vid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; font-size: 13px; pointer-events: none; }
@@ -4620,7 +4627,18 @@ window.PalDesign = {
  videoCache:new Map(),
  videoIO:null,
  /* speed: a Drive video is fetched only when it scrolls near the screen (now=true loads at once, e.g. in the editor) */
- resolveVideo(video,now){const id=video.dataset.driveVideo;if(!id||!window.AppUI?.fetchDriveMedia)return;if(!now&&window.IntersectionObserver){if(video.dataset.vwait)return;video.dataset.vwait='1';if(!this.videoIO)this.videoIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){this.videoIO.unobserve(e.target);this.resolveVideo(e.target,true)}}),{rootMargin:'300px'});this.videoIO.observe(video);return}let pending=this.videoCache.get(id);if(!pending){pending=window.AppUI.fetchDriveMedia([id]).then(map=>map[id]||'');this.videoCache.set(id,pending);}pending.then(src=>{if(src&&document.body.contains(video)){video.src=src;if(video.closest('.slide-layer')?.classList.contains('active'))video.play()?.catch(()=>{});}}).catch(()=>this.videoCache.delete(id));},
+ /* 影片要從 Google 雲端轉一手，第一次要等幾秒：等的時候先放雲端縮圖＋「影片載入中…」，不會一片黑像壞掉 */
+ vidWait(video,state){const box=video.parentElement;if(!box)return;let o=video.nextElementSibling?.classList.contains('vid-wait')?video.nextElementSibling:null;
+  if(state==='done'){o?.remove();return}
+  if(!o){o=document.createElement('div');o.className='vid-wait';o.setAttribute('aria-live','polite');if(getComputedStyle(box).position==='static')box.style.position='relative';video.after(o)}
+  const T=k=>window.AppUI?.t?.(k)||'';const tiny=box.clientWidth&&box.clientWidth<160;o.classList.toggle('fail',state==='fail');o.innerHTML=tiny?(state==='fail'?'!':'<i class="vid-spin"></i>'):state==='fail'?`<span>${T('vidLoadFail')||'Video failed to load. Please refresh.'}</span>`:`<i class="vid-spin"></i><span>${T('vidLoading')||'Loading video…'}</span>`},
+ resolveVideo(video,now){const id=video.dataset.driveVideo;if(!id||!window.AppUI?.fetchDriveMedia)return;
+  if(!video.getAttribute('poster')&&!video.getAttribute('src'))video.setAttribute('poster','https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w800');
+  if(!now&&window.IntersectionObserver){if(video.dataset.vwait)return;video.dataset.vwait='1';if(!this.videoIO)this.videoIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){this.videoIO.unobserve(e.target);this.resolveVideo(e.target,true)}}),{rootMargin:'800px'});this.videoIO.observe(video);return}
+  if(!video.getAttribute('src'))this.vidWait(video,'wait');
+  let pending=this.videoCache.get(id);if(!pending){pending=window.AppUI.fetchDriveMedia([id]).then(map=>map[id]||'');this.videoCache.set(id,pending);}
+  pending.then(src=>{if(!src){this.videoCache.delete(id);this.vidWait(video,'fail');return}
+    if(document.body.contains(video)){video.src=src;this.vidWait(video,'done');if(video.closest('.slide-layer')?.classList.contains('active'))video.play()?.catch(()=>{});}}).catch(()=>{this.videoCache.delete(id);this.vidWait(video,'fail')});},
  textFor(item,d,index){if(d.grouped){const group=(d.groups||[]).find(g=>g.id===(d.assignments||[])[index]);return {text:group?.text||'',style:{...d,...group?.style},id:group?.id||''}}return {text:String(item.comment||'').trim()?item.comment:(item.photos?.[index]?.caption||''),style:d,id:String(item.comment||'').trim()?'shared':String(index)}},
  applyText(card,payload){const copy=card.querySelector('.op-copy');if(!copy)return;const d=payload.style||this.defaults;const message=copy.querySelector('.op-message');if(message&&message.textContent!==payload.text)message.textContent=payload.text;copy.dataset.textGroup=payload.id;copy.style.setProperty('--op-font',this.fonts[d.font]||this.fonts.serif);copy.style.setProperty('--op-size',this.clamp(d.size,12,120,28)+'px');copy.style.setProperty('--op-size-number',this.clamp(d.size,12,120,28));copy.style.setProperty('--op-align',['left','center','right'].includes(d.align)?d.align:'center');copy.style.setProperty('--op-text-color',/^#[a-f\d]{6}$/i.test(d.color)?d.color:'#ffffff');copy.style.setProperty('--op-panel',this.clamp(d.panel,0,95,20)/100);copy.style.left=this.clamp(d.textX,5,95,50)+'%';copy.style.top=this.clamp(d.textY,5,95,55)+'%';copy.style.width=this.clamp(d.textWidth,20,95,72)+'%';copy.classList.toggle('vertical-text',d.direction==='vertical')},
  render(item,opts,photoSrc,esc){const d=this.read(item.effect);const safe=(key,values,fallback)=>values.includes(d[key])?d[key]:fallback;const template=safe('template',Object.keys(this.templates),'quiet');const shape=safe('shape',['original','round','circle','arch','torn','wave'],'original');const tr=safe('transition',['fade','slide','zoom','wipe','mixed'],'fade');const mode=safe('mode',['split','backdrop'],'backdrop');const author=opts.getUser?.(item.userId)||{name:item.userId};const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';const photos=(item.photos||[]).slice(0,10);const firstStyle=this.photoStyle(d,0);const initial=this.textFor(item,d,0);const td=initial.style;const sz=this.clamp(td.size,12,120,28);const media=photos.map((p,i)=>{const frame=d.framing?.[i]||{};const payload=this.textFor(item,d,i);const photoDesign=this.photoStyle(d,i);const attrs=`style="object-position:${this.clamp(frame.x,0,100,50)}% ${this.clamp(frame.y,0,100,50)}%;transform:translate(${(50-this.clamp(frame.x,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%,${(50-this.clamp(frame.y,0,100,50))*(this.clamp(frame.zoom,1,3,1)-1)}%) scale(${this.clamp(frame.zoom,1,3,1)})"`;let element;if(p.mediaType==='video'||String(p.mime||'').startsWith('video/')){element=p.fileId&&!p.url?`<video data-drive-video="${esc(p.fileId)}" muted autoplay loop playsinline ${attrs}></video>`:`<video src="${esc(photoSrc(p))}" muted autoplay loop playsinline ${attrs}></video>`}else element=`<img loading="lazy" decoding="async" src="${esc(photoSrc(p))}" alt="Photo ${i+1}" draggable="false" ${attrs}>`;return `<div class="slide-layer ${i===0?'active':''}" data-design-text="${esc(JSON.stringify(payload))}" data-photo-design="${esc(JSON.stringify(photoDesign))}"><div class="op-photo-window window-${photoDesign.shape}" style="${esc(this.maskStyle(photoDesign.shape))}">${element}</div></div>`}).join('');return `<article class="postcard op-design op-v2 op-v3 tpl-${firstStyle.template} mode-${mode} transition-${tr}" data-post-id="${esc(item.id||'preview')}" style="--op-photo-opacity:${this.clamp(firstStyle.opacity,15,100,100)/100}"><div class="op-canvas"><div class="media-col"><div class="media-stage" data-movie="1" data-speed="${this.clamp(item.speed,1300,15000,3500)}" data-design-transition="${tr}">${media}${!photos.length?'<div class="op-empty">＋ 加入你的照片</div>':''}${photos.length&&item.kind==='relay'&&window.PalStamp?window.PalStamp(author.name,author.team,item.createdAt,item.stampColor):''}<div class="gif-corner-pills">${photos.length>1||photos.some(p=>p.mediaType==='video'||String(p.mime||'').startsWith('video/'))?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}</div><div class="gif-dots">${photos.length>1?photos.map((_,i)=>`<span class="gif-dot ${i===0?'on':''}"></span>`).join(''):''}</div></div></div><div class="op-copy ${td.direction==='vertical'?'vertical-text':''}" data-text-group="${esc(initial.id)}" style="--op-font:${esc(this.fonts[td.font]||this.fonts.serif)};--op-size:${sz}px;--op-size-number:${sz};--op-align:${['left','center','right'].includes(td.align)?td.align:'center'};--op-text-color:${/^#[a-f\d]{6}$/i.test(td.color)?td.color:'#ffffff'};--op-panel:${this.clamp(td.panel,0,95,20)/100};left:${this.clamp(td.textX,5,95,50)}%;top:${this.clamp(td.textY,5,95,55)}%;width:${this.clamp(td.textWidth,20,95,72)}%"><p class="op-message">${esc(initial.text)}</p>${item.question?`<div class="op-question">${esc(item.question)}</div>`:''}</div><div class="op-signature"><span>${esc(author.name||'Your name')}</span><span>${esc(school)}</span></div><div class="op-editorial" aria-hidden="true">${esc(this.templates[firstStyle.template].split(' · ')[0])}</div></div></article>`}
@@ -4675,6 +4693,12 @@ window.PalDesign = {
 .pmv-stage .pmv-empty{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:40px}
 .pmv-stage .gif-corner-pills,.pmv-stage .gif-dots{z-index:8}
 .pmv-stage .gif-dots:empty,.pmv-stage .gif-corner-pills:empty{display:none}
+/* 像 Instagram：幾張就幾個圓點，放在卡片下面（全螢幕時才用卡片裡的圓點） */
+.pmv-stage:not(.pmv-full) .gif-dots{display:none}
+.pmv-dotbar{display:flex;justify-content:center;align-items:center;gap:6px;padding:10px 0 2px}
+.pmv-dotbar .gif-dot{width:7px;height:7px;border-radius:50%;background:#c9c9cf;cursor:pointer;transition:background .2s,transform .2s}
+.pmv-dotbar .gif-dot.on{background:#3b82f6;transform:scale(1.15)}
+.media-stage[data-movie="1"]{touch-action:pan-y}
 .rl-top-mag{position:absolute;inset:0;container-type:size;display:flex;align-items:center;justify-content:center;background:#2b2b31}
 .rl-top-mag .pmg{width:min(100cqw,calc(100cqh * var(--ar)));flex:none}
 .pmv-foot{padding:10px 4px 0}
@@ -5524,7 +5548,7 @@ function renderCard(item,opts,photoSrc){
   const slides=shown.map((it,i)=>{
     return `<div class="slide-layer pmv-slide${i?'':' active'}">${pageBox(it,resolve,'',st)}</div>`}).join('');const school=author.team==='JP'?'岩ヶ崎高校 · IWAGASAKI':'中山高中 · ZSSH';
   const many=shown.length>1||shown.some(it=>it.kind==='video');
-  return `<article class="postcard pmv-card" data-post-id="${esc(item.id||'preview')}"><div class="media-stage pmv-stage" data-movie="1" data-speed="${pieceMs(item.speed)}" style="--pmv-ar:${allL?1.5:.8}">${slides||'<div class="pmv-empty">＋</div>'}<div class="gif-corner-pills">${many?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}${shown.some(it=>it.kind==='video')?'<button type="button" class="gif-mini-btn pmv-fsbtn" data-pmfs aria-label="Full screen">⛶</button>':''}</div><div class="gif-dots">${shown.length>1?shown.map((_,i)=>`<span class="gif-dot${i?'':' on'}"></span>`).join(''):''}</div></div><div class="pmv-sig"><span>${esc(author.name||'')}</span><span>${esc(school)}</span></div></article>`;
+  return `<article class="postcard pmv-card" data-post-id="${esc(item.id||'preview')}"><div class="media-stage pmv-stage" data-movie="1" data-speed="${pieceMs(item.speed)}" style="--pmv-ar:${allL?1.5:.8}">${slides||'<div class="pmv-empty">＋</div>'}<div class="gif-corner-pills">${many?'<button type="button" class="gif-mini-btn" data-mc="play" aria-label="Pause / Play">⏸</button>':''}${shown.some(it=>it.kind==='video')?'<button type="button" class="gif-mini-btn pmv-fsbtn" data-pmfs aria-label="Full screen">⛶</button>':''}</div><div class="gif-dots">${shown.length>1?shown.map((_,i)=>`<span class="gif-dot${i?'':' on'}"></span>`).join(''):''}</div></div>${shown.length>1?`<div class="pmv-dotbar" aria-hidden="true">${shown.map((_,i)=>`<span class="gif-dot${i?'':' on'}"></span>`).join('')}</div>`:''}<div class="pmv-sig"><span>${esc(author.name||'')}</span><span>${esc(school)}</span></div></article>`;
 }
 function cover(item,photoSrc,who){const items=read(item.effect);if(items)ensureFonts(items);const ph=item.photos||[];const pg=items&&(items.find(it=>it.kind==='page')||items.find(it=>it.kind==='video'&&ph[it.src]));if(!pg)return '';return pageBox(pg,(i,asV)=>{const p=ph[i];if(!p)return asV?null:'';return asV?{url:p.url||'',fileId:p.fileId||''}:photoSrc(p)},'',who?stampOf(item,who):'')}
 /* film reel: one frame per piece */
@@ -6435,7 +6459,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/15 09:36'
+  BUILD_TIME: '2026/12/15 10:08'
 };
 
 </script>
@@ -7144,6 +7168,8 @@ window.I18N = {
     pinRandomTitle: '隨機重抽 4 位數 PIN',
     toastNoReelPhotos: '還沒有累積照片可以播放膠卷喔！',
     toastPublished: '發布成功！',
+    vidLoading: '影片載入中…',
+    vidLoadFail: '影片載入失敗，請重新整理再試一次',
     toastPublishedNoSync: '已發布！但畫面更新失敗，請重新整理網頁。',
     toastClaimFail: '沒領到信（網路不穩），請再按一次。',
     toastDraftPhotoFail: '⚠️ 照片草稿沒存好，請先不要關掉視窗，直接完成發布。',
@@ -7862,6 +7888,8 @@ window.I18N = {
     pinRandomTitle: 'Generate random 4-digit PIN',
     toastNoReelPhotos: 'No photos yet to play as a film reel!',
     toastPublished: 'Published!',
+    vidLoading: 'Loading video…',
+    vidLoadFail: 'Video failed to load. Please refresh and try again.',
     toastPublishedNoSync: 'Published! The page failed to refresh — please reload.',
     toastClaimFail: 'Could not get your letter (network issue). Please tap again.',
     toastDraftPhotoFail: '⚠️ Photos in your draft were not saved. Keep this window open and publish now.',
@@ -8579,6 +8607,8 @@ window.I18N = {
     pinRandomTitle: '4桁ランダムPINを生成',
     toastNoReelPhotos: 'フィルム再生する写真がまだありません！',
     toastPublished: '投稿しました！',
+    vidLoading: '動画を読み込み中…',
+    vidLoadFail: '動画を読み込めませんでした。再読み込みしてください。',
     toastPublishedNoSync: '投稿できました！画面の更新に失敗したので、ページを再読み込みしてください。',
     toastClaimFail: '手紙を受け取れませんでした（通信エラー）。もう一度押してください。',
     toastDraftPhotoFail: '⚠️ 下書きの写真が保存できませんでした。画面を閉じずにそのまま投稿してください。',
@@ -9834,7 +9864,9 @@ window.createDemoState = function () {
       const slides = Array.from(stage.querySelectorAll('.slide-layer'));
       stage.querySelectorAll('video[data-drive-video]').forEach(video=>window.PalDesign.resolveVideo(video));
       const hasVideo=slides.some(slide=>slide.tagName==='VIDEO'||!!slide.querySelector('video'));
+      const dotBar = stage.nextElementSibling?.classList.contains('pmv-dotbar') ? stage.nextElementSibling : null;
       const dots = Array.from(stage.querySelectorAll('.gif-dot, .mc-dot'));
+      const barDots = dotBar ? Array.from(dotBar.querySelectorAll('.gif-dot')) : [];
       const capEl = stage.querySelector('.slide-caption span');
       const capWrap = stage.querySelector('.slide-caption');
       const playBtn = stage.querySelector('[data-mc="play"]');
@@ -9932,6 +9964,7 @@ window.createDemoState = function () {
           else if (i === prevIdx && slides.length > 1) s.classList.add('prev');
         });
         dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+        barDots.forEach((d, i) => d.classList.toggle('on', i === idx));
         circleBtns.forEach((c, i) => c.classList.toggle('on', i === idx));
         if(slides[idx]?.dataset.photoDesign){try{window.PalDesign.applyPhoto(postcardEl,JSON.parse(slides[idx].dataset.photoDesign));}catch(e){console.error(e)}}
         if(slides[idx]?.dataset.designText){try{window.PalDesign.applyText(postcardEl,JSON.parse(slides[idx].dataset.designText));}catch(e){console.error(e)}}
@@ -10050,6 +10083,50 @@ window.createDemoState = function () {
           if (playing) startTimer();
         };
       });
+      barDots.forEach((d, i) => {
+        d.onclick = (e) => {
+          e.stopPropagation();
+          show(i);
+          if (playing) startTimer();
+        };
+      });
+
+      // 左右滑：有下一張就換張；只有一張或已經是最後一張，就彈一下回原位（像 Instagram）
+      (() => {
+        let sx = 0, sy = 0, dx = 0, dragging = false, decided = false, pid = null;
+        const cur = () => slides[idx];
+        const setX = (x, anim) => { const el = cur(); if (!el) return; el.style.transition = anim ? 'transform .25s ease' : 'none'; el.style.transform = x ? `translateX(${x}px)` : ''; };
+        stage.addEventListener('pointerdown', (e) => {
+          if (e.button > 0 || e.target.closest('button,.gif-dot,a,input,textarea,[contenteditable="true"]')) return;
+          sx = e.clientX; sy = e.clientY; dx = 0; dragging = true; decided = false; pid = e.pointerId;
+        });
+        stage.addEventListener('pointermove', (e) => {
+          if (!dragging || e.pointerId !== pid) return;
+          const mx = e.clientX - sx, my = e.clientY - sy;
+          if (!decided) {
+            if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+            decided = true;
+            if (Math.abs(my) > Math.abs(mx)) { dragging = false; return; } // 上下捲動：交給網頁
+            try { stage.setPointerCapture(pid); } catch (_) {}
+          }
+          dx = mx;
+          const atEdge = slides.length <= 1 || (dx < 0 && idx >= slides.length - 1) || (dx > 0 && idx <= 0);
+          setX(atEdge ? dx * 0.35 : dx, false);
+        });
+        const end = () => {
+          if (!dragging) return;
+          dragging = false;
+          if (!decided) return;
+          stage._ignoreClick = true; setTimeout(() => { stage._ignoreClick = false; }, 350);
+          const go = dx <= -50 ? 1 : dx >= 50 ? -1 : 0;
+          const ok = go && slides.length > 1 && idx + go >= 0 && idx + go < slides.length;
+          if (ok) { const el = cur(); setX(0, false); if (el) el.style.transition = ''; show(idx + go); if (playing) startTimer(); }
+          else { setX(0, true); const el = cur(); setTimeout(() => { if (el) el.style.transition = ''; }, 280); }
+        };
+        stage.addEventListener('pointerup', end);
+        stage.addEventListener('pointercancel', end);
+      })();
+
       circleBtns.forEach((c, i) => {
         c.onclick = (e) => {
           e.stopPropagation();
