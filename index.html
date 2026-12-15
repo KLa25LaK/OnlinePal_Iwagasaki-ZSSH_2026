@@ -1046,6 +1046,9 @@ body.is-cover .member-chips-mini { max-height: none; overflow: visible; }
   background: var(--surface-alt);
 }
 .feat-mini-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+/* 影片的小圖：深色底＋▶（有縮圖就蓋在縮圖上） */
+.feat-mini-img.mini-isvid { position: relative; background: #26262b; }
+.feat-mini-img .mini-vid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; font-size: 13px; pointer-events: none; }
 .mag-tile:hover .feat-mini-img img { transform: scale(1.04); }
 .feat-mini-cap {
   padding: 4px 8px;
@@ -6432,7 +6435,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/15 09:27'
+  BUILD_TIME: '2026/12/15 09:36'
 };
 
 </script>
@@ -11915,8 +11918,10 @@ window.createDemoState = function () {
       const lastR = relayPosts.reduce((m, p) => Math.max(m, Number(p.roundNo) || 0), 0);
       if (!lastR) return [];
       return relayPosts.filter((p) => (Number(p.roundNo) || 0) === lastR).slice(0, 5).reverse().map((p) => {
-        const ph = (p.photos || []).find((x) => x && x.mediaType !== 'video');
-        return { img: ph ? window.Studio.photoSrc(ph, 480) : '', name: displayName(getUser(p.userId)), r: lastR };
+        const ph = (p.photos || []).find((x) => x && x.mediaType !== 'video' && !window.Studio.isVideoItem(x));
+        // 整封都是影片：用 Google 雲端幫影片做的縮圖；縮圖還沒好就顯示 ▶
+        const vd = ph ? null : (p.photos || []).find((x) => x && x.fileId);
+        return { img: ph ? window.Studio.photoSrc(ph, 480) : (vd ? window.Studio.photoSrc({ fileId: vd.fileId }, 480) : ''), vid: !ph && !!(p.photos || []).length, name: displayName(getUser(p.userId)), r: lastR };
       });
     })();
 
@@ -11961,10 +11966,12 @@ window.createDemoState = function () {
           <div class="featured-strip">
             ${featured.map((p) => {
               const u = getUser(p.userId);
-              const img = p.photos?.[0] ? window.Studio.photoSrc(p.photos[0], 480) : '';
+              const ph0 = (p.photos || []).find((x) => x && !window.Studio.isVideoItem(x)) || p.photos?.[0];
+              const fvid = !!ph0 && window.Studio.isVideoItem(ph0);
+              const img = ph0 ? (fvid ? (ph0.fileId ? window.Studio.photoSrc({ fileId: ph0.fileId }, 480) : '') : window.Studio.photoSrc(ph0, 480)) : '';
               return `
                 <div class="feat-mini">
-                  <div class="feat-mini-img">${img ? `<img loading="lazy" decoding="async" src="${esc(img)}" alt="">` : ''}</div>
+                  <div class="feat-mini-img${fvid ? ' mini-isvid' : ''}">${img ? `<img loading="lazy" decoding="async" src="${esc(img)}" alt="" onerror="this.remove()">` : ''}${fvid ? '<span class="mini-vid">▶</span>' : ''}</div>
                   <div class="feat-mini-cap">★ ${esc(displayName(u))} · ${esc((p.comment || '').slice(0, 26))}</div>
                 </div>
               `;
@@ -12031,7 +12038,7 @@ window.createDemoState = function () {
             <div class="diary-strip">
               ${relayCards.map((c) => `
                 <div class="feat-mini diary-card relay-card">
-                  <div class="feat-mini-img">${c.img ? `<img loading="lazy" decoding="async" src="${esc(c.img)}" alt="">` : ''}</div>
+                  <div class="feat-mini-img${c.vid ? ' mini-isvid' : ''}">${c.img ? `<img loading="lazy" decoding="async" src="${esc(c.img)}" alt="" onerror="this.remove()">` : ''}${c.vid ? '<span class="mini-vid">▶</span>' : ''}</div>
                   <div class="feat-mini-cap">✉️ ${esc(c.name)} · R${c.r}</div>
                 </div>
               `).join('')}
