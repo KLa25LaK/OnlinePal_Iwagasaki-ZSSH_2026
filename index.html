@@ -6459,7 +6459,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/15 10:08'
+  BUILD_TIME: '2026/12/15 12:56'
 };
 
 </script>
@@ -6610,6 +6610,7 @@ window.I18N = {
     flipCardTitle: '點我抽籤翻牌！',
     flipCardSub: '看看這輪是哪位同學出題給你 🎁',
     matchedWith: '🎁 你抽到的對象是：{name}',
+    matchedQ: '他問的問題是：',
     questionToAnswer: '對方問你的問題：',
     replyNowBtn: '📸 開始製作明信片／影片回應',
     alreadyPostedTurn: '✅ 你這輪已經寄出友伴信札囉！太棒了！',
@@ -7338,6 +7339,7 @@ window.I18N = {
     flipCardTitle: 'Tap to Flip Your Lucky Card!',
     flipCardSub: 'See who asked a question for you 🎁',
     matchedWith: '🎁 You matched with: {name}',
+    matchedQ: 'Their question: ',
     questionToAnswer: 'Their question for you:',
     replyNowBtn: '📸 Create My Postcard / Photo-Movie Reply',
     alreadyPostedTurn: '✅ You finished this round! Great job!',
@@ -8057,6 +8059,7 @@ window.I18N = {
     flipCardTitle: 'カードをめくってくじ引き！',
     flipCardSub: 'だれからの質問かな？タップして見よう 🎁',
     matchedWith: '🎁 今回のペア：{name}',
+    matchedQ: '相手からの質問：',
     questionToAnswer: '相手からの質問：',
     replyNowBtn: '📸 はがき／写真ムービーで返信する',
     alreadyPostedTurn: '✅ 今回のともだち便り完了！ありがとう！',
@@ -13115,8 +13118,7 @@ window.createDemoState = function () {
             </div>
             <div class="target-prompt-box">
               <div style="font-weight:700">${esc(t('matchedWith', { name: displayName(targetUser) }))}</div>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:3px">${esc(t('questionToAnswer'))}</div>
-              <div class="q-big">“${esc(info.targetPost.question)}”</div>
+              ${info.targetPost.question ? `<div style="margin-top:6px;font-weight:700;line-height:1.5"><span style="color:var(--muted);font-weight:600">${esc(t('matchedQ'))}</span>“${esc(info.targetPost.question)}”</div>` : ''}
             </div>
             ${relayDeadlineP(me, info)}
             <button type="button" class="btn btn-dark" data-action="open-studio" data-mode="relay">${esc(t('replyNowBtn'))}</button>
@@ -13163,10 +13165,12 @@ window.createDemoState = function () {
     const myAutoInfo = (me && me.role === 'student') ? getStudentAutoRelayInfo(me) : null;
     const roundNums = [...new Set(relayPosts.map((p) => Number(p.roundNo)))].sort((a, b) => b - a);
     let listHtml = '';
+    let partnerCardHtml = '';
 
     if (relayLocked) {
       // 交功課期間鎖定：只顯示「自己要回的那一篇」，其餘 5 條線等送出後立即全部解鎖！
-      const partnerCardHtml = (myAutoInfo?.status === 'claimed' && myAutoInfo.targetPost)
+      // 對方的信放最上面，任務框（開始製作）放在信的下面
+      partnerCardHtml = (myAutoInfo?.status === 'claimed' && myAutoInfo.targetPost)
         ? `
           <div class="section-head" style="margin-top:6px">
             <h3>${esc(t('relayPartnerPostHeading'))}</h3>
@@ -13175,7 +13179,6 @@ window.createDemoState = function () {
         `
         : '';
       listHtml = `
-        ${partnerCardHtml}
         <div class="card" style="text-align:center;padding:30px 22px;border-style:dashed;background:var(--surface-alt)">
           <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:21px">${esc(t('relayLockedTitle'))}</h3>
           <p class="section-sub" style="max-width:540px;margin:0 auto">
@@ -13192,9 +13195,9 @@ window.createDemoState = function () {
         <div>
           <button type="button" class="back-link" data-action="go-tab" data-tab="cover">${esc(t('backToCover'))}</button>
           <h2>${esc(t('coverBlock3Title'))}</h2>
-          <p class="section-sub">${esc(t('relaySub'))}</p>
         </div>
       </div>
+      ${partnerCardHtml}
       ${(relayLocked || relayStack == null) ? missionHtml : coverHtml}
       ${listHtml}
     `;
