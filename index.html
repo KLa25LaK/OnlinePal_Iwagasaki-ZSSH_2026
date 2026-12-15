@@ -5421,6 +5421,13 @@ function normQ(q){q=q||{};const b=QST[q.st]||QST.paper;
   return {x:qN(q.x,5,95,QDEF.x),y:qN(q.y,5,95,QDEF.y),w:qN(q.w,15,95,QDEF.w),s:qN(q.s,1.5,10,QDEF.s),shape:QSHAPES.includes(q.shape)?q.shape:'round',bg:qC(q.bg)||b[0],fg:qC(q.fg)||b[1],bd:qC(q.bd)&&q.bd!=='transparent'?q.bd:'',font:FONT_KEYS.includes(q.font)?q.font:'',sx:q.sx==null?null:qN(q.sx,5,95,80),sy:q.sy==null?null:qN(q.sy,5,95,80),px:q.px==null?null:qN(q.px,5,95,85),py:q.py==null?null:qN(q.py,5,95,15)}}
 function readQ(effect){const raw=String(effect||'').split('|q=')[1];if(!raw)return null;try{return JSON.parse(b64d(raw.split('|')[0]))}catch(_){return null}}
 function packQ(q){if(!q)return '';const n=normQ(q);['x','y','w','s','sx','sy','px','py'].forEach(k=>{if(n[k]==null)delete n[k];else n[k]=+n[k].toFixed(2)});return '|q='+b64e(JSON.stringify(n))}
+/* 問題紙條不要超出明信片：字多、紙條變高時，自動往上（或往下）挪到卡片裡面；沒超出的完全不動 */
+function fitQ(el){const P=el&&el.offsetParent;if(!P)return;const H=P.clientHeight,h=el.offsetHeight;if(!H||!h)return;
+  const m=H*.02,cy=(parseFloat(el.style.top)||0)/100*H;let dy=0;if(cy+h/2>H-m)dy=H-m-h/2-cy;if(cy-h/2+dy<m)dy=m+h/2-cy;
+  const v=Math.abs(dy)<.5?'':dy.toFixed(1)+'px';if(el.style.getPropertyValue('--qdy')!==v){if(v)el.style.setProperty('--qdy',v);else el.style.removeProperty('--qdy')}}
+const qRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>es.forEach(e=>fitQ(e.target))):null;
+if(typeof MutationObserver!=='undefined')new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;
+  const l=n.classList.contains('pmq')?[n]:n.querySelectorAll('.pmq');l.forEach(el=>{if(qRO)qRO.observe(el);fitQ(el)})})}).observe(document.documentElement,{childList:true,subtree:true});
 function qHTML(text,q,ghost,edit){const n=normQ(q);const f=n.font?fontOf(n.font):null;if(n.font)ensureFonts([{layers:[{type:'text',font:n.font}]}]);
   const st=`left:${n.x}%;top:${n.y}%;width:${n.w}%;font-size:${n.s}cqw;--qbg:${n.bg};background:${n.bg};color:${n.fg};${n.bd?`border:.12em solid ${n.bd};`:''}${f?`font-family:${f.css};font-weight:${f.w||800};`:''}`;
   return `<div class="pmq pmqs-${n.shape}${n.bg==='transparent'?' pmq-clear':''}${ghost?' ghost':''}" style="${st}"><b>Q.</b> <span class="pmq-t">${esc(text)}</span>${edit?'<i class="pmq-rs" aria-hidden="true"></i>':''}</div>`}
@@ -5785,7 +5792,7 @@ function bindDesk(){
     const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;if(!moved)return;
       const el=pageEl.querySelector('.pmq');if(!el)return;
       if(rs){const cx=R.left+o.x/100*R.width;const w=Math.min(95,Math.max(15,2*Math.abs(ev.clientX-cx)/R.width*100));o.w=w;el.style.width=w+'%'}
-      else{o.x=Math.min(95,Math.max(5,ox+dx/R.width*100));o.y=Math.min(95,Math.max(5,oy+dy/R.height*100));el.style.left=o.x+'%';el.style.top=o.y+'%'}};
+      else{o.x=Math.min(95,Math.max(5,ox+dx/R.width*100));o.y=Math.min(95,Math.max(5,oy+dy/R.height*100));el.style.left=o.x+'%';el.style.top=o.y+'%';fitQ(el)}};
     const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
       if(!moved){if(wasSel)startQEdit();return}
       ctx.qnote.move(rs?{w:o.w}:{x:o.x,y:o.y});
@@ -6100,7 +6107,7 @@ window.PalDesignI18N = {"zh": {"templates": {"quiet": "Quiet Days · 典雅書�
 .pal-stamp.c-red{color:#d0102e}.pal-stamp.c-blue{color:#1d3fbb}.pal-stamp.c-black{color:#141414}
 .pal-stamp.c-white,.pal-stamp.c-yellow{opacity:.95;filter:drop-shadow(0 0 1px rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.45))}
 .pal-stamp.c-white{color:#fff}.pal-stamp.c-yellow{color:#ffd21f}
-.pmq{position:absolute;transform:translate(-50%,-50%) rotate(-1.5deg);z-index:940;padding:.45em .7em;border-radius:.35em;font-family:"Zen Kaku Gothic New","Noto Sans TC",sans-serif;font-weight:800;line-height:1.3;text-align:left;box-shadow:0 .15em .5em rgba(0,0,0,.18);pointer-events:none;word-break:break-word;box-sizing:border-box}
+.pmq{position:absolute;transform:translate(-50%,calc(-50% + var(--qdy,0px))) rotate(-1.5deg);z-index:940;padding:.45em .7em;border-radius:.35em;font-family:"Zen Kaku Gothic New","Noto Sans TC",sans-serif;font-weight:800;line-height:1.3;text-align:left;box-shadow:0 .15em .5em rgba(0,0,0,.18);pointer-events:none;word-break:break-word;box-sizing:border-box}
 .pmq b{font-family:"Archivo Black","Noto Sans TC",sans-serif;margin-right:.2em;color:#e04848}
 .pmq-dark b,.pmq-clear b{color:#ffd21f}
 .pmq-clear{box-shadow:none;text-shadow:0 1px 3px rgba(0,0,0,.8)}
@@ -6425,7 +6432,7 @@ window.APP_CONFIG = {
   DEFAULT_LANG: 'zh',
 
   // 最近一次更新版本時間戳（每次打包自動更新，方便確認 GitHub Pages 是否已上線最新版！）
-  BUILD_TIME: '2026/12/14 22:58'
+  BUILD_TIME: '2026/12/15 09:27'
 };
 
 </script>
